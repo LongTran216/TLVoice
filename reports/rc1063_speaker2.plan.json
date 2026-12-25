@@ -1,0 +1,14 @@
+[
+  "tests/test_rc972_speaker_inference_pruning.py",
+  "tests/test_rc973_speaker_evidence_integrity.py",
+  "tests/test_rc975_mixed_speaker_preflight.py",
+  "tests/test_rc978_casting_pcm_identity.py",
+  "tests/test_rc980_identity_review_integrity.py",
+  "tests/test_rc981_speaker_correction.py",
+  "tests/test_rc998_speaker_handoff.py",
+  "tests/test_rc1013_identity_guard.py",
+  "tests/test_rc1025_persistent_character.py",
+  "tests/test_rc1033_precision_speaker.py",
+  "tests/test_rc1053_cross_scene_speaker.py",
+  "tests/test_rc1059_cpu_performance.py"
+]

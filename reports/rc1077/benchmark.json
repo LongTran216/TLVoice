@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "scope": "Synthetic subtitle geometry, real synthetic PCM with deterministic VAD; not model quality, Windows UI or RSS benchmark.",
+  "baseline_version": "18.0.258rc1076",
+  "candidate_version": "18.0.259rc1077",
+  "baseline_architecture": {
+    "modules": 490,
+    "edges": 1847,
+    "cycles": 7,
+    "mainwindow_methods": 410,
+    "main_direct_imports": 203
+  },
+  "candidate_architecture": {
+    "modules": 491,
+    "edges": 1871,
+    "cycles": 7,
+    "mainwindow_methods": 391,
+    "main_direct_imports": 197
+  },
+  "baseline": {
+    "version": "18.0.258rc1076",
+    "geometry": {
+      "count": 25000,
+      "cue_count": 16666,
+      "digest": "f8098395e1c809ae5693877182c7f805daa574af2c14780aad198f09c04e64e7",
+      "median_ms": 31.18787199991857,
+      "peak_python_bytes": 7127508,
+      "short_missing_ms": null,
+      "gaps": 22980
+    },
+    "schedule": [
+      [
+        [
+          [
+            0,
+            1000
+          ]
+        ],
+        "recover"
+      ],
+      [
+        [
+          [
+            2000,
+            3000
+          ]
+        ],
+        "recover"
+      ],
+      [
+        [
+          [
+            2000,
+            3000
+          ]
+        ],
+        "recover"
+      ]
+    ],
+    "crossing": [],
+    "gate": {
+      "normal": true,
+      "deferred": true,
+      "decode_error": true
+    },
+    "tiny": {
+      "stage": "verify",
+      "gaps": [],
+      "total_ms": 1000,
+      "missing_ms": 0,
+      "message": "Không còn vùng nghi thiếu từ 100 ms theo bản đồ hiện tại. Kiểm chứng nội dung, timecode và cấu trúc."
+    },
+    "pcm": {
+      "speech_spans": [
+        [
+          48000,
+          64000
+        ]
+      ],
+      "vad_calls": 1,
+      "scanned_samples": 80000,
+      "pcm_read_samples": 80000
+    }
+  },
+  "candidate": {
+    "version": "18.0.259rc1077",
+    "geometry": {
+      "count": 25000,
+      "cue_count": 16666,
+      "digest": "f8098395e1c809ae5693877182c7f805daa574af2c14780aad198f09c04e64e7",
+      "median_ms": 24.517715000001772,
+      "peak_python_bytes": 6129724,
+      "short_missing_ms": 631006,
+      "gaps": 22980
+    },
+    "schedule": [
+      [
+        [
+          [
+            0,
+            1000
+          ]
+        ],
+        "recover"
+      ],
+      [
+        [
+          [
+            2000,
+            3000
+          ]
+        ],
+        "recover"
+      ],
+      [
+        [
+          [
+            2000,
+            3000
+          ]
+        ],
+        "recover"
+      ]
+    ],
+    "crossing": [
+      [
+        4000,
+        5000
+      ],
+      [
+        6000,
+        7000
+      ]
+    ],
+    "gate": {
+      "normal": true,
+      "deferred": false,
+      "decode_error": false
+    },
+    "tiny": {
+      "gaps": [],
+      "total_ms": 1000,
+      "missing_ms": 0,
+      "short_missing_ms": 80,
+      "raw_missing_ms": 80,
+      "stage": "verify",
+      "message": "Không còn vùng nghi thiếu từ 100 ms theo bản đồ hiện tại. Kiểm chứng nội dung, timecode và cấu trúc. Còn 80 ms vùng dưới ngưỡng 100 ms, cần kiểm tra biên."
+    },
+    "pcm": {
+      "speech_spans": [
+        [
+          48000,
+          64000
+        ]
+      ],
+      "vad_calls": 1,
+      "scanned_samples": 80000,
+      "pcm_read_samples": 80000
+    }
+  },
+  "gates": {
+    "geometry_parity": true,
+    "bounded_schedule_parity": true,
+    "pcm_scan_parity": true,
+    "normal_attempt_parity": true,
+    "deferred_conflict_fixed": true,
+    "decode_error_fixed": true,
+    "crossing_scope_fixed": true,
+    "short_gap_visible": true,
+    "controller_extracted": true
+  },
+  "passed": true
+}

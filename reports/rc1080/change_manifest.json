@@ -1,0 +1,41 @@
+{
+  "baseline_version": "18.0.261rc1079",
+  "candidate_version": "18.0.262rc1080",
+  "added": [
+    "BENCHMARK_RC1080.bat",
+    "VERIFY_RC1080.bat",
+    "VERIFY_RC1080_FULL.bat",
+    "docs/RC1080_ADAPTIVE_ACOUSTIC_RECOVERY_VI.md",
+    "reports/rc1080/acceptance.json",
+    "reports/rc1080/acoustic_recovery.log",
+    "reports/rc1080/architecture.json",
+    "reports/rc1080/architecture_refactor.log",
+    "reports/rc1080/benchmark.json",
+    "reports/rc1080/core.log",
+    "reports/rc1080/gap_cache_regression.log",
+    "reports/rc1080/outcome.log",
+    "reports/rc1080/quality_controller.log",
+    "reports/rc1080/recent.log",
+    "reports/rc1080/recognition_orchestrator.log",
+    "reports/rc1080/recovery_controller.log",
+    "scripts/benchmark_rc1080_acoustic.py",
+    "scripts/verify_rc1080.py",
+    "src/vnvoice/acoustic_recovery_views.py",
+    "tests/test_rc1080_acoustic_recovery.py"
+  ],
+  "removed": [],
+  "modified": [
+    "CHANGELOG.md",
+    "README.md",
+    "pyproject.toml",
+    "src/vnvoice/__init__.py",
+    "src/vnvoice/asr_checkpoint.py",
+    "src/vnvoice/asr_recovery.py",
+    "src/vnvoice/pipeline_recovery.py",
+    "src/vnvoice/recall_verifier.py",
+    "src/vnvoice/recognition_quality_controller.py",
+    "src/vnvoice/recognition_recovery_state.py",
+    "src/vnvoice/recognition_report.py",
+    "src/vnvoice/subtitle_ai.py"
+  ]
+}

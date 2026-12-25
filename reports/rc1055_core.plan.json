@@ -1,0 +1,7 @@
+[
+  "tests/test_rc1055_hymt_translation.py",
+  "tests/test_rc1015_local_translation.py",
+  "tests/test_rc491_shared_qwen_resources.py",
+  "tests/test_rc1035_offline_language.py",
+  "tests/test_rc492_model_identity.py"
+]

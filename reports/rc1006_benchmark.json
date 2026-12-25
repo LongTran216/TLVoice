@@ -1,0 +1,24 @@
+[
+  {
+    "lines": 100,
+    "rc1005": {
+      "first_ms": 70.57,
+      "resume_ms": 54.78
+    },
+    "rc1006": {
+      "first_ms": 53.78,
+      "resume_ms": 37.02
+    }
+  },
+  {
+    "lines": 500,
+    "rc1005": {
+      "first_ms": 715.69,
+      "resume_ms": 689.99
+    },
+    "rc1006": {
+      "first_ms": 248.48,
+      "resume_ms": 172.51
+    }
+  }
+]

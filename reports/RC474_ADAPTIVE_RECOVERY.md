@@ -1,0 +1,5 @@
+# RC474 – Adaptive Speech Recovery (experimental)
+- Independent verification checks exact digital silence before budget-dependent ranking; cached entries are still restored first. Nonzero quiet samples remain eligible. Remaining intervals are clipped to real PCM.
+- Recovery approval flags exact normalized repeated text within 350 ms of existing non-placeholder cues. Bulk selection excludes flagged candidates as well as provisional independent timestamps. Manual selection and listening remain available; no automatic removal or retiming. This is an advisory duplicate/edge signal, not confirmed timing drift.
+- Synthetic test: three 500 ms targets, two zero PCM, one nonzero at amplitude 1; one-call budget. No acoustic ranking needed, one decode, two silent, zero deferred. Real speech recall, model performance, Windows GUI/DPI and RAM remain untested. No new model/dependency. No changes to the VAD or primary ASR decoder. Source only.
+- 16 focused tests and 708 RC4xx regression tests passed; Python compileall passed.

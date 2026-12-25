@@ -1,0 +1,3 @@
+# RC896 – Điều phối bằng chứng nhận dạng
+
+Kiểm tra cấu trúc interval, thứ tự và giới hạn word trước khi phân loại. Bằng chứng không hợp lệ không được coi là lỗi timecode hoặc cung cấp gợi ý CTC. Lượt ASR riêng lẻ có nội dung giống bản gốc nhưng chất lượng đủ điều kiện và lệch thời gian chuyển sang danh sách timing review hiện có. Kết quả cùng nội dung nhưng yếu được ghi nhận chưa xác minh. Không tự thay thế phụ đề từ lượt audit này. Gợi ý căn chỉnh không phải xác nhận thời gian chính xác. Không bổ sung lượt ASR hay model. Các thay đổi PA4 của RC895 được giữ nguyên; thumbnail/timeline/waveform chưa triển khai. Kiểm thử Linux, ASR giả lập; chưa nghiệm thu Windows Qt, model thật và RAM.

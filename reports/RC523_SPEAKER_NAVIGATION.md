@@ -1,0 +1,4 @@
+# RC523 – Speaker binding navigation
+Adds case-insensitive role search, unbound TTS and unknown-label filters, and next matching cue navigation. Filters hide rows only; all bindings remain available to existing save/auto-bind operations. Unknown-label filter uses existing retry_rows semantics and is not a confidence estimate. Blank labels are not represented in the binding table. No visual model is installed or enabled. GUI runtime and real inference not tested.
+
+Future audio-visual design: use Sherpa audio identities as primary evidence; detect and track faces locally, check audiovisual active speaking, associate anonymous project-local tracks with confirmed audio profiles. When no face is visible or cues conflict, use audio-only evidence or abstain; never infer identity or gender from appearance. Keep TTS bindings and locked cues protected. Benchmark false associations, off-screen speech, overlap, runtime and peak RAM before enabling.

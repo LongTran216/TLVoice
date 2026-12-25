@@ -1,0 +1,3 @@
+# RC969 – Xuất PCM theo vùng đã ghi
+Với track memmap dài hơn 600 giây và chế độ cấm chồng giọng, bỏ ghi zero toàn track. Xuất các vùng đã ghi và sinh im lặng theo khối tối đa 10 giây; không đọc vùng memmap chưa ghi. Chế độ off (cho phép cộng âm thanh) giữ nguyên khởi tạo. Không thay đổi gain, thời lượng, checkpoint, model. Báo cáo timing có mix_zero_init_frames_saved.
+Kiểm thử đối chiếu WAV từng byte với gain 1 và 0.37, vùng chưa ghi chứa NaN, hủy, vùng chồng sai, track im lặng, render 602 giây với TTS giả lập. Với 24 kHz, 602 giây tránh ghi khởi tạo 57.792.000 byte float32; không đồng nghĩa với giảm RAM thực tế hay dung lượng tệp logic. Chưa benchmark Windows/Qt, model thật hoặc toàn suite; chưa giảm lưu trữ checkpoint.

@@ -1,0 +1,16 @@
+
+test_controlled_edit_carries_prior_and_new_confirmed (test_rc1082_session_integrity.SessionIntegrity.test_controlled_edit_carries_prior_and_new_confirmed) ... ok
+test_cross_entry_reads_reviewed_and_empty (test_rc1082_session_integrity.SessionIntegrity.test_cross_entry_reads_reviewed_and_empty) ... ok
+test_legacy_stop_alone_does_not_skip_uncovered_windows (test_rc1082_session_integrity.SessionIntegrity.test_legacy_stop_alone_does_not_skip_uncovered_windows) ... ok
+test_mixed_completed_schedule_validated (test_rc1082_session_integrity.SessionIntegrity.test_mixed_completed_schedule_validated) ... ok
+test_pipeline_does_not_persist_changed_recovery_as_complete (test_rc1082_session_integrity.SessionIntegrity.test_pipeline_does_not_persist_changed_recovery_as_complete) ... ok
+test_reset_both_stores_same_snapshot_only (test_rc1082_session_integrity.SessionIntegrity.test_reset_both_stores_same_snapshot_only) ... ok
+test_reset_failure_prevents_success (test_rc1082_session_integrity.SessionIntegrity.test_reset_failure_prevents_success) ... ok
+test_strict_snapshot_key (test_rc1082_session_integrity.SessionIntegrity.test_strict_snapshot_key) ... ok
+test_unresolved_and_deferred_excluded (test_rc1082_session_integrity.SessionIntegrity.test_unresolved_and_deferred_excluded) ... ok
+test_worker_map_change_drops_result (test_rc1082_session_integrity.SessionIntegrity.test_worker_map_change_drops_result) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.075s
+
+OK

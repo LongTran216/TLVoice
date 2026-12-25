@@ -1,0 +1,54 @@
+{
+  "version": "18.0.205rc1023",
+  "fixture": "synthetic PCM; fake decoder",
+  "cases": [
+    {
+      "mode": "balanced",
+      "first_padding_nonzero": false,
+      "calls": 0,
+      "audio_seconds": 0.0,
+      "coverage_gain_ms": 0,
+      "remaining_ms": 800,
+      "deferred": 2,
+      "cues": [],
+      "padding_evidence_reads": null,
+      "padding_evidence_hits": null
+    },
+    {
+      "mode": "balanced",
+      "first_padding_nonzero": true,
+      "calls": 0,
+      "audio_seconds": 0.0,
+      "coverage_gain_ms": 0,
+      "remaining_ms": 800,
+      "deferred": 2,
+      "cues": [],
+      "padding_evidence_reads": null,
+      "padding_evidence_hits": null
+    },
+    {
+      "mode": "deep",
+      "first_padding_nonzero": false,
+      "calls": 0,
+      "audio_seconds": 0.0,
+      "coverage_gain_ms": 0,
+      "remaining_ms": 800,
+      "deferred": 2,
+      "cues": [],
+      "padding_evidence_reads": null,
+      "padding_evidence_hits": null
+    },
+    {
+      "mode": "deep",
+      "first_padding_nonzero": true,
+      "calls": 0,
+      "audio_seconds": 0.0,
+      "coverage_gain_ms": 0,
+      "remaining_ms": 800,
+      "deferred": 2,
+      "cues": [],
+      "padding_evidence_reads": null,
+      "padding_evidence_hits": null
+    }
+  ]
+}

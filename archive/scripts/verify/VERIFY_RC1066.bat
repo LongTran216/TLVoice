@@ -1,0 +1,9 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+set "PYTHONUTF8=1"
+set "PYTHONPATH=%CD%\src"
+set "PY=.venv\Scripts\python.exe"
+if not exist "%PY%" (echo Run INSTALL.bat first & exit /b 1)
+"%PY%" -m pytest -q tests/test_rc1066_source_turns.py tests/test_rc1066_source_descriptors.py tests/test_rc1066_source_registry_effects.py tests/test_rc1066_source_state.py tests/test_rc1066_source_coreference.py tests/test_rc1066_source_ownership.py tests/test_rc1066_narrative_v22_history.py tests/test_rc1066_narrative_v21_memory.py tests/test_rc1066_narrative_v2.py tests/test_rc1066_identity_authorization.py tests/test_rc1066_source_witness.py tests/test_rc1066_identity_graph.py tests/test_rc1066_focal_identity.py tests/test_rc1066_author_continuity.py tests/test_rc1066_semantic_history.py tests/test_rc1066_provisional_overflow.py tests/test_rc1066_adaptive_memory.py tests/test_rc494_lazy_story_ai.py tests/test_rc491_shared_qwen_resources.py tests/test_rc1066_cognitive_scene.py tests/test_rc469_ai_presets.py tests/test_rc467_ai_reliability.py tests/test_rc466_managed_runtime.py tests/test_rc1066_world_identity.py tests/test_rc1066_semantic_frames.py tests/test_rc1066_discourse_grounding.py tests/test_rc1066_reader_author.py tests/test_rc466_scene_ai.py tests/test_rc466_checkpoint.py tests/test_rc468_project_memory.py tests/test_rc392_feedback_recovery.py tests/test_rc1066_scene_identity.py tests/test_rc410_dynamic_identity.py tests/test_rc404_scene_memory.py tests/test_rc1066_narrative.py tests/test_rc400_narrative_integration.py tests/test_rc405_context_coreference.py tests/test_rc416_workspace.py tests/test_rc445_pronoun_identity.py tests/test_rc1034_long_story.py tests/test_rc295_story_director.py tests/test_rc463_evidence_arbitration.py tests/test_rc1014_narrative_continuity.py tests/test_rc1054_deep_narrative.py
+exit /b %errorlevel%

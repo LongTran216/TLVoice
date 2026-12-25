@@ -1,0 +1,11 @@
+{
+  "syntax_files": 1994,
+  "syntax_errors": [],
+  "selected_tests": 95,
+  "production_certified": false,
+  "rc1087_started": false,
+  "dependencies": {
+    "PySide6": false,
+    "faster_whisper": false
+  }
+}

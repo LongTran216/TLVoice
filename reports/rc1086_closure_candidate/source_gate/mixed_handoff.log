@@ -1,0 +1,23 @@
+test_actual_stage_records_completed_flag (test_rc1082_mixed_handoff.MixedHandoff.test_actual_stage_records_completed_flag) ... ok
+test_all_paths_share_exact_targets (test_rc1082_mixed_handoff.MixedHandoff.test_all_paths_share_exact_targets) ... ok
+test_apply_refuses_reset_history_before_mutation (test_rc1082_mixed_handoff.MixedHandoff.test_apply_refuses_reset_history_before_mutation) ... ok
+test_approved_transaction_carries_only_resolved_regions (test_rc1082_mixed_handoff.MixedHandoff.test_approved_transaction_carries_only_resolved_regions) ... ok
+test_basis_clips_to_current_gaps (test_rc1082_mixed_handoff.MixedHandoff.test_basis_clips_to_current_gaps) ... ok
+test_basis_frozen_while_history_grows (test_rc1082_mixed_handoff.MixedHandoff.test_basis_frozen_while_history_grows) ... ok
+test_completion_not_partial_coverage (test_rc1082_mixed_handoff.MixedHandoff.test_completion_not_partial_coverage) ... ok
+test_controller_dispatches_only_new_targets_and_checkpoints_before_worker (test_rc1082_mixed_handoff.MixedHandoff.test_controller_dispatches_only_new_targets_and_checkpoints_before_worker) ... ok
+test_deferred_and_foreign_not_published (test_rc1082_mixed_handoff.MixedHandoff.test_deferred_and_foreign_not_published) ... ok
+test_failed_checkpoint_stops_worker_dispatch (test_rc1082_mixed_handoff.MixedHandoff.test_failed_checkpoint_stops_worker_dispatch) ... ok
+test_history_fragmentation_no_padding_reentry (test_rc1082_mixed_handoff.MixedHandoff.test_history_fragmentation_no_padding_reentry) ... ok
+test_legacy_collection_does_not_publish (test_rc1082_mixed_handoff.MixedHandoff.test_legacy_collection_does_not_publish) ... ok
+test_persisted_flags_validated (test_rc1082_mixed_handoff.MixedHandoff.test_persisted_flags_validated) ... ok
+test_plan_rebuilt_once_per_loaded_session (test_rc1082_mixed_handoff.MixedHandoff.test_plan_rebuilt_once_per_loaded_session) ... ok
+test_prior_history_visible_in_review (test_rc1082_mixed_handoff.MixedHandoff.test_prior_history_visible_in_review) ... ok
+test_publish_empty_collection_then_auto (test_rc1082_mixed_handoff.MixedHandoff.test_publish_empty_collection_then_auto) ... ok
+test_reset_invalidates_old_frozen_history (test_rc1082_mixed_handoff.MixedHandoff.test_reset_invalidates_old_frozen_history) ... ok
+test_zero_schedule_still_bound_to_map (test_rc1082_mixed_handoff.MixedHandoff.test_zero_schedule_still_bound_to_map) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.372s
+
+OK

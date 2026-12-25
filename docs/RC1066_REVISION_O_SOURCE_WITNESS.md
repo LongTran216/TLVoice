@@ -1,0 +1,18 @@
+# RC1066 Revision O — Source Witness & Attribution Diagnostics
+
+Development checkpoint based on Revision N. No new models and no Qwen inference in this environment.
+
+- `resolve_solitary_runs`: requires explicit author assertion of one character remaining alone, followed by the same named reflective speaker, then a bounded sequence of self-decisions. No arbitrary same-speaker inheritance across newlines. Competing names, response cues, remote voices, manual conflicts and narrative interruptions veto the run. Output is a suggestion, not a confirmation.
+- `story_world_identity`: use a single scoped identity-graph path for both direct naming and author renaming. The older parallel direct-introduction lookup did not share family-level reintroduction barriers. Named departures also veto links.
+- `IdentityGraph.source_excerpts`: both AI passes can receive bounded exact remote narrative excerpts (8K <=600 source characters, 4K <=220), with original offsets and earlier/later markers. The author pass still receives no first-pass answer, weak candidate hints or speculative history. These excerpts are context only: they do not enter the local ownership citation whitelist or prove presence. This deliberately does not solve full remote identity authorization. Checkpoint policy v14 invalidates obsolete response keys.
+- `validated`: reader/author reason histograms and agreement outcomes distinguish omissions, abstentions, invalid citations, names outside local context, insufficient citations, conflicts and disagreement. The validators' evidence requirements are retained. Counters describe attempts; retries can be counted multiple times.
+
+## Real-text and scripted benchmark
+
+637,185 source characters, 5,949 segments, 2,660 speech/thought rows. N: 1,862 unresolved; O: 1,860. Two new named suggestions for La Thien at offsets 41944 and 41957; no withdrawn or replaced existing speaker. Source spans and text are identical. One-run offline times N 3.689 s, O 3.447 s; not a statistically reliable speed claim.
+
+89 assistant-authored unverified reference labels: N 52 match / 37 unknown / 0 different; O 54 / 35 / 0. A scripted provider was supplied the expected label for each remaining unknown reference and mechanically picked exact local narrative excerpts, not semantically verified ownership evidence. N accepted 24/37, O 22/35, both still reject 13 due to no local narrative name. Thus both offline + replay reach 76/89 in this artificial test; this is **not model accuracy** and does not establish that the validator correctly accepts or rejects actual AI answers. O reason counts for supplied reference attempts: 22 accepted, 13 name_outside_context. The provider intentionally omits all non-reference targets. All 2,379 targets were traversed. Raw remote excerpts delivered to 42 reader groups and 4 author groups in this particular replay, where author calls only follow reader acceptance. No proof of improved real inference from excerpts.
+
+476 targeted regression tests passed. Qwen/GGUF, RAM peak, Windows GUI and independent label validation remain untested. Keep 8K default; this revision does not change RAM settings. Still 1,860 unresolved offline, so this is not a quality-approved release. Next priority: real model benchmark with diagnostics, followed by source-scoped identity authorization that proves a link from a local speaker descriptor to a remote name without allowing arbitrary mention-based identity inference.
+
+Run `VERIFY_RC1066.bat`. Compare with `BENCHMARK_RC1066_SOURCE_WITNESS.bat source.txt revision_N.zip [reference.json]`. The report includes private text snippets and is generated locally.

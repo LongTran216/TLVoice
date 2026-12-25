@@ -1,0 +1,3 @@
+# RC929 – Unified Acoustic Replay & Budget Controller
+Kế thừa RC928. Lưu tối đa 8 liên kết ngữ cảnh PCM gốc rút ngắn, tách biệt checkpoint nhận dạng chính. Tra cứu trước cấp ngân sách mới, xác minh biên, phần đệm tối thiểu, PCM bằng 0, ngôn ngữ và dữ liệu checkpoint. Chỉ chiếu vào vùng còn thiếu. Liên kết hỏng bị bỏ qua. Tích hợp dọn cache.
+Kiểm thử: 389 đạt, 20.66 giây (RC870–RC929 và RC99). Tình huống giả lập: khôi phục 500 ms không gọi ASR khi ngân sách bằng 0 hoặc tăng. Không benchmark model thật, Windows DPI hay toàn bộ suite. Chưa thay đổi thuật toán xếp hạng theo chi phí ngữ cảnh thực tế; chưa tự lập chỉ mục checkpoint cũ RC928 hoặc liên kết giữa nhóm khác nhau. Không cần model mới.

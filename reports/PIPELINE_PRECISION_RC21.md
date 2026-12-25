@@ -1,0 +1,3 @@
+# Pipeline Precision & Reliability — 18.0.6rc21
+Base: RC20. Audio/video timestamp origin, subtitle timing guards, speaker evidence, CTC configuration validation, translation glossary recovery, WAV concatenation, output staging and integrity, stale-source guards.
+Release regression: 740 passed, 1 skipped in 39.31s (Linux, PYTHONPATH=src python -m pytest -q). Python compileall passed. Real FFmpeg synthetic media tests included. AI tests are not a substitute for real model inference or labeled accuracy benchmarks. Windows Qt/DPI and clean-machine portable acceptance remain pending. No new dependencies. See docs/BACKLOG.md for unresolved scope.

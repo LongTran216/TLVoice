@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "scope": "Generated PCM, scripted ASR/Sherpa/CTC; exact scheduling, residuals and model call counts, not actual recognition quality.",
+  "baseline_version": "18.0.262rc1080",
+  "candidate_version": "18.0.263rc1081",
+  "baseline": {
+    "version": "18.0.262rc1080",
+    "cases": {
+      "duplicate_partial": {
+        "reservations": 3,
+        "calls": 1,
+        "rows": [
+          [
+            0.2,
+            0.7,
+            "xin chào"
+          ]
+        ],
+        "residual": []
+      },
+      "covered_discovery": {
+        "calls": 2,
+        "rows": [
+          [
+            0,
+            1,
+            "xin chào"
+          ]
+        ]
+      },
+      "ctc_partial": {
+        "rows": [
+          [
+            200,
+            700,
+            "xin chào"
+          ]
+        ],
+        "residual": []
+      },
+      "timing_conflict": {
+        "rows": [
+          [
+            0,
+            0.2,
+            "xin chào"
+          ]
+        ],
+        "residual": []
+      },
+      "low_gain": {
+        "calls": 4,
+        "rows": [
+          [
+            0.0,
+            0.1,
+            "xin chào"
+          ],
+          [
+            0.1,
+            0.2,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            3200,
+            32000,
+            "partial_coverage"
+          ]
+        ],
+        "followups": 1,
+        "handoff": 1
+      }
+    }
+  },
+  "candidate": {
+    "version": "18.0.263rc1081",
+    "cases": {
+      "duplicate_partial": {
+        "reservations": 1,
+        "calls": 1,
+        "rows": [
+          [
+            0.2,
+            0.7,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            0,
+            3200,
+            "independent_partial_coverage"
+          ],
+          [
+            11200,
+            16000,
+            "independent_partial_coverage"
+          ]
+        ]
+      },
+      "covered_discovery": {
+        "calls": 1,
+        "rows": [
+          [
+            0,
+            1,
+            "xin chào"
+          ]
+        ]
+      },
+      "ctc_partial": {
+        "rows": [
+          [
+            200,
+            700,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            0,
+            3200,
+            "ctc_partial_coverage"
+          ],
+          [
+            11200,
+            16000,
+            "ctc_partial_coverage"
+          ]
+        ]
+      },
+      "timing_conflict": {
+        "rows": [],
+        "residual": [
+          [
+            0,
+            16000,
+            "independent_only_no_verified_timecode"
+          ]
+        ]
+      },
+      "low_gain": {
+        "calls": 2,
+        "rows": [
+          [
+            0.0,
+            0.1,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            1600,
+            32000,
+            "no_material_gain"
+          ]
+        ],
+        "followups": 0,
+        "handoff": 1
+      }
+    }
+  },
+  "gates": {
+    "baseline_correct": true,
+    "duplicate_reservations_reduced": true,
+    "accepted_row_parity": true,
+    "independent_tails_retained": true,
+    "covered_discovery_avoided": true,
+    "covered_output_parity": true,
+    "ctc_row_parity": true,
+    "ctc_tails_retained": true,
+    "ambiguous_timing_abstains": true,
+    "low_gain_followup_avoided": true,
+    "low_gain_residual_handoff": true
+  },
+  "passed": true
+}

@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="19" time="0.251" timestamp="2026-12-15T01:41:18.773560+00:00" hostname="c0d6cd63b473"><testcase classname="tests.test_rc1030_quality_gate" name="test_complete_snapshot_is_technical_only" time="0.000" /><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes0]" time="0.001"><failure message="assert (not True)">changes = {'evidence': {0: 'match', 2: 'match'}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes1]" time="0.000"><failure message="assert (not True)">changes = {'evidence': {-1: 'match', 1: 'match'}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes2]" time="0.000"><failure message="assert (not True)">changes = {'evidence': {0: 'match', 1: 'match', 2: 'unknown'}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes3]" time="0.000"><failure message="assert (not True)">changes = {'evidence': {False: 'match', True: 'match'}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes4]" time="0.000"><failure message="assert (not True)">changes = {'timing': {'unchanged': 1}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes5]" time="0.000"><failure message="assert (not True)">changes = {'timing': {'unchanged': 3}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes6]" time="0.000"><failure message="assert (not True)">changes = {'timing': {'exact': 2}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes7]" time="0.000"><failure message="assert (not True)">changes = {'word_report': {'total': 1}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes8]" time="0.000"><failure message="assert (not True)">changes = {'matched_cues': 2.0}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes9]" time="0.000"><failure message="assert (not True)">changes = {'word_report': {'total': 3.0}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes10]" time="0.001"><failure message="assert (not True)">changes = {'audit': {'cue_count': 1}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes11]" time="0.000"><failure message="assert (not True)">changes = {'status': {'gaps': [], 'missing_ms': 100, 'total_ms': 2000}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes12]" time="0.000"><failure message="assert (not True)">changes = {'status': {'gaps': [], 'total_ms': -1}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_incomplete_or_inconsistent_evidence_cannot_pass[changes13]" time="0.000"><failure message="assert (not True)">changes = {'plan': {'regions': [(0, 0, 1000)]}}
+
+    @pytest.mark.parametrize('changes', [
+        {'evidence': {0:'match', 2:'match'}},
+        {'evidence': {-1:'match', 1:'match'}},
+        {'evidence': {0:'match', 1:'match', 2:'unknown'}},
+        {'evidence': {False:'match', True:'match'}},
+        {'timing': {'unchanged': 1}},
+        {'timing': {'unchanged': 3}},
+        {'timing': {'exact': 2}},
+        {'word_report': {'total': 1}},
+        {'matched_cues': 2.0},
+        {'word_report': {'total': 3.0}},
+        {'audit': {'cue_count': 1}},
+        {'status': {'gaps': [], 'total_ms': 2000, 'missing_ms': 100}},
+        {'status': {'gaps': [], 'total_ms': -1}},
+        {'plan': {'regions': [(0, 0, 1000)]}},
+    ])
+    def test_incomplete_or_inconsistent_evidence_cannot_pass(changes):
+        result = gate(**changes)
+&gt;       assert not result['ready'] and result['issues']
+E       assert (not True)
+
+tests/test_rc1030_quality_gate.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_end_at_source_boundary_is_valid" time="0.000"><failure message="TypeError: audit_cues() got an unexpected keyword argument 'duration_ms'. Did you mean 'min_duration_ms'?">def test_end_at_source_boundary_is_valid():
+&gt;       assert audit_summary([Cue(0, 1000, 'xin chào')], duration_ms=1000)['error_count'] == 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1030_quality_gate.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cues = [Cue(start_ms=0, end_ms=1000, text='xin chào', x=960, y=970, karaoke=False, speaker='')]
+kwargs = {'duration_ms': 1000}
+
+    def audit_summary(cues, **kwargs):
+        """Structured overview for media-editor diagnostics without modifying cues."""
+&gt;       issues = audit_cues(cues, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: audit_cues() got an unexpected keyword argument 'duration_ms'. Did you mean 'min_duration_ms'?
+
+src/vnvoice/subtitle_quality.py:65: TypeError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_cue_beyond_source_or_unknown_duration_is_error[999]" time="0.000"><failure message="TypeError: audit_cues() got an unexpected keyword argument 'duration_ms'. Did you mean 'min_duration_ms'?">duration = 999
+
+    @pytest.mark.parametrize('duration', [999, 0, -1])
+    def test_cue_beyond_source_or_unknown_duration_is_error(duration):
+&gt;       audit = audit_summary([Cue(0, 1000, 'xin chào')], duration_ms=duration)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1030_quality_gate.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cues = [Cue(start_ms=0, end_ms=1000, text='xin chào', x=960, y=970, karaoke=False, speaker='')]
+kwargs = {'duration_ms': 999}
+
+    def audit_summary(cues, **kwargs):
+        """Structured overview for media-editor diagnostics without modifying cues."""
+&gt;       issues = audit_cues(cues, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: audit_cues() got an unexpected keyword argument 'duration_ms'. Did you mean 'min_duration_ms'?
+
+src/vnvoice/subtitle_quality.py:65: TypeError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_cue_beyond_source_or_unknown_duration_is_error[0]" time="0.000"><failure message="TypeError: audit_cues() got an unexpected keyword argument 'duration_ms'. Did you mean 'min_duration_ms'?">duration = 0
+
+    @pytest.mark.parametrize('duration', [999, 0, -1])
+    def test_cue_beyond_source_or_unknown_duration_is_error(duration):
+&gt;       audit = audit_summary([Cue(0, 1000, 'xin chào')], duration_ms=duration)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1030_quality_gate.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cues = [Cue(start_ms=0, end_ms=1000, text='xin chào', x=960, y=970, karaoke=False, speaker='')]
+kwargs = {'duration_ms': 0}
+
+    def audit_summary(cues, **kwargs):
+        """Structured overview for media-editor diagnostics without modifying cues."""
+&gt;       issues = audit_cues(cues, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: audit_cues() got an unexpected keyword argument 'duration_ms'. Did you mean 'min_duration_ms'?
+
+src/vnvoice/subtitle_quality.py:65: TypeError</failure></testcase><testcase classname="tests.test_rc1030_quality_gate" name="test_cue_beyond_source_or_unknown_duration_is_error[-1]" time="0.000"><failure message="TypeError: audit_cues() got an unexpected keyword argument 'duration_ms'. Did you mean 'min_duration_ms'?">duration = -1
+
+    @pytest.mark.parametrize('duration', [999, 0, -1])
+    def test_cue_beyond_source_or_unknown_duration_is_error(duration):
+&gt;       audit = audit_summary([Cue(0, 1000, 'xin chào')], duration_ms=duration)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1030_quality_gate.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cues = [Cue(start_ms=0, end_ms=1000, text='xin chào', x=960, y=970, karaoke=False, speaker='')]
+kwargs = {'duration_ms': -1}
+
+    def audit_summary(cues, **kwargs):
+        """Structured overview for media-editor diagnostics without modifying cues."""
+&gt;       issues = audit_cues(cues, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: audit_cues() got an unexpected keyword argument 'duration_ms'. Did you mean 'min_duration_ms'?
+
+src/vnvoice/subtitle_quality.py:65: TypeError</failure></testcase></testsuite></testsuites>

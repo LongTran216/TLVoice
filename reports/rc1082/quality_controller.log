@@ -1,0 +1,30 @@
+
+test_bounded_report (test_rc1079_quality_controller.Quality.test_bounded_report) ... ok
+test_cancel (test_rc1079_quality_controller.Quality.test_cancel) ... ok
+test_context_does_not_hide_zero_target (test_rc1079_quality_controller.Quality.test_context_does_not_hide_zero_target) ... ok
+test_ctc_budget (test_rc1079_quality_controller.Quality.test_ctc_budget) ... ok
+test_ctc_unavailable (test_rc1079_quality_controller.Quality.test_ctc_unavailable) ... ok
+test_empty_text_not_coverage (test_rc1079_quality_controller.Quality.test_empty_text_not_coverage) ... ok
+test_final_residual (test_rc1079_quality_controller.Quality.test_final_residual) ... ok
+test_independent_budget (test_rc1079_quality_controller.Quality.test_independent_budget) ... ok
+test_legacy_deferred_action (test_rc1079_quality_controller.Quality.test_legacy_deferred_action) ... ok
+test_legacy_gate_zero (test_rc1079_quality_controller.Quality.test_legacy_gate_zero) ... ok
+test_missing_empty_malformed_map (test_rc1079_quality_controller.Quality.test_missing_empty_malformed_map) ... ok
+test_negative_one_lsb_kept (test_rc1079_quality_controller.Quality.test_negative_one_lsb_kept) ... ok
+test_no_external_coverage_preserves_outcome (test_rc1079_quality_controller.Quality.test_no_external_coverage_preserves_outcome) ... ok
+test_no_extra_split_exact (test_rc1079_quality_controller.Quality.test_no_extra_split_exact) ... ok
+test_no_false_completion (test_rc1079_quality_controller.Quality.test_no_false_completion) ... ok
+test_nonzero_one_lsb_kept (test_rc1079_quality_controller.Quality.test_nonzero_one_lsb_kept) ... ok
+test_overlapping_cues_no_double_count (test_rc1079_quality_controller.Quality.test_overlapping_cues_no_double_count) ... ok
+test_quality_report_in_vietnamese (test_rc1079_quality_controller.Quality.test_quality_report_in_vietnamese) ... ok
+test_short_residual (test_rc1079_quality_controller.Quality.test_short_residual) ... ok
+test_short_tail_preserved (test_rc1079_quality_controller.Quality.test_short_tail_preserved) ... ok
+test_silence_no_cache (test_rc1079_quality_controller.Quality.test_silence_no_cache) ... ok
+test_small_residual_not_promoted (test_rc1079_quality_controller.Quality.test_small_residual_not_promoted) ... ok
+test_timing_review (test_rc1079_quality_controller.Quality.test_timing_review) ... ok
+test_zero_vad (test_rc1079_quality_controller.Quality.test_zero_vad) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.100s
+
+OK

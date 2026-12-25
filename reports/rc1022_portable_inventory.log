@@ -1,0 +1,7 @@
+VieNeu Turbo ONNX inventory: MISSING / OUTSIDE BUNDLE
+MISSING sherpa_segmentation /tmp/rc1022/VNVoice/models/sherpa_onnx/segmentation.onnx
+MISSING sherpa_embedding /tmp/rc1022/VNVoice/models/sherpa_onnx/embedding.onnx
+OPTIONAL ASR paraformer-zh NOT INSTALLED / INCOMPLETE
+OPTIONAL ASR sensevoice NOT INSTALLED / INCOMPLETE
+NOTE: static checks do not verify codec assets, actual model inference or GUI startup.
+FAILED: complete Whisper model, VieNeu Turbo ONNX inventory, sherpa_segmentation, sherpa_embedding

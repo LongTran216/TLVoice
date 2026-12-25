@@ -1,0 +1,2 @@
+# VNVoice 18 roadmap
+RC1–2 runtime, RC3 workspace, RC4 ASR, RC5 character director, RC6 adaptive dubbing: partial, not accepted as complete. RC6.1 interactive timeline foundation. RC6.2 responsive UI and integration; RC6.3 core and intelligence completion; RC7 visual restoration; RC8 projects and automation; RC9 offline deployment; Stable integrated acceptance. Bug fixes must preserve all outstanding requirements. See REQUIREMENTS_MATRIX.md and prior reports.

@@ -1,0 +1,71 @@
+{
+  "scope": "synthetic policy fixtures only",
+  "RC1012": {
+    "clean": {
+      "manual_proposals": 1,
+      "voice_relation": "same"
+    },
+    "conflicting_anchor": {
+      "manual_proposals": 1,
+      "voice_relation": "same"
+    },
+    "third_overlap_anchor": {
+      "manual_proposals": 1,
+      "voice_relation": "same"
+    },
+    "third_overlap_target": {
+      "manual_proposals": 1,
+      "voice_relation": "same"
+    },
+    "stale_anchor": {
+      "manual_proposals": 1,
+      "voice_relation": "same"
+    },
+    "generic_anchor": {
+      "manual_proposals": 1,
+      "voice_relation": "same"
+    },
+    "duplicate_anchor": {
+      "manual_proposals": 0,
+      "voice_relation": "different"
+    },
+    "duplicate_target": {
+      "manual_proposals": "rejected",
+      "voice_relation": "same"
+    }
+  },
+  "RC1013": {
+    "clean": {
+      "manual_proposals": 1,
+      "voice_relation": "same"
+    },
+    "conflicting_anchor": {
+      "manual_proposals": 0,
+      "voice_relation": "same"
+    },
+    "third_overlap_anchor": {
+      "manual_proposals": 0,
+      "voice_relation": "unknown"
+    },
+    "third_overlap_target": {
+      "manual_proposals": 0,
+      "voice_relation": "unknown"
+    },
+    "stale_anchor": {
+      "manual_proposals": 0,
+      "voice_relation": "unknown"
+    },
+    "generic_anchor": {
+      "manual_proposals": 0,
+      "voice_relation": "unknown"
+    },
+    "duplicate_anchor": {
+      "manual_proposals": 0,
+      "voice_relation": "unknown"
+    },
+    "duplicate_target": {
+      "manual_proposals": "rejected",
+      "voice_relation": "unknown"
+    }
+  }
+}

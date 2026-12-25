@@ -1,0 +1,2 @@
+# RC179 validation
+Base RC178. Initial full suite: 2037 passed, 5 failed, 6 skipped. Updated legacy preview test doubles for new proxy and duration methods; targeted tests passed. Final full suite: 2046 passed, 6 skipped, 0 failed in 141.27 s; exit 0. Logs included. FFmpeg real synthetic 720p proxy tested with metadata and unchanged source. Timeline manifest and seek tested, not Qt playback. Linux environment, no real Windows/PySide6 playback, native AI model acceptance or Portable build. No frame-level VFR guarantee. Remaining backlog in docs. Test counts not additive.

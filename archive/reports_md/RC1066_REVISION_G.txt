@@ -1,0 +1,2 @@
+RC1066 Revision G — World State & Scoped Identity (source checkpoint)
+See docs/RC1066_REVISION_G_WORLD_IDENTITY.md.

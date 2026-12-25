@@ -1,0 +1,391 @@
+FFFFFFFFFFFFFFFFFF..F                                                    [100%]
+=================================== FAILURES ===================================
+_____________________ test_portrait_projection_cache[none] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab20b86d70>
+change = 'none'
+
+    @pytest.mark.parametrize('change', ['none','color','position','duration','font','preset','auto_fit','motion'])
+    def test_portrait_projection_cache(monkeypatch,change):
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:25: ImportError
+____________________ test_portrait_projection_cache[color] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab20b86c40>
+change = 'color'
+
+    @pytest.mark.parametrize('change', ['none','color','position','duration','font','preset','auto_fit','motion'])
+    def test_portrait_projection_cache(monkeypatch,change):
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:25: ImportError
+___________________ test_portrait_projection_cache[position] ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab20650a70>
+change = 'position'
+
+    @pytest.mark.parametrize('change', ['none','color','position','duration','font','preset','auto_fit','motion'])
+    def test_portrait_projection_cache(monkeypatch,change):
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:25: ImportError
+___________________ test_portrait_projection_cache[duration] ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab207c2ad0>
+change = 'duration'
+
+    @pytest.mark.parametrize('change', ['none','color','position','duration','font','preset','auto_fit','motion'])
+    def test_portrait_projection_cache(monkeypatch,change):
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:25: ImportError
+_____________________ test_portrait_projection_cache[font] _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab207c3350>
+change = 'font'
+
+    @pytest.mark.parametrize('change', ['none','color','position','duration','font','preset','auto_fit','motion'])
+    def test_portrait_projection_cache(monkeypatch,change):
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:25: ImportError
+____________________ test_portrait_projection_cache[preset] ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab2064d650>
+change = 'preset'
+
+    @pytest.mark.parametrize('change', ['none','color','position','duration','font','preset','auto_fit','motion'])
+    def test_portrait_projection_cache(monkeypatch,change):
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:25: ImportError
+___________________ test_portrait_projection_cache[auto_fit] ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab2064d950>
+change = 'auto_fit'
+
+    @pytest.mark.parametrize('change', ['none','color','position','duration','font','preset','auto_fit','motion'])
+    def test_portrait_projection_cache(monkeypatch,change):
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:25: ImportError
+____________________ test_portrait_projection_cache[motion] ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab207e68a0>
+change = 'motion'
+
+    @pytest.mark.parametrize('change', ['none','color','position','duration','font','preset','auto_fit','motion'])
+    def test_portrait_projection_cache(monkeypatch,change):
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:25: ImportError
+________________ test_cache_bounded_and_large_text_not_retained ________________
+
+    def test_cache_bounded_and_large_text_not_retained():
+>       from vnvoice.frame_preview_geometry import _project_portrait
+E       ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+
+tests/test_rc1038_professional_workspace.py:52: ImportError
+____________________ test_clock_only_updates_changed_label _____________________
+
+    def test_clock_only_updates_changed_label():
+        player=Mock(); player.duration.return_value=5000
+        label=Mock(); state=['00:00 / 00:00']; label.text.side_effect=lambda:state[0]
+        label.setText.side_effect=lambda v:state.__setitem__(0,v)
+        o=NS(_preview_player=player,_preview_path='a',preview_time=label)
+        fn=composer('show_preview_time',duration_text=duration_text)
+        for pos in range(0,5000,100):
+            player.position.return_value=pos; fn(o)
+>       assert label.setText.call_count==5
+E       AssertionError: assert 50 == 5
+E        +  where 50 = <Mock name='mock.setText' id='140372960088080'>.call_count
+E        +    where <Mock name='mock.setText' id='140372960088080'> = <Mock id='140372960087408'>.setText
+
+tests/test_rc1038_professional_workspace.py:69: AssertionError
+_____ test_position_updates_only_active_changed_slider[a-False-10-10-None] _____
+
+path = 'a', drag = False, old = 10, pos = 10, expected = None
+
+    @pytest.mark.parametrize('path,drag,old,pos,expected', [('a',False,10,10,None),('a',True,10,500,None),('',False,10,500,None),('a',False,10,500,500),('a',False,10,2000,1000),('a',False,10,-1,0)])
+    def test_position_updates_only_active_changed_slider(path,drag,old,pos,expected):
+        slider=Mock();slider.isSliderDown.return_value=drag;slider.value.return_value=old;slider.maximum.return_value=1000;slider.blockSignals.return_value=True
+        o=NS(_preview_path=path,preview_seek=slider)
+>       composer('_preview_position_changed')(o,pos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1038_professional_workspace.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1038_professional_workspace.py:21: in composer
+    return method('long_video_workspace.py','LongVideoWorkspace',name,**scope)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = 'long_video_workspace.py', cls = 'LongVideoWorkspace'
+name = '_preview_position_changed', scope = {}
+tree = <ast.Module object at 0x7fab20598150>
+
+    def method(file, cls, name, **scope):
+        tree=ast.parse((ROOT/file).read_text(encoding='utf-8'))
+>       node=next(n for c in tree.body if isinstance(c,ast.ClassDef) and c.name==cls for n in c.body if isinstance(n,ast.FunctionDef) and n.name==name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_rc1038_professional_workspace.py:16: StopIteration
+_____ test_position_updates_only_active_changed_slider[a-True-10-500-None] _____
+
+path = 'a', drag = True, old = 10, pos = 500, expected = None
+
+    @pytest.mark.parametrize('path,drag,old,pos,expected', [('a',False,10,10,None),('a',True,10,500,None),('',False,10,500,None),('a',False,10,500,500),('a',False,10,2000,1000),('a',False,10,-1,0)])
+    def test_position_updates_only_active_changed_slider(path,drag,old,pos,expected):
+        slider=Mock();slider.isSliderDown.return_value=drag;slider.value.return_value=old;slider.maximum.return_value=1000;slider.blockSignals.return_value=True
+        o=NS(_preview_path=path,preview_seek=slider)
+>       composer('_preview_position_changed')(o,pos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1038_professional_workspace.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1038_professional_workspace.py:21: in composer
+    return method('long_video_workspace.py','LongVideoWorkspace',name,**scope)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = 'long_video_workspace.py', cls = 'LongVideoWorkspace'
+name = '_preview_position_changed', scope = {}
+tree = <ast.Module object at 0x7fab20253fd0>
+
+    def method(file, cls, name, **scope):
+        tree=ast.parse((ROOT/file).read_text(encoding='utf-8'))
+>       node=next(n for c in tree.body if isinstance(c,ast.ClassDef) and c.name==cls for n in c.body if isinstance(n,ast.FunctionDef) and n.name==name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_rc1038_professional_workspace.py:16: StopIteration
+_____ test_position_updates_only_active_changed_slider[-False-10-500-None] _____
+
+path = '', drag = False, old = 10, pos = 500, expected = None
+
+    @pytest.mark.parametrize('path,drag,old,pos,expected', [('a',False,10,10,None),('a',True,10,500,None),('',False,10,500,None),('a',False,10,500,500),('a',False,10,2000,1000),('a',False,10,-1,0)])
+    def test_position_updates_only_active_changed_slider(path,drag,old,pos,expected):
+        slider=Mock();slider.isSliderDown.return_value=drag;slider.value.return_value=old;slider.maximum.return_value=1000;slider.blockSignals.return_value=True
+        o=NS(_preview_path=path,preview_seek=slider)
+>       composer('_preview_position_changed')(o,pos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1038_professional_workspace.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1038_professional_workspace.py:21: in composer
+    return method('long_video_workspace.py','LongVideoWorkspace',name,**scope)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = 'long_video_workspace.py', cls = 'LongVideoWorkspace'
+name = '_preview_position_changed', scope = {}
+tree = <ast.Module object at 0x7fab13f5e590>
+
+    def method(file, cls, name, **scope):
+        tree=ast.parse((ROOT/file).read_text(encoding='utf-8'))
+>       node=next(n for c in tree.body if isinstance(c,ast.ClassDef) and c.name==cls for n in c.body if isinstance(n,ast.FunctionDef) and n.name==name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_rc1038_professional_workspace.py:16: StopIteration
+_____ test_position_updates_only_active_changed_slider[a-False-10-500-500] _____
+
+path = 'a', drag = False, old = 10, pos = 500, expected = 500
+
+    @pytest.mark.parametrize('path,drag,old,pos,expected', [('a',False,10,10,None),('a',True,10,500,None),('',False,10,500,None),('a',False,10,500,500),('a',False,10,2000,1000),('a',False,10,-1,0)])
+    def test_position_updates_only_active_changed_slider(path,drag,old,pos,expected):
+        slider=Mock();slider.isSliderDown.return_value=drag;slider.value.return_value=old;slider.maximum.return_value=1000;slider.blockSignals.return_value=True
+        o=NS(_preview_path=path,preview_seek=slider)
+>       composer('_preview_position_changed')(o,pos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1038_professional_workspace.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1038_professional_workspace.py:21: in composer
+    return method('long_video_workspace.py','LongVideoWorkspace',name,**scope)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = 'long_video_workspace.py', cls = 'LongVideoWorkspace'
+name = '_preview_position_changed', scope = {}
+tree = <ast.Module object at 0x7fab13dded10>
+
+    def method(file, cls, name, **scope):
+        tree=ast.parse((ROOT/file).read_text(encoding='utf-8'))
+>       node=next(n for c in tree.body if isinstance(c,ast.ClassDef) and c.name==cls for n in c.body if isinstance(n,ast.FunctionDef) and n.name==name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_rc1038_professional_workspace.py:16: StopIteration
+____ test_position_updates_only_active_changed_slider[a-False-10-2000-1000] ____
+
+path = 'a', drag = False, old = 10, pos = 2000, expected = 1000
+
+    @pytest.mark.parametrize('path,drag,old,pos,expected', [('a',False,10,10,None),('a',True,10,500,None),('',False,10,500,None),('a',False,10,500,500),('a',False,10,2000,1000),('a',False,10,-1,0)])
+    def test_position_updates_only_active_changed_slider(path,drag,old,pos,expected):
+        slider=Mock();slider.isSliderDown.return_value=drag;slider.value.return_value=old;slider.maximum.return_value=1000;slider.blockSignals.return_value=True
+        o=NS(_preview_path=path,preview_seek=slider)
+>       composer('_preview_position_changed')(o,pos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1038_professional_workspace.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1038_professional_workspace.py:21: in composer
+    return method('long_video_workspace.py','LongVideoWorkspace',name,**scope)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = 'long_video_workspace.py', cls = 'LongVideoWorkspace'
+name = '_preview_position_changed', scope = {}
+tree = <ast.Module object at 0x7fab13a67410>
+
+    def method(file, cls, name, **scope):
+        tree=ast.parse((ROOT/file).read_text(encoding='utf-8'))
+>       node=next(n for c in tree.body if isinstance(c,ast.ClassDef) and c.name==cls for n in c.body if isinstance(n,ast.FunctionDef) and n.name==name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_rc1038_professional_workspace.py:16: StopIteration
+______ test_position_updates_only_active_changed_slider[a-False-10--1-0] _______
+
+path = 'a', drag = False, old = 10, pos = -1, expected = 0
+
+    @pytest.mark.parametrize('path,drag,old,pos,expected', [('a',False,10,10,None),('a',True,10,500,None),('',False,10,500,None),('a',False,10,500,500),('a',False,10,2000,1000),('a',False,10,-1,0)])
+    def test_position_updates_only_active_changed_slider(path,drag,old,pos,expected):
+        slider=Mock();slider.isSliderDown.return_value=drag;slider.value.return_value=old;slider.maximum.return_value=1000;slider.blockSignals.return_value=True
+        o=NS(_preview_path=path,preview_seek=slider)
+>       composer('_preview_position_changed')(o,pos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1038_professional_workspace.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1038_professional_workspace.py:21: in composer
+    return method('long_video_workspace.py','LongVideoWorkspace',name,**scope)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = 'long_video_workspace.py', cls = 'LongVideoWorkspace'
+name = '_preview_position_changed', scope = {}
+tree = <ast.Module object at 0x7fab138fbc10>
+
+    def method(file, cls, name, **scope):
+        tree=ast.parse((ROOT/file).read_text(encoding='utf-8'))
+>       node=next(n for c in tree.body if isinstance(c,ast.ClassDef) and c.name==cls for n in c.body if isinstance(n,ast.FunctionDef) and n.name==name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_rc1038_professional_workspace.py:16: StopIteration
+______________ test_duration_ignores_stopped_and_unchanged_source ______________
+
+    def test_duration_ignores_stopped_and_unchanged_source():
+        o=NS(_preview_path='',preview_seek=Mock());o.preview_seek.maximum.return_value=1000
+>       fn=composer('_preview_duration_changed');fn(o,10000);o.preview_seek.setRange.assert_not_called()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1038_professional_workspace.py:86: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1038_professional_workspace.py:21: in composer
+    return method('long_video_workspace.py','LongVideoWorkspace',name,**scope)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+file = 'long_video_workspace.py', cls = 'LongVideoWorkspace'
+name = '_preview_duration_changed', scope = {}
+tree = <ast.Module object at 0x7fab136fbfd0>
+
+    def method(file, cls, name, **scope):
+        tree=ast.parse((ROOT/file).read_text(encoding='utf-8'))
+>       node=next(n for c in tree.body if isinstance(c,ast.ClassDef) and c.name==cls for n in c.body if isinstance(n,ast.FunctionDef) and n.name==name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+tests/test_rc1038_professional_workspace.py:16: StopIteration
+_____________________ test_preview_replay_restarts_at_zero _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fab202265d0>
+
+    def test_preview_replay_restarts_at_zero(monkeypatch):
+        import sys
+        player=Mock();player.source().isEmpty.return_value=False;player.playbackState.return_value=0;player.mediaStatus.return_value=7
+        monkeypatch.setitem(sys.modules,'PySide6.QtMultimedia',NS(QMediaPlayer=NS(PlayingState=1,EndOfMedia=7)))
+        o=NS(_preview_player=player,preview_available=lambda:True,preview_mode=NS(currentIndex=lambda:0))
+        composer('toggle_preview')(o)
+>       player.setPosition.assert_called_once_with(0);player.play.assert_called_once_with()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1038_professional_workspace.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock name='mock.setPosition' id='140372745294512'>, args = (0,)
+kwargs = {}, msg = "Expected 'setPosition' to be called once. Called 0 times."
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'setPosition' to be called once. Called 0 times.
+
+/usr/lib/python3.13/unittest/mock.py:990: AssertionError
+_________________ test_timeline_completion_batches_repaint[4] __________________
+
+complete = 4
+
+    @pytest.mark.parametrize('complete', [0,1,4])
+    def test_timeline_completion_batches_repaint(complete):
+        slots=('_detail_future','_future','_narration_future','_voice_detail_future')
+        data=([(1,b'a')],[.1]), ([(0,b'b')],[.2]), [.3], [.4]
+        o=NS(canvas=NS(update=Mock()),_detail_running_key=('x',1,0,100,1),_media_key=('x',1,100),_voice_detail_key=('v',1,0,100),_tokens={},_poll=Mock())
+        for i,(slot,value) in enumerate(zip(slots,data)):
+            f=Future();setattr(o,slot,f);o._tokens[slot]=object()
+            if i<complete:f.set_result(value)
+        method('pro_timeline.py','ProTimeline','_poll_media',QImage=NS(fromData=lambda b:b))(o)
+>       assert o.canvas.update.call_count==int(complete>0)
+E       AssertionError: assert 4 == 1
+E        +  where 4 = <Mock id='140372745296192'>.call_count
+E        +    where <Mock id='140372745296192'> = namespace(update=<Mock id='140372745296192'>, detail_thumbs=[(1, b'a')], detail_range=(0, 100), detail_peaks=[0.1], de...nge=(0, 100), thumbs=[(0, b'b')], peaks=[0.2], narration_peaks=[0.3], narration_detail=[0.4], narration_range=(0, 100)).update
+E        +      where namespace(update=<Mock id='140372745296192'>, detail_thumbs=[(1, b'a')], detail_range=(0, 100), detail_peaks=[0.1], de...nge=(0, 100), thumbs=[(0, b'b')], peaks=[0.2], narration_peaks=[0.3], narration_detail=[0.4], narration_range=(0, 100)) = namespace(canvas=namespace(update=<Mock id='140372745296192'>, detail_thumbs=[(1, b'a')], detail_range=(0, 100), detai...poll=<Mock id='140372745296528'>, _detail_future=None, _future=None, _narration_future=None, _voice_detail_future=None).canvas
+E        +  and   1 = int(4 > 0)
+
+tests/test_rc1038_professional_workspace.py:108: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc1038_professional_workspace.py::test_portrait_projection_cache[none] - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_portrait_projection_cache[color] - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_portrait_projection_cache[position] - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_portrait_projection_cache[duration] - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_portrait_projection_cache[font] - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_portrait_projection_cache[preset] - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_portrait_projection_cache[auto_fit] - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_portrait_projection_cache[motion] - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_cache_bounded_and_large_text_not_retained - ImportError: cannot import name '_project_portrait' from 'vnvoice.frame_preview_geometry' (/tmp/rc1037/VNVoice/src/vnvoice/frame_preview_geometry.py)
+FAILED tests/test_rc1038_professional_workspace.py::test_clock_only_updates_changed_label - AssertionError: assert 50 == 5
+ +  where 50 = <Mock name='mock.setText' id='140372960088080'>.call_count
+ +    where <Mock name='mock.setText' id='140372960088080'> = <Mock id='140372960087408'>.setText
+FAILED tests/test_rc1038_professional_workspace.py::test_position_updates_only_active_changed_slider[a-False-10-10-None] - StopIteration
+FAILED tests/test_rc1038_professional_workspace.py::test_position_updates_only_active_changed_slider[a-True-10-500-None] - StopIteration
+FAILED tests/test_rc1038_professional_workspace.py::test_position_updates_only_active_changed_slider[-False-10-500-None] - StopIteration
+FAILED tests/test_rc1038_professional_workspace.py::test_position_updates_only_active_changed_slider[a-False-10-500-500] - StopIteration
+FAILED tests/test_rc1038_professional_workspace.py::test_position_updates_only_active_changed_slider[a-False-10-2000-1000] - StopIteration
+FAILED tests/test_rc1038_professional_workspace.py::test_position_updates_only_active_changed_slider[a-False-10--1-0] - StopIteration
+FAILED tests/test_rc1038_professional_workspace.py::test_duration_ignores_stopped_and_unchanged_source - StopIteration
+FAILED tests/test_rc1038_professional_workspace.py::test_preview_replay_restarts_at_zero - AssertionError: Expected 'setPosition' to be called once. Called 0 times.
+FAILED tests/test_rc1038_professional_workspace.py::test_timeline_completion_batches_repaint[4] - AssertionError: assert 4 == 1
+ +  where 4 = <Mock id='140372745296192'>.call_count
+ +    where <Mock id='140372745296192'> = namespace(update=<Mock id='140372745296192'>, detail_thumbs=[(1, b'a')], detail_range=(0, 100), detail_peaks=[0.1], de...nge=(0, 100), thumbs=[(0, b'b')], peaks=[0.2], narration_peaks=[0.3], narration_detail=[0.4], narration_range=(0, 100)).update
+ +      where namespace(update=<Mock id='140372745296192'>, detail_thumbs=[(1, b'a')], detail_range=(0, 100), detail_peaks=[0.1], de...nge=(0, 100), thumbs=[(0, b'b')], peaks=[0.2], narration_peaks=[0.3], narration_detail=[0.4], narration_range=(0, 100)) = namespace(canvas=namespace(update=<Mock id='140372745296192'>, detail_thumbs=[(1, b'a')], detail_range=(0, 100), detai...poll=<Mock id='140372745296528'>, _detail_future=None, _future=None, _narration_future=None, _voice_detail_future=None).canvas
+ +  and   1 = int(4 > 0)
+19 failed, 2 passed in 0.45s

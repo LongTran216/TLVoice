@@ -1,0 +1,32 @@
+name: VNVoice CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      VNVOICE_NO_IMPORT_MKDIR: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install FFmpeg and test tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install --upgrade pip
+          pip install pytest httpx pydantic fastapi uvicorn numpy soundfile psutil
+      - name: Syntax check (compileall)
+        run: python -m compileall -q src/vnvoice
+      - name: Core unit tests (composer, slideshow, mixer)
+        run: |
+          PYTHONPATH=.:src pytest -q \
+            tests/test_video_mixer.py \
+            tests/test_rc765_long_video_composer.py \
+            tests/test_rc766_chapter_composer.py

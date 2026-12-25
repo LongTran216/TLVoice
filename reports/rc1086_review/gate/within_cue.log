@@ -1,0 +1,12 @@
+unittest.case.FunctionTestCase (test_invalid_and_small_maps) ... ok
+unittest.case.FunctionTestCase (test_invalid_full_map_not_used_for_sparse_score) ... ok
+unittest.case.FunctionTestCase (test_malformed_acoustic_evidence_is_not_used) ... ok
+unittest.case.FunctionTestCase (test_mixed_scripts_not_compared) ... ok
+unittest.case.FunctionTestCase (test_partial_map_not_used) ... ok
+unittest.case.FunctionTestCase (test_protected_and_checked) ... ok
+unittest.case.FunctionTestCase (test_relative_sparse_cue) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+OK

@@ -1,0 +1,1 @@
+[{"id":"demo-only","language":"vi","duration_ms":2000,"reference":{"text":"xin chào","turns":[{"start_ms":0,"end_ms":1000,"speaker":"A"}]},"predictions":{"RC74":{"text":"xin","turns":[],"elapsed_seconds":4},"RC75":{"text":"xin chào","turns":[{"start_ms":0,"end_ms":1000,"speaker":"A"}],"elapsed_seconds":3}}}]

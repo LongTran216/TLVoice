@@ -1,0 +1,74 @@
+=== rc570-target.log ===
+........................................................................ [ 82%]
+...............                                                          [100%]
+87 passed in 6.34s
+
+=== rc570-full.log ===
+.......................................s................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+......
+=== rc570-workflow.log ===
+............................................F.                           [100%]
+=================================== FAILURES ===================================
+________________________ test_pcm_process_single_flight ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_pcm_process_single_flight0')
+
+    def test_pcm_process_single_flight(tmp_path):
+        (tmp_path/'source').write_bytes(b'source')
+        (tmp_path/'exe').write_bytes(b'exe')
+        script='''
+    import sys,time,wave
+    from pathlib import Path
+    from vnvoice import asr_runtime,runtime_diagnostics
+    from vnvoice.decoded_audio_cache import prepare_audio
+    p=Path(sys.argv[1]); runtime_diagnostics.require_executable=lambda n:str(p/'exe')
+    def decode(source,target,cancel=None):
+        with (p/'calls').open('a') as f: f.write('decode\\n')
+        time.sleep(.8)
+        with wave.open(str(target),'wb') as w:
+            w.setparams((1,2,16000,0,'NONE',''));w.writeframes(bytes(32000))
+        return dict(recovered=False,duration_seconds=1)
+    asr_runtime.extract_audio=decode
+    prepare_audio(p/'source',p/(sys.argv[2]+'.wav'),checkpoint_dir=p/'cache')
+    '''
+        ps=[subprocess.Popen([sys.executable,'-c',script,str(tmp_path),str(i)],stdout=subprocess.PIPE,stderr=subprocess.PIPE) for i in range(2)]
+        try:
+            for p in ps:
+>               out,err=p.communicate(timeout=20); assert p.returncode==0,(out,err)
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E               AssertionError: (b'', b'Traceback (most recent call last):
+E                   File "<string>", line 4, in <module>
+E                     from vnvoice import asr_runtime,runtime_diagnostics
+E                 ModuleNotFoundError: No module named \'vnvoice\'
+E                 ')
+E               assert 1 == 0
+E                +  where 1 = <Popen: returncode: 1 args: ['/opt/pyvenv/bin/python', '-c', "\nimport sys,t...>.returncode
+
+tests/test_rc180_workflow.py:44: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc180_workflow.py::test_pcm_process_single_flight - AssertionError: (b'', b'Traceback (most recent call last):
+    File "<string>", line 4, in <module>
+      from vnvoice import asr_runtime,runtime_diagnostics
+  ModuleNotFoundError: No module named \'vnvoice\'
+  ')
+assert 1 == 0
+ +  where 1 = <Popen: returncode: 1 args: ['/opt/pyvenv/bin/python', '-c', "\nimport sys,t...>.returncode
+1 failed, 45 passed in 1.88s
+
+=== rc570-workflow-retry.log ===
+..............................................                           [100%]
+46 passed in 2.70s
+
+=== rc570-workflow-final.log ===
+..............................................                           [100%]
+46 passed in 2.55s
+
+Full run interrupted by execution limit; no complete JUnit. AST: 1169 files, 0 errors.

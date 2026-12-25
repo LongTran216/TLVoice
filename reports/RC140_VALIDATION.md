@@ -1,0 +1,6 @@
+# RC140 – Exact Region Recognition Reuse
+Base: RC139. Completes packaging of prior RC140 changes. Bounded in-memory LRU (32 entries) for adaptive coverage audit. Identical PCM reader, clamped sample range, gain flag and channel share recognition results across contextual and isolated passes; different inputs remain independent. Mono-only input bypasses unnecessary stereo ranking; bandpass fallback retained. No new dependencies or changes to model thresholds. Mock test: three calls reduced to two with identical audited rows and uncertainty/omission reports. No real-world speed claim.
+
+Validation: 168 focused regression tests passed (RC110–RC140 selected files), syntax checks passed. No full-suite, Windows GUI, real AI inference, end-to-end benchmark or portable acceptance.
+
+Remaining backlog from RC139: AI speech/music separation, advanced adaptive VAD, deeper OCR/ASR evidence fusion, final mixed-audio verification, partial audio rendering, casting accuracy validation/listening comparison, global CPU/RAM scheduling, cross-config checkpoint reuse, bilingual tracks, preview resize, unified project state, all-engine progress and real-world benchmarks. These are not completed by this release.

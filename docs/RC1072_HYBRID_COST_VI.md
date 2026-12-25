@@ -1,0 +1,1 @@
+RC1072: cache cặp văn bản OCR-ASR trong một lần hợp nhất, bỏ so sánh chuỗi trùng và cặp không thể đạt ngưỡng theo độ dài. Giữ kiểm tra số, liên kết duy nhất và timecode. Test giả lập 100 cặp: 1 SequenceMatcher thay vì 100. 29 test đạt trên Linux; chưa benchmark model thật hoặc Windows.

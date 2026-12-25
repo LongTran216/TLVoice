@@ -1,0 +1,29 @@
+
+test_cancel (test_rc1081_convergence.Tests.test_cancel) ... ok
+test_ctc_already_covered_skipped (test_rc1081_convergence.Tests.test_ctc_already_covered_skipped) ... ok
+test_ctc_partial_exact (test_rc1081_convergence.Tests.test_ctc_partial_exact) ... ok
+test_ctc_zero_rejected (test_rc1081_convergence.Tests.test_ctc_zero_rejected) ... ok
+test_empty_vad_fallback (test_rc1081_convergence.Tests.test_empty_vad_fallback) ... ok
+test_exact_duplicate_merge (test_rc1081_convergence.Tests.test_exact_duplicate_merge) ... ok
+test_existing_coverage_not_tail (test_rc1081_convergence.Tests.test_existing_coverage_not_tail) ... ok
+test_full_independent_no_residual (test_rc1081_convergence.Tests.test_full_independent_no_residual) ... ok
+test_fully_covered_discovery_skipped (test_rc1081_convergence.Tests.test_fully_covered_discovery_skipped) ... ok
+test_historical_deferred_not_pending (test_rc1081_convergence.Tests.test_historical_deferred_not_pending) ... ok
+test_historical_independent_reservation_not_false_pause (test_rc1081_convergence.Tests.test_historical_independent_reservation_not_false_pause) ... ok
+test_independent_discovery_creates_ctc_record (test_rc1081_convergence.Tests.test_independent_discovery_creates_ctc_record) ... ok
+test_independent_text_cannot_choose_timecode (test_rc1081_convergence.Tests.test_independent_text_cannot_choose_timecode) ... ok
+test_newly_covered_discovery_skips (test_rc1081_convergence.Tests.test_newly_covered_discovery_skips) ... ok
+test_noise_silence_not_budget (test_rc1081_convergence.Tests.test_noise_silence_not_budget) ... ok
+test_not_merge_different_bounds (test_rc1081_convergence.Tests.test_not_merge_different_bounds) ... ok
+test_partial_independent_keeps_two_tails (test_rc1081_convergence.Tests.test_partial_independent_keeps_two_tails) ... ok
+test_partition_no_double_count (test_rc1081_convergence.Tests.test_partition_no_double_count) ... ok
+test_pending_budget_retained (test_rc1081_convergence.Tests.test_pending_budget_retained) ... ok
+test_positive_and_negative_geometry (test_rc1081_convergence.Tests.test_positive_and_negative_geometry) ... ok
+test_protected_conflict_not_erased (test_rc1081_convergence.Tests.test_protected_conflict_not_erased) ... ok
+test_small_progress_routes_residual (test_rc1081_convergence.Tests.test_small_progress_routes_residual) ... ok
+test_vad_only_tails (test_rc1081_convergence.Tests.test_vad_only_tails) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.067s
+
+OK

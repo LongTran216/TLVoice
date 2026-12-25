@@ -1,0 +1,6 @@
+.....................................................................sss [ 85%]
+...s........                                                             [100%]
+80 passed, 4 skipped in 3.78s
+
+compileall src: PASS
+Python 3.13.5 (Linux), PySide6 unavailable; no Windows/AI inference verification.

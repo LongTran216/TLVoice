@@ -1,0 +1,7 @@
+# RC545 – Risk-Adaptive Speaker Review
+
+Based on RC544. The ordinary Sherpa casting path remains unchanged. The opt-in unified AV review now has quick, balanced and deep diagnostic budgets (windows/ASD calls/acoustic calls/SFace windows: 12/8/32/8, 30/24/64/24, 30/48/128/30). A window has 40 frames; the existing 1200-frame ceiling remains. These are upper bounds, not guaranteed coverage. No new model or dependency.
+
+Window selection reserves half the capacity for the established label-balanced sampler, then prioritizes unknown labels, current diagnostic reasons, and isolated A-B-A label changes with small inter-cue gaps. Remaining capacity is filled from baseline. Locked, overlapping and short windows remain excluded. These flags are heuristic, not error probabilities; normal conversational turns can trigger them. Current speaker report diagnostics are used only when the source and cue snapshot match. Selected windows remain chronologically ordered; ASD may exhaust budget before later flagged regions. The acoustic scheduler remains unchanged except for its selected budget. The cache key includes ASD budget as well as windows and runtime fingerprints. No automatic changes to roles or TTS bindings.
+
+GUI: select mode in unified review; report selected/eligible flagged windows and configured budgets. This is not a unified automatic casting button or validated accuracy improvement. Model inference, Windows GUI/DPI and RC522 real-media benchmark remain unverified. Tests use fixtures and mocked model backends.

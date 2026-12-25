@@ -1,0 +1,5 @@
+# RC484 – Hồ sơ mẫu giọng theo nguồn
+
+Trong Nhận dạng → Phân vai & gán giọng → AI kiểm chứng vai → Đối chứng danh tính bằng mẫu giọng: các mẫu đã xác nhận được khôi phục nếu chữ và timecode khớp duy nhất. Chọn 2–4 mẫu mỗi danh tính, ít nhất 2 danh tính, nghe và xác nhận bao phủ người nói cạnh tranh. Tùy chọn lưu mẫu mặc định bật; bỏ chọn chỉ ngăn lưu lần này, không xóa hồ sơ cũ. Nút Xóa hồ sơ mẫu đã lưu xóa hồ sơ nguồn hiện tại và các lựa chọn đang hiển thị sau xác nhận. Hồ sơ JSON trong PROJECT_DIR/speaker_anchor_profiles chỉ chứa dữ liệu tham chiếu và tên, không chứa âm thanh. Thay đổi chữ/timecode của một mẫu hoặc trùng khớp không duy nhất khiến toàn bộ hồ sơ cần xác nhận lại. Nguồn thay đổi metadata có khóa khác. Đây không phải hash nội dung video. Hồ sơ nguồn cũ không tự xóa. Không tự áp dụng đổi vai.
+
+Kiểm thử: PYTHONPATH=src:. pytest -q tests/test_rc4*.py tests/test_rc250*.py tests/test_rc372*.py tests/test_rc381*.py — 795 passed. 9 trường hợp mới; 16 kiểm thử trọng tâm đạt. Chưa kiểm thử GUI Windows, suy luận model thật, hiệu chuẩn ngưỡng hay benchmark chất lượng. Chưa mở rộng sang câu đã có vai hoặc duyệt đổi vai trực tiếp. Không cần model mới.

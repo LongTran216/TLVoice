@@ -1,0 +1,6 @@
+# RC1072 — Foundation (ứng viên phạm vi hẹp)
+Tái sử dụng danh sách tổ tiên của DAG sản xuất thay vì dựng lại trong từng stage. Không bỏ kiểm tra chữ ký, không đổi chính sách cache hoặc thuật toán AI. Thêm operation_metrics vào performance.stages: số lượt, thời gian wall và lỗi của input_check, signature, persist, execute, validate, report. Các số liệu là thời gian callback, có thể bao gồm công việc lồng nhau; không cộng với số liệu engine. Snapshot persist không thể chứa thời gian hoàn tất chính lần ghi đó; elapsed_seconds hiện hữu không bao gồm commit cuối. Không dùng số liệu để tuyên bố tăng tốc ASR.
+Kiểm thử Linux: 116 passed, 20 subtests passed (hai nhóm pytest). Chưa chạy toàn bộ lịch sử, Windows, model thật, profiling toàn hệ thống, hợp nhất cache hoặc nghiệm thu portable offline. Không cần model mới. Đây là bản ứng viên mã nguồn, chưa hoàn thành toàn bộ phạm vi RC1072.
+
+## Resource hardening follow-up
+Đã bổ sung kiểm tra hủy ngay sau khi lấy khóa OS và khóa model, giải phóng khóa khi hủy; bỏ qua telemetry RAM không hợp lệ trong tính ngân sách CPU; từ chối schema lịch sử kiểu boolean. 206 test và 20 subtest đạt trong 11,98 giây trên Linux. Không thay đổi thuật toán AI. Chưa hoàn tất audit toàn bộ, hợp nhất bằng chứng, chuyển mọi native engine sang subprocess, benchmark model thật và nghiệm thu Windows/portable.

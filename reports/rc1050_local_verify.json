@@ -1,0 +1,186 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "core",
+      "files": [
+        "tests/test_rc1050_integrated_acceptance.py",
+        "tests/test_rc199_release_hardening.py",
+        "tests/test_rc1040_production_evidence.py",
+        "tests/test_rc235_acceptance.py"
+      ],
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 7.599,
+      "junit_counts": {
+        "tests": 79,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "core.xml",
+      "execution_evidence": {
+        "report": "core.execution.json",
+        "planned_files": 4,
+        "collected_files": 4,
+        "passed_files": 4,
+        "missing_files": [],
+        "collected_tests": 79,
+        "passed_tests": 79,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "evidence",
+      "files": [
+        "tests/test_rc177_production_acceptance.py",
+        "tests/test_rc236_verification_evidence.py",
+        "tests/test_rc439_acceptance_evidence.py",
+        "tests/test_rc717_acceptance_integrity.py",
+        "tests/test_rc745_release_evidence.py",
+        "tests/test_rc755_production_validation.py",
+        "tests/test_rc736_system_deep_audit.py",
+        "tests/test_rc570_integrated_evidence.py",
+        "tests/test_rc219_production_stability.py"
+      ],
+      "status": "passed",
+      "log": "evidence.log",
+      "exit_code": 0,
+      "seconds": 7.016,
+      "junit_counts": {
+        "tests": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "evidence.xml",
+      "execution_evidence": {
+        "report": "evidence.execution.json",
+        "planned_files": 9,
+        "collected_files": 9,
+        "passed_files": 9,
+        "missing_files": [],
+        "collected_tests": 46,
+        "passed_tests": 46,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent1",
+      "files": [
+        "tests/test_rc1020_workflow_commit.py",
+        "tests/test_rc1021_atomic_storage.py",
+        "tests/test_rc1022_release_candidate.py",
+        "tests/test_rc1023_shared_speech_pcm.py",
+        "tests/test_rc1024_adaptive_padding_salvage.py",
+        "tests/test_rc1025_persistent_character.py",
+        "tests/test_rc1026_contextual_language.py",
+        "tests/test_rc1027_semantic_dubbing.py",
+        "tests/test_rc1028_visual_processing.py",
+        "tests/test_rc1029_unified_storage.py",
+        "tests/test_rc1030_quality_gate.py",
+        "tests/test_rc1031_recognition_orchestrator.py",
+        "tests/test_rc1032_acoustic_reasoning.py",
+        "tests/test_rc1033_precision_speaker.py",
+        "tests/test_rc1034_long_story.py"
+      ],
+      "status": "passed",
+      "log": "recent1.log",
+      "exit_code": 0,
+      "seconds": 6.238,
+      "junit_counts": {
+        "tests": 256,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent1.xml",
+      "execution_evidence": {
+        "report": "recent1.execution.json",
+        "planned_files": 15,
+        "collected_files": 15,
+        "passed_files": 15,
+        "missing_files": [],
+        "collected_tests": 256,
+        "passed_tests": 256,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent2",
+      "files": [
+        "tests/test_rc1035_offline_language.py",
+        "tests/test_rc1036_natural_speech_clock.py",
+        "tests/test_rc1037_temporal_visual.py",
+        "tests/test_rc1038_professional_workspace.py",
+        "tests/test_rc1039_shared_checkpoint_fingerprints.py",
+        "tests/test_rc1041_autonomous_recognition.py",
+        "tests/test_rc1042_adaptive_multi_engine.py",
+        "tests/test_rc1043_contextual_speaker.py",
+        "tests/test_rc1044_narrative_reasoning.py",
+        "tests/test_rc1045_semantic_translation.py",
+        "tests/test_rc1046_intelligent_voice.py",
+        "tests/test_rc1047_motion_background.py",
+        "tests/test_rc1048_workspace_redesign.py",
+        "tests/test_rc1049_runtime_optimization.py"
+      ],
+      "status": "passed",
+      "log": "recent2.log",
+      "exit_code": 0,
+      "seconds": 6.996,
+      "junit_counts": {
+        "tests": 238,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent2.xml",
+      "execution_evidence": {
+        "report": "recent2.execution.json",
+        "planned_files": 14,
+        "collected_files": 14,
+        "passed_files": 14,
+        "missing_files": [],
+        "collected_tests": 238,
+        "passed_tests": 238,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 4,
+    "states": {
+      "passed": 4
+    },
+    "shards_with_evidence": 4,
+    "planned_files": 42,
+    "collected_files": 42,
+    "passed_files": 42,
+    "reported_counts": {
+      "tests": 619,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 619,
+    "all_shards_passed": true
+  }
+}

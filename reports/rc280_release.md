@@ -1,0 +1,4 @@
+# RC280 — Smart Typography Preset Studio
+Base: RC279. Added vertical row spacing (0–100% em), optional punctuation-aware column breaks near balanced boundaries, and validated portable JSON style/layout presets with atomic save. Old policies retain balanced layout and zero added spacing. Nonzero spacing uses explicit ASS row events and Qt paragraph line heights; exact Qt/libass matching and block-level animation parity are not validated. No linguistic compound segmentation, no font-metric overhaul. Presets do not store cue text, positions, or timecodes. No new dependency.
+
+Validation: 121 selected tests passed (4.95s), including actual FFmpeg row-spacing render, preset roundtrip and invalid input protection. Static startup scope audit: zero unresolved global references. Python compileall passed. Full suite, Qt interaction, Windows DPI, and AI runtime not tested.

@@ -1,0 +1,8 @@
+[
+  "tests/test_rc1060_quality_acceptance.py",
+  "tests/test_acceptance_metrics.py",
+  "tests/test_rc235_acceptance.py",
+  "tests/test_rc7_integrated_acceptance.py",
+  "tests/test_rc7_next_acceptance.py",
+  "tests/test_rc1050_integrated_acceptance.py"
+]

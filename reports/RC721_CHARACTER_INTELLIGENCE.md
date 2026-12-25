@@ -1,0 +1,3 @@
+# RC721 – Character Intelligence
+Base: RC720. Scope: text-based long-story speaker attribution.
+The interaction graph now collects recipient hints from both independent tags, explicit leading vocative and scoped kinship address. Disagreement blocks reply inference without erasing an independently known speaker. Relational and reaction-based reply attribution also abstain on contradictory explicit address. Embedded mentions are not recipients. Manual assignments unchanged. No new dependencies/models. Six new regression cases; 412 tests passed in 3.07s (see rc721_regression.log). No real novel corpus/model inference or Windows GUI acceptance; full suite not run. Conservative leading-vocative heuristic may abstain on ambiguous punctuation.

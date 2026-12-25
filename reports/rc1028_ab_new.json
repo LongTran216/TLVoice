@@ -1,0 +1,18 @@
+{
+  "version": "18.0.210rc1028",
+  "fixture": "6s 640x360 10fps static caption, FFV1 source, Tesseract eng/OpenCV/FFmpeg native",
+  "local_fixture_boxes_present": [
+    true,
+    false,
+    false,
+    false
+  ],
+  "local_fixture_ocr_calls": 2,
+  "native": {
+    "inpaint_calls": 1,
+    "ocr_calls": 1,
+    "elapsed_seconds": 0.584,
+    "decoded_sha256": "632d77214d45472c347ad54e78f53917a1e58ec92b5b6f34ed62016c99b90761",
+    "frames": 60
+  }
+}

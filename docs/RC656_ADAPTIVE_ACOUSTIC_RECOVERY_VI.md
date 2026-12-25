@@ -1,0 +1,14 @@
+# RC656 – Adaptive Acoustic Recovery Intelligence
+
+## Sử dụng
+Biên tập → Phục hồi lời thoại → Nhận dạng vùng nghi thiếu. Nếu chưa có bản đồ hợp lệ, tác vụ quét trước rồi mở cửa sổ mới. Danh sách cửa sổ có timecode, thời lượng, nhãn nghi thiếu/sát biên (ca nhạc chỉ ghi âm thanh ứng viên). Chọn lượt ưu tiên mặc định (tối đa 12 cửa sổ/45 giây đích), chọn toàn bộ, bỏ chọn toàn bộ hoặc tích từng mục. Nghe vùng đang chọn, chọn Nhanh/Cân bằng/Chuyên sâu, nhấn Nhận dạng vùng đã chọn. Cân bằng mặc định. Ngân sách ASR hiển thị theo mode hội thoại/ca nhạc thực tế; vùng không được chọn hoặc vượt ngân sách vẫn tồn tại, không coi là khoảng lặng. Phạm vi cửa sổ giữ padding RC655, không chồng lên câu hiện có; nhiều vùng gần nhau có thể hợp nhất. Ưu tiên vùng độc lập dài, dành một vị trí cho vùng sát biên ngắn nếu phù hợp ngân sách. Không phải độ tin cậy xác suất; không tự xóa vùng hoặc chuyển timecode.
+
+Cửa sổ duyệt kết quả có báo cáo cuộn, chữ xuống dòng, đếm câu chọn/có cảnh báo, bốn nút bố trí 2x2, nghe kèm text. Chọn câu ít nghi vấn bỏ qua cả đề xuất ngắn sát biên (<=700 ms, trong 350 ms của biên câu thật), câu lặp sát rìa, mốc gần đúng và lượt bổ sung được gắn cờ. Chọn toàn bộ vẫn chọn cả câu cảnh báo. Chưa chọn câu thì nút Bổ sung bị vô hiệu hóa. Không tự ghi dữ liệu. Kiểm tra cấu hình thực tế trước duyệt và trước áp dụng kết quả vùng; giữ bảo vệ nguồn/bảng/khóa cũ. Mốc tại điểm chạy đường riêng như RC655.
+
+## Engine
+- Giới hạn phép chiếu word-level trong ngữ cảnh thật bằng bao thời gian bảo thủ của segment và toàn bộ từ, sử dụng chỉ mục biên vùng. Không thay validator project_row, beam hoặc ngưỡng tin cậy; dữ liệu không hợp lệ quay lại đối chiếu đầy đủ. Unit test 40 hàng có từ × 20 vùng, 800 ứng viên cũ xuống 40 ứng viên mới (95% ít phép chiếu trong tình huống thử); 20 hàng không từ cũng kiểm tra tương đương. Không phải giảm 95% thời gian ASR.
+- Ca nhạc/Hỗn hợp: bỏ xếp hạng âm học khi tất cả cụm vừa ngân sách hoặc không cụm nào có thể được nhận dạng; vẫn xếp hạng khi có cạnh tranh ngân sách. Giữ chính sách không đánh đồng âm thanh với lời hát.
+- Không đổi model, thư viện, định dạng checkpoint hoặc giới hạn suy luận các chế độ. Không tự bật chế độ mới cho pipeline chính. Không bổ sung phương pháp phân loại nguyên nhân dựa trên model mới.
+
+## Nghiệm thu
+201 test hồi quy chọn lọc đạt (6 test mới nằm trong tổng). Bộ RC574 giả lập hộp chọn chế độ đổi sang giả lập QDialog, giữ các kỳ vọng xác nhận/đổi nguồn/lỗi worker. Cú pháp Python các file thay đổi hợp lệ. Linux thiếu PySide6; chưa chạy GUI thật, DPI Windows 11, model ASR thực hoặc benchmark video. Chưa chạy toàn bộ bộ test. Chưa hợp nhất mọi cache ASR, chưa resume giữa lượt, chưa phân loại chuyên sâu nhạc/nhiễu, chưa chứng minh cải thiện WER/CER hoặc thời gian end-to-end; ưu tiên mặc định thủ công không tự ghi nhớ vùng đã thử giữa lần mở cửa sổ, dùng Phục hồi tự động có duyệt cho checkpoint phiên RC654. ZIP mã nguồn, không kèm model/runtime.

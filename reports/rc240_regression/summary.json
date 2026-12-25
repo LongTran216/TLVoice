@@ -1,0 +1,180 @@
+{
+  "groups": [
+    {
+      "group": 1,
+      "exit_code": 0,
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "group": 2,
+      "exit_code": 0,
+      "tests": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 3,
+      "exit_code": 0,
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 4,
+      "exit_code": 0,
+      "tests": 123,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 5,
+      "exit_code": 0,
+      "tests": 297,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 6,
+      "exit_code": 0,
+      "tests": 117,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 7,
+      "exit_code": 0,
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 8,
+      "exit_code": 0,
+      "tests": 151,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 9,
+      "exit_code": 0,
+      "tests": 103,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 10,
+      "exit_code": 0,
+      "tests": 140,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 11,
+      "exit_code": 0,
+      "tests": 99,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 12,
+      "exit_code": 0,
+      "tests": 184,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "group": 13,
+      "exit_code": 0,
+      "tests": 331,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    {
+      "group": 14,
+      "exit_code": 0,
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 15,
+      "exit_code": 0,
+      "tests": 127,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    },
+    {
+      "group": 16,
+      "exit_code": 0,
+      "tests": 111,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 17,
+      "exit_code": 0,
+      "tests": 73,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 18,
+      "exit_code": 0,
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2
+    },
+    {
+      "group": 19,
+      "exit_code": 0,
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 20,
+      "exit_code": 0,
+      "tests": 72,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "group": 21,
+      "exit_code": 0,
+      "tests": 52,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "totals": {
+    "tests": 2599,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 7,
+    "passed": 2592
+  },
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]"
+}

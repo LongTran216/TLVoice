@@ -1,0 +1,11 @@
+# Bằng chứng nghiệm thu RC1086 Closure Candidate
+- Đầu vào: RC1086 Recheck Source, không đổi version.
+- Source gate: 22 nhóm, 485 lượt test đạt (470 trước thay đổi; có module lặp). 7 kiểm tra context không fixture bổ sung chạy trực tiếp, không phải pytest. 1.979 tệp cú pháp đạt.
+- Đối chứng thực thi cây logic với decoder kịch bản: candidate 5 lượt giải mã, 72.608 mẫu, 1 đề xuất đúng, 0 đề xuất sai, 1 chưa đủ bằng chứng. Không phải ASR thực.
+- Benchmark planning A/B với đúng mã nguồn Recheck: 6/6 hash đầu ra trùng. 5 lần đo mỗi trường hợp.
+  - SRT fixture nhỏ: acoustic 0,0230→0,0246ms; review 0,1111→0,1314ms (chậm tuyệt đối khoảng 0,020ms).
+  - Timeline tổng hợp dài 1.800 cue, 51.428 khoảng: acoustic 56,34→55,68ms; plan 133,30→124,49ms.
+  - Stress chồng lấn 1.800 cue: acoustic 255,00→12,72ms (20,05x); plan 272,68→34,24ms (7,96x). Chỉ thời gian tính triage trên dữ liệu tổng hợp, không phải tốc độ toàn tác vụ hay model.
+- Target attempt: Linux/Python 3.12.16, thiếu pytest, PySide6, soundfile, VieNeu, Faster-Whisper, Sherpa. Full pytest không chạy được; không tuyên bố pass. Không có Python 3.11 để tạo uv.lock offline; kiểm tra lock báo fail đúng. Các log nằm trong target_attempt.
+- Không có model thực, không có RC1085 được cài đặt để chạy A/B thật, không nghiệm thu DPI Windows hoặc Portable. Không phát hành RC1087.
+- Xem docs/RC1086_ACCEPTANCE_CLOSURE_VI.md để nghiệm thu trên Windows, giữ ZIP source như ứng viên.

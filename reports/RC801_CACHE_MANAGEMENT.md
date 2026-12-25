@@ -1,0 +1,5 @@
+# RC801 – Unified Cache Management
+
+Scoped cache statistics and confirmed cleanup from the long video workspace, queued through the existing task manager. Nonblocking OS file locks protect cooperating cache readers, writers and cleanup; busy groups are skipped. Cache root and lock redirects are rejected; cleanup recognizes only 64-hex cache names with allowed suffixes and skips redirected entries. Source/output and active work directories are not traversed.
+
+Final regression: 20 passed in 15.03s (RC801, RC800, RC799, RC798, RC795). Four new RC801 tests cover scoped cleanup, lock contention, cancellation and redirected directories. Earlier 17-test run also passed; results overlap. Python compilation passed. Linux environment only; Windows msvcrt branch and Qt interaction not verified. No full application regression, long-duration benchmark, exact MP4 resume, or automatic target-size retry. Locking is cooperative, not protection against arbitrary external filesystem changes. No new dependencies.

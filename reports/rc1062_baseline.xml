@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="19" skipped="0" tests="26" time="0.342" timestamp="2026-12-15T12:46:02.970292+00:00" hostname="ec45fa594f3f"><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f60\u8d70-\u4f60\u5feb\u8d70-expected0]" time="0.001" /><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f60\u8d70-\u4f60\u8d76\u5feb\u8d70-expected1]" time="0.000" /><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[anh \u0111i-anh mau \u0111i-expected2]" time="0.000" /><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[now here-nowhere quickly-expected3]" time="0.001"><failure message="AssertionError: assert ['quickly'] == []&#10;  &#10;  Left contains one more item: 'quickly'&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     'quickly',&#10;  + ]">old = 'now here', new = 'nowhere quickly', expected = []
+
+    @pytest.mark.parametrize('old,new,expected', [
+        ('你走','你快走',['快']), ('你走','你赶快走',['赶快']),
+        ('anh đi','anh mau đi',['mau']), ('now here','nowhere quickly',[]),
+        ('你-5走','你5快走',[]), ('你1.5走','你15快走',[]),
+        ('你5走','你15走',[]), ('你5走','你-5快走',[]),
+        ('你5走','你5%快走',[]), ('你走','你5走',[]),
+        ('you go','you - go now',[]), ('anh đi','anh đi nhé!',['nhé']),
+        ('你走','你走。',[]), ('你走','你快走。',['快']),
+    ])
+    def test_insertion_gate(old,new,expected):
+&gt;       assert missing_parts(old,new)==expected
+E       AssertionError: assert ['quickly'] == []
+E         
+E         Left contains one more item: 'quickly'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     'quickly',
+E         + ]
+
+tests/test_rc1062_speech_completeness.py:21: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f60-5\u8d70-\u4f605\u5feb\u8d70-expected4]" time="0.001"><failure message="AssertionError: assert ['快'] == []&#10;  &#10;  Left contains one more item: '快'&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     '快',&#10;  + ]">old = '你-5走', new = '你5快走', expected = []
+
+    @pytest.mark.parametrize('old,new,expected', [
+        ('你走','你快走',['快']), ('你走','你赶快走',['赶快']),
+        ('anh đi','anh mau đi',['mau']), ('now here','nowhere quickly',[]),
+        ('你-5走','你5快走',[]), ('你1.5走','你15快走',[]),
+        ('你5走','你15走',[]), ('你5走','你-5快走',[]),
+        ('你5走','你5%快走',[]), ('你走','你5走',[]),
+        ('you go','you - go now',[]), ('anh đi','anh đi nhé!',['nhé']),
+        ('你走','你走。',[]), ('你走','你快走。',['快']),
+    ])
+    def test_insertion_gate(old,new,expected):
+&gt;       assert missing_parts(old,new)==expected
+E       AssertionError: assert ['快'] == []
+E         
+E         Left contains one more item: '快'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     '快',
+E         + ]
+
+tests/test_rc1062_speech_completeness.py:21: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f601.5\u8d70-\u4f6015\u5feb\u8d70-expected5]" time="0.000"><failure message="AssertionError: assert ['快'] == []&#10;  &#10;  Left contains one more item: '快'&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     '快',&#10;  + ]">old = '你1.5走', new = '你15快走', expected = []
+
+    @pytest.mark.parametrize('old,new,expected', [
+        ('你走','你快走',['快']), ('你走','你赶快走',['赶快']),
+        ('anh đi','anh mau đi',['mau']), ('now here','nowhere quickly',[]),
+        ('你-5走','你5快走',[]), ('你1.5走','你15快走',[]),
+        ('你5走','你15走',[]), ('你5走','你-5快走',[]),
+        ('你5走','你5%快走',[]), ('你走','你5走',[]),
+        ('you go','you - go now',[]), ('anh đi','anh đi nhé!',['nhé']),
+        ('你走','你走。',[]), ('你走','你快走。',['快']),
+    ])
+    def test_insertion_gate(old,new,expected):
+&gt;       assert missing_parts(old,new)==expected
+E       AssertionError: assert ['快'] == []
+E         
+E         Left contains one more item: '快'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     '快',
+E         + ]
+
+tests/test_rc1062_speech_completeness.py:21: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f605\u8d70-\u4f6015\u8d70-expected6]" time="0.000"><failure message="AssertionError: assert ['1'] == []&#10;  &#10;  Left contains one more item: '1'&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     '1',&#10;  + ]">old = '你5走', new = '你15走', expected = []
+
+    @pytest.mark.parametrize('old,new,expected', [
+        ('你走','你快走',['快']), ('你走','你赶快走',['赶快']),
+        ('anh đi','anh mau đi',['mau']), ('now here','nowhere quickly',[]),
+        ('你-5走','你5快走',[]), ('你1.5走','你15快走',[]),
+        ('你5走','你15走',[]), ('你5走','你-5快走',[]),
+        ('你5走','你5%快走',[]), ('你走','你5走',[]),
+        ('you go','you - go now',[]), ('anh đi','anh đi nhé!',['nhé']),
+        ('你走','你走。',[]), ('你走','你快走。',['快']),
+    ])
+    def test_insertion_gate(old,new,expected):
+&gt;       assert missing_parts(old,new)==expected
+E       AssertionError: assert ['1'] == []
+E         
+E         Left contains one more item: '1'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     '1',
+E         + ]
+
+tests/test_rc1062_speech_completeness.py:21: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f605\u8d70-\u4f60-5\u5feb\u8d70-expected7]" time="0.000"><failure message="AssertionError: assert ['快'] == []&#10;  &#10;  Left contains one more item: '快'&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     '快',&#10;  + ]">old = '你5走', new = '你-5快走', expected = []
+
+    @pytest.mark.parametrize('old,new,expected', [
+        ('你走','你快走',['快']), ('你走','你赶快走',['赶快']),
+        ('anh đi','anh mau đi',['mau']), ('now here','nowhere quickly',[]),
+        ('你-5走','你5快走',[]), ('你1.5走','你15快走',[]),
+        ('你5走','你15走',[]), ('你5走','你-5快走',[]),
+        ('你5走','你5%快走',[]), ('你走','你5走',[]),
+        ('you go','you - go now',[]), ('anh đi','anh đi nhé!',['nhé']),
+        ('你走','你走。',[]), ('你走','你快走。',['快']),
+    ])
+    def test_insertion_gate(old,new,expected):
+&gt;       assert missing_parts(old,new)==expected
+E       AssertionError: assert ['快'] == []
+E         
+E         Left contains one more item: '快'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     '快',
+E         + ]
+
+tests/test_rc1062_speech_completeness.py:21: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f605\u8d70-\u4f605%\u5feb\u8d70-expected8]" time="0.000"><failure message="AssertionError: assert ['快'] == []&#10;  &#10;  Left contains one more item: '快'&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     '快',&#10;  + ]">old = '你5走', new = '你5%快走', expected = []
+
+    @pytest.mark.parametrize('old,new,expected', [
+        ('你走','你快走',['快']), ('你走','你赶快走',['赶快']),
+        ('anh đi','anh mau đi',['mau']), ('now here','nowhere quickly',[]),
+        ('你-5走','你5快走',[]), ('你1.5走','你15快走',[]),
+        ('你5走','你15走',[]), ('你5走','你-5快走',[]),
+        ('你5走','你5%快走',[]), ('你走','你5走',[]),
+        ('you go','you - go now',[]), ('anh đi','anh đi nhé!',['nhé']),
+        ('你走','你走。',[]), ('你走','你快走。',['快']),
+    ])
+    def test_insertion_gate(old,new,expected):
+&gt;       assert missing_parts(old,new)==expected
+E       AssertionError: assert ['快'] == []
+E         
+E         Left contains one more item: '快'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     '快',
+E         + ]
+
+tests/test_rc1062_speech_completeness.py:21: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f60\u8d70-\u4f605\u8d70-expected9]" time="0.001"><failure message="AssertionError: assert ['5'] == []&#10;  &#10;  Left contains one more item: '5'&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     '5',&#10;  + ]">old = '你走', new = '你5走', expected = []
+
+    @pytest.mark.parametrize('old,new,expected', [
+        ('你走','你快走',['快']), ('你走','你赶快走',['赶快']),
+        ('anh đi','anh mau đi',['mau']), ('now here','nowhere quickly',[]),
+        ('你-5走','你5快走',[]), ('你1.5走','你15快走',[]),
+        ('你5走','你15走',[]), ('你5走','你-5快走',[]),
+        ('你5走','你5%快走',[]), ('你走','你5走',[]),
+        ('you go','you - go now',[]), ('anh đi','anh đi nhé!',['nhé']),
+        ('你走','你走。',[]), ('你走','你快走。',['快']),
+    ])
+    def test_insertion_gate(old,new,expected):
+&gt;       assert missing_parts(old,new)==expected
+E       AssertionError: assert ['5'] == []
+E         
+E         Left contains one more item: '5'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     '5',
+E         + ]
+
+tests/test_rc1062_speech_completeness.py:21: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[you go-you - go now-expected10]" time="0.000"><failure message="AssertionError: assert ['now'] == []&#10;  &#10;  Left contains one more item: 'now'&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     'now',&#10;  + ]">old = 'you go', new = 'you - go now', expected = []
+
+    @pytest.mark.parametrize('old,new,expected', [
+        ('你走','你快走',['快']), ('你走','你赶快走',['赶快']),
+        ('anh đi','anh mau đi',['mau']), ('now here','nowhere quickly',[]),
+        ('你-5走','你5快走',[]), ('你1.5走','你15快走',[]),
+        ('你5走','你15走',[]), ('你5走','你-5快走',[]),
+        ('你5走','你5%快走',[]), ('你走','你5走',[]),
+        ('you go','you - go now',[]), ('anh đi','anh đi nhé!',['nhé']),
+        ('你走','你走。',[]), ('你走','你快走。',['快']),
+    ])
+    def test_insertion_gate(old,new,expected):
+&gt;       assert missing_parts(old,new)==expected
+E       AssertionError: assert ['now'] == []
+E         
+E         Left contains one more item: 'now'
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     'now',
+E         + ]
+
+tests/test_rc1062_speech_completeness.py:21: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[anh \u0111i-anh \u0111i nh\xe9!-expected11]" time="0.000" /><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f60\u8d70-\u4f60\u8d70\u3002-expected12]" time="0.000" /><testcase classname="tests.test_rc1062_speech_completeness" name="test_insertion_gate[\u4f60\u8d70-\u4f60\u5feb\u8d70\u3002-expected13]" time="0.000" /><testcase classname="tests.test_rc1062_speech_completeness" name="test_exact_pcm_gap" time="0.000"><failure message="AssertionError: assert False&#10; +  where False = internal_speech_gap(namespace(start=1.35, end=2.35, text='好', avg_logprob=-0.2, no_speech_prob=0.1, compression_ratio=1.0, words=[namespace(start=1.7, end=2.35, word='好')]), [(21600, 27200)])">def test_exact_pcm_gap():
+        old=row(1.35,2.35,'好')
+        old.words=[S(start=1.7,end=2.35,word='好')]
+&gt;       assert internal_speech_gap(old,[(21600,27200)])
+E       AssertionError: assert False
+E        +  where False = internal_speech_gap(namespace(start=1.35, end=2.35, text='好', avg_logprob=-0.2, no_speech_prob=0.1, compression_ratio=1.0, words=[namespace(start=1.7, end=2.35, word='好')]), [(21600, 27200)])
+
+tests/test_rc1062_speech_completeness.py:27: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_word_evidence[\u4f60-5\u8d70-\u4f605\u8d70]" time="0.000"><failure message="AssertionError: assert not True&#10; +  where True = internal_speech_gap(namespace(start=1, end=2, text='你-5走', avg_logprob=-0.2, no_speech_prob=0.1, compression_ratio=1.0, words=[namespace(start=1.5, end=2, word='你5走')]), [(16000, 24000)])">text = '你-5走', word = '你5走'
+
+    @pytest.mark.parametrize('text,word', [('你-5走','你5走'),('now here','nowhere'),('你走','你 走')])
+    def test_word_evidence(text,word):
+        old=row(1,2,text);old.words=[S(start=1.5,end=2,word=word)]
+&gt;       assert not internal_speech_gap(old,[(16000,24000)])
+E       AssertionError: assert not True
+E        +  where True = internal_speech_gap(namespace(start=1, end=2, text='你-5走', avg_logprob=-0.2, no_speech_prob=0.1, compression_ratio=1.0, words=[namespace(start=1.5, end=2, word='你5走')]), [(16000, 24000)])
+
+tests/test_rc1062_speech_completeness.py:34: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_word_evidence[now here-nowhere]" time="0.000"><failure message="AssertionError: assert not True&#10; +  where True = internal_speech_gap(namespace(start=1, end=2, text='now here', avg_logprob=-0.2, no_speech_prob=0.1, compression_ratio=1.0, words=[namespace(start=1.5, end=2, word='nowhere')]), [(16000, 24000)])">text = 'now here', word = 'nowhere'
+
+    @pytest.mark.parametrize('text,word', [('你-5走','你5走'),('now here','nowhere'),('你走','你 走')])
+    def test_word_evidence(text,word):
+        old=row(1,2,text);old.words=[S(start=1.5,end=2,word=word)]
+&gt;       assert not internal_speech_gap(old,[(16000,24000)])
+E       AssertionError: assert not True
+E        +  where True = internal_speech_gap(namespace(start=1, end=2, text='now here', avg_logprob=-0.2, no_speech_prob=0.1, compression_ratio=1.0, words=[namespace(start=1.5, end=2, word='nowhere')]), [(16000, 24000)])
+
+tests/test_rc1062_speech_completeness.py:34: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_word_evidence[\u4f60\u8d70-\u4f60 \u8d70]" time="0.000"><failure message="AssertionError: assert not True&#10; +  where True = internal_speech_gap(namespace(start=1, end=2, text='你走', avg_logprob=-0.2, no_speech_prob=0.1, compression_ratio=1.0, words=[namespace(start=1.5, end=2, word='你 走')]), [(16000, 24000)])">text = '你走', word = '你 走'
+
+    @pytest.mark.parametrize('text,word', [('你-5走','你5走'),('now here','nowhere'),('你走','你 走')])
+    def test_word_evidence(text,word):
+        old=row(1,2,text);old.words=[S(start=1.5,end=2,word=word)]
+&gt;       assert not internal_speech_gap(old,[(16000,24000)])
+E       AssertionError: assert not True
+E        +  where True = internal_speech_gap(namespace(start=1, end=2, text='你走', avg_logprob=-0.2, no_speech_prob=0.1, compression_ratio=1.0, words=[namespace(start=1.5, end=2, word='你 走')]), [(16000, 24000)])
+
+tests/test_rc1062_speech_completeness.py:34: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_contextual_diff_cache_preserves_sign" time="0.009"><failure message="AssertionError: assert ['你-5走', '你5走'] == ['你5走']&#10;  &#10;  At index 0 diff: '你-5走' != '你5走'&#10;  Left contains one more item: '你5走'&#10;  &#10;  Full diff:&#10;    [&#10;  +     '你-5走',&#10;        '你5走',&#10;    ]">pcm = PosixPath('/tmp/pytest-of-root/pytest-33/test_contextual_diff_cache_pre0/a.wav')
+
+    def test_contextual_diff_cache_preserves_sign(pcm):
+        old=[row(0,3,'你-5走'),row(0,3,'你5走')]
+        out,r=audit_coverage(Model(['你5快走','你5快走']),pcm,pcm,old,'zh',3,{'beam_size':6},contextual=True)
+        assert out==old
+&gt;       assert [x['original'] for x in r['possible_omissions']]==['你5走']
+E       AssertionError: assert ['你-5走', '你5走'] == ['你5走']
+E         
+E         At index 0 diff: '你-5走' != '你5走'
+E         Left contains one more item: '你5走'
+E         
+E         Full diff:
+E           [
+E         +     '你-5走',
+E               '你5走',
+E           ]
+
+tests/test_rc1062_speech_completeness.py:41: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_selective_does_not_confirm_changed_sign" time="0.036"><failure message="AssertionError: assert ([namespace(st...ility=0.95)])] == [namespace(st...ility=0.95)])]&#10;  &#10;  Full diff:&#10;    [&#10;        namespace(&#10;            start=0,&#10;            end=3,&#10;            text='你-5走',&#10;            avg_logprob=-0.2,&#10;            no_speech_prob=0.1,&#10;            compression_ratio=1.0,&#10;            words=[&#10;                      namespace(&#10;                          start=0,&#10;                          end=0.7,&#10;                          word='你',&#10;                          probability=0.95,&#10;                      ),&#10;                      namespace(&#10;                          start=2.2,&#10;                          end=3,&#10;                          word='-5走',&#10;                          probability=0.95,&#10;                      ),&#10;                  ],&#10;        ),&#10;    ] and 2 == 1)&#10; +  where 2 = &lt;test_rc121_coverage.Model object at 0x7f8bd4919a90&gt;.calls">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-33/test_selective_does_not_confir0')
+
+    def test_selective_does_not_confirm_changed_sign(tmp_path):
+        old=row(0,3,'你-5走'); old.words=[S(start=0,end=.7,word='你',probability=.95),S(start=2.2,end=3,word='-5走',probability=.95)]
+        m=Model(['你5快走','你5快走'])
+        out,r=run(m,make_pcm(tmp_path,30),[old],[(0,48000)],30,high_recall=True,internal_audit=True)
+&gt;       assert out==[old] and m.calls==1 and not r['possible_omissions'] and r['completeness_unverified']==1
+E       AssertionError: assert ([namespace(st...ility=0.95)])] == [namespace(st...ility=0.95)])]
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=3,
+E                   text='你-5走',
+E                   avg_logprob=-0.2,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E                   words=[
+E                             namespace(
+E                                 start=0,
+E                                 end=0.7,
+E                                 word='你',
+E                                 probability=0.95,
+E                             ),
+E                             namespace(
+E                                 start=2.2,
+E                                 end=3,
+E                                 word='-5走',
+E                                 probability=0.95,
+E                             ),
+E                         ],
+E               ),
+E           ] and 2 == 1)
+E        +  where 2 = &lt;test_rc121_coverage.Model object at 0x7f8bd4919a90&gt;.calls
+
+tests/test_rc1062_speech_completeness.py:49: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_ctc_rejects_changed_lexical_evidence[\u4f60-5\u8d70-\u4f605\u5feb\u8d70-\u4f60-5\u8d70]" time="0.002"><failure message="AssertionError: assert [Cue(start_ms..., speaker='')] == [Cue(start_ms..., speaker='')]&#10;  &#10;  At index 0 diff: Cue(start_ms=200, end_ms=1200, text='你5快走', x=960, y=970, karaoke=False, speaker='') != Cue(start_ms=200, end_ms=1200, text='你-5走', x=960, y=970, karaoke=False, speaker='')&#10;  &#10;  Full diff:&#10;    [&#10;        Cue(&#10;            start_ms=200,&#10;            end_ms=1200,&#10;  -         text='你-5走',&#10;  ?                -&#10;  +         text='你5快走',&#10;  ?                 +&#10;            x=960,&#10;            y=970,&#10;            karaoke=False,&#10;            speaker='',&#10;        ),&#10;    ]">pcm = PosixPath('/tmp/pytest-of-root/pytest-33/test_ctc_rejects_changed_lexic0/a.wav')
+original = '你-5走', candidate = '你5快走', current = '你-5走'
+
+    @pytest.mark.parametrize('original,candidate,current', [('你-5走','你5快走','你-5走'),('你5走','你5快走','你-5走'),('你1.5走','你1.5快走','你15走')])
+    def test_ctc_rejects_changed_lexical_evidence(pcm,original,candidate,current):
+        r=proposal(original,candidate);c=Cue(200,1200,current);calls=[]
+&gt;       assert recover_omissions([c],pcm,r,lambda *_:calls.append(1) or (100,800))==[c]
+E       AssertionError: assert [Cue(start_ms..., speaker='')] == [Cue(start_ms..., speaker='')]
+E         
+E         At index 0 diff: Cue(start_ms=200, end_ms=1200, text='你5快走', x=960, y=970, karaoke=False, speaker='') != Cue(start_ms=200, end_ms=1200, text='你-5走', x=960, y=970, karaoke=False, speaker='')
+E         
+E         Full diff:
+E           [
+E               Cue(
+E                   start_ms=200,
+E                   end_ms=1200,
+E         -         text='你-5走',
+E         ?                -
+E         +         text='你5快走',
+E         ?                 +
+E                   x=960,
+E                   y=970,
+E                   karaoke=False,
+E                   speaker='',
+E               ),
+E           ]
+
+tests/test_rc1062_speech_completeness.py:58: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_ctc_rejects_changed_lexical_evidence[\u4f605\u8d70-\u4f605\u5feb\u8d70-\u4f60-5\u8d70]" time="0.002"><failure message="AssertionError: assert [Cue(start_ms..., speaker='')] == [Cue(start_ms..., speaker='')]&#10;  &#10;  At index 0 diff: Cue(start_ms=200, end_ms=1200, text='你5快走', x=960, y=970, karaoke=False, speaker='') != Cue(start_ms=200, end_ms=1200, text='你-5走', x=960, y=970, karaoke=False, speaker='')&#10;  &#10;  Full diff:&#10;    [&#10;        Cue(&#10;            start_ms=200,&#10;            end_ms=1200,&#10;  -         text='你-5走',&#10;  ?                -&#10;  +         text='你5快走',&#10;  ?                 +&#10;            x=960,&#10;            y=970,&#10;            karaoke=False,&#10;            speaker='',&#10;        ),&#10;    ]">pcm = PosixPath('/tmp/pytest-of-root/pytest-33/test_ctc_rejects_changed_lexic1/a.wav')
+original = '你5走', candidate = '你5快走', current = '你-5走'
+
+    @pytest.mark.parametrize('original,candidate,current', [('你-5走','你5快走','你-5走'),('你5走','你5快走','你-5走'),('你1.5走','你1.5快走','你15走')])
+    def test_ctc_rejects_changed_lexical_evidence(pcm,original,candidate,current):
+        r=proposal(original,candidate);c=Cue(200,1200,current);calls=[]
+&gt;       assert recover_omissions([c],pcm,r,lambda *_:calls.append(1) or (100,800))==[c]
+E       AssertionError: assert [Cue(start_ms..., speaker='')] == [Cue(start_ms..., speaker='')]
+E         
+E         At index 0 diff: Cue(start_ms=200, end_ms=1200, text='你5快走', x=960, y=970, karaoke=False, speaker='') != Cue(start_ms=200, end_ms=1200, text='你-5走', x=960, y=970, karaoke=False, speaker='')
+E         
+E         Full diff:
+E           [
+E               Cue(
+E                   start_ms=200,
+E                   end_ms=1200,
+E         -         text='你-5走',
+E         ?                -
+E         +         text='你5快走',
+E         ?                 +
+E                   x=960,
+E                   y=970,
+E                   karaoke=False,
+E                   speaker='',
+E               ),
+E           ]
+
+tests/test_rc1062_speech_completeness.py:58: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_ctc_rejects_changed_lexical_evidence[\u4f601.5\u8d70-\u4f601.5\u5feb\u8d70-\u4f6015\u8d70]" time="0.002"><failure message="AssertionError: assert [Cue(start_ms..., speaker='')] == [Cue(start_ms..., speaker='')]&#10;  &#10;  At index 0 diff: Cue(start_ms=200, end_ms=1200, text='你1.5快走', x=960, y=970, karaoke=False, speaker='') != Cue(start_ms=200, end_ms=1200, text='你15走', x=960, y=970, karaoke=False, speaker='')&#10;  &#10;  Full diff:&#10;    [&#10;        Cue(&#10;            start_ms=200,&#10;            end_ms=1200,&#10;  -         text='你15走',&#10;  +         text='你1.5快走',&#10;  ?                 + +&#10;            x=960,&#10;            y=970,&#10;            karaoke=False,&#10;            speaker='',&#10;        ),&#10;    ]">pcm = PosixPath('/tmp/pytest-of-root/pytest-33/test_ctc_rejects_changed_lexic2/a.wav')
+original = '你1.5走', candidate = '你1.5快走', current = '你15走'
+
+    @pytest.mark.parametrize('original,candidate,current', [('你-5走','你5快走','你-5走'),('你5走','你5快走','你-5走'),('你1.5走','你1.5快走','你15走')])
+    def test_ctc_rejects_changed_lexical_evidence(pcm,original,candidate,current):
+        r=proposal(original,candidate);c=Cue(200,1200,current);calls=[]
+&gt;       assert recover_omissions([c],pcm,r,lambda *_:calls.append(1) or (100,800))==[c]
+E       AssertionError: assert [Cue(start_ms..., speaker='')] == [Cue(start_ms..., speaker='')]
+E         
+E         At index 0 diff: Cue(start_ms=200, end_ms=1200, text='你1.5快走', x=960, y=970, karaoke=False, speaker='') != Cue(start_ms=200, end_ms=1200, text='你15走', x=960, y=970, karaoke=False, speaker='')
+E         
+E         Full diff:
+E           [
+E               Cue(
+E                   start_ms=200,
+E                   end_ms=1200,
+E         -         text='你15走',
+E         +         text='你1.5快走',
+E         ?                 + +
+E                   x=960,
+E                   y=970,
+E                   karaoke=False,
+E                   speaker='',
+E               ),
+E           ]
+
+tests/test_rc1062_speech_completeness.py:58: AssertionError</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_ctc_accepts_valid_insertion" time="0.001" /><testcase classname="tests.test_rc1062_speech_completeness" name="test_ctc_cancel_at_completion" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'InterruptedError'&gt;">pcm = PosixPath('/tmp/pytest-of-root/pytest-33/test_ctc_cancel_at_completion0/a.wav')
+
+    def test_ctc_cancel_at_completion(pcm):
+        r=proposal('你走','你快走');c=Cue(200,1200,'你走');stop=Event()
+        def progress(n,total,_):
+            if n==total:stop.set()
+&gt;       with pytest.raises(InterruptedError):recover_omissions([c],pcm,r,lambda *_:(100,800),progress=progress,cancel=stop)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'InterruptedError'&gt;
+
+tests/test_rc1062_speech_completeness.py:71: Failed</failure></testcase><testcase classname="tests.test_rc1062_speech_completeness" name="test_same_text_is_not_completeness_proof" time="0.013"><failure message="KeyError: 'completeness_same_text_unconfirmed'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-33/test_same_text_is_not_complete0')
+
+    def test_same_text_is_not_completeness_proof(tmp_path):
+        from vnvoice.recognition_report import recognition_diagnostics, diagnostic_issues
+        old=row(0,3,'你走');old.words=[S(start=0,end=.7,word='你',probability=.95),S(start=2.2,end=3,word='走',probability=.95)]
+        m=Model(['你走'])
+        out,r=run(m,make_pcm(tmp_path,30),[old],[(0,48000)],30,internal_audit=True)
+        assert out==[old] and m.calls==1 and not r['possible_omissions']
+&gt;       assert r['completeness_unverified']==r['completeness_same_text_unconfirmed']==1
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'completeness_same_text_unconfirmed'
+
+tests/test_rc1062_speech_completeness.py:81: KeyError</failure></testcase></testsuite></testsuites>

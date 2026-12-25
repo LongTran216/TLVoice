@@ -1,0 +1,41 @@
+{
+  "baseline_version": "18.0.262rc1080",
+  "candidate_version": "18.0.263rc1081",
+  "added": [
+    "BENCHMARK_RC1081.bat",
+    "VERIFY_RC1081.bat",
+    "VERIFY_RC1081_FULL.bat",
+    "docs/RC1081_RECOVERY_CONVERGENCE_VI.md",
+    "reports/rc1081/acceptance.json",
+    "reports/rc1081/acoustic_recovery.log",
+    "reports/rc1081/architecture.json",
+    "reports/rc1081/architecture_refactor.log",
+    "reports/rc1081/benchmark.json",
+    "reports/rc1081/convergence.log",
+    "reports/rc1081/core.log",
+    "reports/rc1081/gap_cache_regression.log",
+    "reports/rc1081/outcome.log",
+    "reports/rc1081/quality_controller.log",
+    "reports/rc1081/recent.log",
+    "reports/rc1081/recognition_orchestrator.log",
+    "reports/rc1081/recovery_controller.log",
+    "scripts/benchmark_rc1081_convergence.py",
+    "scripts/verify_rc1081.py",
+    "src/vnvoice/recovery_convergence.py",
+    "tests/test_rc1081_convergence.py"
+  ],
+  "removed": [],
+  "modified": [
+    "CHANGELOG.md",
+    "README.md",
+    "pyproject.toml",
+    "src/vnvoice/__init__.py",
+    "src/vnvoice/pipeline_recovery.py",
+    "src/vnvoice/recall_alignment.py",
+    "src/vnvoice/recall_verifier.py",
+    "src/vnvoice/recognition_outcome.py",
+    "src/vnvoice/recognition_quality_controller.py",
+    "src/vnvoice/recognition_report.py",
+    "src/vnvoice/subtitle_ai.py"
+  ]
+}

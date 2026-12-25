@@ -1,0 +1,27 @@
+{
+  "comparison_mode": "same_configuration",
+  "batch_status": null,
+  "base": "18.0.267rc1085",
+  "candidate": "18.0.268rc1086",
+  "checks": {
+    "cer_not_worse": true,
+    "missed_time_not_worse": true,
+    "extra_time_not_worse": true,
+    "uncovered_reference_cues_not_worse": true,
+    "uncovered_prediction_cues_not_worse": true,
+    "under_half_reference_cues_not_worse": true,
+    "under_half_prediction_cues_not_worse": true,
+    "wer_not_worse": true,
+    "strict_content_not_worse": true,
+    "temporal_content_not_worse": true,
+    "boundary_subset_comparable": true,
+    "onset_p95_not_worse": true,
+    "offset_p95_not_worse": true,
+    "boundary_match_not_lower": true
+  },
+  "quality_gate": "passed",
+  "rtf_delta": 0.029728684999999644,
+  "ram_peak_delta_mib": 4.23046875,
+  "speedup": 0.896994646914912,
+  "scope": "Single clip; sampled memory, strict matched boundary subset; primary Whisper weights matched; verify same hardware, auxiliary models and FFmpeg/Tesseract manually. Not release-wide acceptance."
+}

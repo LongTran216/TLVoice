@@ -1,0 +1,40 @@
+{
+  "baseline_version": "18.0.259rc1077",
+  "candidate_version": "18.0.260rc1078",
+  "added": [
+    "BENCHMARK_RC1078.bat",
+    "VERIFY_RC1078.bat",
+    "VERIFY_RC1078_FULL.bat",
+    "docs/RC1078_INTELLIGENT_RECOGNITION_VI.md",
+    "reports/rc1078/acceptance.json",
+    "reports/rc1078/architecture.json",
+    "reports/rc1078/architecture_refactor.log",
+    "reports/rc1078/benchmark.json",
+    "reports/rc1078/core.log",
+    "reports/rc1078/outcome.log",
+    "reports/rc1078/recent.log",
+    "reports/rc1078/recognition_orchestrator.log",
+    "reports/rc1078/recovery_controller.log",
+    "scripts/benchmark_rc1078_recognition.py",
+    "scripts/verify_rc1078.py",
+    "src/vnvoice/recognition_outcome.py",
+    "src/vnvoice/recognition_publication.py",
+    "src/vnvoice/recognition_rescan_cache.py",
+    "tests/test_rc1078_recognition_orchestrator.py"
+  ],
+  "removed": [],
+  "modified": [
+    "CHANGELOG.md",
+    "README.md",
+    "pyproject.toml",
+    "src/vnvoice/__init__.py",
+    "src/vnvoice/gui_task_runtime.py",
+    "src/vnvoice/main.py",
+    "src/vnvoice/recognition_recovery_state.py",
+    "src/vnvoice/recognition_report.py",
+    "src/vnvoice/recognition_workspace.py",
+    "src/vnvoice/subtitle_ai.py",
+    "src/vnvoice/worker.py",
+    "tests/test_rc325_recognition_report.py"
+  ]
+}

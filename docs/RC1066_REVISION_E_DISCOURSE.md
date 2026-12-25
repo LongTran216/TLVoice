@@ -1,0 +1,18 @@
+# RC1066 Revision E — Discourse Grounding
+
+Development checkpoint, not release certification. Based on the uploaded Revision D source ZIP. Version remains RC1066. No new model dependency.
+
+## Changes
+- `story_discourse_grounding.py`: independently discover proper-name spellings from complete local speech tags plus corroborating occurrences in unquoted narration. Use Unicode uppercase tests, not the broad `À-Ỹ` character range as a case check. Distinguish identity spelling from role and physical presence. Use a task-local supplementary index rather than expanding all legacy passes. A name in a quote alone is not corroboration. This is not general-purpose entity recognition or alias merging.
+- Extract complete finite speech predicates before/after the quotation, with bounded modifiers and simple subject-action chains. Same-line post tags only, never a following quote's introduction. Bounded pronoun or omitted viewpoint subject requires an independent nearby named action/possessor anchor, no unparsed intervening clause, no paragraph/scene crossing. These are conservative heuristic suggestions, not a semantic proof.
+- Correct selected weak, automatically suggested role labels if an explicit complete named speech tag contradicts the old label and all available local role checks agree. Manual, confirmed, imported, and other strong labels remain unchanged. Disagreement means no automatic correction; the audit can expose the conflict. This is an intentional change from blanket preservation of previous suggestions. The final confirmation gate remains unchanged.
+- `story_reader_author.py` includes these facts in exported audit and AI review; `story_scene_ai.py` applies the independent veto; `story_ai_checkpoint.py` invalidates old cached AI results on policy change (model calls may be repeated). No real model inference was performed.
+
+## Reproducible benchmark
+See `reports/rc1066_revision_e.json`, same external source, 3 alternating runs each; D 1846 unknown vs E 1837, 9 new suggestions, 1 corrected prior suggestion (La Tiêu Sơn -> La Côn Sơn; immediately following explicit speech tag). 5949 spans, 2944 dialogue-kind spans; 637185 source characters. Source and span checks pass. Four supplementary identity spellings: La Ân, La Nhạc, La Chung Sơn, Huyết Ẩm (not assumed to be a human). Two new La Nhạc suggestions are repeated source text. 0 confirmed roles changed in this comparison; 0 warnings detected by the limited ledger after correction, not proof of correctness. Median 2.793 s D vs 2.778 s E, effectively unchanged in this environment; no CPU-only Windows speed claim. 241 selected tests passed including 23 new cases. No complete labeled corpus, no real AI inference, no Windows GUI/TTS or peak RAM certification. Coverage remains insufficient for the requested 100% accuracy.
+
+## Usage
+Run `VERIFY_RC1066.bat` after normal install. `BENCHMARK_RC1066_DISCOURSE.bat "D:\Test\source.txt"` produces `reports/rc1066_revision_e_local.json`. Use the existing export of attribution ZIP to obtain the updated reader/author ledger. Older benchmark scripts disable the Revision E pass to avoid contaminating their historical ablations; they are not a substitute for the new D/E comparison.
+
+## Pending
+Unnamed character identities and retrospective alias links, nested speech, dialogue chains with actual turn changes, long-range focal perspective and scene transitions, actual inferred topics and presence, independent ground truth corpus, model evaluation, and production acceptance. Do not count suggestions or zero warnings as correct labels. Do not claim 100% automatic attribution.

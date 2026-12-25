@@ -1,0 +1,14 @@
+[
+  "tests/test_rc243_speaker_accuracy.py",
+  "tests/test_rc248_contextual_speaker.py",
+  "tests/test_rc249_speaker_boundary.py",
+  "tests/test_rc252_cluster_correction.py",
+  "tests/test_rc254_independent_voice.py",
+  "tests/test_rc255_sample_quality.py",
+  "tests/test_rc259_direct_sample.py",
+  "tests/test_rc372_speaker_identity.py",
+  "tests/test_rc597_locked_speaker_binding.py",
+  "tests/test_rc762_adaptive_speaker_evidence.py",
+  "tests/test_rc763_intelligent_speaker_profile.py",
+  "tests/test_rc764_adaptive_speaker_recovery.py"
+]

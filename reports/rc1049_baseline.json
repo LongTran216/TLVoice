@@ -1,0 +1,19 @@
+{
+  "version": "18.0.230rc1048",
+  "frames": 8,
+  "size": "1920x1080",
+  "roi": [
+    0,
+    780,
+    1920,
+    300
+  ],
+  "filter_calls": 14,
+  "filter_elements": 8937600,
+  "max_filter_elements": 638400,
+  "max_filter_float32_bytes": 2553600,
+  "median_ms": 192.249,
+  "accepted_frames": 7,
+  "changed_pixels": 229,
+  "output_sha256": "098e4010efb86564b047f2a8a5baa1b6912e5ec790a4b6ec916f09c758374563"
+}

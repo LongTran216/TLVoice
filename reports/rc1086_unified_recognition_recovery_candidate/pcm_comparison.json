@@ -1,0 +1,16 @@
+{
+  "baseline": {
+    "readframes_calls": 100,
+    "seconds_100_repetitions": 0.085627,
+    "text_matches": true
+  },
+  "candidate": {
+    "readframes_calls": 1,
+    "seconds_100_repetitions": 0.042607,
+    "text_matches": true
+  },
+  "real_wav_scripted_word_intervals": {
+    "baseline": "Wait here.",
+    "candidate": "Wait here."
+  }
+}

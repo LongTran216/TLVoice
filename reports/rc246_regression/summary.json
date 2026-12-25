@@ -1,0 +1,244 @@
+{
+  "groups": [
+    {
+      "tests": 86,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "group": 1,
+      "files": 20,
+      "exit": 0,
+      "passed": 85,
+      "seconds": 9.35
+    },
+    {
+      "tests": 77,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 2,
+      "files": 20,
+      "exit": 0,
+      "passed": 77,
+      "seconds": 8.08
+    },
+    {
+      "tests": 81,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 3,
+      "files": 20,
+      "exit": 0,
+      "passed": 81,
+      "seconds": 4.76
+    },
+    {
+      "tests": 123,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 4,
+      "files": 20,
+      "exit": 0,
+      "passed": 123,
+      "seconds": 13.89
+    },
+    {
+      "tests": 297,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 5,
+      "files": 20,
+      "exit": 0,
+      "passed": 297,
+      "seconds": 10.23
+    },
+    {
+      "tests": 117,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 6,
+      "files": 20,
+      "exit": 0,
+      "passed": 117,
+      "seconds": 16.73
+    },
+    {
+      "tests": 132,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 7,
+      "files": 20,
+      "exit": 0,
+      "passed": 132,
+      "seconds": 5.31
+    },
+    {
+      "tests": 151,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 8,
+      "files": 20,
+      "exit": 0,
+      "passed": 151,
+      "seconds": 8.4
+    },
+    {
+      "tests": 103,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 9,
+      "files": 20,
+      "exit": 0,
+      "passed": 103,
+      "seconds": 17.93
+    },
+    {
+      "tests": 140,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 10,
+      "files": 20,
+      "exit": 0,
+      "passed": 140,
+      "seconds": 13.02
+    },
+    {
+      "tests": 99,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 11,
+      "files": 20,
+      "exit": 0,
+      "passed": 99,
+      "seconds": 8.2
+    },
+    {
+      "tests": 201,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "group": 12,
+      "files": 20,
+      "exit": 0,
+      "passed": 200,
+      "seconds": 17.47
+    },
+    {
+      "tests": 97,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "group": 13,
+      "files": 20,
+      "exit": 0,
+      "passed": 95,
+      "seconds": 6.6
+    },
+    {
+      "tests": 337,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 14,
+      "files": 20,
+      "exit": 0,
+      "passed": 337,
+      "seconds": 6.24
+    },
+    {
+      "tests": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 15,
+      "files": 20,
+      "exit": 0,
+      "passed": 82,
+      "seconds": 7.02
+    },
+    {
+      "tests": 160,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "group": 16,
+      "files": 20,
+      "exit": 0,
+      "passed": 159,
+      "seconds": 5.32
+    },
+    {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 17,
+      "files": 20,
+      "exit": 0,
+      "passed": 71,
+      "seconds": 5.21
+    },
+    {
+      "tests": 69,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "group": 18,
+      "files": 20,
+      "exit": 0,
+      "passed": 68,
+      "seconds": 5.38
+    },
+    {
+      "tests": 79,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1,
+      "group": 19,
+      "files": 20,
+      "exit": 0,
+      "passed": 78,
+      "seconds": 11.28
+    },
+    {
+      "tests": 71,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 20,
+      "files": 20,
+      "exit": 0,
+      "passed": 71,
+      "seconds": 3.53
+    },
+    {
+      "tests": 74,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "group": 21,
+      "files": 18,
+      "exit": 0,
+      "passed": 74,
+      "seconds": 10.37
+    }
+  ],
+  "group_count": 21,
+  "totals": {
+    "tests": 2647,
+    "passed": 2640,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 7,
+    "files": 418
+  }
+}

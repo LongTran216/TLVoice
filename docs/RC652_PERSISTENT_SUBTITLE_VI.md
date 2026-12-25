@@ -1,0 +1,7 @@
+# RC652 – Persistent Subtitle Intelligence
+
+- Lưu sổ đối chứng từng câu theo nguồn và cấu hình trong `PROJECT_DIR/subtitle_evidence`, tự khôi phục khi mở Hoàn thiện phụ đề hoặc kiểm chứng ưu tiên. Chỉ lưu dấu vân tay SHA-256 của câu và loại kết quả, không lưu nguyên văn hoặc đề xuất sửa chưa duyệt. Không cần model mới.
+- Khóa cache bao gồm metadata nguồn, metadata các file model, phiên bản faster-whisper/ctranslate2 và epoch riêng. Không lưu lâu dài khi không xác định được model. Metadata không phải kiểm tra toàn bộ trọng số bằng SHA-256. Cache lỗi bị bỏ qua; ghi atomically bằng file tạm và os.replace; giới hạn 8 MiB mỗi cache. Không sửa file dự án. Không đồng bộ nhiều tiến trình; lần ghi cuối có thể thay thế cache trước đó.
+- Giữ bảo vệ nội dung, timecode, vai và ngữ cảnh RC651. Chỉ khôi phục phân loại, không khôi phục chữ đề xuất chưa duyệt. Kiểm chứng toàn bộ vẫn là thao tác yêu cầu nhận dạng lại; chế độ ưu tiên tránh câu đã có bằng chứng. Checkpoint suy luận cũ vẫn được sử dụng, không cam kết resume chính xác vòng phục hồi tự động.
+- 74 kiểm thử chọn lọc đạt (4 test mới), kiểm tra cú pháp. Cập nhật một test GUI giả lập để truyền PROJECT_DIR; không đổi kỳ vọng. Chưa chạy Windows/DPI, model thật, benchmark hoặc toàn bộ test. Chưa tích hợp bằng chứng căn chỉnh từng từ, phân loại nhạc/nhiễu, thống kê hiệu năng chi tiết hay tối ưu thêm hàng trăm vùng thiếu. ZIP mã nguồn không kèm model.
+

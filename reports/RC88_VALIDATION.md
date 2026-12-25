@@ -1,0 +1,7 @@
+# RC88 – validation and duplicate processing audit
+
+Implemented: compact responsive field rows for font/size, outline/shadow/color, voice/rate; text color swatch on existing color picker; conditional Karaoke color and custom fit limit; tooltip instead of long visible note. Hide narration gain when original-only; retain original gain in replace mode because renderer falls back to original when narration is absent. Export uses Mixer Pro only when audio mode is mix and checkbox is checked; gain selection uses the same predicate.
+
+Voice classification reuses exact (start,end) regions within a single decoded audio task, bounded to 4096 entries, preserving immutable SpeechTiming and original row order and progress/cancellation. No persistent classifier cache yet. No change to classifier thresholds or model weights. Audio decode paths audited: ASR strict/recovery WAV and speaker/classifier timeline-preserving filters differ; no unvalidated cross-path reuse. Preview time index, shared audio cache, whole-library matching, speaker split/merge, per-cue TTS retry, multi-region OCR, batch/API integration and portable acceptance remain backlog.
+
+100 selected tests passed (see RC88_TEST_RESULTS.txt); FFmpeg synthetic WAV regression exercised duplicate classification and VAD calls with mocked models. Static UI assertions and compileall passed. No Windows/PySide6 GUI or actual ONNX inference acceptance; no measured accuracy or speed improvement. Portable naming updated, not built. Full suite not run.

@@ -1,0 +1,5 @@
+# RC406 – Dialogue Sequence Reasoning
+
+Implemented an opt-in, bounded sequence evidence collector using independent text-derived interaction and scene snapshots. Supports explicit same-speaker continuation and directed question/reply with an independent next questioner anchor. Mentioned names in an answer do not themselves establish speaker identity. Conflicts, non-dialogue, scene changes, manual/external assignments and speculative propagation are excluded. No new dependencies/models. Experimental Python API: `parse_story(..., sequence_experiment=True, sequence_observer=callback)`. No UI exposure.
+
+Verification: 239 selected regression tests passed (9 new). Both supplied sources (526205 and 784308 characters) preserved exactly. Default and experimental counts identical: new 221 assigned, 1453 unknown, 40 effects; old 496 assigned, 3053 unknown, 24 effects. Zero new sequence candidates on either sample. No gold labels, no accuracy claim. No Windows/DPI or real model performance tests. Media unchanged. Full sequence optimization / unified scoring remains outstanding; do not enable this experimental module by default until useful and independently validated.

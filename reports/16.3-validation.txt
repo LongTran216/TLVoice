@@ -1,0 +1,2747 @@
+16.3 engineering build; Linux, Python:
+Python 3.13.5
+Baseline: 316 passed, 14 failed, 1 skipped.
+Targeted:
+.....                                                                    [100%]
+5 passed in 1.21s
+Full regression:
+.....................................................FFF................ [ 21%]
+..........................................F..FF...FFF................... [ 43%]
+...F.................................................................... [ 65%]
+.....................................FF............................F.... [ 86%]
+..................................F.........                             [100%]
+=========================== short test summary info ============================
+FAILED tests/test_compact_workspace_12319.py::test_preview_does_not_expand_into_blank_space - assert 'pv.addWidget(self.remove_preview,0)' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QThread...style())\n    win = MainWindow()\n    win.show()\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_compact_workspace_12319.py::test_no_frame_driven_fixed_height - assert 'self.remove...st_preview()' not in 'import sys,...    main()\n'
+  
+  'self.remove_previe...().adjust_preview()' is contained here:
+              self.remove_preview.parentWidget().adjust_preview()
+            self.remove_preview.setRegion(*(spin.value() for spin in self.remove_coords))
+            self.remove_status.setText('Khung hình '+self._subtitle_format_time(second)+' · Kéo khung vàng để chỉnh vùng.')
+    
+        def _subtitle_ocr_ready(self):
+            """Check optional OCR dependencies before launching jobs."""
+            import importlib.util
+            missing = [pkg for mod,pkg in (('cv2','opencv-python'),('pytesseract','pytesseract'),('PIL','Pillow')) if importlib.util.find_spec(mod) is None]
+            if missing:
+                self.remove_status.setText('OCR chưa sẵn sàng: thiếu ' + ', '.join(missing))
+                QMessageBox.warning(self, 'Thiếu thư viện OCR', 'Thiếu: ' + ', '.join(missing) + '\n\nMở PowerShell trong thư mục VNVoice, chạy:\nuv sync --extra ocr\n\nSau đó khởi động lại ứng dụng.')
+                return False
+            from .tesseract_runtime import configure_pytesseract
+            try:
+                configure_pytesseract()
+            except Exception as exc:
+                self.remove_status.setText(str(exc))
+                QMessageBox.warning(self,'OCR chưa sẵn sàng',str(exc))
+                return False
+            return True
+    
+        def _subtitle_scan_timeline(self):
+            if not self._subtitle_ocr_ready(): return
+            from .subtitle_navigation import scan_subtitle_times
+            src=self.remove_src.text().strip()
+            if not Path(src).is_file():
+                QMessageBox.warning(self,'Video nguồn','Hãy chọn video hợp lệ.');return
+            self.remove_status.setText('Đang tìm các mốc phụ đề bằng OCR lấy mẫu…')
+            self.enqueue(scan_subtitle_times,src,samples=12,success=self._subtitle_scan_done,
+                on_error=lambda e:self.remove_status.setText('Lỗi tìm mốc: '+str(e)))
+    
+        def _subtitle_scan_done(self,result):
+            self.remove_hits=result['matches']
+            self.remove_seek.setMaximum(max(1,int(result['duration'])))
+            self.remove_second.setMaximum(max(1,int(result['duration'])))
+            self.remove_status.setText(f"Đã quét {result['sampled']} mốc; tìm thấy {len(self.remove_hits)} mốc nghi có chữ. Có thể bỏ sót phụ đề ngắn.")
+            if self.remove_hits:self._subtitle_seek_hit(1)
+    
+        def _subtitle_seek_hit(self,direction):
+            if not self.remove_hits:
+                self.remove_status.setText('Chưa có mốc. Nhấn Tìm mốc chữ trước.');return
+            now=self.remove_second.value()
+            hits=sorted(self.remove_hits,key=lambda h:h['second'])
+            options=([h for h in hits if h['second']>now+.1] if direction>0 else [h for h in hits if h['second']<now-.1])
+            hit=(options[0] if direction>0 else options[-1]) if options else (hits[0] if direction>0 else hits[-1])
+            self.remove_second.setValue(round(hit['second']))
+            self._subtitle_remove_set_region(*hit['region'])
+    
+        def _subtitle_remove_detect_ocr(self):
+            if not self._subtitle_ocr_ready(): return
+            from .subtitle_locator import inspect_samples
+            src=self.remove_src.text().strip()
+            if not Path(src).is_file():
+                QMessageBox.warning(self,'Video nguồn','Hãy chọn tệp video hợp lệ trước khi quét OCR.')
+                return
+            self.remove_status.setText('Đang quét OCR nhiều khung hình…')
+            self.enqueue(inspect_samples,src,second=self.remove_second.value(),samples=5,
+                success=self._subtitle_remove_ocr_done,
+                on_error=lambda error:self.remove_status.setText('OCR lỗi: '+str(error)))
+    
+        def _subtitle_remove_ocr_done(self, result):
+            region=result.get('region')
+            if region:
+                self._subtitle_remove_set_region(*region)
+                self.remove_status.setText(
+                    f"OCR: {result['frames_with_text']}/{result['samples']} khung hình có chữ; "
+                    f"độ tin cậy {result['confidence']}%. Kiểm tra vùng trước khi xuất.")
+            else:
+                self.remove_status.setText(result.get('message','Không tìm thấy chữ.'))
+    
+        def _subtitle_remove_set_region(self, x, y, w, h):
+            for spin, value in zip(self.remove_coords, (x,y,w,h)):
+                spin.blockSignals(True);spin.setValue(int(value));spin.blockSignals(False)
+            self._subtitle_coords_changed()
+            self.remove_status.setText(f'Đã chọn vùng: X={x}, Y={y}, rộng={w}, cao={h} px')
+    
+        def _subtitle_remove_choose(self, save):
+            if save:
+                path,_=QFileDialog.getSaveFileName(self,'Lưu video sạch',self.remove_dst.text() or 'video_clean.mp4','Video (*.mp4 *.mkv *.mov)')
+                if path: self.remove_dst.setText(path)
+            else:
+                path,_=QFileDialog.getOpenFileName(self,'Chọn video nguồn','','Video (*.mp4 *.mkv *.mov *.avi)')
+                if path:
+                    self.remove_src.setText(path)
+                    self.remove_dst.setText(str(Path(path).with_name(Path(path).stem+'_clean.mp4')))
+                    self._subtitle_source_changed()
+    
+        def _subtitle_remove_preview(self):
+            """Compatibility hook for existing callers; live timeline is the default."""
+            self._remove_frame_request+=1
+            self._remove_seek_timer.stop()
+            self._subtitle_request_frame()
+    
+        def _subtitle_remove_analyze(self):
+            src=self.remove_src.text().strip()
+            if not Path(src).is_file():
+                QMessageBox.warning(self,'Video nguồn','Hãy chọn video nguồn hợp lệ.');return
+            from .subtitle_removal import analyze_subtitle_source
+            self.remove_status.setText('Đang phân tích luồng video bằng FFprobe…')
+            self.enqueue(analyze_subtitle_source,src,
+                success=self._subtitle_remove_analyze_ready,
+                on_error=lambda error:self.remove_status.setText('Không phân tích được: '+str(error)))
+    
+        def _subtitle_remove_analyze_ready(self, info):
+            self.remove_status.setText(
+                f"{info['width']}×{info['height']} · "
+                f"{info['subtitle_stream_count']} luồng phụ đề mềm · "
+                f"{info['audio_stream_count']} luồng âm thanh. " + info['warning'])
+            self.remove_status.setToolTip(info['warning'])
+    
+        def _subtitle_balanced_preview(self):
+            """Compare an original frame with the FFmpeg-only repair result."""
+            src=self.remove_src.text().strip()
+            if not Path(src).is_file():
+                QMessageBox.warning(self,'Thiếu video','Hãy chọn video nguồn trước.');return
+            from .subtitle_removal import preview_ffmpeg_comparison
+            region=tuple(v.value() for v in self.remove_coords)
+            self.remove_status.setText('Đang tạo bản xem thử bằng FFmpeg…')
+            if self.remove_mode.currentIndex()==5:
+                if not self._subtitle_ocr_ready(): return
+                from .removal_pro import preview_pro
+                self.enqueue(preview_pro,src,second=self.remove_second.value(),region=region,success=self._subtitle_balanced_preview_ready,on_error=lambda error:self.remove_status.setText('Lỗi xem thử: '+str(error)))
+                return
+            preview_mode={3:'temporal',4:'adaptive'}.get(self.remove_mode.currentIndex(),'region')
+            self.enqueue(preview_ffmpeg_comparison,src,second=self.remove_second.value(),region=region,mode=preview_mode,
+                success=self._subtitle_balanced_preview_ready,
+                on_error=lambda error:self.remove_status.setText('Lỗi xem thử: '+str(error)))
+    
+        def _subtitle_balanced_preview_ready(self, result):
+            from PySide6.QtWidgets import QDialog, QSizePolicy
+            before,after=result
+            dialog=QDialog(self);dialog.setWindowTitle('So sánh trước / sau · FFmpeg')
+            dialog.resize(1050,450)
+            layout=QHBoxLayout(dialog)
+            class _AspectPreview(QLabel):
+                def __init__(self, pixmap):
+                    super().__init__()
+                    self._original = pixmap
+                    self.setAlignment(Qt.AlignCenter)
+                    self.setMinimumSize(160, 90)
+                    self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Expanding)
+                def resizeEvent(self, event):
+                    super().resizeEvent(event)
+                    if not self._original.isNull():
+                        self.setPixmap(self._original.scaled(self.size(), Qt.KeepAspectRatio, Qt.SmoothTransformation))
+            method={3:'Temporal median (thử nghiệm)',4:'Tự chọn Temporal / delogo',5:'OCR + OpenCV'}.get(self.remove_mode.currentIndex(),'FFmpeg delogo')
+            for title,payload in [('Trước xử lý',before),('Sau xử lý · '+method,after)]:
+                panel=QVBoxLayout();panel.addWidget(QLabel(title))
+                pix=QPixmap();pix.loadFromData(payload)
+                label=_AspectPreview(pix)
+                panel.addWidget(label,1);layout.addLayout(panel,1)
+            self.remove_status.setText('Xem thử hoàn tất · Kiểm tra vùng mờ trước khi xuất video.')
+            dialog.exec()
+    
+        def _subtitle_remove_start(self):
+            from .subtitle_removal import remove_subtitles_safe
+            src=self.remove_src.text().strip(); dst=self.remove_dst.text().strip()
+            if not src or not dst:
+                QMessageBox.warning(self,'Thiếu đường dẫn','Hãy chọn video nguồn và tệp xuất.'); return
+            if not Path(src).is_file():
+                QMessageBox.warning(self,'Nguồn không hợp lệ','Không tìm thấy tệp video nguồn.');return
+            if Path(src).resolve()==Path(dst).resolve():
+                QMessageBox.warning(self,'Đường dẫn không hợp lệ','Không thể ghi đè lên video nguồn.');return
+            if not Path(dst).parent.is_dir():
+                QMessageBox.warning(self,'Thư mục không hợp lệ','Thư mục lưu video chưa tồn tại.');return
+            if Path(dst).exists():
+                answer=QMessageBox.question(self,'Xác nhận ghi đè','Tệp đích đã tồn tại. Bạn có muốn ghi đè không?',QMessageBox.Yes|QMessageBox.No,QMessageBox.No)
+                if answer!=QMessageBox.Yes:return
+            mode=('auto','soft','region','temporal','adaptive','pro')[self.remove_mode.currentIndex()]
+            region=tuple(x.value() for x in self.remove_coords) if mode!='soft' else None
+            if mode == 'pro' and not self._subtitle_ocr_ready():
+                if QMessageBox.question(self,'OCR chưa sẵn sàng','Chuyển sang FFmpeg Delogo (không cần OCR)?',QMessageBox.Yes|QMessageBox.No,QMessageBox.No)!=QMessageBox.Yes: return
+                mode='region'
+            if mode == 'temporal':
+                reply=QMessageBox.question(self,'Temporal median thử nghiệm',
+                    'Chế độ này chỉ hiệu quả khi nền tương đối ổn định và chữ thay đổi giữa các khung hình. '
+                    'Chữ cố định có thể vẫn còn; hãy xem thử trước. Tiếp tục?',
+                    QMessageBox.Yes|QMessageBox.No,QMessageBox.No)
+                if reply!=QMessageBox.Yes:return
+            self.remove_status.setText('Đang chờ xử lý…')
+            if mode == 'pro':
+                from .balanced_subtitle_removal import remove_balanced
+                self.enqueue(remove_balanced,src,dst,region=region,pro=True,cancel=self.cancel_event,on_progress=lambda done,total,stage:self.progress_signal.emit(done,total,stage),success=self._subtitle_remove_done,on_error=lambda error:self.remove_status.setText('Lỗi: '+str(error)))
+                return
+            if mode == 'auto':
+                from .subtitle_removal import remove_auto_balanced
+                self.enqueue(remove_auto_balanced,src,dst,region=region,cancel=self.cancel_event,encoding=self.remove_encoding.currentData(),
+                    progress=lambda done,total,stage:self.progress_signal.emit(done,total,stage),
+                    success=lambda result:self._subtitle_remove_done(result),
+                    on_error=lambda error:self.remove_status.setText('Lỗi xử lý: '+str(error)))
+                return
+            self.enqueue(remove_subtitles_safe,src,dst,mode=mode,region=region,encoding=self.remove_encoding.currentData(),
+                cancel=self.cancel_event,
+                progress=lambda done,total,stage:self.progress_signal.emit(done,total,stage),
+                success=lambda result:self._subtitle_remove_done(result),
+                on_error=lambda error:self.remove_status.setText('Lỗi: '+str(error)))
+    
+        def _subtitle_remove_done(self, result):
+            size=Path(result).stat().st_size/1_000_000
+            self.remove_status.setText(f'Hoàn thành · {size:.1f} MB: {result}')
+            QMessageBox.information(self,'Đã xuất video',f'Video đã xử lý được lưu tại:\n{result}\nDung lượng: {size:.1f} MB')
+    
+        def _workspace_tabs(self, entries):
+            tabs = QTabWidget()
+            tabs.setDocumentMode(True)
+            tabs.setUsesScrollButtons(True)
+            tabs.tabBar().setExpanding(False)
+            for title, page in entries:
+                tabs.addTab(page, title)
+            return tabs
+    
+        def _unified_dialogue_tab(self):
+            """One workflow, two complementary editors; retains all old controls."""
+            tabs = QTabWidget()
+            tabs.setObjectName('dialogueWorkspace')
+            tabs.addTab(self._director_tab(), 'Truyện dài · Phân vai offline')
+            tabs.addTab(self._conversation_tab(), 'Hội thoại có sẵn tên nhân vật')
+            tabs.setDocumentMode(True)
+            return tabs
+    
+        def _conversation_tab(self):
+            w=QWidget();layout=QVBoxLayout(w)
+            layout.addWidget(QLabel('① Nhập lời thoại dạng “Nhân vật: nội dung” → ② Phân tích → ③ Chọn giọng → ④ Nghe mẫu / xuất audio.'))
+            self.conversation_text=QPlainTextEdit()
+            self.conversation_text.setPlaceholderText('Lan: Xin chào!\nNam: Chào Lan!')
+            self.conversation_text.setPlainText('Lan: Xin chào mọi người.\nNam: Chào Lan, hôm nay chúng ta bắt đầu nhé.')
+            self._conversation_timer=QTimer(self)
+            self._conversation_timer.setSingleShot(True)
+            self._conversation_timer.setInterval(500)
+            self._conversation_timer.timeout.connect(lambda:self._refresh_speaker_table('conversation'))
+            self.conversation_text.textChanged.connect(self._conversation_timer.start)
+            self.conversation_text.setMinimumHeight(135)
+            self.conversation_text.setMaximumHeight(190)
+            layout.addWidget(self.conversation_text)
+            layout.addWidget(self._speaker_editor('conversation'))
+            self._studio_options('conversation',layout)
+            run=QPushButton('▶ Tạo hội thoại + ghép WAV + phụ đề')
+            run.clicked.connect(lambda:self._render_studio('conversation'))
+            layout.addWidget(run)
+            layout.addStretch(1)
+            return w
+    
+        def do_conversation(self):
+            self._render_studio('conversation')
+    
+        def _subtitle_tab(self):
+            w=QWidget();layout=QVBoxLayout(w)
+            layout.addWidget(QLabel('① Nhập transcript → ② Chọn chế độ nhân vật → ③ Gắn giọng → ④ Xuất WAV và SRT.'))
+            self.srt_text=QPlainTextEdit()
+            self.srt_text.setPlaceholderText('Mỗi dòng một câu phụ đề, hoặc “Nhân vật: lời thoại”.')
+            self._subtitle_timer=QTimer(self)
+            self._subtitle_timer.setSingleShot(True)
+            self._subtitle_timer.setInterval(500)
+            self._subtitle_timer.timeout.connect(lambda:self._refresh_speaker_table('subtitle'))
+            self.srt_text.textChanged.connect(self._subtitle_timer.start)
+            self.srt_text.setMinimumHeight(135)
+            self.srt_text.setMaximumHeight(190)
+            layout.addWidget(self.srt_text)
+            self.subtitle_speakers=QCheckBox('Transcript có tên nhân vật (Tên: lời thoại)')
+            self.subtitle_speakers.toggled.connect(lambda _:self._refresh_speaker_table('subtitle'))
+            layout.addWidget(self.subtitle_speakers)
+            layout.addWidget(self._speaker_editor('subtitle'))
+            self._studio_options('subtitle',layout)
+            row=QHBoxLayout()
+            render=QPushButton('▶ Tạo audio và phụ đề SRT')
+            render.clicked.connect(lambda:self._render_studio('subtitle'))
+            row.addWidget(render)
+            estimate=QPushButton('Chỉ xuất SRT ước lượng')
+            estimate.clicked.connect(self.do_srt)
+            row.addWidget(estimate)
+            layout.addLayout(row)
+            layout.addWidget(QLabel('Lưu ý: timestamp khớp từng đoạn âm thanh, không phải căn chỉnh từng từ.'))
+            layout.addWidget(QLabel('SRT từ WAV có sẵn: mỗi dòng transcript ứng với một WAV.'))
+            self.srt_audio_files=QPlainTextEdit()
+            self.srt_audio_files.setMaximumHeight(65)
+            self.srt_audio_files.setPlaceholderText('Đường dẫn WAV, mỗi dòng một file…')
+            layout.addWidget(self.srt_audio_files)
+            actual=QPushButton('Tạo SRT từ WAV có sẵn')
+            actual.clicked.connect(self.do_audio_srt)
+            layout.addWidget(actual)
+            layout.addStretch(1)
+            return w
+    
+        def do_srt(self):
+            text = self.srt_text.toPlainText().strip()
+            if not text:
+                QMessageBox.warning(self, "Thiếu nội dung", "Nhập transcript trước khi tạo phụ đề."); return
+            content = make_srt(text)
+            p, _ = QFileDialog.getSaveFileName(self, "Lưu phụ đề", str(EXPORT_DIR / "captions.srt"), "SRT (*.srt)")
+            if p:
+                target = output_path(p, ".srt")
+                target.write_text(content, encoding="utf-8-sig")
+                QMessageBox.information(self, "Đã xuất phụ đề", str(target))
+    
+        def _video_tab(self):
+            """Offline subtitle placement, dubbing, video preview and FFmpeg export."""
+            w = QWidget(); layout = QVBoxLayout(w)
+            title = QLabel('VIDEO STUDIO PRO  ·  Biên tập phụ đề & lồng tiếng')
+            title.setObjectName('videoStudioTitle'); layout.addWidget(title)
+            title.setToolTip('Nạp video, chỉnh sửa phụ đề, thiết kế chữ và xuất MP4. Nhận dạng/dịch nằm ở tab riêng.')
+            source_box = QWidget()
+            source_outer = QVBoxLayout(source_box)
+            source_outer.setContentsMargins(0, 0, 0, 0)
+            source_outer.setSpacing(2)
+            self.source_toggle = QToolButton()
+            self.source_toggle.setText('Nguồn video, thuyết minh và phụ đề')
+            self.source_toggle.setCheckable(True)
+            self.source_toggle.setChecked(bool(QSettings('VNVoice','Studio80').value('source_panel_open', False, type=bool)))
+            self.source_toggle.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+            self.source_toggle.setArrowType(Qt.DownArrow if self.source_toggle.isChecked() else Qt.RightArrow)
+            self.source_toggle.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+            self.source_toggle.setFixedHeight(31)
+            self.source_toggle.setStyleSheet('QToolButton { text-align:left; padding-left:12px; border:1px solid #385a84; border-radius:7px; background:#193150; color:#e5f3ff; font-weight:600; } QToolButton:hover { background:#24446a; }')
+            source_outer.addWidget(self.source_toggle)
+            source_body = QFrame()
+            source_body.setObjectName('sourcePanelBody')
+            source_form = QFormLayout(source_body)
+            source_form.setContentsMargins(12,10,12,10)
+            source_outer.addWidget(source_body)
+            source_body.setVisible(self.source_toggle.isChecked())
+            def toggle_source(opened):
+                source_body.setVisible(opened)
+                self.source_toggle.setArrowType(Qt.DownArrow if opened else Qt.RightArrow)
+                QSettings('VNVoice','Studio80').setValue('source_panel_open', opened)
+            self.source_toggle.toggled.connect(toggle_source)
+            self.video_source = QLineEdit()
+            self.video_source.setPlaceholderText('Video gốc .mp4, .mkv, .mov…')
+            self.video_source.editingFinished.connect(self._video_open_preview)
+            source_form.addRow('Video gốc:', self._video_path_row(self.video_source, 'video'))
+            self.video_narration = QLineEdit()
+            self.video_narration.setPlaceholderText('Tùy chọn: WAV / MP3 thuyết minh hoặc lồng tiếng đã tạo')
+            source_form.addRow('Thuyết minh:', self._video_path_row(self.video_narration, 'audio'))
+            self.video_srt = QLineEdit()
+            self.video_srt.setPlaceholderText('Nạp phụ đề SRT / ASS / SSA / VTT / LRC')
+            source_form.addRow('Phụ đề SRT:', self._video_path_row(self.video_srt, 'srt'))
+            layout.addWidget(source_box)
+    
+            split = QSplitter(Qt.Horizontal)
+            editor = QWidget(); left = QVBoxLayout(editor); left.setContentsMargins(0,0,4,0)
+            left.addWidget(QLabel('PHỤ ĐỀ'))
+            self.video_cues = QTableWidget(0, 5)
+            self.video_cues.setHorizontalHeaderLabels(['Bắt đầu', 'Kết thúc', 'Nội dung', 'Vị trí X/Y', 'Nhân vật'])
+            self.video_cues.horizontalHeader().setSectionResizeMode(2, QHeaderView.Stretch)
+            self.video_cues.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeToContents)
+            self.video_cues.horizontalHeader().setSectionResizeMode(1, QHeaderView.ResizeToContents)
+            self.video_cues.setSelectionBehavior(QAbstractItemView.SelectRows)
+            self.video_cues.setSelectionMode(QAbstractItemView.ExtendedSelection)
+            self.video_cues.setMinimumHeight(150)
+            self.video_cues.setAlternatingRowColors(True)
+            self.video_cues.itemSelectionChanged.connect(self._video_select_cue)
+            self.video_cues.itemChanged.connect(self._video_speaker_cell_changed)
+            left.addWidget(self.video_cues, 1)
+            
+            actions = QHBoxLayout()
+            for caption, callback in [('＋ Thêm', self._video_add_cue), ('− Xóa', self._video_delete_cue),
+                                      ('Xuất phụ đề…', self._video_export_subtitles), ('Lưu ASS', self._video_save_ass), ('Kiểm tra sub', self._video_audit_subtitles)]:
+                btn = QPushButton(caption); btn.clicked.connect(callback); actions.addWidget(btn)
+            left.addLayout(actions)
+            split.addWidget(editor)
+    
+            preview = QWidget(); right = QVBoxLayout(preview); right.setContentsMargins(4,0,0,0)
+            # No redundant PREVIEW label or instructions above the player
+            self.video_player = QMediaPlayer(self)
+            self.video_audio_output = QAudioOutput(self)
+            self.video_player.setAudioOutput(self.video_audio_output)
+            self.video_widget = VideoOverlayView()
+            self.video_widget.on_play_pause = self._video_toggle_play
+            self.video_widget.on_fullscreen_toggle = self._video_fullscreen
+            self.video_overlay = VideoSubtitleOverlay(self._video_overlay_moved)
+            self.video_widget.canvas.addItem(self.video_overlay)
+            self.video_player.setVideoOutput(self.video_widget.video_item)
+            self.video_widget.video_item.nativeSizeChanged.connect(
+                lambda size: self.video_widget.set_video_aspect(size.width(), size.height()))
+            controls = QWidget()
+            controls.setObjectName('videoFloatingControls')
+            controls.setStyleSheet("""QWidget#videoFloatingControls {background: rgba(9,16,29,155); border-radius: 9px;}
+              QToolButton {color: white; background: transparent; border: none; border-radius: 16px;
+              font-size: 17px; min-width: 32px; min-height: 30px;}
+              QToolButton:hover {background: rgba(255,255,255,48);}
+              QLabel {color: white;} QSlider::groove:horizontal {height: 5px; background: #64748b; border-radius: 2px;}
+              QSlider::sub-page:horizontal {background: #ef4444; border-radius: 2px;}
+              QSlider::handle:horizontal {background: white; width: 12px; margin: -4px 0; border-radius: 6px;}""")
+            floating = QVBoxLayout(controls)
+            floating.setContentsMargins(6, 3, 6, 3)
+            floating.setSpacing(3)
+            self.video_seek = QSlider(Qt.Horizontal)
+            self.video_seek.setRange(0, 0)
+            self.video_player.durationChanged.connect(lambda duration: self.video_seek.setRange(0, max(0, duration)))
+            self.video_seek.sliderMoved.connect(self._video_seek_to)
+            self.video_seek.setToolTip('Kéo để tua video')
+            self.video_player.positionChanged.connect(self._video_update_position)
+            floating.addWidget(self.video_seek)
+            bar = QHBoxLayout()
+            bar.setSpacing(4)
+            play = QToolButton(); play.setObjectName('previewPrimaryPlay'); play.setIcon(studio_preview_icon('play')); play.setIconSize(QSize(13, 13)); play.setToolTip('Phát / Tạm dừng (Space)')
+            play.setFixedSize(25, 25); play.clicked.connect(self._video_toggle_play); bar.addWidget(play)
+            self.video_play_button = play
+            self.video_player.playbackStateChanged.connect(
+                lambda state: play.setIcon(studio_preview_icon('pause' if state == QMediaPlayer.PlayingState else 'play')))
+            volume = QToolButton(); volume.setIcon(studio_preview_icon('volume')); volume.setIconSize(QSize(13,13)); volume.setToolTip('Bật / tắt tiếng')
+            volume.setFixedSize(24, 24); volume.clicked.connect(lambda: self.video_audio_output.setMuted(not self.video_audio_output.isMuted()))
+            self.video_audio_output.mutedChanged.connect(lambda muted: volume.setIcon(studio_preview_icon('muted' if muted else 'volume')))
+            bar.addWidget(volume)
+            self.video_clock = QLabel('00:00 / 00:00'); bar.addWidget(self.video_clock)
+            bar.addStretch(1)
+            captions = QToolButton(); captions.setText('CC'); captions.setObjectName('previewCaptions'); captions.setToolTip('Ẩn / hiện phụ đề')
+            captions.setFixedSize(25, 24); captions.clicked.connect(lambda: self.video_overlay.setVisible(not self.video_overlay.isVisible()))
+            bar.addWidget(captions)
+            full = QToolButton(); full.setObjectName('previewFullscreen'); full.setIcon(studio_preview_icon('fullscreen')); full.setIconSize(QSize(13,13)); full.setToolTip('Toàn màn hình (Esc để thoát)')
+            full.setFixedSize(24, 24); full.clicked.connect(self._video_fullscreen); bar.addWidget(full)
+            floating.addLayout(bar)
+            # Minimal player: controls live BELOW the image, never cover video/subtitles.
+            controls.setParent(preview)
+            controls.setStyleSheet("""QWidget#videoFloatingControls {background: transparent; border: none;}
+              QToolButton {color: white; background: transparent; border: none; border-radius: 7px;
+              min-width: 25px; min-height: 25px; max-width: 28px; max-height: 28px;}
+              QToolButton:hover {background: rgba(255,255,255,35);}
+              QLabel {color: white; background: transparent;}
+              QSlider::groove:horizontal {height: 4px; background: #526077; border-radius: 2px;}
+              QSlider::sub-page:horizontal {background: #60a5fa; border-radius: 2px;}
+              QSlider::handle:horizontal {background: white; width: 11px; margin: -4px 0; border-radius: 6px;}""")
+            controls.setStyleSheet('''
+              QWidget#videoFloatingControls { background: #172131; border: 1px solid #27374c; border-radius: 10px; }
+              QToolButton { color: #e8f0fb; background: #25354b; border: 1px solid #334960;
+                            border-radius: 8px; min-width: 0px; min-height: 0px; padding: 0px; }
+              QToolButton:hover { background: #36516e; border-color: #57a9c8; }
+              QToolButton:pressed { background: #1c7085; }
+              QToolButton#previewPrimaryPlay { background: #11a59a; border: 1px solid #73e5d9; border-radius: 7px; min-width: 0px; min-height: 0px; }
+              QToolButton#previewPrimaryPlay:hover { background: #228e99; }
+              QLabel { color: #dbeafe; background: transparent; }
+              QSlider::groove:horizontal { height: 5px; background: #40536c; border-radius: 2px; }
+              QSlider::sub-page:horizontal { background: #31b5b9; border-radius: 2px; }
+              QSlider::handle:horizontal { background: #e7f8fc; width: 12px; margin: -4px 0; border-radius: 6px; }
+            ''')
+            right.addWidget(self.video_widget, 0)
+            self.video_external_controls = controls
+            right.addWidget(controls, 0)
+            # Subtitle is rendered directly over the video; no duplicate preview/canvas.
+            xy = QHBoxLayout()
+            self.video_x = QSpinBox(); self.video_x.setRange(0,1920); self.video_x.setValue(960)
+            self.video_y = QSpinBox(); self.video_y.setRange(0,1080); self.video_y.setValue(970)
+            xy.addWidget(QLabel('Vị trí sub · X:')); xy.addWidget(self.video_x)
+            xy.addWidget(QLabel('Y:')); xy.addWidget(self.video_y)
+            self.video_position_scope = QComboBox()
+            self.video_position_scope.addItem('Dòng hiện tại', 'current')
+            self.video_position_scope.addItem('Các dòng đã chọn', 'selected')
+            self.video_position_scope.addItem('Toàn bộ phụ đề', 'all')
+            xy.addWidget(self.video_position_scope)
+            apply_pos = QPushButton('Áp dụng'); apply_pos.clicked.connect(self._video_apply_position)
+            xy.addWidget(apply_pos); right.addLayout(xy)
+            self.video_caption_edit = QPlainTextEdit(); self.video_caption_edit.setMaximumHeight(76)
+            self.video_caption_edit.setPlaceholderText('Sửa nội dung phụ đề của hàng đang chọn')
+            right.addWidget(self.video_caption_edit)
+            apply_text = QPushButton('Cập nhật nội dung và thời gian'); apply_text.clicked.connect(self._video_apply_text)
+            right.addWidget(apply_text)
+            times = QHBoxLayout()
+            self.video_start = QLineEdit(); self.video_start.setPlaceholderText('00:00:00,000')
+            self.video_end = QLineEdit(); self.video_end.setPlaceholderText('00:00:03,000')
+            times.addWidget(QLabel('Từ')); times.addWidget(self.video_start)
+            times.addWidget(QLabel('Đến')); times.addWidget(self.video_end)
+            right.addLayout(times)
+            split.addWidget(preview)
+            split.setChildrenCollapsible(False)
+            split.setHandleWidth(9)
+            split.setSizes([490, 700])
+            split.setStretchFactor(0, 2)
+            split.setStretchFactor(1, 3)
+            layout.addWidget(split, 1)
+    
+            opts = QGroupBox('Thiết kế chữ, karaoke và xuất video')
+            options = QFormLayout(opts)
+            self.video_audio_mode = QComboBox()
+            self.video_audio_mode.addItem('Thay âm thanh gốc bằng thuyết minh', 'replace')
+            self.video_audio_mode.addItem('Trộn âm thanh gốc + thuyết minh', 'mix')
+            self.video_audio_mode.addItem('Giữ nguyên âm thanh gốc', 'original')
+            options.addRow('Âm thanh:', self.video_audio_mode)
+            volumes = QHBoxLayout()
+            self.video_original_volume = QSpinBox()
+            self.video_original_volume.setRange(0, 200)
+            self.video_original_volume.setValue(100)
+            self.video_original_volume.setSuffix('%')
+            self.video_original_volume.setToolTip('Âm lượng âm thanh video gốc khi xuất')
+            self.video_narration_volume = QSpinBox()
+            self.video_narration_volume.setRange(0, 200)
+            self.video_narration_volume.setValue(100)
+            self.video_narration_volume.setSuffix('%')
+            self.video_narration_volume.setToolTip('Âm lượng track lồng tiếng khi xuất')
+            volumes.addWidget(QLabel('Video gốc'))
+            volumes.addWidget(self.video_original_volume)
+            volumes.addSpacing(12)
+            volumes.addWidget(QLabel('Lồng tiếng'))
+            volumes.addWidget(self.video_narration_volume)
+            volumes.addStretch(1)
+            options.addRow('Âm lượng khi xuất:', volumes)
+            dub = QHBoxLayout()
+            self.video_dub_voice = QComboBox()
+            self.video_dub_voice.addItem('Giọng mặc định', '')
+            for voice in list_voices():
+                try:
+                    name = voice['name']
+                    self.video_dub_voice.addItem(name, name)
+                except (KeyError, TypeError): pass
+            dub.addWidget(self.video_dub_voice, 1)
+            self.video_dub_rate = QDoubleSpinBox()
+            self.video_dub_rate.setRange(0.6, 1.6)
+            self.video_dub_rate.setSingleStep(0.05)
+            self.video_dub_rate.setValue(1.0)
+            self.video_dub_rate.setToolTip('Tốc độ lồng tiếng, 1.0 là tốc độ gốc')
+            dub.addWidget(QLabel('Tốc độ')); dub.addWidget(self.video_dub_rate)
+            self.video_dub_alignment = QComboBox()
+            self.video_dub_alignment.addItem('Tự động an toàn (≤ 1.30×)', 'safe')
+            self.video_dub_alignment.addItem('Tùy chỉnh giới hạn', 'custom')
+            self.video_dub_alignment.addItem('Tắt căn khớp (có thể chồng giọng)', 'off')
+            self.video_dub_alignment.addItem('Ưu tiên timecode tuyệt đối (cảnh báo biến dạng)', 'strict')
+            self.video_dub_alignment.setCurrentIndex(0)  # preserve natural speech by default
+            self.video_dub_alignment.setToolTip('An toàn: ≤1.30×; Tùy chỉnh: giới hạn chọn; Tắt: giữ tốc độ; Timecode tuyệt đối: tăng tốc theo từng mốc, có thể giảm tự nhiên.')
+            dub.addWidget(QLabel('Căn khớp')); dub.addWidget(self.video_dub_alignment)
+            self.video_dub_fit_limit = QDoubleSpinBox()
+            self.video_dub_fit_limit.setRange(1.0, 4.0)
+            self.video_dub_fit_limit.setValue(3.0)
+            self.video_dub_fit_limit.setSingleStep(0.25)
+            self.video_dub_fit_limit.setSuffix('×')
+            self.video_dub_fit_limit.setToolTip('Chỉ áp dụng ở chế độ Tùy chỉnh.')
+            self.video_dub_fit_limit.setEnabled(False)
+            self.video_dub_alignment.currentIndexChanged.connect(
+                lambda: self.video_dub_fit_limit.setEnabled(self.video_dub_alignment.currentData() == 'custom'))
+            dub.addWidget(QLabel('Giới hạn')); dub.addWidget(self.video_dub_fit_limit)
+            self.video_dub_btn = QPushButton('🎙 Tạo lồng tiếng từ phụ đề')
+            self.video_dub_btn.clicked.connect(self._video_generate_dubbing)
+            dub.addWidget(self.video_dub_btn)
+            options.addRow('Lồng tiếng từ sub:', dub)
+            # Voice assignments live beside video dubbing, not in ASR/Gemini settings.
+            speaker_group = QGroupBox('Phân vai & Giọng · Quản lý nhân vật')
+            speaker_group.setCheckable(False)
+            speaker_group.setVisible(False)
+            self.video_speaker_toggle = QToolButton()
+            self.video_speaker_toggle.setText('Phân vai & Quản lý nhân vật')
+            self.video_speaker_toggle.setCheckable(True)
+            self.video_speaker_toggle.setChecked(False)
+            self.video_speaker_toggle.setToolTip('Mở hoặc thu gọn toàn bộ bảng nhân vật và giọng nói')
+            self.video_speaker_toggle.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+            self.video_speaker_toggle.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
+            self.video_speaker_toggle.setArrowType(Qt.RightArrow)
+            self.video_speaker_toggle.setFixedHeight(31)
+            self.video_speaker_toggle.setStyleSheet(self.source_toggle.styleSheet())
+            def _toggle_speaker(visible):
+                speaker_group.setVisible(visible)
+                self.video_speaker_toggle.setArrowType(Qt.DownArrow if visible else Qt.RightArrow)
+            self.video_speaker_toggle.toggled.connect(_toggle_speaker)
+            options.addRow(self.video_speaker_toggle)
+            speaker_layout = QVBoxLayout(speaker_group)
+            speaker_layout.addWidget(QLabel('Nhận dạng người nói ở tab Nhận dạng & Dịch sub; tại đây chọn giọng VieNeu cho từng nhân vật.'))
+            self.video_voice_bindings = QTableWidget(0, 2)
+            self.video_voice_bindings.setHorizontalHeaderLabels(['Nhân vật / Speaker', 'Giọng từ thư viện'])
+            self.video_voice_bindings.horizontalHeader().setSectionResizeMode(0, QHeaderView.Stretch)
+            self.video_voice_bindings.horizontalHeader().setSectionResizeMode(1, QHeaderView.Stretch)
+            self.video_voice_bindings.setMinimumHeight(135)
+            speaker_layout.addWidget(self.video_voice_bindings)
+            director_row = QHBoxLayout()
+            for label, callback in [('Quản lý vai', self._video_director_pro), ('Tự gán giọng', self._video_auto_bind_pro), ('Nghe mẫu', self._video_preview_cast_pro), ('Khôi phục vai', self._video_restore_pro)]:
+                button = QPushButton(label); button.clicked.connect(callback); director_row.addWidget(button)
+            speaker_layout.addLayout(director_row)
+            speaker_actions = QHBoxLayout()
+            refresh_speakers = QPushButton('↻ Đồng bộ nhân vật và giọng')
+            refresh_speakers.clicked.connect(self._video_refresh_speaker_voices)
+            speaker_actions.addWidget(refresh_speakers)
+            refresh_library = QPushButton('↻ Quét lại thư viện giọng')
+            refresh_library.clicked.connect(self.refresh_voices)
+            speaker_actions.addWidget(refresh_library)
+            speaker_layout.addLayout(speaker_actions)
+            options.addRow(speaker_group)
+    
+    
+            self.video_burn = StudioCheckBox('Ghi phụ đề trực tiếp lên video (giữ vị trí tùy chỉnh)')
+            self.video_burn.setChecked(True)
+            self.video_burn.setToolTip('Bỏ chọn: không ghi cứng và không nhúng track phụ đề vào MP4.\nCác track phụ đề có sẵn trong video nguồn cũng không được sao chép.')
+            options.addRow('Phụ đề:', self.video_burn)
+            self.video_source_hardsub = StudioCheckBox('Video nguồn đã có phụ đề cứng (chữ nằm trong hình)')
+            self.video_source_hardsub.setToolTip('Không thể loại bỏ chữ đã ghi cứng bằng cách tắt track phụ đề.')
+            options.addRow('Kiểm tra nguồn:', self.video_source_hardsub)
+            style = QHBoxLayout()
+            self.video_font = QSpinBox(); self.video_font.setRange(16,120); self.video_font.setValue(54)
+            self.video_color = QLineEdit('#FFFFFF'); self.video_color.setMaximumWidth(110)
+            style.addWidget(QLabel('Cỡ chữ')); style.addWidget(self.video_font)
+            style.addWidget(QLabel('Màu #RRGGBB')); style.addWidget(self.video_color)
+            style.addStretch(1); options.addRow('Cỡ chữ / màu:', style)
+            design = QHBoxLayout()
+            self.video_font_name = QFontComboBox()
+            self.video_font_name.setCurrentFont(QFont('Arial'))
+            design.addWidget(QLabel('Font:')); design.addWidget(self.video_font_name,2)
+            self.video_palette = QComboBox()
+            for name, value in [('Trắng', '#FFFFFF'), ('Vàng', '#FFD700'), ('Xanh dương', '#38BDF8'), ('Hồng', '#F472B6'), ('Xanh lá', '#4ADE80'), ('Đỏ', '#FB7185')]:
+                self.video_palette.addItem(name, value)
+            self.video_palette.currentIndexChanged.connect(lambda _: self._video_set_palette())
+            design.addWidget(QLabel('Bảng màu:')); design.addWidget(self.video_palette,1)
+            pick = QPushButton('Chọn màu…'); pick.clicked.connect(self._video_choose_color)
+            design.addWidget(pick)
+            options.addRow('Font và bảng màu:', design)
+            effect_row = QHBoxLayout()
+            self.video_outline = QSpinBox(); self.video_outline.setRange(0,10); self.video_outline.setValue(3)
+            self.video_shadow = QSpinBox(); self.video_shadow.setRange(0,10); self.video_shadow.setValue(1)
+            self.video_outline_color = QLineEdit('#000000'); self.video_outline_color.setMaximumWidth(105)
+            effect_row.addWidget(QLabel('Viền')); effect_row.addWidget(self.video_outline)
+            effect_row.addWidget(QLabel('Màu viền')); effect_row.addWidget(self.video_outline_color)
+            effect_row.addWidget(QLabel('Bóng')); effect_row.addWidget(self.video_shadow)
+            options.addRow('Viền và bóng:', effect_row)
+            karaoke_row = QHBoxLayout()
+            self.video_karaoke = StudioCheckBox('Karaoke theo từng từ')
+            karaoke_row.addWidget(self.video_karaoke)
+            self.video_karaoke_effect = QComboBox()
+            self.video_karaoke_effect.addItem('Tô từng từ', 'step')
+            self.video_karaoke_effect.setToolTip('Karaoke được chia đều theo từ; để chính xác cần thời gian từng từ từ ASR.')
+            self.video_karaoke_effect.hide()  # 9.1: remove experimental karaoke effects
+            self.video_highlight = QLineEdit('#FFD700'); self.video_highlight.setMaximumWidth(110)
+            karaoke_row.addWidget(QLabel('Màu karaoke:')); karaoke_row.addWidget(self.video_highlight)
+            options.addRow('Hiệu ứng chữ:', karaoke_row)
+            # Font, color and subtitle positioning are previewed on the actual video.
+            for signal in (self.video_font.valueChanged, self.video_font_name.currentFontChanged,
+                           self.video_color.textChanged, self.video_outline_color.textChanged,
+                           self.video_outline.valueChanged, self.video_shadow.valueChanged,
+                           self.video_caption_edit.textChanged, self.video_karaoke.toggled,
+                           self.video_highlight.textChanged, self.video_karaoke_effect.currentIndexChanged):
+                signal.connect(self._video_update_style_preview)
+            self.video_x.valueChanged.connect(self._video_update_style_preview)
+            self.video_y.valueChanged.connect(self._video_update_style_preview)
+            note = QLabel('Karaoke cơ bản chỉ tô từng từ theo thời lượng ước tính. '
+                          'Font/màu/vị trí/hiệu ứng chỉ được bảo toàn trong ASS hoặc video ghi cứng phụ đề.')
+            note.setWordWrap(True)
+            options.addRow('Lưu ý:', note)
+            self.video_output = QLineEdit(str(folder_for(self.preferences,'exports') / 'video_long_tieng.mp4'))
+            options.addRow('File xuất:', self._video_path_row(self.video_output, 'save'))
+            layout.addWidget(opts)
+            bottom = QHBoxLayout()
+            self.video_status = QLabel('FFmpeg: ' + ('Đã phát hiện' if ffmpeg_available() else 'Chưa tìm thấy trong PATH'))
+            bottom.addWidget(self.video_status, 1)
+            export = QPushButton('▶ Xuất video MP4'); export.setObjectName('primaryAction')
+            export.clicked.connect(self._video_render); bottom.addWidget(export)
+            layout.addLayout(bottom)
+            return w
+    
+        def _video_ai_tab(self):
+            """Dedicated speech recognition and subtitle translation workspace, shared with video editor."""
+            w = QWidget()
+            layout = QVBoxLayout(w)
+            layout.setSpacing(12)
+            title = QLabel('NHẬN DẠNG HỘI THOẠI & DỊCH PHỤ ĐỀ')
+            title.setObjectName('videoStudioTitle')
+            layout.addWidget(title)
+            explanation = QLabel('Dùng video ở tab Video & Lồng tiếng. Nhận dạng chạy offline bằng Whisper; dịch chỉ dùng Gemini trực tuyến. Kết quả được cập nhật vào cùng danh sách phụ đề.')
+            explanation.setWordWrap(True)
+            layout.addWidget(explanation)
+            # 9.9: Separate ASR, speaker diarization and diagnostics into compact sections.
+            group = QGroupBox('1 · Nhận dạng lời nói — Faster-Whisper')
+            group_layout = QVBoxLayout(group)
+            group_layout.setSpacing(8)
+            group_layout.setContentsMargins(12, 14, 12, 12)
+            whisper_form = QGridLayout()
+            whisper_form.setHorizontalSpacing(10)
+            whisper_form.setVerticalSpacing(8)
+            self.video_source_lang = QLineEdit('auto')
+            self.video_source_lang.setPlaceholderText('auto / vi / en / zh / ja')
+            self.video_source_lang.setToolTip('auto: tự nhận dạng ngôn ngữ trong âm thanh.')
+            whisper_form.addWidget(QLabel('Ngôn ngữ'), 0, 0)
+            whisper_form.addWidget(self.video_source_lang, 0, 1)
+            self.video_asr_model = QComboBox()
+            for name, description in (
+                ('tiny', 'Tiny · nhanh nhất'),
+                ('base', 'Base · nhẹ'),
+                ('small', 'Small · cân bằng'),
+                ('medium', 'Medium · chất lượng cao'),
+                ('large-v3-turbo', 'Large-v3 Turbo · CPU INT8'),
+                ('large-v3', 'Large-v3 · chất lượng cao, chậm'),
+            ):
+                self.video_asr_model.addItem(description, name)
+            self.video_asr_model.setCurrentIndex(self.video_asr_model.findData('small'))
+            self.video_asr_model.setToolTip('Model lưu tại models/whisper/<tên-model>. Chạy CPU INT8; Large cần nhiều thời gian và RAM hơn.')
+            whisper_form.addWidget(QLabel('Mô hình'), 0, 2)
+            whisper_form.addWidget(self.video_asr_model, 0, 3)
+            self.video_asr_beam = QSpinBox()
+            self.video_asr_beam.setRange(1, 10)
+            self.video_asr_beam.setValue(3)
+            self.video_asr_beam.setToolTip('Số hướng tìm kiếm; càng cao càng tốn CPU.')
+            whisper_form.addWidget(QLabel('Beam'), 1, 0)
+            whisper_form.addWidget(self.video_asr_beam, 1, 1)
+            self.video_asr_sensitivity = QComboBox()
+            self.video_asr_sensitivity.addItem('Cân bằng', 'balanced')
+            self.video_asr_sensitivity.addItem('Cao · giọng nhỏ/ngắn', 'sensitive')
+            self.video_asr_sensitivity.addItem('Giảm nhiễu', 'noisy')
+            self.video_asr_sensitivity.setToolTip('Cao: nhạy với giọng nhỏ nhưng dễ nhận nhầm tiếng động; giảm nhiễu có thể bỏ sót lời nhỏ.')
+            whisper_form.addWidget(QLabel('Độ nhạy'), 1, 2)
+            whisper_form.addWidget(self.video_asr_sensitivity, 1, 3)
+            self.video_asr_alignment = QComboBox()
+            self.video_asr_alignment.addItem('Nhanh · Whisper', 'fast')
+            self.video_asr_alignment.addItem('Cân bằng · kiểm tra âm thanh', 'balanced')
+            self.video_asr_alignment.addItem('Chính xác · kiểm tra mở rộng', 'precise')
+            self.video_asr_alignment.setCurrentIndex(1)
+            self.video_asr_alignment.setToolTip('Chỉ dời phụ đề muộn hơn khi có bằng chứng âm thanh; nhạc/tiếng ồn có thể khiến căn chỉnh bị bỏ qua. Không phải forced alignment theo âm vị.')
+            whisper_form.addWidget(QLabel('Đồng bộ lời thoại'), 2, 0)
+            whisper_form.addWidget(self.video_asr_alignment, 2, 1, 1, 3)
+            self.video_asr_mode = QComboBox()
+            for label, value in [('Thích ứng · kiểm tra lại', 'adaptive'), ('Nhanh', 'fast'), ('Cân bằng', 'balanced'), ('Chính xác', 'precise'), ('Thủ công · Beam', 'manual')]:
+                self.video_asr_mode.addItem(label, value)
+            self.video_asr_mode.setToolTip('Luôn giữ model đã chọn. Thích ứng nhận dạng lại có giới hạn các đoạn nghi vấn.')
+            self.video_asr_mode.currentIndexChanged.connect(lambda: self.video_asr_beam.setEnabled(self.video_asr_mode.currentData() == 'manual'))
+            self.video_asr_beam.setEnabled(False)
+            whisper_form.addWidget(QLabel('Nhận dạng'), 3, 0)
+            whisper_form.addWidget(self.video_asr_mode, 3, 1, 1, 3)
+            whisper_form.setColumnStretch(1, 2)
+            whisper_form.setColumnStretch(3, 2)
+            group_layout.addLayout(whisper_form)
+            recognize = QPushButton('🎙 Nhận dạng hội thoại bằng Whisper')
+            recognize.setToolTip('Tạo phụ đề và timecode từ video hiện tại; chạy offline khi mô hình đã tải.')
+            recognize.clicked.connect(self._video_recognize)
+            group_layout.addWidget(recognize)
+            offset_row = QHBoxLayout()
+            offset_row.addWidget(QLabel('Bù lệch phụ đề'))
+            self.video_asr_offset = QSpinBox()
+            self.video_asr_offset.setRange(-1500, 1500)
+            self.video_asr_offset.setSingleStep(50)
+            self.video_asr_offset.setSuffix(' ms')
+            self.video_asr_offset.setValue(0)
+            self.video_asr_offset.setToolTip('Dương: phụ đề xuất hiện muộn hơn; âm: xuất hiện sớm hơn. Dùng sau khi nghe đối chiếu.')
+            offset_row.addWidget(self.video_asr_offset)
+            offset_apply = QPushButton('Áp dụng vào phụ đề hiện tại')
+            offset_apply.setToolTip('Dịch toàn bộ timecode theo giá trị trên; có thể nhập số âm để hoàn tác.')
+            offset_apply.clicked.connect(self._video_apply_timing_offset)
+            offset_row.addWidget(offset_apply)
+            offset_row.addStretch(1)
+            group_layout.addLayout(offset_row)
+            layout.addWidget(group)
+    
+            speaker_group = QGroupBox('2 · Phân biệt người nói — CPU Offline')
+            speaker_layout = QVBoxLayout(speaker_group)
+            speaker_layout.setSpacing(8)
+            speaker_layout.setContentsMargins(12, 14, 12, 12)
+            speaker_form = QGridLayout()
+            speaker_form.setHorizontalSpacing(10)
+            speaker_form.setVerticalSpacing(8)
+            self.video_speaker_count = QSpinBox()
+            self.video_speaker_count.setRange(0, 12)
+            self.video_speaker_count.setSpecialValueText('Tự động')
+            self.video_speaker_count.setToolTip('0: tự xác định số người nói; nhập số khi đã biết.')
+            speaker_form.addWidget(QLabel('Số người nói'), 0, 0)
+            speaker_form.addWidget(self.video_speaker_count, 0, 1)
+            self.video_speaker_engine = QComboBox()
+            self.video_speaker_engine.addItem('SpeechBrain · ECAPA-TDNN (CPU)', 'speechbrain')
+            self.video_speaker_engine.addItem('pyannote · Community-1 (nâng cao)', 'pyannote')
+            self.video_speaker_engine.setToolTip('SpeechBrain: phân cụm theo câu phụ đề. pyannote: phân vai toàn audio, chạy môi trường riêng; cần tải model có điều kiện.')
+            speaker_form.addWidget(QLabel('Engine'), 0, 2)
+            speaker_form.addWidget(self.video_speaker_engine, 0, 3)
+            self.video_speaker_mode = QComboBox()
+            self.video_speaker_mode.addItem('Từng người nói · Speaker 1, 2…', 'speaker')
+            self.video_speaker_mode.addItem('Chỉ nhóm giọng Nam / Nữ', 'gender')
+            self.video_speaker_mode.addItem('Người nói + nhóm giọng Nam / Nữ', 'combined')
+            self.video_speaker_mode.setToolTip(
+                'Nam/Nữ là ước lượng đặc điểm âm học của giọng, KHÔNG xác định giới tính thật. '
+                'Giọng không đủ rõ được giữ là Chưa xác định. Phân loại được thực hiện sau khi phân cụm người nói.')
+            saved_mode = str(self._ui_settings.value('speaker_mode', 'speaker'))
+            mode_index = self.video_speaker_mode.findData(saved_mode)
+            self.video_speaker_mode.setCurrentIndex(max(0, mode_index))
+            self.video_speaker_mode.currentIndexChanged.connect(
+                lambda: self._ui_settings.setValue('speaker_mode', self.video_speaker_mode.currentData()))
+            speaker_form.addWidget(QLabel('Chế độ'), 1, 0)
+            speaker_form.addWidget(self.video_speaker_mode, 1, 1, 1, 3)
+            speaker_form.setColumnStretch(1, 1)
+            speaker_form.setColumnStretch(3, 3)
+            speaker_layout.addLayout(speaker_form)
+            speaker_buttons = QHBoxLayout()
+            speaker_btn = QPushButton('▶ Phân vai thủ công')
+            speaker_btn.setToolTip('Chạy engine đã chọn trong tiến trình riêng; không chạy tự động sau Whisper.')
+            speaker_btn.clicked.connect(self._video_diarize)
+            speaker_buttons.addWidget(speaker_btn, 1)
+            speaker_layout.addLayout(speaker_buttons)
+            speaker_note = QLabel('Whisper và phân vai độc lập. Chọn số người nói (ví dụ: 4) để tránh tách quá nhiều nhãn.')
+            speaker_note.setWordWrap(True)
+            speaker_note.setToolTip('Thiếu mô hình không được tự động tải trong lúc phân vai; hãy cấu hình và thử lại.')
+            speaker_layout.addWidget(speaker_note)
+            layout.addWidget(speaker_group)
+    
+            tools_row = QHBoxLayout()
+            diagnostics_button = QPushButton('🔧 Kiểm tra môi trường / FFmpeg / mô hình')
+            diagnostics_button.setToolTip('Chỉ kiểm tra các thành phần đã cài, không tải hay chạy mô hình nặng.')
+            diagnostics_button.clicked.connect(lambda: QMessageBox.information(self, 'Kiểm tra môi trường', _vnvoice_environment_report()))
+            tools_row.addWidget(diagnostics_button)
+            tools_row.addStretch(1)
+            layout.addLayout(tools_row)
+            casting_options = QGroupBox('Tùy chọn sau khi phân vai thủ công · CPU offline')
+            casting_layout = QVBoxLayout(casting_options)
+            self.video_voice_classify = QCheckBox('Ước lượng chất giọng thiên nam / thiên nữ')
+            self.video_voice_classify.setChecked(True)
+            self.video_auto_cast = QCheckBox('Đề xuất giọng TTS từ thư viện')
+            self.video_auto_cast.setChecked(True)
+            self.video_cast_review = QCheckBox('Đánh dấu vai chưa chắc chắn để kiểm tra')
+            self.video_cast_review.setChecked(True)
+            for control in (self.video_voice_classify, self.video_auto_cast, self.video_cast_review):
+                casting_layout.addWidget(control)
+            casting_layout.addWidget(QLabel('Chạy local; Sherpa cần mô hình ONNX đã tải. Nhãn chất giọng không xác định giới tính thật.'))
+            speaker_layout.addWidget(casting_options)
+            casting_options.setToolTip('Chỉ áp dụng sau khi bạn nhấn nút Phân vai. Nhận dạng Whisper không tự kích hoạt phân vai.')
+            translate_group = QGroupBox('Dịch phụ đề · Gemini theo ngữ cảnh')
+            translation = QVBoxLayout(translate_group)
+            self.video_translate_mode = QComboBox()
+            self.video_translate_mode.addItem('Gemini · Dịch theo ngữ cảnh', 'gemini')
+            translation.addWidget(self.video_translate_mode)
+            translation.addWidget(QLabel('Chỉ Gemini: dịch theo ngữ cảnh phim, lời bài hát hoặc prompt riêng; cần Internet và API key.'))
+            language_bar = QHBoxLayout()
+            self.video_target_lang = QLineEdit('vi')
+            self.video_target_lang.setPlaceholderText('Mã ngôn ngữ đích, ví dụ vi')
+            language_bar.addWidget(QLabel('Đích:'))
+            language_bar.addWidget(self.video_target_lang)
+            translate = QPushButton('🌐 Dịch phụ đề')
+            translate.clicked.connect(self._video_translate)
+            language_bar.addWidget(translate)
+            translation.addLayout(language_bar)
+            self.video_gemini_model = QComboBox()
+            self.video_gemini_model.setEditable(True)
+            self.video_gemini_model.addItems(['gemini-2.5-flash', 'gemini-2.5-flash-lite'])
+            translation.addWidget(QLabel('Gemini model (có thể sửa):'))
+            translation.addWidget(self.video_gemini_model)
+            self.video_gemini_key = QLineEdit()
+            self.video_gemini_key.setEchoMode(QLineEdit.Password)
+            self.video_gemini_key.setPlaceholderText('Gemini API key (để trống nếu đã lưu)')
+            key_row = QHBoxLayout()
+            key_row.addWidget(self.video_gemini_key, 1)
+            key_save = QPushButton('Lưu key')
+            key_save.setToolTip('Lưu vào Windows Credential Manager')
+            key_save.clicked.connect(self._save_gemini_key)
+            key_row.addWidget(key_save)
+            key_delete = QPushButton('Xóa key')
+            key_delete.clicked.connect(self._delete_gemini_key)
+            key_row.addWidget(key_delete)
+            translation.addLayout(key_row)
+            self._gemini_key_status = QLabel('Đã lưu API key' if self._load_gemini_key() else 'Chưa lưu API key')
+            translation.addWidget(self._gemini_key_status)
+            self.video_translation_preset = QComboBox()
+            self.video_translation_preset.addItem('Phim · Hội thoại tự nhiên', 'film')
+            self.video_translation_preset.addItem('Lời bài hát · Giữ cảm xúc', 'lyrics')
+            self.video_translation_preset.addItem('Cổ trang · Xưng hô phù hợp', 'historical')
+            self.video_translation_preset.addItem('Tài liệu · Chính xác', 'documentary')
+            self.video_translation_preset.addItem('Tùy chỉnh', 'custom')
+            translation.addWidget(QLabel('Phong cách dịch:'))
+            translation.addWidget(self.video_translation_preset)
+            self.video_translation_prompt = QPlainTextEdit()
+            self.video_translation_prompt.setPlaceholderText('Prompt riêng, ví dụ: Dịch phim cổ trang; giữ tên riêng và xưng hô nhất quán. Không dịch máy móc.')
+            self.video_translation_prompt.setMaximumHeight(115)
+            translation.addWidget(self.video_translation_prompt)
+            self.video_translate_mode.currentIndexChanged.connect(self._video_translation_mode_changed)
+            self._video_translation_mode_changed()
+            diag_row = QHBoxLayout()
+            check_engine = QPushButton('Kiểm tra engine')
+            check_engine.clicked.connect(self._video_check_translate)
+            diag_row.addWidget(check_engine)
+            diag_row.addStretch(1)
+            translation.addLayout(diag_row)
+            self.video_translate_diagnostic = QLabel('Chưa kiểm tra Gemini. Nhập API key rồi chọn Kiểm tra engine.')
+            self.video_translate_diagnostic.setWordWrap(True)
+            translation.addWidget(self.video_translate_diagnostic)
+            layout.addWidget(translate_group)
+            self.video_ai_status = QLabel('Sẵn sàng. Phụ đề và video được chia sẻ với tab Video & Lồng tiếng.')
+            self.video_ai_status.setWordWrap(True)
+            layout.addWidget(self.video_ai_status)
+            layout.addStretch(1)
+            return w
+    
+        def _video_fullscreen(self):
+            """Reparent the scene and fit its actual viewport after fullscreen layout settles."""
+            if getattr(self, '_fullscreen_dialog', None) is not None:
+                self._fullscreen_dialog.accept()
+                return
+            dialog = QDialog(self)
+            self._fullscreen_dialog = dialog
+            self.video_widget.on_play_pause = self._video_toggle_play
+            self.video_widget.on_fullscreen_toggle = dialog.accept
+            QShortcut(QKeySequence('Space'), dialog, activated=self._video_toggle_play)
+            QShortcut(QKeySequence('Escape'), dialog, activated=dialog.accept)
+            QShortcut(QKeySequence('Left'), dialog, activated=lambda: self.video_player.setPosition(max(0, self.video_player.position()-5000)))
+            QShortcut(QKeySequence('Right'), dialog, activated=lambda: self.video_player.setPosition(min(self.video_player.duration(), self.video_player.position()+5000)))
+            dialog.setWindowTitle('VNVoice · Video toàn màn hình')
+            dialog.setStyleSheet('QDialog { background: black; }')
+            layout = QVBoxLayout(dialog)
+            layout.setContentsMargins(0, 0, 0, 0)
+            old_layout = self.video_widget.parentWidget().layout()
+            old_index = old_layout.indexOf(self.video_widget)
+            old_layout.removeWidget(self.video_widget)
+            old_layout.removeWidget(self.video_external_controls)
+            self.video_external_controls.setParent(None)
+            self.video_widget.setParent(None)
+            self.video_widget._fullscreen_mode = True
+            self.video_widget.setMinimumSize(0, 0)
+            self.video_widget.setMaximumSize(16777215, 16777215)
+            self.video_widget.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            layout.addWidget(self.video_widget, 1)
+            layout.addWidget(self.video_external_controls, 0)
+            dialog.showFullScreen()
+            # QGraphicsView fitInView must run AFTER the fullscreen viewport has its final size.
+            QTimer.singleShot(0, lambda: self.video_widget.fitInView(
+                self.video_widget.canvas.sceneRect(), Qt.KeepAspectRatio))
+            try:
+                dialog.exec()
+            finally:
+                self._fullscreen_dialog = None
+                self.video_widget.on_fullscreen_toggle = self._video_fullscreen
+            layout.removeWidget(self.video_widget)
+            layout.removeWidget(self.video_external_controls)
+            self.video_external_controls.setParent(None)
+            self.video_widget.setParent(None)
+            self.video_widget._fullscreen_mode = False
+            self.video_widget.setMinimumSize(320, 180)
+            self.video_widget.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
+            old_layout.insertWidget(old_index, self.video_widget, 0)
+            old_layout.insertWidget(old_index + 1, self.video_external_controls, 0)
+            self.video_external_controls.show()
+            self.video_widget.show()
+            QTimer.singleShot(0, self.video_widget._fit_height)
+            QTimer.singleShot(0, lambda: self.video_widget.fitInView(
+                self.video_widget.canvas.sceneRect(), Qt.KeepAspectRatio))
+    
+        def _video_overlay_moved(self, x, y):
+            if not hasattr(self, 'video_x'): return
+            self.video_x.blockSignals(True); self.video_y.blockSignals(True)
+            self.video_x.setValue(round(max(0,min(1920,x))))
+            self.video_y.setValue(round(max(0,min(1080,y))))
+            self.video_x.blockSignals(False); self.video_y.blockSignals(False)
+            self._video_apply_position()
+    
+        def _video_update_style_preview(self, *_):
+            """Never reveal a selected cue outside its real media timestamp."""
+            if not hasattr(self, 'video_overlay') or not hasattr(self, 'video_player'):
+                return
+            self._video_refresh_caption_at(self.video_player.position())
+    
+        def _video_refresh_caption_at(self, position):
+            """Only an active [start, end) cue may be drawn on the video."""
+            row = -1
+            for i in range(self.video_cues.rowCount()):
+                try:
+                    start = parse_time(self.video_cues.item(i, 0).text())
+                    end = parse_time(self.video_cues.item(i, 1).text())
+                    if start <= position < end:
+                        row = i
+                        break
+                except (ValueError, AttributeError):
+                    continue
+            if row < 0:
+                self._video_draw_caption('')
+                return
+            item = self.video_cues.item(row, 2)
+            if item is None:
+                self._video_draw_caption('')
+                return
+            self._video_draw_caption(item.text())
+    
+        def _video_draw_caption(self, text):
+            if not hasattr(self, 'video_overlay'): return
+            color = self.video_color.text().strip()
+            if not QColor(color).isValid(): color = '#FFFFFF'
+            font = self.video_font_name.currentFont()
+            font.setPixelSize(self.video_font.value())
+            font.setBold(True)
+            progress = None
+            if self.video_karaoke.isChecked() and text.strip():
+                row = self.video_cues.currentRow()
+                if row >= 0:
+                    try:
+                        start = parse_time(self.video_cues.item(row,0).text())
+                        end = parse_time(self.video_cues.item(row,1).text())
+                        progress = max(0.0, min(1.0, (self.video_player.position()-start)/max(1,end-start)))
+                    except (ValueError,AttributeError): pass
+            scene_height = self.video_widget.canvas.sceneRect().height()
+            self.video_overlay.set_caption(text, self.video_x.value(), self.video_y.value() * scene_height / 1080,
+                                           font, color, self.video_outline.value(), self.video_shadow.value(),
+                                           progress, self.video_highlight.text().strip(),
+                                           self.video_karaoke_effect.currentData())
+    
+        def _video_autosave_session(self):
+            """Atomically persist editable video-session data, never API secrets."""
+            if not hasattr(self, 'video_cues') or not hasattr(self, 'video_source'):
+                return
+            import tempfile
+            from datetime import datetime, timezone
+            target = self._session_snapshot_file
+            rows = []
+            for r in range(self.video_cues.rowCount()):
+                rows.append([self.video_cues.item(r, c).text() if self.video_cues.item(r, c) else ''
+                             for c in range(self.video_cues.columnCount())])
+            payload = {
+                'schema': 1,
+                'saved_at': datetime.now(timezone.utc).isoformat(),
+                'video': self.video_source.text().strip(),
+                'narration': self.video_narration.text().strip(),
+                'subtitle_path': self.video_srt.text().strip(),
+                'position_ms': int(self.video_player.position()),
+                'rows': rows,
+            }
+            # Do not overwrite a useful previous session with a blank workspace.
+            if not any((payload['video'], payload['narration'], payload['subtitle_path'], rows)):
+                return
+            try:
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=target.parent,
+                                                 prefix='.session_', suffix='.tmp', delete=False) as handle:
+                    temp = Path(handle.name)
+                    json.dump(payload, handle, ensure_ascii=False, indent=2)
+                os.replace(temp, target)
+            except OSError as exc:
+                logging.warning('VNVoice session autosave failed: %s', exc)
+    
+        def _video_offer_recovery(self):
+            """Offer recovery once after startup; do not silently replace the current project."""
+            if not hasattr(self, 'video_cues') or not self._session_snapshot_file.is_file():
+                return
+            if self.video_source.text().strip() or self.video_cues.rowCount():
+                return
+            try:
+                data = json.loads(self._session_snapshot_file.read_text(encoding='utf-8'))
+                if data.get('schema') != 1:
+                    return
+                if QMessageBox.question(self, 'Khôi phục phiên làm việc',
+                    'Tìm thấy bản lưu phiên video/phụ đề gần nhất. Khôi phục nội dung và timecode?\n'
+                    'Tác vụ AI đang chạy sẽ không tự tiếp tục.',
+                    QMessageBox.Yes | QMessageBox.No, QMessageBox.Yes) != QMessageBox.Yes:
+                    return
+                self.video_source.setText(str(data.get('video', '')))
+                self.video_narration.setText(str(data.get('narration', '')))
+                self.video_srt.setText(str(data.get('subtitle_path', '')))
+                self._video_open_preview()
+                rows = data.get('rows', [])
+                self.video_cues.blockSignals(True)
+                try:
+                    self.video_cues.setRowCount(0)
+                    for row in rows:
+                        if not isinstance(row, list):
+                            continue
+                        r = self.video_cues.rowCount()
+                        self.video_cues.insertRow(r)
+                        for c, value in enumerate(row[:self.video_cues.columnCount()]):
+                            self.video_cues.setItem(r, c, QTableWidgetItem(str(value)))
+                finally:
+                    self.video_cues.blockSignals(False)
+                self.video_player.setPosition(max(0, int(data.get('position_ms', 0))))
+                self.video_status.setText(f'Đã khôi phục {len(rows)} dòng phụ đề từ bản tự lưu.')
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                logging.warning('VNVoice session recovery failed: %s', exc)
+    
+        def _video_path_row(self, edit, kind):
+            row = QHBoxLayout(); row.addWidget(edit,1)
+            btn = QPushButton('Duyệt…')
+            def browse():
+                if kind == 'save':
+                    path,_ = QFileDialog.getSaveFileName(self,'Xuất MP4',edit.text(),'Video MP4 (*.mp4)')
+                else:
+                    filters = {'video':'Video (*.mp4 *.mkv *.mov *.avi *.webm)',
+                               'audio':'Âm thanh (*.wav *.mp3 *.m4a *.flac)',
+                               'srt':'Phụ đề (*.srt *.ass *.ssa *.vtt *.lrc)'}
+                    path,_ = QFileDialog.getOpenFileName(self,'Chọn file', '', filters[kind])
+                if not path: return
+                edit.setText(path)
+                if kind == 'video': self._video_open_preview()
+                if kind == 'srt': self._video_load_srt(path)
+            btn.clicked.connect(browse); row.addWidget(btn)
+            if kind in ('video', 'audio', 'srt'):
+                # Integrated trailing clear action: no fourth control after Browse.
+                # The source-aware handler still asks for confirmation when clearing
+                # video/subtitles would discard derived session data.
+                pixmap = QPixmap(20, 20)
+                pixmap.fill(Qt.transparent)
+                painter = QPainter(pixmap)
+                painter.setRenderHint(QPainter.Antialiasing, True)
+                painter.setPen(QPen(QColor('#8fa6c5'), 1.7, Qt.SolidLine, Qt.RoundCap))
+                painter.drawLine(6, 6, 14, 14)
+                painter.drawLine(14, 6, 6, 14)
+                painter.end()
+                clear_action = edit.addAction(QIcon(pixmap), QLineEdit.TrailingPosition)
+                clear_action.setObjectName('clearSource_' + kind)
+                clear_action.setToolTip('Bỏ nguồn khỏi dự án (không xóa file trên ổ đĩa)')
+                clear_action.setVisible(bool(edit.text().strip()))
+                edit.textChanged.connect(
+                    lambda text, action=clear_action: action.setVisible(bool(text.strip()))
+                )
+                clear_action.triggered.connect(
+                    lambda checked=False, source_kind=kind, field=edit:
+                        self._video_clear_source(source_kind, field)
+                )
+                edit.setToolTip('Nhấn × bên trong ô để bỏ nguồn khỏi dự án; file gốc được giữ nguyên')
+            return row
+    
+        def _video_clear_source(self, kind, edit):
+            """Detach a selected source without deleting its disk file."""
+            if hasattr(self, 'video_player') and kind == 'video':
+                if self.video_cues.rowCount():
+                    answer = QMessageBox.question(self, 'Bỏ video nguồn',
+                        'Bỏ video sẽ làm mới danh sách phụ đề và phân vai hiện tại. Tiếp tục?',
+                        QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+                    if answer != QMessageBox.Yes:
+                        return
+                self._video_reset_session()
+                self._video_loaded_path = None
+                self.video_player.setSource(QUrl())
+            elif kind == 'srt':
+                if self.video_cues.rowCount():
+                    answer = QMessageBox.question(self, 'Bỏ phụ đề',
+                        'Xóa phụ đề đang nạp khỏi phiên làm việc (không xóa file gốc)?',
+                        QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+                    if answer != QMessageBox.Yes:
+                        return
+                self.video_cues.setRowCount(0)
+                self._video_saved_voice_bindings = {}
+                self._video_cast_profiles = []
+                if hasattr(self, 'video_voice_bindings'):
+                    self._video_refresh_speaker_voices()
+                self._video_draw_caption('')
+            edit.clear()
+            if hasattr(self, 'video_status'):
+                self.video_status.setText('Đã bỏ nguồn khỏi phiên làm việc; file trên ổ đĩa được giữ nguyên.')
+    
+        def _video_reset_session(self):
+            """Clear all subtitle state when a different video is loaded."""
+            self.video_player.stop()
+            self.video_cues.setRowCount(0)
+            self._video_saved_voice_bindings = {}
+            self._video_cast_profiles = []
+            if hasattr(self, 'video_voice_bindings'): self._video_refresh_speaker_voices()
+            self.video_srt.clear()
+            self.video_caption_edit.clear()
+            self.video_start.clear()
+            self.video_end.clear()
+            self.video_seek.setValue(0)
+            self.video_clock.setText('00:00')
+            self._video_draw_caption('')
+            self.video_status.setText('Video mới: đã làm mới danh sách phụ đề. Hãy nạp SRT hoặc nhận dạng hội thoại.')
+            if hasattr(self, 'video_ai_status'):
+                self.video_ai_status.setText('Video mới đã được nạp; dữ liệu phụ đề trước đó đã làm mới.')
+    
+        def _video_open_preview(self):
+            path = Path(self.video_source.text().strip()).expanduser()
+            if not path.is_file():
+                return
+            new_path = str(path.resolve())
+            if new_path == getattr(self, '_video_loaded_path', None):
+                return
+            if self.video_cues.rowCount():
+                choice = QMessageBox.question(
+                    self, 'Mở video mới',
+                    'Mở video khác sẽ làm mới phụ đề hiện tại. Bạn đã lưu các thay đổi chưa?',
+                    QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+                if choice != QMessageBox.Yes:
+                    self.video_source.setText(getattr(self, '_video_loaded_path', '') or '')
+                    return
+            self._video_reset_session()
+            self._video_loaded_path = new_path
+            self._video_cast_profiles = []
+            self.video_player.setSource(QUrl.fromLocalFile(new_path))
+    
+        def _video_toggle_play(self):
+            if self.video_player.playbackState() == QMediaPlayer.PlayingState:
+                self.video_player.pause()
+            else: self.video_player.play()
+    
+        def _video_seek_to(self, value):
+            duration = self.video_player.duration()
+            if duration: self.video_player.setPosition(max(0, min(int(duration), int(value))))
+    
+        def _video_update_position(self, position):
+            duration = self.video_player.duration()
+            self.video_seek.blockSignals(True)
+            self.video_seek.setValue(max(0, int(position)))
+            self.video_seek.blockSignals(False)
+            self.video_clock.setText(f'{position//60000:02d}:{position//1000%60:02d} / {duration//60000:02d}:{duration//1000%60:02d}')
+            active = None
+            for row in range(self.video_cues.rowCount()):
+                try:
+                    start = parse_time(self.video_cues.item(row,0).text())
+                    end = parse_time(self.video_cues.item(row,1).text())
+                    if start <= position < end:
+                        active = row; break
+                except (ValueError, AttributeError): continue
+            if active is None:
+                self._video_draw_caption('')
+                return
+            if self.video_cues.currentRow() != active:
+                self.video_cues.blockSignals(True)
+                self.video_cues.selectRow(active)
+                self.video_cues.blockSignals(False)
+            try:
+                x,y = map(int,self.video_cues.item(active,3).text().split(','))
+                self.video_x.blockSignals(True); self.video_y.blockSignals(True)
+                self.video_x.setValue(x); self.video_y.setValue(y)
+                self.video_x.blockSignals(False); self.video_y.blockSignals(False)
+                self._video_refresh_caption_at(position)
+            except (ValueError,AttributeError): pass
+    
+        def _video_load_srt(self, path):
+            try:
+                cues = read_subtitles(path)
+            except Exception as exc:
+                QMessageBox.warning(self, 'Không đọc được phụ đề', str(exc)); return
+            self.video_cues.setRowCount(0)
+            for cue in cues: self._video_append_cue(cue)
+            self.video_status.setText(f'Đã nạp {len(cues)} dòng từ {Path(path).suffix.upper()}')
+            if cues: self.video_cues.selectRow(0)
+            self._video_refresh_caption_at(self.video_player.position())
+    
+        def _video_style(self):
+            return dict(font_size=self.video_font.value(), color=self.video_color.text().strip(),
+                        font_name=self.video_font_name.currentText().strip() or 'Arial',
+                        outline=self.video_outline.value(), outline_color=self.video_outline_color.text().strip(),
+                        shadow=self.video_shadow.value(), karaoke=self.video_karaoke.isChecked(),
+                        highlight_color=self.video_highlight.text().strip(),
+                        karaoke_effect=self.video_karaoke_effect.currentData())
+    
+        def _video_set_palette(self):
+            color = self.video_palette.currentData()
+            if color: self.video_color.setText(color)
+    
+        def _video_choose_color(self):
+            selected = QColorDialog.getColor(QColor(self.video_color.text()), self, 'Chọn màu phụ đề')
+            if selected.isValid(): self.video_color.setText(selected.name().upper())
+    
+        def _video_export_subtitles(self):
+            try: cues = self._video_collect_cues()
+            except Exception as exc:
+                QMessageBox.warning(self, 'Dữ liệu phụ đề', str(exc)); return
+            path, _ = QFileDialog.getSaveFileName(self, 'Xuất phụ đề', str(EXPORT_DIR/'video.ass'),
+                'ASS (*.ass);;SRT (*.srt);;WebVTT (*.vtt);;LRC (*.lrc)')
+            if not path: return
+            try:
+                result = write_subtitles(cues, path, **self._video_style())
+                self.video_status.setText(f'Đã xuất phụ đề: {result.name}')
+                if result.suffix.lower() != '.ass':
+                    QMessageBox.information(self, 'Đã xuất',
+                        'Đã lưu phụ đề. Định dạng này không bảo toàn toàn bộ màu, font, vị trí và hiệu ứng karaoke.')
+            except Exception as exc:
+                QMessageBox.warning(self, 'Không thể xuất phụ đề', str(exc))
+    
+        def _video_append_cue(self, cue):
+            row = self.video_cues.rowCount(); self.video_cues.insertRow(row)
+            for col, text in enumerate((srt_time(cue.start_ms), srt_time(cue.end_ms),
+                                        cue.text, f'{cue.x},{cue.y}')):
+                item = QTableWidgetItem(text)
+                item.setFlags(item.flags() & ~Qt.ItemIsEditable)
+                self.video_cues.setItem(row,col,item)
+            self.video_cues.setRowHeight(row, 42)
+            self.video_cues.setItem(row, 4, QTableWidgetItem(getattr(cue, 'speaker', '') or ''))
+            if hasattr(self, 'video_voice_bindings'): self._video_refresh_speaker_voices()
+    
+        def _video_sort_cues(self, selected_row=None):
+            """Sort by numeric start/end time and preserve the edited row selection."""
+            table = self.video_cues
+            rows = []
+            for row in range(table.rowCount()):
+                values = [table.item(row, col).text() if table.item(row, col) else '' for col in range(5)]
+                rows.append((parse_time(values[0]), parse_time(values[1]), row, values))
+            if not rows:
+                return
+            rows.sort(key=lambda entry: (entry[0], entry[1], entry[2]))
+            selected = table.currentRow() if selected_row is None else selected_row
+            new_selected = next((i for i, entry in enumerate(rows) if entry[2] == selected), -1)
+            table.blockSignals(True)
+            try:
+                table.setRowCount(len(rows))
+                for row, (_, _, _, values) in enumerate(rows):
+                    for col, value in enumerate(values):
+                        item = QTableWidgetItem(value)
+                        if col < 4:
+                            item.setFlags(item.flags() & ~Qt.ItemIsEditable)
+                        table.setItem(row, col, item)
+                    table.setRowHeight(row, 42)
+            finally:
+                table.blockSignals(False)
+            if new_selected >= 0:
+                table.selectRow(new_selected)
+            self._video_refresh_speaker_voices()
+    
+        def _video_select_cue(self):
+            row = self.video_cues.currentRow()
+            if row < 0: return
+            try:
+                self.video_start.setText(self.video_cues.item(row,0).text())
+                self.video_end.setText(self.video_cues.item(row,1).text())
+                text = self.video_cues.item(row,2).text()
+                self.video_caption_edit.setPlainText(text)
+                self._video_refresh_caption_at(self.video_player.position())
+                x,y = map(int,self.video_cues.item(row,3).text().split(','))
+                self.video_x.setValue(x); self.video_y.setValue(y)
+                self._video_refresh_caption_at(self.video_player.position())
+                if self.video_player.playbackState() != QMediaPlayer.PlayingState:
+                    self.video_player.setPosition(parse_time(self.video_start.text()))
+            except (ValueError, AttributeError): pass
+    
+        def _video_apply_position(self):
+            if self.video_cues.rowCount() == 0: return
+            scope = self.video_position_scope.currentData()
+            if scope == 'all':
+                rows = list(range(self.video_cues.rowCount()))
+            elif scope == 'selected':
+                rows = sorted({item.row() for item in self.video_cues.selectedItems()})
+            else:
+                rows = [self.video_cues.currentRow()]
+            rows = [r for r in rows if r >= 0]
+            if not rows:
+                QMessageBox.information(self, 'Vị trí phụ đề', 'Hãy chọn ít nhất một dòng.'); return
+            value = f'{self.video_x.value()},{self.video_y.value()}'
+            for row in rows:
+                item = self.video_cues.item(row, 3)
+                if item is not None: item.setText(value)
+            self._video_update_style_preview()
+            self.video_status.setText(f'Đã đồng bộ vị trí X/Y cho {len(rows)} dòng phụ đề.')
+    
+        def _video_director_pro(self):
+            table = self.video_voice_bindings
+            row = table.currentRow()
+            if row < 0 or not table.item(row, 0): return
+            old = table.item(row, 0).text()
+            new, ok = QInputDialog.getText(self, 'Đổi tên / gộp vai', 'Tên vai mới (trùng tên sẽ gộp vai):', text=old)
+            new = new.strip()
+            if not ok or not new or new == old: return
+            bindings = dict(self._video_saved_voice_bindings)
+            if new in bindings and QMessageBox.question(self, 'Gộp vai', 'Gộp vào vai hiện có và giữ giọng của vai đích?') != QMessageBox.Yes: return
+            bindings.setdefault(new, bindings.get(old, '')); bindings.pop(old, None)
+            self.video_cues.blockSignals(True)
+            try:
+                for r in range(self.video_cues.rowCount()):
+                    item = self.video_cues.item(r, 4)
+                    if item and item.text() == old: item.setText(new)
+            finally: self.video_cues.blockSignals(False)
+            self._video_saved_voice_bindings = bindings
+            self._video_refresh_speaker_voices()
+            self._video_persist_casting()
+    
+        def _video_auto_bind_pro(self):
+            from .speaker_director_pro import auto_bind
+            with connect() as db:
+                voices = [dict(r) for r in db.execute("SELECT v.*, s.tags FROM voices v LEFT JOIN voice_settings s ON v.name=s.name")]
+            table = self.video_voice_bindings
+            labels = [table.item(r,0).text() for r in range(table.rowCount())]
+            bindings = auto_bind(labels, getattr(self, '_video_cast_profiles', []), voices, self._video_saved_voice_bindings)
+            for r, label in enumerate(labels):
+                combo = table.cellWidget(r,1); idx = combo.findData(bindings.get(label,''))
+                if idx >= 0: combo.setCurrentIndex(idx)
+            self._video_save_voice_bindings()
+            self._video_persist_casting()
+    
+        def _video_preview_cast_pro(self):
+            from .db import get_voice
+            row = self.video_voice_bindings.currentRow()
+            if row < 0: return
+            voice = get_voice(self.video_voice_bindings.cellWidget(row,1).currentData())
+            if voice: self.preview_audio(voice['reference_path'])
+            else: QMessageBox.information(self, 'Nghe mẫu', 'Chọn giọng từ thư viện trước.')
+    
+        def _video_restore_pro(self):
+            self._video_restore_casting(self.video_source.text().strip())
+    
+        def _video_speaker_cell_changed(self, item):
+            if item.column() != 4:
+                return
+            self._video_refresh_speaker_voices()
+            if getattr(self, '_video_cast_profiles', None):
+                self._video_persist_casting()
+    
+        def _video_refresh_speaker_voices(self):
+            table = getattr(self, 'video_voice_bindings', None)
+            if table is None: return
+            old = {}
+            for row in range(table.rowCount()):
+                name_item = table.item(row, 0)
+                combo = table.cellWidget(row, 1)
+                if name_item and combo: old[name_item.text()] = combo.currentData()
+            speakers = sorted({self.video_cues.item(row, 4).text().strip()
+                               for row in range(self.video_cues.rowCount())
+                               if self.video_cues.item(row, 4) and self.video_cues.item(row, 4).text().strip()})
+            table.setRowCount(0)
+            voices = list_voices()
+            for speaker in speakers:
+                row = table.rowCount(); table.insertRow(row)
+                table.setItem(row, 0, QTableWidgetItem(speaker))
+                combo = QComboBox()
+                combo.addItem('Giọng chung / mặc định', '')
+                for voice in voices: combo.addItem(voice['name'], voice['name'])
+                previous = getattr(self, '_video_saved_voice_bindings', {}).get(speaker, old.get(speaker, ''))
+                index = combo.findData(previous)
+                combo.setCurrentIndex(index if index >= 0 else 0)
+                combo.currentIndexChanged.connect(self._video_save_voice_bindings)
+                table.setCellWidget(row, 1, combo)
+            self._video_save_voice_bindings()
+    
+        def _video_save_voice_bindings(self, *_):
+            table = getattr(self, 'video_voice_bindings', None)
+            if table is None: return
+            self._video_saved_voice_bindings = {
+                table.item(row, 0).text(): table.cellWidget(row, 1).currentData()
+                for row in range(table.rowCount()) if table.item(row, 0) and table.cellWidget(row, 1)
+            }
+            if getattr(self, '_video_cast_profiles', None):
+                self._video_persist_casting()
+    
+        def _video_apply_text(self):
+            row = self.video_cues.currentRow()
+            if row < 0: return
+            try:
+                start, end = parse_time(self.video_start.text()), parse_time(self.video_end.text())
+                if end <= start: raise ValueError('Thời gian kết thúc phải sau bắt đầu')
+                text = self.video_caption_edit.toPlainText().strip()
+                if not text: raise ValueError('Nội dung phụ đề không được trống')
+                self.video_cues.item(row,0).setText(srt_time(start))
+                self.video_cues.item(row,1).setText(srt_time(end))
+                self.video_cues.item(row,2).setText(text)
+                self._video_draw_caption(text)
+                self._video_sort_cues(selected_row=row)
+            except ValueError as exc: QMessageBox.warning(self,'Phụ đề',str(exc))
+    
+        def _video_add_cue(self):
+            start = self.video_player.position()
+            self._video_append_cue(Cue(start,start+3000,'Phụ đề mới',self.video_x.value(),self.video_y.value()))
+            self._video_sort_cues(selected_row=self.video_cues.rowCount()-1)
+    
+        def _video_delete_cue(self):
+            row = self.video_cues.currentRow()
+            if row >= 0:
+                self.video_cues.removeRow(row)
+                self._video_refresh_speaker_voices()
+    
+        def _video_collect_cues(self):
+            cues = []
+            for row in range(self.video_cues.rowCount()):
+                start = parse_time(self.video_cues.item(row,0).text())
+                end = parse_time(self.video_cues.item(row,1).text())
+                if end <= start: raise ValueError(f'Dòng {row+1}: thời gian không hợp lệ')
+                x,y = map(int,self.video_cues.item(row,3).text().split(','))
+                cue = Cue(start,end,self.video_cues.item(row,2).text(),x,y)
+                speaker_item = self.video_cues.item(row, 4)
+                cue.speaker = speaker_item.text().strip() if speaker_item else ''
+                cues.append(cue)
+            return cues
+    
+        def _video_save_srt(self):
+            try: cues = self._video_collect_cues()
+            except Exception as exc: QMessageBox.warning(self,'Phụ đề',str(exc)); return
+            if not cues: return
+            path,_ = QFileDialog.getSaveFileName(self,'Lưu SRT',str(EXPORT_DIR/'video.srt'),'SRT (*.srt)')
+            if path:
+                write_srt(cues, Path(path).with_suffix('.srt'))
+                self.video_status.setText('Đã lưu SRT (SRT không lưu tọa độ vị trí)')
+    
+        def _video_save_ass(self):
+            try: cues = self._video_collect_cues()
+            except Exception as exc: QMessageBox.warning(self,'Phụ đề',str(exc)); return
+            if not cues: return
+            path,_ = QFileDialog.getSaveFileName(self,'Lưu ASS',str(EXPORT_DIR/'video.ass'),'ASS (*.ass)')
+            if path:
+                try:
+                    write_ass(cues,Path(path).with_suffix('.ass'),**self._video_style())
+                    self.video_status.setText('Đã lưu ASS có tọa độ phụ đề')
+                except Exception as exc: QMessageBox.warning(self,'ASS',str(exc))
+    
+        def _video_apply_timing_offset(self):
+            try:
+                cues = self._video_collect_cues()
+                if not cues:
+                    return
+                offset = self.video_asr_offset.value()
+                if not offset:
+                    return
+                updated = shift_cues(cues, offset)
+                self.video_cues.setRowCount(0)
+                for cue in updated:
+                    self._video_append_cue(cue)
+                self._video_refresh_caption_at(self.video_player.position())
+                self.video_status.setText(f'Đã bù timecode {offset:+d} ms cho {len(updated)} câu.')
+            except Exception as exc:
+                QMessageBox.warning(self, 'Bù timecode', str(exc))
+    
+        def _video_recognize(self):
+            video = self.video_source.text().strip()
+            if not Path(video).is_file():
+                QMessageBox.warning(self, 'Nhận dạng', 'Hãy chọn video trước.'); return
+            # Preflight is intentionally synchronous and network-free. No task is queued
+            # until the exact selected model is verified and the user makes a choice.
+            from .model_manager import inspect_model
+            model_name = self.video_asr_model.currentData()
+            model_info = inspect_model(model_name)
+            if not model_info['ready']:
+                dialog = QMessageBox(self)
+                dialog.setIcon(QMessageBox.Warning)
+                dialog.setWindowTitle('Thiếu mô hình Whisper Offline')
+                dialog.setText(f'Mô hình {model_name} chưa sẵn sàng.')
+                dialog.setInformativeText('Thiếu: ' + ', '.join(model_info['missing']) + '\n' + model_info['path'] +
+                                          '\nKhông có dữ liệu nào được tự động tải.')
+                download_button = dialog.addButton('Tải mô hình', QMessageBox.AcceptRole)
+                choose_button = dialog.addButton('Chọn mô hình khác', QMessageBox.ActionRole)
+                dialog.addButton('Hủy', QMessageBox.RejectRole)
+                dialog.exec()
+                if dialog.clickedButton() is download_button:
+                    self.model_install_choice.setCurrentIndex(self.model_install_choice.findData(model_name))
+                    self._download_selected_whisper()
+                elif dialog.clickedButton() is choose_button:
+                    self.video_asr_model.setFocus()
+                    self.video_asr_model.showPopup()
+                return
+            if self.video_cues.rowCount() and QMessageBox.question(
+                    self, 'Thay phụ đề?', 'Nhận dạng sẽ thay danh sách phụ đề hiện tại. Tiếp tục?') != QMessageBox.Yes:
+                return
+            self.video_status.setText('Đang nhận dạng offline; tác vụ có thể mất vài phút…')
+            self.video_ai_status.setText(self.video_status.text())
+            source_at_start = str(Path(video).resolve())
+            self.enqueue(transcribe_video, video,
+                         self.video_source_lang.text().strip() or 'auto',
+                         self.video_asr_model.currentData(), self.video_asr_beam.value(),
+                         self.video_asr_sensitivity.currentData(),
+                         alignment_mode=self.video_asr_alignment.currentData(),
+                         recognition_mode=self.video_asr_mode.currentData(),
+                         success=lambda cues: self._video_recognize_done(cues, source_at_start))
+    
+        def _video_recognize_done(self, cues, source_at_start=None):
+            if source_at_start and source_at_start != getattr(self, '_video_loaded_path', None):
+                self.video_ai_status.setText('Đã bỏ kết quả nhận dạng của video cũ; video hiện tại không bị thay đổi.')
+                return
+            self.video_cues.setRowCount(0)
+            # Apply the user-selected calibration only to newly recognized cues.
+            cues = shift_cues(cues, self.video_asr_offset.value())
+            for cue in cues: self._video_append_cue(cue)
+            if cues: self.video_cues.selectRow(0)
+            self._video_refresh_caption_at(self.video_player.position())
+            self.video_status.setText(f'Đã nhận dạng {len(cues)} câu thoại. Phân vai chỉ chạy khi bạn bấm nút riêng.')
+            self.video_ai_status.setText(self.video_status.text())
+            # Diarization is intentionally manual-only: never enqueue it from ASR completion.
+    
+        def _video_diarize(self):
+            video = self.video_source.text().strip()
+            if not Path(video).is_file():
+                QMessageBox.warning(self, 'Phân vai', 'Hãy nạp video trước.')
+                return
+            if not self.video_cues.rowCount():
+                QMessageBox.warning(self, 'Phân vai', 'Hãy nhận dạng hoặc nạp phụ đề trước.')
+                return
+            from .speaker_diarization import engine_ready
+            backend = self.video_speaker_engine.currentData()
+            if not engine_ready(backend) and not (backend == "pyannote" and engine_ready("speechbrain")):
+                QMessageBox.warning(self, 'Thiếu engine',
+                    f'Không tìm thấy {backend}. Xem INSTALL_SPEAKERS.md để cài đúng môi trường.')
+                return
+            if self._queue_active or self.queue:
+                self.video_ai_status.setText('Đã có tác vụ đang chạy. Chờ hoàn tất trước khi phân vai.')
+                return
+            try:
+                cues = self._video_collect_cues()
+            except Exception as exc:
+                QMessageBox.warning(self, 'Phụ đề không hợp lệ', str(exc))
+                return
+            regions = [(c.start_ms, c.end_ms) for c in cues]
+            source = str(Path(video).resolve())
+            mode = self.video_speaker_mode.currentData()
+            self.video_ai_status.setText(f'Đang phân vai bằng {backend} · {mode} (tiến trình riêng)…')
+            self.enqueue(diarize_video, video, '', self.video_speaker_count.value(), '',
+                backend=backend, cues=regions,
+                success=lambda turns: self._video_diarize_done(turns, source, mode),
+                on_error=lambda err: self._video_diarize_failed(err, source, backend))
+    
+        def _video_diarize_failed(self, error, source, backend):
+            if source != getattr(self, '_video_loaded_path', None): return
+            self.video_ai_status.setText(f'{backend}: {error}')
+            self._suppress_task_error_dialog = False
+            # Do not offer a heavy fallback from a generic error callback.
+            # Engine failures must not start another heavy task automatically.
+            logging.error('Phân vai %s thất bại: %s', backend, error)
+    
+        def _video_diarize_done(self, turns, source, mode='speaker'):
+            if source != getattr(self, '_video_loaded_path', None):
+                self.video_ai_status.setText('Đã bỏ kết quả phân vai của video cũ.')
+                return
+            if mode not in ('speaker', 'gender', 'combined'):
+                self.video_ai_status.setText('Chế độ phân vai không hợp lệ.')
+                return
+            if mode == 'speaker' and not self.video_voice_classify.isChecked():
+                self._video_apply_speaker_mode(turns, source, mode, [])
+                return
+            # Pitch profiling may be expensive: run in the existing background task queue.
+            # Never analyze audio on the Qt GUI thread.
+            self.video_ai_status.setText('Đang phân tích đặc điểm giọng Nam/Nữ (ước lượng, CPU)…')
+            self.enqueue(self._video_gender_mode_worker, source, turns,
+                         success=lambda profiles: self._video_apply_speaker_mode(turns, source, mode, profiles),
+                         on_error=lambda error: self._video_gender_mode_failed(error, source))
+    
+        def _video_gender_mode_worker(self, source, turns):
+            from .runtime_diagnostics import require_executable
+            return analyze_speakers(source, turns, require_executable('ffmpeg'))
+    
+        def _video_gender_mode_failed(self, error, source):
+            if source == getattr(self, '_video_loaded_path', None):
+                self.video_ai_status.setText(f'Không phân loại được Nam/Nữ: {error}. Phụ đề cũ được giữ nguyên.')
+            logging.error('Phân loại đặc điểm giọng thất bại: %s', error)
+    
+        def _video_apply_speaker_mode(self, turns, source, mode, profiles):
+            if source != getattr(self, '_video_loaded_path', None):
+                self.video_ai_status.setText('Đã bỏ kết quả của video cũ.')
+                return
+            try:
+                from .speaker_modes import render_speaker_labels
+                cues = self._video_collect_cues()
+                speakers = assign_speakers(cues, turns)
+                from .speaker_quality import assess_cues
+                assessments = assess_cues(cues, turns)
+                labels = render_speaker_labels(speakers, profiles, mode)
+                if len(labels) != self.video_cues.rowCount():
+                    raise RuntimeError('Số dòng phụ đề đã thay đổi khi phân vai; không cập nhật nhầm dữ liệu.')
+                self.video_cues.blockSignals(True)
+                try:
+                    for row, label in enumerate(labels):
+                        self.video_cues.setItem(row, 4, QTableWidgetItem(label))
+                finally: self.video_cues.blockSignals(False)
+                self._video_cast_profiles = list(profiles)
+                self._video_refresh_speaker_voices()
+                if self.video_auto_cast.isChecked(): self._video_auto_bind_pro()
+                # Persist fresh labels; do not restore stale manual labels from a prior run.
+                self._video_persist_casting()
+                uncertain = sum(1 for label in labels if 'Chưa xác định' in label or label == 'Chưa rõ')
+                ambiguous_count = sum(1 for assessment in assessments if assessment.ambiguous)
+                conflict_count = sum(1 for assessment in assessments if assessment.overlap)
+                self.video_ai_status.setText(
+                    f'Đã phân vai {len(labels)} câu · {len(set(t.speaker for t in turns))} giọng · '
+                    f'{uncertain} nhãn chưa rõ · {ambiguous_count} câu thiếu bằng chứng · '
+                    f'{conflict_count} câu có vùng thời gian xung đột. Kiểm tra thủ công khi cần.')
+            except Exception as exc:
+                logging.exception('Không cập nhật được phân vai')
+                QMessageBox.warning(self, 'Phân vai', str(exc))
+    
+        def _video_analyze_casting_worker(self, source, turns):
+            from .runtime_diagnostics import require_executable
+            return analyze_speakers(source, turns, require_executable('ffmpeg'))
+    
+        def _video_casting_done(self, profiles, source):
+            if source != getattr(self, '_video_loaded_path', None):
+                return
+            if self.video_auto_cast.isChecked():
+                suggest_voices(profiles, list_voices())
+            self._video_cast_profiles = profiles
+            bindings = dict(getattr(self, '_video_saved_voice_bindings', {}))
+            if self.video_auto_cast.isChecked():
+                for profile in profiles:
+                    if profile.voice_suggestion and not bindings.get(profile.speaker):
+                        bindings[profile.speaker] = profile.voice_suggestion
+            self._video_saved_voice_bindings = bindings
+            self._video_refresh_speaker_voices()
+            self._video_persist_casting()
+            pending = sum(p.needs_review for p in profiles)
+            self.video_ai_status.setText(f'Đã phân tích {len(profiles)} giọng; {pending} vai cần kiểm tra. Sửa tên ở bảng phụ đề và giọng ở Phân vai & Quản lý nhân vật.')
+    
+        def _video_persist_casting(self):
+            source = self.video_source.text().strip()
+            if not Path(source).is_file():
+                return
+            profiles = getattr(self, '_video_cast_profiles', [])
+            bindings = getattr(self, '_video_saved_voice_bindings', {})
+            labels = {str(row): self.video_cues.item(row, 4).text()
+                      for row in range(self.video_cues.rowCount()) if self.video_cues.item(row, 4)}
+            from .speaker_director_pro import cue_keys
+            save_casting(source, PROJECT_DIR, profiles, bindings, labels, cue_keys=cue_keys(self._video_collect_cues()))
+    
+        def _video_restore_casting(self, source):
+            try:
+                data = load_casting(source, PROJECT_DIR)
+                if not data:
+                    return
+                from .speaker_director_pro import cue_keys
+                if data.get('cue_keys') != cue_keys(self._video_collect_cues()):
+                    self.video_ai_status.setText('Không khôi phục: nội dung hoặc timecode phụ đề đã thay đổi.')
+                    return
+                self._video_cast_profiles = []
+                profiles = [VoiceProfile(**p) for p in data.get('profiles', [])]
+                self._video_saved_voice_bindings = dict(data.get('bindings', {}))
+                self.video_cues.blockSignals(True)
+                for row_text, label in data.get('manual_labels', {}).items():
+                    row = int(row_text)
+                    if 0 <= row < self.video_cues.rowCount() and label:
+                        self.video_cues.setItem(row, 4, QTableWidgetItem(label))
+                self.video_cues.blockSignals(False)
+                self._video_refresh_speaker_voices()
+                self._video_cast_profiles = profiles
+            except (OSError, ValueError, TypeError, KeyError) as exc:
+                self.video_cues.blockSignals(False)
+                self.video_ai_status.setText(f'Không khôi phục được phân vai: {exc}')
+    
+        def _save_gemini_key(self):
+            """Save API key to Windows Credential Manager, never QSettings/projects."""
+            value = self.video_gemini_key.text().strip()
+            if not value:
+                QMessageBox.warning(self, 'API key', 'Nhập API key trước khi lưu.'); return
+            try:
+                import keyring
+                keyring.set_password('VNVoiceStudio', 'gemini_api_key', value)
+                self.video_gemini_key.clear()
+                self._gemini_key_status.setText('Đã lưu an toàn trong Windows Credential Manager')
+            except Exception as exc:
+                QMessageBox.warning(self, 'Không thể lưu API key', f'Credential Manager không khả dụng: {exc}')
+    
+        def _load_gemini_key(self):
+            try:
+                import keyring
+                return keyring.get_password('VNVoiceStudio', 'gemini_api_key') or ''
+            except Exception:
+                return ''
+    
+        def _effective_gemini_key(self):
+            return self.video_gemini_key.text().strip() or self._load_gemini_key()
+    
+        def _delete_gemini_key(self):
+            try:
+                import keyring
+                if keyring.get_password('VNVoiceStudio','gemini_api_key'):
+                    keyring.delete_password('VNVoiceStudio','gemini_api_key')
+                self.video_gemini_key.clear()
+                self._gemini_key_status.setText('Chưa lưu API key')
+            except Exception as exc:
+                QMessageBox.warning(self,'API key',f'Không thể xóa: {exc}')
+    
+        def _video_translation_mode_changed(self):
+            # Gemini is the sole translation provider.
+            return
+    
+        def _video_check_translate(self):
+            key = self._effective_gemini_key()
+            if not key:
+                self.video_translate_diagnostic.setText('Nhập Gemini API key để kiểm tra kết nối.')
+                return
+            self.video_translate_diagnostic.setText('Đang kiểm tra Gemini…')
+            self.enqueue(check_gemini_connection, key, self.video_gemini_model.currentText().strip(),
+                         success=lambda result: self.video_translate_diagnostic.setText(result))
+    
+        def _video_audit_subtitles(self):
+            """Report time overlaps and reading-speed problems without modifying cues."""
+            try:
+                cues = self._video_collect_cues()
+                if not cues:
+                    QMessageBox.information(self, 'Kiểm tra phụ đề', 'Chưa có phụ đề để kiểm tra.')
+                    return
+                report = audit_summary(cues)
+                issues = report["issues"]
+                if not issues:
+                    QMessageBox.information(self, 'Kiểm tra phụ đề', f'{len(cues)} câu phụ đề: chưa phát hiện lỗi thời gian hoặc tốc độ đọc.')
+                    return
+                details = '\n'.join(f'Dòng {row} [{severity}]: {message}' for row, severity, message in issues[:50])
+                if len(issues) > 50:
+                    details += f'\n… và {len(issues)-50} cảnh báo khác'
+                QMessageBox.warning(self, 'Kiểm tra chất lượng phụ đề', f'{report["cue_count"]} câu · {report["error_count"]} lỗi · {report["warning_count"]} cảnh báo · {report["info_count"]} thông tin\n\n{details}')
+            except Exception as exc:
+                QMessageBox.warning(self, 'Kiểm tra phụ đề', str(exc))
+    
+        def _video_translate(self):
+            try:
+                cues = self._video_collect_cues()
+                if not cues: raise ValueError('Chưa có phụ đề để dịch')
+                source = self.video_source_lang.text().strip().lower()
+                target = self.video_target_lang.text().strip().lower()
+                if not target: raise ValueError('Hãy nhập mã ngôn ngữ đích, ví dụ vi')
+                if not self._effective_gemini_key():
+                    raise ValueError('Chưa nhập Gemini API key.')
+                if QMessageBox.question(self, 'Dịch phụ đề',
+                    'Bản dịch sẽ thay nội dung phụ đề hiện tại. Nên xuất bản gốc trước. Tiếp tục?') != QMessageBox.Yes:
+                    return
+                self.video_status.setText('Đang dịch phụ đề…')
+                self.video_ai_status.setText(self.video_status.text())
+                self._video_translation_source_path = getattr(self, '_video_loaded_path', None)
+                self._video_translation_snapshot = [(c.start_ms, c.end_ms, c.text) for c in cues]
+                self.enqueue(gemini_translate_cues, cues, source, target,
+                             self._effective_gemini_key(),
+                             self.video_gemini_model.currentText().strip(),
+                             self.video_translation_preset.currentData(),
+                             self.video_translation_prompt.toPlainText(),
+                             success=self._video_translate_done)
+            except Exception as exc:
+                QMessageBox.warning(self, 'Dịch phụ đề', str(exc))
+    
+        def _video_translate_done(self, cues):
+            if getattr(self, '_video_loaded_path', None) != getattr(self, '_video_translation_source_path', None):
+                self.video_ai_status.setText('Đã bỏ kết quả dịch vì video đã thay đổi.')
+                return
+            if [(c.start_ms, c.end_ms, c.text) for c in self._video_collect_cues()] != getattr(self, '_video_translation_snapshot', []):
+                self.video_ai_status.setText('Phụ đề đã được chỉnh sửa trong lúc dịch; không ghi đè kết quả.')
+                return
+            previous_cues = self._video_collect_cues()
+            for index, cue in enumerate(cues):
+                if index < len(previous_cues): cue.speaker = getattr(previous_cues[index], 'speaker', '')
+            self.video_cues.setRowCount(0)
+            for cue in cues: self._video_append_cue(cue)
+            if cues: self.video_cues.selectRow(0)
+            self._video_refresh_caption_at(self.video_player.position())
+            self.video_status.setText(f'Đã dịch {len(cues)} dòng. Hãy rà soát nội dung và thời gian.')
+            self.video_ai_status.setText(self.video_status.text())
+    
+        def _video_generate_dubbing(self):
+            """Synthesize each cue and build a timestamp-aligned audio track in a worker."""
+            try:
+                cues = self._video_collect_cues()
+                if not cues: raise ValueError('Hãy nạp phụ đề trước khi tạo lồng tiếng.')
+                if not ffmpeg_available(): raise RuntimeError('Cần FFmpeg để ghép lời thoại theo thời gian.')
+                if any(c.end_ms <= c.start_ms or not c.text.strip() for c in cues):
+                    raise ValueError('Phụ đề có dòng trống hoặc thời gian không hợp lệ.')
+                out = str(folder_for(self.preferences, 'exports') / 'subtitle_dubbing.wav')
+                voice = self.video_dub_voice.currentData() or ''
+                speed = self.video_dub_rate.value()
+                self._video_save_voice_bindings()
+                voice_map = dict(getattr(self, '_video_saved_voice_bindings', {}))
+                if QMessageBox.question(self, 'Tạo lồng tiếng',
+                    f'Tạo {len(cues)} câu bằng VieNeu và ghép theo timecode? Có thể mất nhiều thời gian.',
+                    QMessageBox.Yes | QMessageBox.No, QMessageBox.No) != QMessageBox.Yes: return
+                self.video_dub_btn.setEnabled(False)
+                self.video_dub_btn.setText('Đang tạo lồng tiếng…')
+                self.video_status.setText('Đang tạo giọng cho từng câu và ghép theo thời gian…')
+                # Match the actual source video, not cumulative speech duration.
+                target_ms = self.video_player.duration() if self.video_player.duration() > 0 else None
+                if target_ms is None:
+                    from .video_tools import probe_media_duration_ms
+                    target_ms = probe_media_duration_ms(self.video_source.text().strip()) if Path(self.video_source.text().strip()).is_file() else None
+                self.enqueue(render_subtitle_dubbing, cues, out, voice, speed, voice_map,
+                             target_ms, self.video_dub_fit_limit.value(),
+                             self.video_dub_alignment.currentData(),
+                             checkpoint_dir=folder_for(self.preferences, 'exports') / 'dubbing_cache', cancel=self.cancel_event,
+                             progress=lambda d,t,m:self.progress_signal.emit(d,t,m),
+                             success=self._video_dubbing_done, on_error=self._video_dubbing_failed)
+            except Exception as exc:
+                self._video_restore_dubbing_controls()
+                QMessageBox.warning(self, 'Lồng tiếng phụ đề', str(exc))
+    
+        def _video_restore_dubbing_controls(self):
+            self.video_dub_btn.setEnabled(True)
+            self.video_dub_btn.setText('🎙 Tạo lồng tiếng từ phụ đề')
+    
+        def _video_dubbing_failed(self, error):
+            self._video_restore_dubbing_controls()
+            import re
+            match = re.search(r'Câu\s+(\d+)', str(error))
+            if match:
+                number = int(match.group(1))
+                if 1 <= number <= self.video_cues.rowCount():
+                    self.video_cues.selectRow(number - 1)
+                    self.video_cues.scrollToItem(self.video_cues.item(number - 1, 2))
+            self.video_status.setText('Không căn khớp được lời thoại. Đã chọn câu cần sửa; chỉnh văn bản/timecode rồi thử lại.')
+            if hasattr(self, 'video_ai_status'):
+                self.video_ai_status.setText(self.video_status.text())
+    
+        def _video_dubbing_done(self, output):
+            self._video_restore_dubbing_controls()
+            self.video_narration.setText(output)
+            self.video_audio_mode.setCurrentIndex(0)
+            self.video_status.setText('Đã tạo track lồng tiếng: ' + output)
+            QMessageBox.information(self, 'Lồng tiếng hoàn tất',
+                'Đã căn lời thoại theo timecode và thời lượng video, không tự kéo dài audio.\n' + output)
+    
+        def _video_render(self):
+            video = self.video_source.text().strip()
+            narration = self.video_narration.text().strip() or None
+            if not Path(video).is_file():
+                QMessageBox.warning(self,'Video','Hãy chọn video gốc hợp lệ'); return
+            try:
+                cues = self._video_collect_cues()
+                output = Path(self.video_output.text().strip()).with_suffix('.mp4')
+                if not narration and not (cues and self.video_burn.isChecked()):
+                    raise ValueError('Bạn đã tắt phụ đề và chưa chọn audio thuyết minh. Không có nội dung nào cần xuất.')
+                if not ffmpeg_available(): raise RuntimeError('Chưa tìm thấy FFmpeg. Hãy cài FFmpeg và mở lại ứng dụng.')
+                if narration and not Path(narration).is_file(): raise FileNotFoundError(narration)
+                from .video_tools import inspect_subtitle_export
+                if self.video_burn.isChecked() and cues:
+                    warnings = inspect_subtitle_export(
+                        cues, source_has_hard_subtitles=self.video_source_hardsub.isChecked())
+                    if warnings:
+                        details = '\n'.join(warnings[:12])
+                        if len(warnings) > 12:
+                            details += f'\n… và {len(warnings)-12} cảnh báo khác.'
+                        if QMessageBox.warning(self, 'Kiểm tra trước khi xuất video',
+                                details + '\n\nVẫn xuất video?',
+                                QMessageBox.Yes | QMessageBox.No, QMessageBox.No) != QMessageBox.Yes:
+                            return
+                ass = None
+                if cues and self.video_burn.isChecked():
+                    ass = str(write_ass(cues, output.parent / (output.stem + '_subtitles.ass'),
+                                        **self._video_style()))
+                self.cancel_event.clear()
+                self.video_status.setText('Đang xuất video…')
+                self.enqueue(render_video,video,str(output),subtitle_ass=ass,narration=narration,
+                             audio_mode=self.video_audio_mode.currentData(),
+                             burn_subtitles=self.video_burn.isChecked(),
+                             include_soft_subtitles=False,
+                             original_volume=self.video_original_volume.value()/100.0,
+                             narration_volume=self.video_narration_volume.value()/100.0,
+                             stop_event=self.cancel_event,
+                             success=self._video_render_done)
+            except Exception as exc: QMessageBox.warning(self,'Không thể xuất video',str(exc))
+    
+        def _video_render_done(self, path):
+            self.video_status.setText('Hoàn thành: ' + path)
+            QMessageBox.information(self,'Video đã xuất',path)
+    
+        def _audio_tab(self):
+            w = QWidget(); layout = QVBoxLayout(w)
+            layout.addWidget(QLabel("Công cụ hậu kỳ cơ bản cần cài FFmpeg và thêm FFmpeg vào PATH."))
+            self.audio_files = QTextEdit(); self.audio_files.setPlaceholderText("Mỗi dòng là một đường dẫn WAV cần ghép…")
+            layout.addWidget(self.audio_files, 1)
+            self.audio_output = QLineEdit(str(folder_for(self.preferences,"exports") / "merged.wav"))
+            layout.addWidget(self.audio_output)
+            row = QHBoxLayout()
+            b1 = QPushButton("Ghép WAV"); b1.clicked.connect(self.do_concat)
+            b2 = QPushButton("Chuẩn hóa âm lượng"); b2.clicked.connect(self.do_normalize)
+            b3=QPushButton("Chuyển sang MP3");b3.clicked.connect(self.do_mp3)
+            row.addWidget(b1); row.addWidget(b2);row.addWidget(b3); layout.addLayout(row)
+            return w
+    
+        def do_concat(self):
+            inputs = [x.strip() for x in self.audio_files.toPlainText().splitlines() if x.strip()]
+            if inputs:
+                try: target = output_path(self.audio_output.text(), ".wav")
+                except Exception as exc: QMessageBox.warning(self, "Đường dẫn", str(exc)); return
+                self.audio_output.setText(str(target))
+                self._run_async(concat_audio, inputs, str(target))
+    
+        def do_normalize(self):
+            inputs = [x.strip() for x in self.audio_files.toPlainText().splitlines() if x.strip()]
+            if inputs:
+                try: target = output_path(self.audio_output.text(), ".wav")
+                except Exception as exc: QMessageBox.warning(self, "Đường dẫn", str(exc)); return
+                self.audio_output.setText(str(target))
+                self._run_async(normalize_audio, inputs[0], str(target))
+    
+        def _api_tab(self):
+            w = QWidget(); layout = QVBoxLayout(w)
+            layout.addWidget(QLabel("REST API chạy riêng trên máy local."))
+            layout.addWidget(QLabel("Khởi động bằng run_api.ps1 hoặc: uv run vnvoice-api"))
+            layout.addWidget(QLabel("Swagger: http://127.0.0.1:8000/docs"))
+            layout.addWidget(QLabel("POST /v1/tts · GET /v1/voices · POST /v1/voices"))
+            layout.addStretch(1)
+            return w
+    
+        def _training_tab(self):
+            w = QWidget(); layout = QVBoxLayout(w)
+            layout.addWidget(QLabel("Chuẩn bị dữ liệu huấn luyện / fine-tuning"))
+            layout.addWidget(QLabel("Quản lý và chuẩn bị dataset: kiểm tra file âm thanh, transcript và xuất manifest. Fine-tuning tự động chưa được tích hợp."))
+            self.train_dir = QLineEdit()
+            row = QHBoxLayout(); row.addWidget(self.train_dir, 1)
+            b = QPushButton("Chọn thư mục dataset"); b.clicked.connect(self.choose_train_dir); row.addWidget(b)
+            layout.addLayout(row)
+            self.train_info = QTextEdit(); self.train_info.setReadOnly(True); layout.addWidget(self.train_info, 1)
+            actions = QHBoxLayout()
+            scan = QPushButton("Kiểm tra dữ liệu"); scan.clicked.connect(self.scan_dataset)
+            manifest = QPushButton("Xuất manifest CSV"); manifest.clicked.connect(self.export_manifest)
+            actions.addWidget(scan); actions.addWidget(manifest); layout.addLayout(actions)
+            return w
+    
+        def choose_train_dir(self):
+            p = QFileDialog.getExistingDirectory(self, "Chọn thư mục dataset")
+            if p: self.train_dir.setText(p)
+    
+        def scan_dataset(self):
+            p = Path(self.train_dir.text())
+            if not p.is_dir(): return
+            audio = [x for x in p.rglob("*") if x.suffix.lower() in (".wav", ".flac", ".mp3")]
+            self._dataset_audio = audio
+            missing = [x for x in audio if not x.with_suffix(".txt").exists()]
+            self.train_info.setPlainText(
+                f"Tổng file âm thanh: {len(audio)}\nCó transcript .txt cùng tên: {len(audio)-len(missing)}\nThiếu transcript: {len(missing)}\n\n" +
+                "\n".join(str(x) for x in audio[:100]) +
+                "\n\nĐây là bước kiểm tra/chuẩn bị dữ liệu, chưa thực hiện fine-tuning model."
+            )
+    
+        def export_manifest(self):
+            audio = getattr(self, "_dataset_audio", None)
+            if audio is None:
+                self.scan_dataset(); audio = getattr(self, "_dataset_audio", None)
+            if not audio:
+                QMessageBox.information(self, "Dataset", "Chưa tìm thấy file âm thanh để lập manifest."); return
+            p, _ = QFileDialog.getSaveFileName(self, "Lưu manifest", str(EXPORT_DIR / "dataset_manifest.csv"), "CSV (*.csv)")
+            if not p: return
+            target = output_path(p, ".csv")
+            with target.open("w", encoding="utf-8-sig", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=["audio", "transcript", "has_transcript"])
+                writer.writeheader()
+                for audio_file in audio:
+                    transcript = audio_file.with_suffix(".txt")
+                    writer.writerow({"audio": str(audio_file), "transcript": str(transcript) if transcript.exists() else "", "has_transcript": transcript.exists()})
+            QMessageBox.information(self, "Đã tạo manifest", str(target))
+    
+        def open_audio(self, widget):
+            p, _ = QFileDialog.getOpenFileName(self, "Chọn âm thanh", "", "Audio (*.wav *.mp3 *.flac *.m4a)")
+            if p: widget.setText(p)
+    
+        def save_to(self, widget):
+            p, _ = QFileDialog.getSaveFileName(self, "Lưu file WAV", widget.text(), "WAV (*.wav)")
+            if p:
+                widget.setText(str(output_path(p, ".wav")))
+    
+        def preview_audio(self,path):
+            try:
+                audio_input_path(path)
+                self.player_panel.load(path)
+            except Exception as exc:QMessageBox.warning(self,'Nghe thử',str(exc))
+    
+        def tag_voice(self):
+            row=self.voice_list.currentRow()
+            voices=list_voices()
+            if row<0 or row>=len(voices):return
+            name=voices[row]['name']
+            tags,ok=QInputDialog.getText(self,'Nhãn giọng',f'Nhãn cho {name} (phân cách dấu phẩy):')
+            if ok:
+                set_voice_tags(name,tags)
+                QMessageBox.information(self,'Đã lưu',f'Đã gắn nhãn cho {name}.')
+    
+        def play_selected_voice(self):
+            row=self.voice_list.currentRow();voices=list_voices()
+            if 0<=row<len(voices):self.preview_audio(voices[row]['reference_path'])
+    
+        def do_ocr(self):
+            source=self.doc_path.text().strip()
+            if not source.lower().endswith('.pdf'):
+                QMessageBox.warning(self,'OCR','Chọn file PDF trước.');return
+            self._run_async(ocr_pdf,source,success=lambda text:self.doc_text.setPlainText(text))
+    
+        def export_chapters(self):
+            path = self.doc_path.text().strip()
+            if not Path(path).is_file():
+                QMessageBox.warning(self, 'Tài liệu', 'Hãy mở file tài liệu trước.'); return
+            target = self.doc_output.text().strip()
+            if not target:
+                QMessageBox.warning(self, 'Đầu ra', 'Hãy chọn thư mục audiobook.'); return
+            voice = self.doc_voice.currentText()
+            self.cancel_event.clear()
+            def on_progress(chapter, done, total, title):
+                self.progress_signal.emit(done, total, f'Chương {chapter}: {title}')
+            self.enqueue(run_audiobook, path, target, voice=voice,
+                         chunk_size=self.doc_chunk.value(), format=self.doc_format.currentText(),
+                         progress=on_progress, cancel=self.cancel_event,
+                         success=lambda folder: QMessageBox.information(self,'Audiobook',
+                             'Đã xuất các chương vào:\n' + folder))
+    
+        def do_audio_srt(self):
+            chunks=[x.strip() for x in self.srt_text.toPlainText().splitlines() if x.strip()]
+            paths=[x.strip() for x in self.srt_audio_files.toPlainText().splitlines() if x.strip()]
+            if not chunks or len(chunks)!=len(paths):
+                QMessageBox.warning(self,'SRT','Số dòng transcript phải bằng số file WAV.');return
+            p,_=QFileDialog.getSaveFileName(self,'Lưu SRT',str(EXPORT_DIR/'aligned_chunks.srt'),'SRT (*.srt)')
+            if p:self._run_async(make_audio_srt,chunks,paths,p)
+    
+        def do_mp3(self):
+            lines=[x.strip() for x in self.audio_files.toPlainText().splitlines() if x.strip()]
+            if not lines:return
+            p,_=QFileDialog.getSaveFileName(self,'Lưu MP3',str(EXPORT_DIR/'converted.mp3'),'MP3 (*.mp3)')
+            if p:self._run_async(transcode_audio,lines[0],str(output_path(p,'.mp3')))
+    
+        def _tasks_tab(self):
+            """Responsive task monitor with a fixed maximum content width.
+    
+            The outer page scrolls vertically, while the table consumes remaining
+            space. No fixed-height widget can force the whole window to overflow.
+            """
+            outer = QWidget()
+            outer.setObjectName('tasksWorkspace')
+            outer_layout = QVBoxLayout(outer)
+            outer_layout.setContentsMargins(8, 8, 8, 8)
+            outer_layout.setSpacing(10)
+            content = QWidget()
+            content.setMaximumWidth(1200)
+            content.setMinimumWidth(0)
+            content.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            layout = QVBoxLayout(content)
+            layout.setContentsMargins(0, 0, 0, 0)
+            layout.setSpacing(10)
+            title = QLabel('Trung tâm tác vụ')
+            title.setStyleSheet('font-size: 18px; font-weight: 700;')
+            layout.addWidget(title)
+            self.task_summary = QLabel('Đang tải trạng thái tác vụ…')
+            self.task_summary.setWordWrap(True)
+            layout.addWidget(self.task_summary)
+            self.task_live = QLabel('Tác vụ hiện tại: không có')
+            self.task_live.setWordWrap(True)
+            layout.addWidget(self.task_live)
+            self.task_progress = QProgressBar()
+            self.task_progress.setRange(0, 100)
+            layout.addWidget(self.task_progress)
+            toolbar = QHBoxLayout()
+            refresh = QPushButton('↻ Làm mới')
+            refresh.setToolTip('Cập nhật hàng đợi và lịch sử tác vụ')
+            refresh.clicked.connect(self._refresh_tasks)
+            toolbar.addWidget(refresh)
+            batch = QPushButton('Thêm video hàng loạt')
+            batch.clicked.connect(self._create_media_batch)
+            resume = QPushButton('Tiếp tục hàng loạt')
+            resume.clicked.connect(self._resume_media_batch)
+            toolbar.addWidget(batch)
+            toolbar.addWidget(resume)
+            toolbar.addStretch(1)
+            layout.addLayout(toolbar)
+            self.task_history = QTableWidget(0, 4)
+            self.task_history.setHorizontalHeaderLabels(['Loại', 'Trạng thái', 'Thời gian', 'Đầu ra'])
+            self.task_history.setMinimumHeight(260)
+            self.task_history.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Expanding)
+            self.task_history.setWordWrap(False)
+            self.task_history.setEditTriggers(QAbstractItemView.NoEditTriggers)
+            self.task_history.setSelectionBehavior(QAbstractItemView.SelectRows)
+            self.task_history.setHorizontalScrollMode(QAbstractItemView.ScrollPerPixel)
+            header = self.task_history.horizontalHeader()
+            header.setSectionResizeMode(0, QHeaderView.Interactive)
+            header.setSectionResizeMode(1, QHeaderView.Interactive)
+            header.setSectionResizeMode(2, QHeaderView.Interactive)
+            header.setSectionResizeMode(3, QHeaderView.Stretch)
+            self.task_history.setColumnWidth(0, 125)
+            self.task_history.setColumnWidth(1, 140)
+            self.task_history.setColumnWidth(2, 190)
+            self.task_history.verticalHeader().setVisible(False)
+            self.task_history.setAlternatingRowColors(True)
+            layout.addWidget(self.task_history, 1)
+            
+            alignment = QHBoxLayout()
+            alignment.setContentsMargins(0, 0, 0, 0)
+            alignment.addStretch(0)
+            alignment.addWidget(content, 1)
+            alignment.addStretch(0)
+            outer_layout.addLayout(alignment, 1)
+            self._refresh_tasks()
+            return outer
+    
+        def _create_media_batch(self):
+            from .batch_production import create_batch
+            from .autonomous import Production
+            files, _ = QFileDialog.getOpenFileNames(self, 'Chọn video', '', 'Video (*.mp4 *.mkv *.mov *.avi *.webm)')
+            if not files: return
+            path, _ = QFileDialog.getSaveFileName(self, 'Lưu hàng đợi mới', '', 'Hàng đợi (*.json)')
+            if not path: return
+            path = str(Path(path).with_suffix('.json'))
+            from .batch_settings import configure_batch
+            options = configure_batch(self, list_voices())
+            if options is None: return
+            configs = [Production(f, str(Path(path).parent / 'production'), subtitles=str(Path(f).with_suffix('.srt')) if Path(f).with_suffix('.srt').is_file() else '', **options) for f in files]
+            try: create_batch(path, configs)
+            except Exception as exc:
+                QMessageBox.warning(self, 'Hàng đợi', str(exc)); return
+            self._enqueue_media_batch(path)
+    
+        def _resume_media_batch(self):
+            path, _ = QFileDialog.getOpenFileName(self, 'Mở hàng đợi', '', 'Hàng đợi (*.json)')
+            if path: self._enqueue_media_batch(path)
+    
+        def _enqueue_media_batch(self, path):
+            from .batch_production import run_batch
+            self.enqueue(run_batch, path, cancel=self.cancel_event,
+                         progress=lambda d,t,s: self.progress_signal.emit(d,t,s),
+                         success=lambda result: QMessageBox.information(self, 'Kết quả hàng loạt', str(result)))
+    
+        def _refresh_tasks(self):
+            if not hasattr(self, 'task_history'):
+                return
+            active = bool(getattr(self, '_queue_active', False))
+            queued = len(getattr(self, 'queue', []))
+            self.task_summary.setText(f'Đang chạy: {int(active)}  ·  Chờ: {queued}  ·  Lịch sử: 60 mục gần nhất')
+            self.task_live.setText('Tác vụ hiện tại: đang xử lý' if active else 'Tác vụ hiện tại: không có')
+            if hasattr(self, 'progress_bar'):
+                self.task_progress.setValue(self.progress_bar.value())
+            # Do not repeatedly query SQLite while the user is on another page.
+            if hasattr(self, 'pages') and self.pages.currentWidget() is not None:
+                current = self.pages.currentWidget()
+                if isinstance(current, QScrollArea) and current.widget() is not self.task_history.parentWidget().parentWidget():
+                    # Use ancestor traversal because the table belongs to a centered content widget.
+                    node = self.task_history
+                    visible_page = False
+                    while node is not None:
+                        if node is current.widget():
+                            visible_page = True
+                            break
+                        node = node.parentWidget()
+                    if not visible_page:
+                        return
+            try:
+                records = list_jobs(60)
+            except Exception as exc:
+                self.task_summary.setToolTip(f'Không đọc được lịch sử: {exc}')
+                return
+            self.task_history.setUpdatesEnabled(False)
+            try:
+                self.task_history.setRowCount(len(records))
+                for row, record in enumerate(records):
+                    for col, key in enumerate(('kind', 'status', 'created_at', 'output_path')):
+                        value = str(record.get(key) or '')
+                        cell = QTableWidgetItem(value)
+                        cell.setToolTip(value)
+                        self.task_history.setItem(row, col, cell)
+            finally:
+                self.task_history.setUpdatesEnabled(True)
+    
+        def _projects_tab(self):
+            w=QWidget();layout=QVBoxLayout(w)
+            layout.addWidget(QLabel('Dự án và lịch sử xử lý được lưu cục bộ. Các đoạn TTS có thể tái sử dụng khi chạy lại cùng cấu hình.'))
+            self.projects_list=QListWidget();layout.addWidget(self.projects_list)
+            self.projects_list.itemDoubleClicked.connect(self.open_history_item)
+            layout.addWidget(QLabel('Nhấp đúp vào lịch sử âm thanh để nghe thử.'))
+            b=QPushButton('Làm mới danh sách');b.clicked.connect(self.refresh_projects);layout.addWidget(b)
+            return w
+    
+        def open_history_item(self,item):
+            text=item.text()
+            if text.startswith('LỊCH SỬ'):
+                path=text.rsplit('  ·  ',1)[-1]
+                if Path(path).is_file():
+                    try:self.preview_audio(path)
+                    except Exception as exc:QMessageBox.warning(self,'Xem trước',str(exc))
+    
+        def refresh_projects(self):
+            self.projects_list.clear()
+            for p in list_projects():self.projects_list.addItem('DỰ ÁN  '+p['name']+'  ·  '+p['voice'])
+            for j in list_jobs(60):self.projects_list.addItem('LỊCH SỬ  '+j['kind']+'  ·  '+j['status']+'  ·  '+str(j['output_path']))
+    
+        def _choose_folder(self, widget):
+            selected = QFileDialog.getExistingDirectory(self, 'Chọn thư mục', widget.text())
+            if selected: widget.setText(selected)
+    
+        def _settings_tab(self):
+            w = QWidget(); layout = QVBoxLayout(w)
+            layout.addWidget(QLabel('Giao diện · Lưu trữ · Công cụ nâng cao. Không cần API AI để phân vai.'))
+            appearance = QGroupBox('Giao diện')
+            form = QFormLayout(appearance)
+            self.theme_combo = QComboBox(); self.theme_combo.addItem('Cinematic Dark', 'dark'); self.theme_combo.addItem('Minimal Light', 'light'); self.theme_combo.addItem('Creative Studio · Tím than', 'creative')
+            self.theme_combo.setCurrentIndex(max(0, self.theme_combo.findData(self.preferences['theme'])))
+            self.theme_combo.currentIndexChanged.connect(self._preview_theme_choice)
+            form.addRow('Chế độ:', self.theme_combo)
+            color_row = QHBoxLayout()
+            self.font_color = QLineEdit(self.preferences['font_color'])
+            self.font_color.setPlaceholderText('Tự động theo giao diện')
+            color_row.addWidget(self.font_color)
+            color_button = QPushButton('Chọn màu chữ')
+            color_button.clicked.connect(self._pick_font_color)
+            color_row.addWidget(color_button)
+            reset = QPushButton('Mặc định'); reset.clicked.connect(lambda:self.font_color.setText(''))
+            color_row.addWidget(reset)
+            form.addRow('Màu chữ:', color_row)
+            wallpaper_row = QHBoxLayout()
+            self.wallpaper_edit = QLineEdit(self.preferences['wallpaper'])
+            self.wallpaper_edit.setPlaceholderText('Không dùng hình nền')
+            wallpaper_row.addWidget(self.wallpaper_edit)
+            pick = QPushButton('Chọn ảnh'); pick.clicked.connect(self._pick_wallpaper)
+            wallpaper_row.addWidget(pick)
+            clear = QPushButton('Xóa'); clear.clicked.connect(lambda:self.wallpaper_edit.clear())
+            wallpaper_row.addWidget(clear)
+            form.addRow('Ảnh nền:', wallpaper_row)
+            self.opacity_sliders = {}
+            for key, label, minimum, tip in (
+                ('panel_opacity', 'Độ đậm lớp nền:', 35, 'Giảm để nhìn rõ ảnh nền trong ứng dụng; chữ không bị làm mờ.'),
+                ('window_opacity', 'Độ đậm cửa sổ:', 55, 'Giảm để nhìn thấy desktop phía sau; cả chữ và video cũng sẽ mờ theo.'),
+            ):
+                row = QHBoxLayout()
+                slider = QSlider(Qt.Horizontal)
+                slider.setRange(minimum, 100)
+                slider.setValue(self.preferences[key])
+                slider.setToolTip(tip)
+                value = QLabel(f'{slider.value()}%')
+                value.setMinimumWidth(48)
+                row.addWidget(slider, 1); row.addWidget(value)
+                self.opacity_sliders[key] = slider
+                slider.valueChanged.connect(lambda n, v=value: v.setText(f'{n}%'))
+                slider.valueChanged.connect(self._preview_appearance)
+                form.addRow(label, row)
+            restore = QPushButton('Khôi phục độ đậm 100%')
+            restore.clicked.connect(lambda: [slider.setValue(100) for slider in self.opacity_sliders.values()])
+            form.addRow('', restore)
+            self.wallpaper_edit.editingFinished.connect(self._preview_appearance)
+            self.wallpaper_edit.textChanged.connect(self._preview_appearance)
+    
+            layout.addWidget(appearance)
+            storage = QGroupBox('Thư mục lưu trữ')
+            folder_form = QFormLayout(storage)
+            self.folder_edits = {}
+            for key, label in [('voice_dir','Thư viện giọng'),('export_dir','File xuất'),('audiobook_dir','Audiobook')]:
+                row = QHBoxLayout()
+                edit = QLineEdit(self.preferences[key]); row.addWidget(edit,1)
+                choose = QPushButton('Duyệt…'); choose.clicked.connect(lambda checked=False, e=edit:self._choose_folder(e))
+                row.addWidget(choose)
+                folder_form.addRow(label+':',row)
+                self.folder_edits[key] = edit
+            layout.addWidget(storage)
+            models_group = QGroupBox('Mô hình AI · Whisper Offline')
+            models_layout = QVBoxLayout(models_group)
+            self.whisper_model_status = QPlainTextEdit()
+            self.whisper_model_status.setReadOnly(True)
+            self.whisper_model_status.setMaximumHeight(160)
+            models_layout.addWidget(self.whisper_model_status)
+            model_actions = QHBoxLayout()
+            self.model_install_choice = QComboBox()
+            for model_name in ('tiny','base','small','medium','large-v3-turbo','large-v3'):
+                self.model_install_choice.addItem(model_name, model_name)
+            self.model_install_choice.setCurrentIndex(self.model_install_choice.findData('large-v3-turbo'))
+            model_actions.addWidget(self.model_install_choice, 1)
+            refresh_models = QPushButton('Quét lại mô hình')
+            refresh_models.clicked.connect(self._refresh_whisper_models)
+            model_actions.addWidget(refresh_models)
+            install_model = QPushButton('Tải mô hình đã chọn')
+            install_model.setToolTip('Cần Internet, chỉ tải sau khi bạn xác nhận. Có thể tốn vài GB.')
+            install_model.clicked.connect(self._download_selected_whisper)
+            model_actions.addWidget(install_model)
+            models_layout.addLayout(model_actions)
+            layout.addWidget(models_group)
+            self._refresh_whisper_models()
+            local_api=QGroupBox('Nâng cao · API cục bộ (tùy chọn)')
+            local_api.setCheckable(True)
+            local_api.setChecked(False)
+            local_api_layout=QVBoxLayout(local_api)
+            local_api_layout.addWidget(self._api_tab())
+            layout.addWidget(local_api)
+            layout.addWidget(QLabel('Thay đổi thư mục không tự chuyển dữ liệu cũ. Hãy sao lưu trước khi di chuyển thư viện.'))
+            apply_button = QPushButton('✓ Lưu và áp dụng cài đặt')
+            apply_button.clicked.connect(self._save_settings)
+            layout.addWidget(apply_button)
+            layout.addStretch(1)
+            return w
+    
+        def _refresh_whisper_models(self):
+            from .model_manager import inventory
+            lines = []
+            for item in inventory():
+                status = 'SẴN SÀNG' if item['ready'] else 'CHƯA ĐỦ FILE: ' + ', '.join(item['missing'])
+                lines.append(f"{item['name']}: {status} | {item['bytes']/1048576:.0f} MiB")
+            self.whisper_model_status.setPlainText('\n'.join(lines))
+    
+        def _download_selected_whisper(self):
+            name = self.model_install_choice.currentData()
+            reply = QMessageBox.question(self, 'Tải mô hình Whisper',
+                f'Tải {name} từ Internet vào thư mục models/whisper/{name}?\n\n'
+                'Có thể cần vài GB và mất nhiều thời gian. Giao diện vẫn hoạt động trong lúc tải.',
+                QMessageBox.Yes | QMessageBox.No)
+            if reply != QMessageBox.Yes:
+                return
+            from .model_manager import download_whisper
+            from PySide6.QtCore import QTimer
+            self._model_download_name = name
+            self._model_download_last_bytes = 0
+            self._model_download_last_poll = __import__('time').monotonic()
+            if not hasattr(self, '_model_download_timer'):
+                self._model_download_timer = QTimer(self)
+                self._model_download_timer.setInterval(750)
+                self._model_download_timer.timeout.connect(self._poll_model_download)
+            self._model_download_timer.start()
+            self._run_async(download_whisper, name, allow_network=True,
+                            success=lambda *_: self._refresh_whisper_models())
+    
+        def _poll_model_download(self):
+            from .model_manager import download_status
+            import time
+            try:
+                info = download_status(self._model_download_name)
+                mib = info['bytes'] / 1048576
+                now = time.monotonic()
+                elapsed = max(0.001, now - self._model_download_last_poll)
+                speed = max(0, info['bytes'] - self._model_download_last_bytes) / elapsed / 1048576
+                self._model_download_last_bytes = info['bytes']
+                self._model_download_last_poll = now
+                if info['ready'] and not info['downloading']:
+                    self._model_download_timer.stop()
+                    self._refresh_whisper_models()
+                    self.statusBar().showMessage(f'Model {info["name"]} sẵn sàng · {mib:.1f} MiB')
+                elif info['downloading']:
+                    self.statusBar().showMessage(
+                        f'Đang tải {info["name"]} · đã lưu {mib:.1f} MiB · '
+                        f'{speed:.1f} MiB/s trên ổ đĩa · tổng dung lượng chưa xác định')
+                elif self.thread is None or not self.thread.isRunning():
+                    self._model_download_timer.stop()
+                    self._refresh_whisper_models()
+            except (AttributeError, RuntimeError, OSError):
+                self._model_download_timer.stop()
+    
+        def _preview_theme_choice(self, _index):
+            self._preview_appearance()
+    
+        def _preview_appearance(self, *_):
+            if not hasattr(self, 'opacity_sliders') or len(self.opacity_sliders) != 2:
+                return
+            previous = self.preferences.copy()
+            try:
+                self.preferences.update(theme=self.theme_combo.currentData(), wallpaper=self.wallpaper_edit.text().strip())
+                self.preferences.update({key: slider.value() for key, slider in self.opacity_sliders.items()})
+                self._apply_preferences()
+            finally:
+                self.preferences.update(previous)
+    
+        def _pick_font_color(self):
+            color = QColorDialog.getColor(QColor(self.font_color.text() or '#e7edf7'), self, 'Màu chữ')
+            if color.isValid(): self.font_color.setText(color.name())
+    
+        def _pick_wallpaper(self):
+            path, _ = QFileDialog.getOpenFileName(self,'Chọn wallpaper','', 'Images (*.png *.jpg *.jpeg *.bmp)')
+            if path: self.wallpaper_edit.setText(path)
+    
+        def _save_settings(self):
+            color = self.font_color.text().strip()
+            if color and not QColor(color).isValid():
+                QMessageBox.warning(self, 'Màu chữ', 'Mã màu không hợp lệ. Ví dụ: #E7EDF7'); return
+            wallpaper = self.wallpaper_edit.text().strip()
+            if wallpaper and (not Path(wallpaper).is_file() or Path(wallpaper).suffix.lower() not in ('.png','.jpg','.jpeg','.bmp')):
+                QMessageBox.warning(self, 'Wallpaper', 'Chọn ảnh PNG/JPG/BMP có tồn tại.'); return
+            for key, edit in self.folder_edits.items():
+                if not edit.text().strip():
+                    QMessageBox.warning(self,'Thư mục', 'Không được để trống: ' + key); return
+                self.preferences[key] = str(Path(edit.text().strip()).expanduser())
+            self.preferences['theme'] = self.theme_combo.currentData()
+            self.preferences['font_color'] = color
+            self.preferences['wallpaper'] = wallpaper
+            self.preferences.update({key: slider.value() for key, slider in self.opacity_sliders.items()})
+            self.preferences['chunk_size'] = self.doc_chunk.value()
+            old_voice_dir=Path(self._saved_voice_dir).expanduser().resolve() if hasattr(self,'_saved_voice_dir') else Path(load_preferences()['voice_dir']).expanduser().resolve()
+            new_voice_dir=Path(self.preferences['voice_dir']).expanduser().resolve()
+            try:
+                for kind in ('voices','exports','audiobooks'): folder_for(self.preferences,kind)
+                # Move only registered voice files, never overwrite files at destination.
+                # Keep old library untouched until the user explicitly approves copying.
+                if old_voice_dir != new_voice_dir:
+                    answer=QMessageBox.question(self,'Chuyển thư viện giọng',
+                        'Thư mục giọng đã thay đổi. Sao chép các giọng đã đăng ký sang thư mục mới và cập nhật đường dẫn trong thư viện?\n\nFile gốc được giữ nguyên.',
+                        QMessageBox.Yes|QMessageBox.No|QMessageBox.Cancel)
+                    if answer==QMessageBox.Cancel:return
+                    if answer==QMessageBox.Yes:
+                        from .voice_storage import migrate_voice_library
+                        migrate_voice_library(new_voice_dir)
+                from .voice_storage import reconcile_voice_library
+                reconcile_voice_library(new_voice_dir)
+                save_preferences(self.preferences)
+                self._voice_scan_signature = None
+                self._saved_voice_dir=str(new_voice_dir)
+                self._apply_preferences()
+                self.refresh_voices()
+                self.doc_output.setText(str(folder_for(self.preferences,'audiobooks')))
+                QMessageBox.information(self, 'Cài đặt', 'Đã lưu cài đặt. Danh sách giọng đã được làm mới.')
+            except Exception as exc:
+                QMessageBox.critical(self,'Cài đặt',str(exc))
+    
+        def _apply_preferences(self):
+            app = QApplication.instance()
+            dark = self.preferences['theme']!='light'
+            creative = self.preferences['theme']=='creative'
+            foreground = '#e7edf7' if dark else '#17243a'
+            background = '#111a2d' if dark else '#f4f7fb'
+            field = '#0b1324' if dark else '#ffffff'
+            border = '#30415f' if dark else '#b7c7db'
+            custom = self.preferences.get('font_color','')
+            if custom and QColor(custom).isValid():
+                from .ui_contrast import readable_foreground
+                foreground=readable_foreground(custom,field, '#e7edf7' if dark else '#17243a')
+            # Full light/dark widget palette including native QMessageBox and text editors.
+            palette = QPalette()
+            palette.setColor(QPalette.Window, QColor(background))
+            palette.setColor(QPalette.WindowText, QColor(foreground))
+            palette.setColor(QPalette.Base, QColor(field))
+            palette.setColor(QPalette.Text, QColor(foreground))
+            palette.setColor(QPalette.Button, QColor('#2e65ad'))
+            palette.setColor(QPalette.ButtonText, QColor('#ffffff'))
+            palette.setColor(QPalette.Highlight, QColor('#3769a8'))
+            palette.setColor(QPalette.HighlightedText, QColor('#ffffff'))
+            palette.setColor(QPalette.PlaceholderText, QColor('#8998b0' if dark else '#68788f'))
+            app.setPalette(palette)
+            # Build a complete theme instead of overriding foreground only; Qt QSS
+            # does not reliably inherit palette text colors for text widgets.
+            theme = STUDIO_STYLE if dark else STUDIO_STYLE.replace('#111a2d','#f4f7fb').replace('#0b1324','#ffffff').replace('#edf3ff','#17243a').replace('#e7edf7','#17243a').replace('#c7d3e6','#33465f').replace('#141f34','#ffffff').replace('#f2f6ff','#17243a').replace('#172746','#e1eafa').replace('#18213b','#d9e5f7').replace('#141e32','#e5edf8').replace('#aab8cf','#344966').replace('#263b5d','#d4e4f7').replace('#30415f','#b7c7db').replace('#26344d','#b7c7db').replace('#080d18','#e7eef9').replace('#d1dcf0','#17243a').replace('#1a2b45','#dae7f8').replace('#0b1020','#f4f7fb').replace('#a9bad5','#536c8e')
+            if creative:
+                theme = creative_stylesheet(theme)
+                background, field, border = '#171427', '#211b34', '#544477'
+                foreground = '#f0e9ff'
+            # Avoid near-black custom foreground on near-black editor backgrounds.
+            # A custom color is used only if it contrasts sufficiently with the field.
+            # Foreground override limited to labels/editors, not buttons or progress bars.
+            theme += '\nQListWidget#studioNav::item { min-height: 28px; padding: 2px 8px; border-radius: 9px; } QListWidget#studioNav::item:selected { font-weight: 700; }'
+            theme += f'\nQLabel, QLineEdit, QTextEdit, QPlainTextEdit, QListWidget, QComboBox {{ color: {foreground}; }}'
+            theme += f'\nQLineEdit, QTextEdit, QPlainTextEdit, QListWidget, QComboBox {{ background-color: {field}; border-color: {border}; }}'
+            theme += f'\nQTextEdit QAbstractScrollArea::viewport, QPlainTextEdit QAbstractScrollArea::viewport {{ background: {field}; }}'
+            # QTextEdit uses document-level char formats; plain-text paste is enforced for TTS.
+            theme += f'\nQDialog, QMessageBox {{ background-color: {background}; }} QMessageBox QLabel, QDialog QLabel {{ color: {foreground}; }}'
+            wallpaper = self.preferences.get('wallpaper','')
+            if wallpaper and Path(wallpaper).is_file():
+                # QSS accepts forward-slash absolute file paths; only style central shell.
+                path = Path(wallpaper).resolve().as_posix().replace('"','')
+                theme += f'\nQWidget#studioShell {{ border-image: url("{path}") 0 0 0 0 stretch stretch; }}'
+            style = (theme + ('\n' + NEON_PRO_STYLE if dark and not creative else '') + '\n' + (ACCESSIBILITY_STYLE if dark else LIGHT_ACCESSIBILITY_STYLE) + '\n' + CLEAN_PANEL_STYLE + ('\n' + _checkbox_visibility_style() if dark else ''))
+            from .appearance import panel_overlay
+            if wallpaper and Path(wallpaper).is_file():
+                style += panel_overlay(background, field, self.preferences.get('panel_opacity', 100))
+            app.setStyleSheet(style)
+            self.setWindowOpacity(max(55, min(100, self.preferences.get('window_opacity', 100))) / 100.0)
+    
+    
+    def creative_stylesheet(base):
+        """Purple cinematic palette. Replace longest/specific colors first."""
+        replacements = {
+            '#111a2d': '#171427', '#0b1324': '#211b34', '#141f34': '#241c38',
+            '#0b1020': '#100e1c', '#172746': '#30234e', '#18213b': '#251c3e',
+            '#17243a': '#29213f', '#26344d': '#46365f', '#30415f': '#544477',
+            '#2e65ad': '#7356b6', '#3d7bc9': '#9270db', '#3769a8': '#7555b8',
+            '#293957': '#4d3a70', '#263b5d': '#45345f', '#1a2b45': '#31234b',
+            '#e7edf7': '#f0e9ff', '#edf3ff': '#f7f1ff', '#c7d3e6': '#d9c9ee',
+            '#a9bad5': '#c0addd', '#aab8cf': '#c7b8dd'
+        }
+        for old, new in replacements.items():
+            base = base.replace(old, new)
+        return base + '''
+        QListWidget#studioNav { background: #171427; border: 1px solid #44365f; }
+        QListWidget#studioNav::item:selected { background: #49366e; color: #ffffff; border-left: 3px solid #c4a1ff; }
+        QPushButton:focus, QToolButton:focus { border-color: #c4a1ff; }
+        QProgressBar::chunk { background: #ad8be7; }
+        '''
+    
+    NEON_PRO_STYLE = r"""
+    /* VNVoice 6.4: neon accents, restrained borders, clearer hierarchy. */
+    QMainWindow, QWidget#studioShell { background: #0a1428; }
+    QFrame#hero {
+        background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #11274c,stop:0.58 #111b36,stop:1 #211638);
+        border: 1px solid #355a92; border-radius: 14px; min-height: 68px;
+    }
+    QLabel#brandTitle { color: #f2f7ff; font-size: 19pt; font-weight: 800; }
+    QLabel#brandSubtitle { color: #b4c6ed; font-size: 9pt; }
+    QFrame#workflowRibbon { background: #0e1d37; border: 1px solid #263d65; border-radius: 12px; }
+    QPushButton#workflowStep { background: #172a4c; border: 1px solid #355078;
+        border-radius: 10px; color: #dceaff; padding: 10px 8px; font-weight: 650; }
+    QPushButton#workflowStep:hover { background: #224679; border: 1px solid #54baff; }
+    QPushButton#workflowStep[activeStep="true"] { background: #174e9a; border: 1px solid #44bbff; color: #ffffff; }
+    QListWidget#studioNav { background: #0c1830; border: 1px solid #28416d; border-radius: 13px; padding: 10px 7px; }
+    QListWidget#studioNav::item { color: #d5e4ff; padding: 8px 12px; border-radius: 10px; }
+    QListWidget#studioNav::item:selected { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #1463ba,stop:1 #50309d);
+        border: 1px solid #538cff; color: #ffffff; }
+    QListWidget#studioNav::item:hover:!selected { background: #1b3154; }
+    QGroupBox { background: transparent; border: 1px solid #2d4b79; border-radius: 11px;
+        margin-top: 15px; padding: 12px 9px 8px; }
+    QGroupBox::title { color: #eaf3ff; subcontrol-origin: margin; left: 13px; padding: 0px 6px; }
+    QTabWidget::pane { background: #101c35; border: 1px solid #2c4c7d; border-radius: 11px; }
+    QTabBar::tab { background: #142541; color: #bdcce7; padding: 11px 15px; border: 1px solid #273f68;
+        border-top-left-radius: 9px; border-top-right-radius: 9px; }
+    QTabBar::tab:selected { background: #174e9a; border-color: #4ca8ff; color: white; }
+    QLineEdit, QComboBox, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox { background: #0b1730;
+        color: #f0f5ff; border: 1px solid #33517d; border-radius: 9px; padding: 7px; }
+    QLineEdit:focus, QComboBox:focus, QTextEdit:focus, QSpinBox:focus { border: 1px solid #55baff; }
+    QPushButton { background: #285eab; border: 1px solid #3976c6; border-radius: 9px; padding: 9px 13px; }
+    QPushButton:hover { background: #397fce; border-color: #71c5ff; }
+    QProgressBar { background: #17294a; border: 1px solid #3a5888; border-radius: 8px; min-height: 18px; }
+    QProgressBar::chunk { background: qlineargradient(x1:0,y1:0,x2:1,y2:0,stop:0 #009bff,stop:1 #ad50ed); border-radius: 7px; }
+    """
+    
+    LIGHT_ACCESSIBILITY_STYLE = r"""
+    QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled,
+    QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {
+        color: #45556d; background: #e3e9f2; border: 1px solid #8495aa;
+    }
+    QComboBox QAbstractItemView { color: #17243a; background: #ffffff;
+        selection-color: #ffffff; selection-background-color: #285d9d; }
+    QSpinBox, QDoubleSpinBox { color: #17243a; background: #ffffff; border: 1px solid #8495aa; }
+    QToolTip { color: #17243a; background: #ffffff; border: 1px solid #476a9a; }
+    QPushButton:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus { border: 2px solid #2269b0; }
+    QListWidget#studioNav::item:disabled { color: #465b78; }
+    QTableWidget QHeaderView::section { color: #17243a; background: #dce8f6; }
+    """
+    
+    ACCESSIBILITY_STYLE = r"""
+    /* 6.6: Consistent contrast and focus visibility for all major control types. */
+    QLineEdit:disabled, QTextEdit:disabled, QPlainTextEdit:disabled,
+    QComboBox:disabled, QSpinBox:disabled, QDoubleSpinBox:disabled {
+        color: #aebdd3; background-color: #25334a; border: 1px solid #53647f;
+    }
+    QLineEdit[readOnly="true"], QTextEdit[readOnly="true"], QPlainTextEdit[readOnly="true"] {
+        color: #dceaff;
+    }
+    QLineEdit::placeholder, QTextEdit::placeholder { color: #b2c3dd; }
+    QCheckBox, QRadioButton { spacing: 7px; }
+    QCheckBox:disabled, QRadioButton:disabled { color: #aebdd3; }
+    QCheckBox::indicator, QRadioButton::indicator { width: 17px; height: 17px; }
+    QComboBox QAbstractItemView { color: #f0f5ff; background-color: #14243e;
+        selection-color: #ffffff; selection-background-color: #275b9d; }
+    QSpinBox, QDoubleSpinBox { color: #f0f5ff; background-color: #0b1730; border: 1px solid #47648b; }
+    QToolTip { color: #ffffff; background-color: #213654; border: 1px solid #72baff; }
+    QPushButton:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus,
+    QCheckBox:focus, QRadioButton:focus { border: 2px solid #8acbff; }
+    QListWidget#studioNav::item:disabled { color: #b7c8e2; background: transparent; }
+    QListWidget#studioNav::item:selected { color: #ffffff; }
+    QTableWidget QHeaderView::section { color: #f4f8ff; background-color: #294569; }
+    QTableWidget::item:selected { color: #ffffff; background-color: #245c9d; }
+    QProgressBar { color: #ffffff; text-align: center; }
+    """
+    
+    STUDIO_STYLE = r"""
+    QWidget { font-family: "Segoe UI"; font-size: 10pt; color: #e7edf7; }
+    QMainWindow, QWidget#studioShell, QStackedWidget#studioPages { background-color: #111a2d; }
+    QDialog, QMessageBox, QInputDialog, QFileDialog { background-color: #141f34; color: #f2f6ff; }
+    QMessageBox QLabel, QInputDialog QLabel, QDialog QLabel { color: #f2f6ff; background: transparent; }
+    QMessageBox QPushButton, QDialog QPushButton { color: #ffffff; background-color: #2e65ad; min-width: 76px; }
+    QMessageBox QPushButton:hover, QDialog QPushButton:hover { background-color: #3d7bc9; }
+    QMainWindow { background: #0b1020; }
+    QFrame#hero { background: #17243e; border: 1px solid #293957; border-bottom: 2px solid #3d71c6; border-radius: 10px; min-height: 60px; }
+    QLabel#brandTitle { background: transparent; color: #ffffff; font-size: 16pt; font-weight: 700; }
+    QLabel#brandSubtitle { background: transparent; color: #a9bad5; font-size: 9pt; }
+    QLabel#statePill { color: #8df0c1; background: #173a39; border: 1px solid #28665d; border-radius: 12px; padding: 8px 14px; font-weight: 700; }
+    QListWidget#studioNav { background: #111a2d; border: 1px solid #26344d; border-radius: 9px; padding: 6px 5px; outline: none; }
+    QListWidget#studioNav::item { color: #c7d3e6; padding: 7px 9px; margin: 1px 0px; border-radius: 6px; min-height: 22px; }
+    QListWidget#studioNav::item:disabled { color: #8194b1; background: transparent; font-size: 8pt; font-weight: bold; padding-top: 9px; padding-bottom: 3px; }
+    QListWidget#studioNav::item:selected { background: #263b5d; color: #ffffff; font-weight: bold; border-left: 3px solid #7b73ed; }
+    QListWidget#studioNav::item:hover:!selected { background: #1d2d49; }
+    QStackedWidget#studioPages { background: #111a2d; }
+    QScrollArea#pageScroller { border: 0; background: transparent; }
+    QScrollArea#pageScroller > QWidget > QWidget { background: transparent; }
+    QPushButton#playerToggle { background: #1c2c46; color: #dceaff; padding: 5px 12px; }
+    QTableWidget { padding: 2px; }
+    QTableWidget QComboBox { background: #162743; color: #ffffff; border: 1px solid #4b6a99; border-radius: 5px; padding: 2px 7px; min-height: 25px; }
+    QTableWidget QComboBox::drop-down { width: 24px; border: none; }
+    QTableWidget QComboBox QAbstractItemView { background: #162743; color: #ffffff; selection-background-color: #315b91; }
+    QTabWidget::pane { border: 1px solid #26344d; border-radius: 12px; background: #111a2d; top: -1px; }
+    QTabBar::tab { background: #141e32; color: #aab8cf; padding: 12px 15px; margin-right: 4px; border-top-left-radius: 9px; border-top-right-radius: 9px; }
+    QTabBar::tab:selected { background: #263b5d; color: #ffffff; font-weight: 700; }
+    QTabBar::tab:hover { background: #1d2d49; color: #ffffff; }
+    QTextEdit, QPlainTextEdit, QLineEdit, QComboBox, QListWidget, QTableWidget { background-color: #0b1324; color: #edf3ff; border: 1px solid #30415f; border-radius: 8px; padding: 9px; selection-background-color: #3769a8; selection-color: #ffffff; }
+    QTextEdit QAbstractScrollArea::viewport, QPlainTextEdit QAbstractScrollArea::viewport { background: #0b1324; }
+    QTextEdit:disabled, QPlainTextEdit:disabled, QLineEdit:disabled { color: #a3b3cc; }
+    QTextEdit:read-only, QPlainTextEdit:read-only { color: #edf3ff; }
+    QTableWidget QHeaderView::section { background: #263b5d; color: #edf3ff; border: 0; padding: 9px; }
+    QTableWidget::item { padding: 3px 7px; }
+    QTableWidget::item:selected { background: #315b91; color: #ffffff; }
+    QTableWidget::item:alternate { background: #16223a; color: #edf3ff; }
+    QTableWidget::item:selected:active { background: #315b91; color: #ffffff; }
+    QTabWidget::tab-bar { alignment: left; }
+    QTabBar::tab:left { min-width: 145px; text-align: left; border-radius: 8px; margin: 3px 5px; padding: 11px 12px; }
+    QComboBox QAbstractItemView { background: #0b1324; color: #edf3ff; selection-background-color: #3769a8; selection-color: white; }
+    QTextEdit:focus, QLineEdit:focus, QComboBox:focus { border: 1px solid #5c9cff; }
+    QPushButton { background: #2e65ad; color: white; border: 0; border-radius: 8px; padding: 10px 16px; font-weight: 650; }
+    QPushButton:hover { background: #4386d4; border: 1px solid #79b6ff; }
+    QPushButton:focus { border: 1px solid #9dcbff; }
+    QPushButton:disabled { background: #26354c; color: #7b8ba6; }
+    QSlider::groove:horizontal { height: 5px; background: #31435f; border-radius: 2px; }
+    QSlider::handle:horizontal { background: #61bbff; width: 13px; margin: -5px 0; border-radius: 6px; }
+    QPushButton:pressed { background: #234f88; padding-top: 11px; padding-bottom: 9px; }
+    QLabel { color: #c7d3e6; }
+    QStatusBar { background: #080d18; color: #d1dcf0; border-top: 1px solid #1d2a40; }
+    QProgressBar { color: #f5f8ff; background-color: #1a2b45; border: 1px solid #395174; border-radius: 6px; text-align: center; min-height: 22px; font-weight: bold; }
+    QProgressBar::chunk { background-color: #2d8dd2; border-radius: 5px; }
+    QGroupBox { color: #e7edf7; border: 1px solid #30415f; border-radius: 8px; margin-top: 10px; padding-top: 8px; }
+    QGroupBox::title { color: #e7edf7; subcontrol-origin: margin; left: 10px; }
+    QScrollBar:vertical { background: #0b1324; width: 12px; margin: 0; }
+    QScrollBar::handle:vertical { background: #344b6e; border-radius: 5px; min-height: 24px; }
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0px; background: transparent; }
+    QScrollBar::add-page:vertical, QScrollBar::sub-page:vertical { background: transparent; }
+    """
+    
+    
+    # Apply LAST: Qt's generic QWidget background used to paint every child label,
+    # checkbox and layout host as a separate dark rectangle. Keep meaningful
+    # controls (editors, tables, buttons, video canvas) styled by their own rules.
+    CLEAN_PANEL_STYLE = r"""
+    QLabel, QCheckBox, QRadioButton { background-color: transparent; border: none; }
+    QGroupBox { background-color: transparent; }
+    QGroupBox::title { background-color: transparent; }
+    QFrame#hero QLabel, QWidget#studioShell QLabel, QScrollArea#pageScroller QLabel { background-color: transparent; }
+    QScrollArea#pageScroller, QScrollArea#pageScroller > QWidget,
+    QScrollArea#pageScroller > QWidget > QWidget { background-color: transparent; }
+    QLabel#statePill { background-color: #173a39; border: 1px solid #28665d; }
+    """
+    
+    
+    def _checkbox_visibility_style():
+        """Native QSS checkbox with a fixed-size indicator and visible focus state.
+    
+        Avoid file:/// SVG paths: Qt stylesheet image URLs and focus borders on the
+        entire QCheckBox previously produced a full-width rectangle.
+        """
+        return """
+        QCheckBox { spacing: 9px; color: #e7edf7; border: 0px; background: transparent;
+                    padding: 2px 0px; }
+        QCheckBox::indicator { width: 19px; height: 19px; border: 2px solid #91a9c8;
+                               border-radius: 5px; background-color: #14263d; }
+        QCheckBox::indicator:hover { border-color: #79e2d7; }
+        QCheckBox::indicator:checked { background-color: #24a79c; border-color: #67e7d7; }
+        QCheckBox::indicator:disabled { background-color: #253346; border-color: #53647f; }
+        QCheckBox:focus { border: none; }
+        """
+    
+    
+    
+    def main():
+        init_db()
+        app = QApplication(sys.argv)
+        from .branding import brand_icon
+        app.setWindowIcon(brand_icon())
+        app.setStyle("Fusion")
+        # Set palette as well as QSS: native Qt dialogs and QTextEdit document
+        # rendering otherwise inherit a light foreground/background combination.
+        palette = QPalette()
+        palette.setColor(QPalette.Window, QColor("#111a2d"))
+        palette.setColor(QPalette.WindowText, QColor("#e7edf7"))
+        palette.setColor(QPalette.Base, QColor("#0b1324"))
+        palette.setColor(QPalette.AlternateBase, QColor("#17243a"))
+        palette.setColor(QPalette.Text, QColor("#edf3ff"))
+        palette.setColor(QPalette.Button, QColor("#2e65ad"))
+        palette.setColor(QPalette.ButtonText, QColor("#ffffff"))
+        palette.setColor(QPalette.Highlight, QColor("#3769a8"))
+        palette.setColor(QPalette.HighlightedText, QColor("#ffffff"))
+        palette.setColor(QPalette.PlaceholderText, QColor("#9fb2ce"))
+        palette.setColor(QPalette.ToolTipBase, QColor("#17243a"))
+        palette.setColor(QPalette.ToolTipText, QColor("#ffffff"))
+        app.setPalette(palette)
+        app.setStyleSheet(STUDIO_STYLE + "\n" + CLEAN_PANEL_STYLE + "\n" + _checkbox_visibility_style())
+        win = MainWindow()
+        win.show()
+        sys.exit(app.exec())
+    
+    if __name__ == "__main__":
+        main()
+FAILED tests/test_compact_workspace_12319.py::test_dependency_declared - assert 'subtitle_offline = ["faster-whisper>=1.1"]' in '[project]\nname = "vnvoice"\nversion = "16.3.0"\ndescription = "Vietnamese-first local text-to-speech desktop studio"...pu"\nexplicit = true\n\n[tool.uv.sources]\ntorch = { index = "pytorch-cpu" }\ntorchaudio = { index = "pytorch-cpu" }\n'
+FAILED tests/test_quality_1261.py::test_audit_passes_on_source_tree - AssertionError: assert '16.3.0' == '12.6.1'
+  
+  - 12.6.1
+  + 16.3.0
+FAILED tests/test_quality_1261.py::test_cli_json - assert '"version": "12.6.1"' in '{\n  "version": "16.3.0",\n  "python": "3.13.5",\n  "modules": {\n    "main": "ok",\n    "engine": "ok",\n    "pipeli...true,\n    "numpy": true,\n    "faster_whisper": false,\n    "vieneu": false\n  },\n  "errors": [],\n  "ok": true\n}\n'
+ +  where '{\n  "version": "16.3.0",\n  "python": "3.13.5",\n  "modules": {\n    "main": "ok",\n    "engine": "ok",\n    "pipeli...true,\n    "numpy": true,\n    "faster_whisper": false,\n    "vieneu": false\n  },\n  "errors": [],\n  "ok": true\n}\n' = CaptureResult(out='{\n  "version": "16.3.0",\n  "python": "3.13.5",\n  "modules": {\n    "main": "ok",\n    "engine": ...  "numpy": true,\n    "faster_whisper": false,\n    "vieneu": false\n  },\n  "errors": [],\n  "ok": true\n}\n', err='').out
+ +    where CaptureResult(out='{\n  "version": "16.3.0",\n  "python": "3.13.5",\n  "modules": {\n    "main": "ok",\n    "engine": ...  "numpy": true,\n    "faster_whisper": false,\n    "vieneu": false\n  },\n  "errors": [],\n  "ok": true\n}\n', err='') = readouterr()
+ +      where readouterr = <_pytest.capture.CaptureFixture object at 0x7fd4965dda90>.readouterr
+FAILED tests/test_quality_1261.py::test_release_metadata - assert 'version = "12.6.1"' in '[project]\nname = "vnvoice"\nversion = "16.3.0"\ndescription = "Vietnamese-first local text-to-speech desktop studio"...pu"\nexplicit = true\n\n[tool.uv.sources]\ntorch = { index = "pytorch-cpu" }\ntorchaudio = { index = "pytorch-cpu" }\n'
+ +  where '[project]\nname = "vnvoice"\nversion = "16.3.0"\ndescription = "Vietnamese-first local text-to-speech desktop studio"...pu"\nexplicit = true\n\n[tool.uv.sources]\ntorch = { index = "pytorch-cpu" }\ntorchaudio = { index = "pytorch-cpu" }\n' = read_text()
+ +    where read_text = (PosixPath('/tmp/v163/VNVoice') / 'pyproject.toml').read_text
+FAILED tests/test_removal_layout_12317.py::test_compact_workspace_layout - assert 'root.addWidget(main,0,Qt.AlignTop)' in '\n        """Compact video workspace with live seek, persistent editable mask and tools."""\n        from .subtitle_r...de.setCurrentIndex(1);self.remove_mode.setCurrentIndex(0)\n        self._remove_source_size=None\n        return w\n\n'
+FAILED tests/test_removal_preview_layout_12315.py::test_preview_top_aligned - assert 'pv.addWidget(self.remove_preview,0,Qt.AlignTop)' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QThread...style())\n    win = MainWindow()\n    win.show()\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_removal_preview_layout_12315.py::test_aspect_ratio_preview_and_splitter - assert 'ratio = frame.height() / frame.width()' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QThread...style())\n    win = MainWindow()\n    win.show()\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_speaker_132.py::test_assign_speaker_by_overlap - AssertionError: assert ['Chưa rõ'] == ['Speaker 1']
+  
+  At index 0 diff: 'Chưa rõ' != 'Speaker 1'
+  
+  Full diff:
+    [
+  -     'Speaker 1',
+  +     'Chưa rõ',
+    ]
+FAILED tests/test_v12318_workspace_layout.py::test_preview_is_expanding_and_timeline_is_below_it - assert 'pv.addWidget(self.remove_preview,1)' in '\n        """Compact video workspace with live seek, persistent editable mask and tools."""\n        from .subtitle_r...de.setCurrentIndex(1);self.remove_mode.setCurrentIndex(0)\n        self._remove_source_size=None\n        return w\n\n'
+FAILED tests/test_v12318_workspace_layout.py::test_export_remains_above_inspector_filler - ValueError: substring not found
+FAILED tests/test_v66_navigation_contrast.py::test_overview_removed_and_navigation_kept - assert 'self._navigate_to_page(last_section if 0 <= last_section <= 7 else 5)' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QThread...style())\n    win = MainWindow()\n    win.show()\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_workspace_12322_static.py::test_workspace_patch - assert 'version = "12.4.0"' in '[project]\nname = "vnvoice"\nversion = "16.3.0"\ndescription = "Vietnamese-first local text-to-speech desktop studio"...pu"\nexplicit = true\n\n[tool.uv.sources]\ntorch = { index = "pytorch-cpu" }\ntorchaudio = { index = "pytorch-cpu" }\n'
+ +  where '[project]\nname = "vnvoice"\nversion = "16.3.0"\ndescription = "Vietnamese-first local text-to-speech desktop studio"...pu"\nexplicit = true\n\n[tool.uv.sources]\ntorch = { index = "pytorch-cpu" }\ntorchaudio = { index = "pytorch-cpu" }\n' = read_text()
+ +    where read_text = (PosixPath('/tmp/v163/VNVoice') / 'pyproject.toml').read_text
+14 failed, 318 passed, 1 skipped in 25.18s
+No Windows GUI or real AI model benchmark. No legacy tests deleted.

@@ -1,0 +1,14 @@
+tests/test_asr_gap_recovery.py
+tests/test_rc1008_gap.py
+tests/test_rc1011_acoustic_workspace.py
+tests/test_rc1032_acoustic_reasoning.py
+tests/test_rc1041_autonomous_recognition.py
+tests/test_rc1051_recognition_geometry.py
+tests/test_rc149_pipeline_recovery.py
+tests/test_rc240_dialogue_recovery.py
+tests/test_rc244_speech_evidence.py
+tests/test_rc859_recovery_overlap.py
+tests/test_rc860_gap_residual.py
+tests/test_rc874_recovery_decision.py
+tests/test_rc918_coverage_index.py
+tests/test_rc960_coverage_snapshot.py

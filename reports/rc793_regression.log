@@ -1,0 +1,7 @@
+..FFmpeg calls old/new 3 2
+..target repeat calls 7 -> 0 (False, {'reason': 'quality_or_savings', 'crf': None, 'baseline_ssim': 0.997794, 'candidate_ssim': 0.978174, 'sample_savings': 0.5147534274606098})
+...............TARGET BENCH 1 2414738 {'target_mb': 1, 'video_kbps': 160, 'audio_mb': 0.36, 'feasible': True, 'clips': [{'video_kbps': None, 'windows': [{'reason': 'quality_or_savings', 'crf': None, 'baseline_ssim': 0.967893, 'candidate_ssim': 0.953044, 'sample_savings': 0.7247628713919577, 'start': 0.0, 'span': 2.0}], 'reason': 'quality_or_savings'}], 'measured_mb': 2.414738, 'estimated_full_mb': 2.414265, 'met': False}
+.TARGET BENCH 10 2414738 {'target_mb': 10, 'video_kbps': 2463, 'audio_mb': 0.36, 'feasible': True, 'clips': [{'video_kbps': None, 'windows': [{'reason': 'baseline_within_budget', 'start': 0.0, 'span': 2.0}], 'reason': 'baseline_within_budget'}], 'measured_mb': 2.414738, 'estimated_full_mb': 2.414265, 'met': True}
+..FALLBACK BENCH 1045720 951418 {'target_mb': 1, 'video_kbps': 74, 'audio_mb': 0.54, 'feasible': True, 'clips': [{'video_kbps': None, 'windows': [{'reason': 'accepted', 'crf': 26, 'baseline_ssim': 0.9981, 'candidate_ssim': 0.997193, 'sample_savings': 0.18658552955389507, 'start': 0.0, 'span': 2.0}], 'reason': 'accepted', 'crf': 26}], 'measured_mb': 0.951418, 'estimated_full_mb': 0.949028, 'met': True}
+.
+23 passed in 28.44s

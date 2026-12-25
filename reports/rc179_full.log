@@ -1,0 +1,256 @@
+......................................s................................. [  3%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+.......................................................FFFF............. [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+.....................................ss................................. [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 63%]
+........................................................................ [ 66%]
+........................................................................ [ 70%]
+.................................................F...................... [ 73%]
+........................................................................ [ 77%]
+.............s.......................................................... [ 80%]
+........................................................................ [ 84%]
+.................................................................s...... [ 87%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+...............................                                          [100%]
+=================================== FAILURES ===================================
+_______________________ test_open_video_runs_real_reset ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-24/test_open_video_runs_real_rese0')
+
+    def test_open_video_runs_real_reset(tmp_path):
+        path=tmp_path/'视频.mp4';path.touch();c=controller(path)
+>       assert c._video_open_preview() is True
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_preview_session_reliability.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Controller object at 0x7f33bd3430e0>
+
+    def _video_open_preview(self, *, force=False):
+        path = Path(self.video_source.text().strip()).expanduser()
+        if not path.is_file():
+            self.video_status.setText('Chọn video nguồn hợp lệ.')
+            self.video_preview_state.setText('Không tìm thấy video nguồn')
+            return False
+        new_path = str(path.resolve())
+        same = new_path == getattr(self, '_video_loaded_path', None)
+        actual = self.video_player.source().toLocalFile()
+        attached = bool(actual) and Path(actual).resolve() == path.resolve()
+        session = getattr(self, '_video_proxy_session', None)
+        if same and getattr(self, '_video_proxy_active', False) and session and not force:
+            if session.valid(new_path) and actual and str(Path(actual).resolve()) == session.proxy and self.video_player.mediaStatus() != QMediaPlayer.InvalidMedia:
+                return True
+            self._video_detach_proxy(clear=True)
+        if same and attached and not force and self.video_player.mediaStatus() != QMediaPlayer.InvalidMedia:
+            return True
+        if not same and (self.video_cues.rowCount() or (getattr(self, '_video_loaded_path', None) and self.video_narration.text().strip())):
+            choice = QMessageBox.question(self, 'Mở video mới',
+                'Mở video khác sẽ làm mới phụ đề và thuyết minh của video trước. Bạn đã lưu các thay đổi chưa?',
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            if choice != QMessageBox.Yes:
+                self.video_source.setText(getattr(self, '_video_loaded_path', '') or '')
+                return False
+        if not same:
+            if getattr(self, '_video_loaded_path', None):
+                self.video_narration.clear()
+            self._video_reset_session()
+        else:
+            self.video_player.stop()
+        if not same: self._video_pending_seek = None
+>       self._video_detach_proxy(clear=not same)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute '_video_detach_proxy'
+
+src/vnvoice/main.py:6004: AttributeError
+____________________ test_reload_same_source_preserves_cues ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-24/test_reload_same_source_preser0')
+
+    def test_reload_same_source_preserves_cues(tmp_path):
+>       p=tmp_path/'v.mp4';p.touch();c=controller(p);c._video_open_preview();c.video_cues.setRowCount.reset_mock()
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_preview_session_reliability.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Controller object at 0x7f33bd2dde50>
+
+    def _video_open_preview(self, *, force=False):
+        path = Path(self.video_source.text().strip()).expanduser()
+        if not path.is_file():
+            self.video_status.setText('Chọn video nguồn hợp lệ.')
+            self.video_preview_state.setText('Không tìm thấy video nguồn')
+            return False
+        new_path = str(path.resolve())
+        same = new_path == getattr(self, '_video_loaded_path', None)
+        actual = self.video_player.source().toLocalFile()
+        attached = bool(actual) and Path(actual).resolve() == path.resolve()
+        session = getattr(self, '_video_proxy_session', None)
+        if same and getattr(self, '_video_proxy_active', False) and session and not force:
+            if session.valid(new_path) and actual and str(Path(actual).resolve()) == session.proxy and self.video_player.mediaStatus() != QMediaPlayer.InvalidMedia:
+                return True
+            self._video_detach_proxy(clear=True)
+        if same and attached and not force and self.video_player.mediaStatus() != QMediaPlayer.InvalidMedia:
+            return True
+        if not same and (self.video_cues.rowCount() or (getattr(self, '_video_loaded_path', None) and self.video_narration.text().strip())):
+            choice = QMessageBox.question(self, 'Mở video mới',
+                'Mở video khác sẽ làm mới phụ đề và thuyết minh của video trước. Bạn đã lưu các thay đổi chưa?',
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            if choice != QMessageBox.Yes:
+                self.video_source.setText(getattr(self, '_video_loaded_path', '') or '')
+                return False
+        if not same:
+            if getattr(self, '_video_loaded_path', None):
+                self.video_narration.clear()
+            self._video_reset_session()
+        else:
+            self.video_player.stop()
+        if not same: self._video_pending_seek = None
+>       self._video_detach_proxy(clear=not same)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute '_video_detach_proxy'
+
+src/vnvoice/main.py:6004: AttributeError
+__________________ test_source_path_not_attached_is_repaired ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-24/test_source_path_not_attached_0')
+
+    def test_source_path_not_attached_is_repaired(tmp_path):
+        p=tmp_path/'v.mp4';p.touch();c=controller(p);c._video_loaded_path=str(p.resolve());c.video_cues.rowCount.return_value=5
+>       c._video_toggle_play();assert c.video_player.playing and c.video_player.url.path==str(p.resolve())
+        ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_preview_session_reliability.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/main.py:6051: in _video_toggle_play
+    if not self._video_open_preview(): return
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Controller object at 0x7f33bc56e490>
+
+    def _video_open_preview(self, *, force=False):
+        path = Path(self.video_source.text().strip()).expanduser()
+        if not path.is_file():
+            self.video_status.setText('Chọn video nguồn hợp lệ.')
+            self.video_preview_state.setText('Không tìm thấy video nguồn')
+            return False
+        new_path = str(path.resolve())
+        same = new_path == getattr(self, '_video_loaded_path', None)
+        actual = self.video_player.source().toLocalFile()
+        attached = bool(actual) and Path(actual).resolve() == path.resolve()
+        session = getattr(self, '_video_proxy_session', None)
+        if same and getattr(self, '_video_proxy_active', False) and session and not force:
+            if session.valid(new_path) and actual and str(Path(actual).resolve()) == session.proxy and self.video_player.mediaStatus() != QMediaPlayer.InvalidMedia:
+                return True
+            self._video_detach_proxy(clear=True)
+        if same and attached and not force and self.video_player.mediaStatus() != QMediaPlayer.InvalidMedia:
+            return True
+        if not same and (self.video_cues.rowCount() or (getattr(self, '_video_loaded_path', None) and self.video_narration.text().strip())):
+            choice = QMessageBox.question(self, 'Mở video mới',
+                'Mở video khác sẽ làm mới phụ đề và thuyết minh của video trước. Bạn đã lưu các thay đổi chưa?',
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            if choice != QMessageBox.Yes:
+                self.video_source.setText(getattr(self, '_video_loaded_path', '') or '')
+                return False
+        if not same:
+            if getattr(self, '_video_loaded_path', None):
+                self.video_narration.clear()
+            self._video_reset_session()
+        else:
+            self.video_player.stop()
+        if not same: self._video_pending_seek = None
+>       self._video_detach_proxy(clear=not same)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute '_video_detach_proxy'
+
+src/vnvoice/main.py:6004: AttributeError
+______________________ test_seek_deferred_until_duration _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-24/test_seek_deferred_until_durat0')
+
+    def test_seek_deferred_until_duration(tmp_path):
+>       p=tmp_path/'v.mp4';p.touch();c=controller(p);c._video_open_preview();c._video_seek_to(900)
+                                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_preview_session_reliability.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Controller object at 0x7f33bc56ec10>
+
+    def _video_open_preview(self, *, force=False):
+        path = Path(self.video_source.text().strip()).expanduser()
+        if not path.is_file():
+            self.video_status.setText('Chọn video nguồn hợp lệ.')
+            self.video_preview_state.setText('Không tìm thấy video nguồn')
+            return False
+        new_path = str(path.resolve())
+        same = new_path == getattr(self, '_video_loaded_path', None)
+        actual = self.video_player.source().toLocalFile()
+        attached = bool(actual) and Path(actual).resolve() == path.resolve()
+        session = getattr(self, '_video_proxy_session', None)
+        if same and getattr(self, '_video_proxy_active', False) and session and not force:
+            if session.valid(new_path) and actual and str(Path(actual).resolve()) == session.proxy and self.video_player.mediaStatus() != QMediaPlayer.InvalidMedia:
+                return True
+            self._video_detach_proxy(clear=True)
+        if same and attached and not force and self.video_player.mediaStatus() != QMediaPlayer.InvalidMedia:
+            return True
+        if not same and (self.video_cues.rowCount() or (getattr(self, '_video_loaded_path', None) and self.video_narration.text().strip())):
+            choice = QMessageBox.question(self, 'Mở video mới',
+                'Mở video khác sẽ làm mới phụ đề và thuyết minh của video trước. Bạn đã lưu các thay đổi chưa?',
+                QMessageBox.Yes | QMessageBox.No, QMessageBox.No)
+            if choice != QMessageBox.Yes:
+                self.video_source.setText(getattr(self, '_video_loaded_path', '') or '')
+                return False
+        if not same:
+            if getattr(self, '_video_loaded_path', None):
+                self.video_narration.clear()
+            self._video_reset_session()
+        else:
+            self.video_player.stop()
+        if not same: self._video_pending_seek = None
+>       self._video_detach_proxy(clear=not same)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Controller' object has no attribute '_video_detach_proxy'
+
+src/vnvoice/main.py:6004: AttributeError
+________________ test_playback_does_not_change_editor_selection ________________
+
+    def test_playback_does_not_change_editor_selection():
+        self=SimpleNamespace(video_player=Mock(),video_seek=Mock(),video_clock=Mock(),video_cues=Mock(),_video_refresh_caption_at=Mock())
+        self.video_player.duration.return_value=5000
+>       method('_video_update_position')(self,1200)
+
+tests/test_rc7_preview_selection.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(video_player=<Mock id='139859891059552'>, video_seek=<Mock id='139859891059888'>, video_clock=<Mock id='139859891058544'>, video_cues=<Mock id='139859891059216'>, _video_refresh_caption_at=<Mock id='139859891044432'>)
+position = 1200
+
+>   ???
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_video_project_duration'
+
+main.py:6062: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_preview_session_reliability.py::test_open_video_runs_real_reset - AttributeError: 'Controller' object has no attribute '_video_detach_proxy'
+FAILED tests/test_preview_session_reliability.py::test_reload_same_source_preserves_cues - AttributeError: 'Controller' object has no attribute '_video_detach_proxy'
+FAILED tests/test_preview_session_reliability.py::test_source_path_not_attached_is_repaired - AttributeError: 'Controller' object has no attribute '_video_detach_proxy'
+FAILED tests/test_preview_session_reliability.py::test_seek_deferred_until_duration - AttributeError: 'Controller' object has no attribute '_video_detach_proxy'
+FAILED tests/test_rc7_preview_selection.py::test_playback_does_not_change_editor_selection - AttributeError: 'types.SimpleNamespace' object has no attribute '_video_project_duration'
+5 failed, 2037 passed, 6 skipped in 176.01s (0:02:56)

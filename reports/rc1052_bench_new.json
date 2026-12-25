@@ -1,0 +1,87 @@
+{
+  "eight_short_residuals": {
+    "calls": 24,
+    "audio_seconds": 14.0,
+    "recovered": 8,
+    "unresolved": 0,
+    "deferred": 0,
+    "status": "checked",
+    "recovered_intervals": [
+      [
+        1.0,
+        1.5
+      ],
+      [
+        3.0,
+        3.5
+      ],
+      [
+        5.0,
+        5.5
+      ],
+      [
+        7.0,
+        7.5
+      ],
+      [
+        9.0,
+        9.5
+      ],
+      [
+        11.0,
+        11.5
+      ],
+      [
+        13.0,
+        13.5
+      ],
+      [
+        15.0,
+        15.5
+      ]
+    ],
+    "blocked_hits": 0
+  },
+  "bounded_resume": [
+    {
+      "calls": 1,
+      "audio_seconds": 0.75,
+      "recovered": 0,
+      "unresolved": 0,
+      "deferred": 1,
+      "status": "partial",
+      "recovered_intervals": [],
+      "blocked_hits": 0
+    },
+    {
+      "calls": 2,
+      "audio_seconds": 1.0,
+      "recovered": 1,
+      "unresolved": 0,
+      "deferred": 0,
+      "status": "checked",
+      "recovered_intervals": [
+        [
+          1.0,
+          1.5
+        ]
+      ],
+      "blocked_hits": 1
+    },
+    {
+      "calls": 0,
+      "audio_seconds": 0.0,
+      "recovered": 1,
+      "unresolved": 0,
+      "deferred": 0,
+      "status": "checked",
+      "recovered_intervals": [
+        [
+          1.0,
+          1.5
+        ]
+      ],
+      "blocked_hits": 1
+    }
+  ]
+}

@@ -1,0 +1,906 @@
+{
+  "method": "WebRTC VAD mode 2, 30 ms, diagnostic only; not Silero or ECAPA",
+  "counts": {
+    "total": 149,
+    "cue_under_800": 18,
+    "vad_under_800": 20,
+    "vad_550_to_799": 12,
+    "vad_large_pause": 0
+  },
+  "rows": [
+    {
+      "start_ms": 0,
+      "end_ms": 1860,
+      "speech_ms": 1860,
+      "large_pause": false
+    },
+    {
+      "start_ms": 2340,
+      "end_ms": 3560,
+      "speech_ms": 1200,
+      "large_pause": false
+    },
+    {
+      "start_ms": 3560,
+      "end_ms": 5280,
+      "speech_ms": 1710,
+      "large_pause": false
+    },
+    {
+      "start_ms": 5800,
+      "end_ms": 7680,
+      "speech_ms": 1830,
+      "large_pause": false
+    },
+    {
+      "start_ms": 8520,
+      "end_ms": 9340,
+      "speech_ms": 810,
+      "large_pause": false
+    },
+    {
+      "start_ms": 9940,
+      "end_ms": 12320,
+      "speech_ms": 2280,
+      "large_pause": false
+    },
+    {
+      "start_ms": 12320,
+      "end_ms": 14080,
+      "speech_ms": 1740,
+      "large_pause": false
+    },
+    {
+      "start_ms": 14640,
+      "end_ms": 16200,
+      "speech_ms": 1560,
+      "large_pause": false
+    },
+    {
+      "start_ms": 16680,
+      "end_ms": 19320,
+      "speech_ms": 2640,
+      "large_pause": false
+    },
+    {
+      "start_ms": 19320,
+      "end_ms": 20560,
+      "speech_ms": 1200,
+      "large_pause": false
+    },
+    {
+      "start_ms": 22020,
+      "end_ms": 22420,
+      "speech_ms": 390,
+      "large_pause": false
+    },
+    {
+      "start_ms": 23400,
+      "end_ms": 24910,
+      "speech_ms": 1500,
+      "large_pause": false
+    },
+    {
+      "start_ms": 24920,
+      "end_ms": 25850,
+      "speech_ms": 930,
+      "large_pause": false
+    },
+    {
+      "start_ms": 25860,
+      "end_ms": 27730,
+      "speech_ms": 1860,
+      "large_pause": false
+    },
+    {
+      "start_ms": 28420,
+      "end_ms": 29030,
+      "speech_ms": 600,
+      "large_pause": false
+    },
+    {
+      "start_ms": 29040,
+      "end_ms": 30710,
+      "speech_ms": 1650,
+      "large_pause": false
+    },
+    {
+      "start_ms": 32140,
+      "end_ms": 32930,
+      "speech_ms": 780,
+      "large_pause": false
+    },
+    {
+      "start_ms": 32940,
+      "end_ms": 33890,
+      "speech_ms": 930,
+      "large_pause": false
+    },
+    {
+      "start_ms": 33900,
+      "end_ms": 36010,
+      "speech_ms": 2100,
+      "large_pause": false
+    },
+    {
+      "start_ms": 36580,
+      "end_ms": 38130,
+      "speech_ms": 1530,
+      "large_pause": false
+    },
+    {
+      "start_ms": 38140,
+      "end_ms": 39550,
+      "speech_ms": 1410,
+      "large_pause": false
+    },
+    {
+      "start_ms": 39560,
+      "end_ms": 41110,
+      "speech_ms": 1530,
+      "large_pause": false
+    },
+    {
+      "start_ms": 41120,
+      "end_ms": 42290,
+      "speech_ms": 1170,
+      "large_pause": false
+    },
+    {
+      "start_ms": 42300,
+      "end_ms": 43430,
+      "speech_ms": 1110,
+      "large_pause": false
+    },
+    {
+      "start_ms": 43440,
+      "end_ms": 44490,
+      "speech_ms": 1050,
+      "large_pause": false
+    },
+    {
+      "start_ms": 53350,
+      "end_ms": 55590,
+      "speech_ms": 2220,
+      "large_pause": false
+    },
+    {
+      "start_ms": 55590,
+      "end_ms": 58650,
+      "speech_ms": 3060,
+      "large_pause": false
+    },
+    {
+      "start_ms": 58650,
+      "end_ms": 61130,
+      "speech_ms": 2460,
+      "large_pause": false
+    },
+    {
+      "start_ms": 61130,
+      "end_ms": 63130,
+      "speech_ms": 1980,
+      "large_pause": false
+    },
+    {
+      "start_ms": 63130,
+      "end_ms": 65410,
+      "speech_ms": 2280,
+      "large_pause": false
+    },
+    {
+      "start_ms": 74270,
+      "end_ms": 75800,
+      "speech_ms": 1530,
+      "large_pause": false
+    },
+    {
+      "start_ms": 76430,
+      "end_ms": 77560,
+      "speech_ms": 1110,
+      "large_pause": false
+    },
+    {
+      "start_ms": 77570,
+      "end_ms": 78820,
+      "speech_ms": 1230,
+      "large_pause": false
+    },
+    {
+      "start_ms": 78830,
+      "end_ms": 79740,
+      "speech_ms": 900,
+      "large_pause": false
+    },
+    {
+      "start_ms": 79750,
+      "end_ms": 82100,
+      "speech_ms": 2340,
+      "large_pause": false
+    },
+    {
+      "start_ms": 82110,
+      "end_ms": 83980,
+      "speech_ms": 1860,
+      "large_pause": false
+    },
+    {
+      "start_ms": 83990,
+      "end_ms": 84920,
+      "speech_ms": 930,
+      "large_pause": false
+    },
+    {
+      "start_ms": 84930,
+      "end_ms": 86300,
+      "speech_ms": 1350,
+      "large_pause": false
+    },
+    {
+      "start_ms": 86310,
+      "end_ms": 87320,
+      "speech_ms": 990,
+      "large_pause": false
+    },
+    {
+      "start_ms": 87330,
+      "end_ms": 88260,
+      "speech_ms": 930,
+      "large_pause": false
+    },
+    {
+      "start_ms": 100280,
+      "end_ms": 100770,
+      "speech_ms": 480,
+      "large_pause": false
+    },
+    {
+      "start_ms": 101180,
+      "end_ms": 102130,
+      "speech_ms": 840,
+      "large_pause": false
+    },
+    {
+      "start_ms": 102700,
+      "end_ms": 103610,
+      "speech_ms": 900,
+      "large_pause": false
+    },
+    {
+      "start_ms": 103620,
+      "end_ms": 105270,
+      "speech_ms": 1650,
+      "large_pause": false
+    },
+    {
+      "start_ms": 105800,
+      "end_ms": 106670,
+      "speech_ms": 870,
+      "large_pause": false
+    },
+    {
+      "start_ms": 106680,
+      "end_ms": 108070,
+      "speech_ms": 1380,
+      "large_pause": false
+    },
+    {
+      "start_ms": 113340,
+      "end_ms": 114630,
+      "speech_ms": 1290,
+      "large_pause": false
+    },
+    {
+      "start_ms": 114640,
+      "end_ms": 116070,
+      "speech_ms": 1020,
+      "large_pause": false
+    },
+    {
+      "start_ms": 119550,
+      "end_ms": 123280,
+      "speech_ms": 3720,
+      "large_pause": false
+    },
+    {
+      "start_ms": 123290,
+      "end_ms": 126720,
+      "speech_ms": 3300,
+      "large_pause": false
+    },
+    {
+      "start_ms": 127470,
+      "end_ms": 129280,
+      "speech_ms": 1800,
+      "large_pause": false
+    },
+    {
+      "start_ms": 129730,
+      "end_ms": 132880,
+      "speech_ms": 2940,
+      "large_pause": false
+    },
+    {
+      "start_ms": 133350,
+      "end_ms": 136220,
+      "speech_ms": 2610,
+      "large_pause": false
+    },
+    {
+      "start_ms": 136230,
+      "end_ms": 138700,
+      "speech_ms": 1950,
+      "large_pause": false
+    },
+    {
+      "start_ms": 139730,
+      "end_ms": 141820,
+      "speech_ms": 2070,
+      "large_pause": false
+    },
+    {
+      "start_ms": 142940,
+      "end_ms": 144250,
+      "speech_ms": 1290,
+      "large_pause": false
+    },
+    {
+      "start_ms": 144260,
+      "end_ms": 145290,
+      "speech_ms": 1020,
+      "large_pause": false
+    },
+    {
+      "start_ms": 145300,
+      "end_ms": 147350,
+      "speech_ms": 2040,
+      "large_pause": false
+    },
+    {
+      "start_ms": 148400,
+      "end_ms": 149770,
+      "speech_ms": 1350,
+      "large_pause": false
+    },
+    {
+      "start_ms": 150280,
+      "end_ms": 151670,
+      "speech_ms": 1380,
+      "large_pause": false
+    },
+    {
+      "start_ms": 152480,
+      "end_ms": 153890,
+      "speech_ms": 1410,
+      "large_pause": false
+    },
+    {
+      "start_ms": 153900,
+      "end_ms": 155870,
+      "speech_ms": 1920,
+      "large_pause": false
+    },
+    {
+      "start_ms": 165210,
+      "end_ms": 166200,
+      "speech_ms": 990,
+      "large_pause": false
+    },
+    {
+      "start_ms": 166710,
+      "end_ms": 168200,
+      "speech_ms": 1320,
+      "large_pause": false
+    },
+    {
+      "start_ms": 168210,
+      "end_ms": 171120,
+      "speech_ms": 2730,
+      "large_pause": false
+    },
+    {
+      "start_ms": 171130,
+      "end_ms": 171900,
+      "speech_ms": 750,
+      "large_pause": false
+    },
+    {
+      "start_ms": 171910,
+      "end_ms": 173280,
+      "speech_ms": 1350,
+      "large_pause": false
+    },
+    {
+      "start_ms": 173290,
+      "end_ms": 174800,
+      "speech_ms": 1500,
+      "large_pause": false
+    },
+    {
+      "start_ms": 190460,
+      "end_ms": 192210,
+      "speech_ms": 1740,
+      "large_pause": false
+    },
+    {
+      "start_ms": 193380,
+      "end_ms": 194690,
+      "speech_ms": 1290,
+      "large_pause": false
+    },
+    {
+      "start_ms": 194700,
+      "end_ms": 196450,
+      "speech_ms": 1650,
+      "large_pause": false
+    },
+    {
+      "start_ms": 197020,
+      "end_ms": 198510,
+      "speech_ms": 1470,
+      "large_pause": false
+    },
+    {
+      "start_ms": 198520,
+      "end_ms": 199570,
+      "speech_ms": 1050,
+      "large_pause": false
+    },
+    {
+      "start_ms": 200300,
+      "end_ms": 201290,
+      "speech_ms": 990,
+      "large_pause": false
+    },
+    {
+      "start_ms": 202000,
+      "end_ms": 204350,
+      "speech_ms": 2190,
+      "large_pause": false
+    },
+    {
+      "start_ms": 205620,
+      "end_ms": 207410,
+      "speech_ms": 1770,
+      "large_pause": false
+    },
+    {
+      "start_ms": 207900,
+      "end_ms": 209090,
+      "speech_ms": 1170,
+      "large_pause": false
+    },
+    {
+      "start_ms": 209620,
+      "end_ms": 211130,
+      "speech_ms": 1500,
+      "large_pause": false
+    },
+    {
+      "start_ms": 211670,
+      "end_ms": 212170,
+      "speech_ms": 450,
+      "large_pause": false
+    },
+    {
+      "start_ms": 212690,
+      "end_ms": 213390,
+      "speech_ms": 690,
+      "large_pause": false
+    },
+    {
+      "start_ms": 213390,
+      "end_ms": 215230,
+      "speech_ms": 1620,
+      "large_pause": false
+    },
+    {
+      "start_ms": 215230,
+      "end_ms": 216470,
+      "speech_ms": 1080,
+      "large_pause": false
+    },
+    {
+      "start_ms": 216470,
+      "end_ms": 217010,
+      "speech_ms": 450,
+      "large_pause": false
+    },
+    {
+      "start_ms": 217490,
+      "end_ms": 218110,
+      "speech_ms": 600,
+      "large_pause": false
+    },
+    {
+      "start_ms": 219790,
+      "end_ms": 220930,
+      "speech_ms": 1140,
+      "large_pause": false
+    },
+    {
+      "start_ms": 221770,
+      "end_ms": 223590,
+      "speech_ms": 1710,
+      "large_pause": false
+    },
+    {
+      "start_ms": 223590,
+      "end_ms": 224570,
+      "speech_ms": 780,
+      "large_pause": false
+    },
+    {
+      "start_ms": 224570,
+      "end_ms": 226290,
+      "speech_ms": 1380,
+      "large_pause": false
+    },
+    {
+      "start_ms": 226830,
+      "end_ms": 227450,
+      "speech_ms": 540,
+      "large_pause": false
+    },
+    {
+      "start_ms": 229350,
+      "end_ms": 230990,
+      "speech_ms": 1440,
+      "large_pause": false
+    },
+    {
+      "start_ms": 231890,
+      "end_ms": 233170,
+      "speech_ms": 1260,
+      "large_pause": false
+    },
+    {
+      "start_ms": 233630,
+      "end_ms": 235870,
+      "speech_ms": 2220,
+      "large_pause": false
+    },
+    {
+      "start_ms": 238810,
+      "end_ms": 239000,
+      "speech_ms": 180,
+      "large_pause": false
+    },
+    {
+      "start_ms": 263030,
+      "end_ms": 264570,
+      "speech_ms": 1530,
+      "large_pause": false
+    },
+    {
+      "start_ms": 264570,
+      "end_ms": 266230,
+      "speech_ms": 1650,
+      "large_pause": false
+    },
+    {
+      "start_ms": 267070,
+      "end_ms": 269710,
+      "speech_ms": 2400,
+      "large_pause": false
+    },
+    {
+      "start_ms": 270330,
+      "end_ms": 271330,
+      "speech_ms": 900,
+      "large_pause": false
+    },
+    {
+      "start_ms": 275640,
+      "end_ms": 277230,
+      "speech_ms": 1530,
+      "large_pause": false
+    },
+    {
+      "start_ms": 277740,
+      "end_ms": 279070,
+      "speech_ms": 1320,
+      "large_pause": false
+    },
+    {
+      "start_ms": 279080,
+      "end_ms": 281690,
+      "speech_ms": 2610,
+      "large_pause": false
+    },
+    {
+      "start_ms": 282460,
+      "end_ms": 284990,
+      "speech_ms": 2520,
+      "large_pause": false
+    },
+    {
+      "start_ms": 285600,
+      "end_ms": 287650,
+      "speech_ms": 1980,
+      "large_pause": false
+    },
+    {
+      "start_ms": 287660,
+      "end_ms": 289190,
+      "speech_ms": 1530,
+      "large_pause": false
+    },
+    {
+      "start_ms": 293660,
+      "end_ms": 294330,
+      "speech_ms": 660,
+      "large_pause": false
+    },
+    {
+      "start_ms": 297160,
+      "end_ms": 298110,
+      "speech_ms": 930,
+      "large_pause": false
+    },
+    {
+      "start_ms": 298840,
+      "end_ms": 300610,
+      "speech_ms": 1770,
+      "large_pause": false
+    },
+    {
+      "start_ms": 303120,
+      "end_ms": 304310,
+      "speech_ms": 1170,
+      "large_pause": false
+    },
+    {
+      "start_ms": 304320,
+      "end_ms": 306410,
+      "speech_ms": 2070,
+      "large_pause": false
+    },
+    {
+      "start_ms": 306420,
+      "end_ms": 307510,
+      "speech_ms": 1080,
+      "large_pause": false
+    },
+    {
+      "start_ms": 308220,
+      "end_ms": 310010,
+      "speech_ms": 1770,
+      "large_pause": false
+    },
+    {
+      "start_ms": 310880,
+      "end_ms": 311510,
+      "speech_ms": 630,
+      "large_pause": false
+    },
+    {
+      "start_ms": 312460,
+      "end_ms": 314070,
+      "speech_ms": 1590,
+      "large_pause": false
+    },
+    {
+      "start_ms": 314080,
+      "end_ms": 315690,
+      "speech_ms": 1590,
+      "large_pause": false
+    },
+    {
+      "start_ms": 316250,
+      "end_ms": 316790,
+      "speech_ms": 540,
+      "large_pause": false
+    },
+    {
+      "start_ms": 317630,
+      "end_ms": 319920,
+      "speech_ms": 2280,
+      "large_pause": false
+    },
+    {
+      "start_ms": 319930,
+      "end_ms": 321960,
+      "speech_ms": 2010,
+      "large_pause": false
+    },
+    {
+      "start_ms": 321970,
+      "end_ms": 322800,
+      "speech_ms": 810,
+      "large_pause": false
+    },
+    {
+      "start_ms": 328860,
+      "end_ms": 329810,
+      "speech_ms": 930,
+      "large_pause": false
+    },
+    {
+      "start_ms": 330510,
+      "end_ms": 332630,
+      "speech_ms": 2100,
+      "large_pause": false
+    },
+    {
+      "start_ms": 334220,
+      "end_ms": 334910,
+      "speech_ms": 690,
+      "large_pause": false
+    },
+    {
+      "start_ms": 344540,
+      "end_ms": 346190,
+      "speech_ms": 1590,
+      "large_pause": false
+    },
+    {
+      "start_ms": 346200,
+      "end_ms": 347990,
+      "speech_ms": 1770,
+      "large_pause": false
+    },
+    {
+      "start_ms": 349640,
+      "end_ms": 350490,
+      "speech_ms": 780,
+      "large_pause": false
+    },
+    {
+      "start_ms": 351280,
+      "end_ms": 352870,
+      "speech_ms": 1410,
+      "large_pause": false
+    },
+    {
+      "start_ms": 352880,
+      "end_ms": 353850,
+      "speech_ms": 960,
+      "large_pause": false
+    },
+    {
+      "start_ms": 353860,
+      "end_ms": 355350,
+      "speech_ms": 1350,
+      "large_pause": false
+    },
+    {
+      "start_ms": 362810,
+      "end_ms": 363860,
+      "speech_ms": 1050,
+      "large_pause": false
+    },
+    {
+      "start_ms": 363870,
+      "end_ms": 365480,
+      "speech_ms": 1530,
+      "large_pause": false
+    },
+    {
+      "start_ms": 365490,
+      "end_ms": 366340,
+      "speech_ms": 840,
+      "large_pause": false
+    },
+    {
+      "start_ms": 370870,
+      "end_ms": 372250,
+      "speech_ms": 1380,
+      "large_pause": false
+    },
+    {
+      "start_ms": 375800,
+      "end_ms": 376750,
+      "speech_ms": 930,
+      "large_pause": false
+    },
+    {
+      "start_ms": 377900,
+      "end_ms": 379350,
+      "speech_ms": 1440,
+      "large_pause": false
+    },
+    {
+      "start_ms": 383740,
+      "end_ms": 385410,
+      "speech_ms": 1650,
+      "large_pause": false
+    },
+    {
+      "start_ms": 385420,
+      "end_ms": 385830,
+      "speech_ms": 390,
+      "large_pause": false
+    },
+    {
+      "start_ms": 385840,
+      "end_ms": 387270,
+      "speech_ms": 1290,
+      "large_pause": false
+    },
+    {
+      "start_ms": 387280,
+      "end_ms": 388090,
+      "speech_ms": 810,
+      "large_pause": false
+    },
+    {
+      "start_ms": 388480,
+      "end_ms": 390730,
+      "speech_ms": 2250,
+      "large_pause": false
+    },
+    {
+      "start_ms": 391280,
+      "end_ms": 392490,
+      "speech_ms": 1200,
+      "large_pause": false
+    },
+    {
+      "start_ms": 393460,
+      "end_ms": 394450,
+      "speech_ms": 990,
+      "large_pause": false
+    },
+    {
+      "start_ms": 404060,
+      "end_ms": 404810,
+      "speech_ms": 750,
+      "large_pause": false
+    },
+    {
+      "start_ms": 404820,
+      "end_ms": 405970,
+      "speech_ms": 1140,
+      "large_pause": false
+    },
+    {
+      "start_ms": 405980,
+      "end_ms": 407670,
+      "speech_ms": 1680,
+      "large_pause": false
+    },
+    {
+      "start_ms": 407680,
+      "end_ms": 408470,
+      "speech_ms": 780,
+      "large_pause": false
+    },
+    {
+      "start_ms": 438040,
+      "end_ms": 439070,
+      "speech_ms": 1020,
+      "large_pause": false
+    },
+    {
+      "start_ms": 445380,
+      "end_ms": 446670,
+      "speech_ms": 1290,
+      "large_pause": false
+    },
+    {
+      "start_ms": 446680,
+      "end_ms": 449170,
+      "speech_ms": 2430,
+      "large_pause": false
+    },
+    {
+      "start_ms": 449180,
+      "end_ms": 450450,
+      "speech_ms": 1140,
+      "large_pause": false
+    },
+    {
+      "start_ms": 450460,
+      "end_ms": 451490,
+      "speech_ms": 900,
+      "large_pause": false
+    },
+    {
+      "start_ms": 462620,
+      "end_ms": 468300,
+      "speech_ms": 5670,
+      "large_pause": false
+    }
+  ]
+}

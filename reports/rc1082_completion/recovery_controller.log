@@ -1,0 +1,27 @@
+
+test_loaded_source_identity (test_rc1077_recovery_controller.Controller.test_loaded_source_identity) ... ok
+test_modal_change_does_not_commit_or_record (test_rc1077_recovery_controller.Controller.test_modal_change_does_not_commit_or_record) ... ok
+test_scan_duration_reject (test_rc1077_recovery_controller.Controller.test_scan_duration_reject) ... ok
+test_stale_request_no_action (test_rc1077_recovery_controller.Controller.test_stale_request_no_action) ... ok
+test_static_route (test_rc1077_recovery_controller.Controller.test_static_route) ... ok
+test_bounded_no_repeat (test_rc1077_recovery_controller.Coverage.test_bounded_no_repeat) ... ok
+test_crossing_blocks_only_intersections (test_rc1077_recovery_controller.Coverage.test_crossing_blocks_only_intersections) ... ok
+test_dashboard_short_gap_not_hidden (test_rc1077_recovery_controller.Coverage.test_dashboard_short_gap_not_hidden) ... ok
+test_foreign_proposal_invalidates (test_rc1077_recovery_controller.Coverage.test_foreign_proposal_invalidates) ... ok
+test_full_and_empty_distinct (test_rc1077_recovery_controller.Coverage.test_full_and_empty_distinct) ... ok
+test_overlaps_no_double_count (test_rc1077_recovery_controller.Coverage.test_overlaps_no_double_count) ... ok
+test_placeholder_karaoke (test_rc1077_recovery_controller.Coverage.test_placeholder_karaoke) ... ok
+test_random_exact_geometry (test_rc1077_recovery_controller.Coverage.test_random_exact_geometry) ... ok
+test_short_gaps_are_visible (test_rc1077_recovery_controller.Coverage.test_short_gaps_are_visible) ... ok
+test_bad_reports (test_rc1077_recovery_controller.Scheduling.test_bad_reports) ... ok
+test_conflict_deferred (test_rc1077_recovery_controller.Scheduling.test_conflict_deferred) ... ok
+test_conflict_inconclusive_is_attempt_not_truth (test_rc1077_recovery_controller.Scheduling.test_conflict_inconclusive_is_attempt_not_truth) ... ok
+test_conflict_runtime_error (test_rc1077_recovery_controller.Scheduling.test_conflict_runtime_error) ... ok
+test_legacy_negative_scheduling_not_reused (test_rc1077_recovery_controller.Scheduling.test_legacy_negative_scheduling_not_reused) ... ok
+test_partial_not_saved (test_rc1077_recovery_controller.Scheduling.test_partial_not_saved) ... ok
+test_valid_attempt (test_rc1077_recovery_controller.Scheduling.test_valid_attempt) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.385s
+
+OK

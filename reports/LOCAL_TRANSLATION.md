@@ -1,0 +1,2 @@
+# Local translation verification
+15 targeted tests passed (test_local_translation, test_translation52, test_gemini53, test_v62_export_translation); Python compileall passed. New tests use mock inference. Actual weights, runtime wheel installation, conversion, translation quality, Windows GUI, and full regression not verified. HY-MT Q4_K_M source pinned to official repository revision 0d49e6cb9e01f6c0896186fc3c6f261cac94f9dd; OPUS conversion uses Helsinki-NLP/opus-mt-zh-vi. No weights bundled. Explicit installation only.

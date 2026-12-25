@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="13" skipped="0" tests="18" time="0.141" timestamp="2026-12-15T02:28:38.238001+00:00" hostname="c0d6cd63b473"><testcase classname="tests.test_rc1033_precision_speaker" name="test_duplicate_high_score_does_not_overrule_weak_annotation" time="0.025"><failure message="AssertionError: assert CueAssessment...ternatives=()) == CueAssessment...ternatives=())&#10;  &#10;  Omitting 4 identical items, use -vv to show&#10;  Differing attributes:&#10;  ['score']&#10;  &#10;  Drill down into differing attribute score:&#10;    score: 0.595 != 0.902">def test_duplicate_high_score_does_not_overrule_weak_annotation():
+        weak = SpeakerTurn(0, 1000, 'A', .2)
+        strong = SpeakerTurn(0, 1000, 'A', .99)
+        base = assessment([weak, strong])
+        duplicate = assessment([weak] + [strong]*8)
+&gt;       assert base == duplicate
+E       AssertionError: assert CueAssessment...ternatives=()) == CueAssessment...ternatives=())
+E         
+E         Omitting 4 identical items, use -vv to show
+E         Differing attributes:
+E         ['score']
+E         
+E         Drill down into differing attribute score:
+E           score: 0.595 != 0.902
+
+tests/test_rc1033_precision_speaker.py:17: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_partially_overlapping_scores_use_lowest_only_on_overlap" time="0.000"><failure message="AssertionError: assert (0.7 == 0.6)&#10; +  where 0.7 = CueAssessment(speaker='A', score=0.7, ambiguous=False, overlap=False, alternatives=()).score">def test_partially_overlapping_scores_use_lowest_only_on_overlap():
+        a = assessment([SpeakerTurn(0, 1000, 'A', .9), SpeakerTurn(250, 750, 'A', .3)])
+&gt;       assert a.score == .6 and not a.ambiguous and not a.overlap
+E       AssertionError: assert (0.7 == 0.6)
+E        +  where 0.7 = CueAssessment(speaker='A', score=0.7, ambiguous=False, overlap=False, alternatives=()).score
+
+tests/test_rc1033_precision_speaker.py:24: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_nested_scores_and_input_order" time="0.000"><failure message="AssertionError: assert 0.678 == 0.58&#10; +  where 0.678 = CueAssessment(speaker='A', score=0.678, ambiguous=False, overlap=False, alternatives=()).score&#10; +    where CueAssessment(speaker='A', score=0.678, ambiguous=False, overlap=False, alternatives=()) = assessment((SpeakerTurn(start_ms=0, end_ms=1000, speaker='A', support_score=0.9), SpeakerTurn(start_ms=200, end_ms=800, speaker='A', support_score=0.5), SpeakerTurn(start_ms=400, end_ms=600, speaker='A', support_score=0.1)))">def test_nested_scores_and_input_order():
+        turns = [SpeakerTurn(0, 1000, 'A', .9), SpeakerTurn(200, 800, 'A', .5), SpeakerTurn(400, 600, 'A', .1)]
+        for order in permutations(turns):
+&gt;           assert assessment(order).score == .58
+E           AssertionError: assert 0.678 == 0.58
+E            +  where 0.678 = CueAssessment(speaker='A', score=0.678, ambiguous=False, overlap=False, alternatives=()).score
+E            +    where CueAssessment(speaker='A', score=0.678, ambiguous=False, overlap=False, alternatives=()) = assessment((SpeakerTurn(start_ms=0, end_ms=1000, speaker='A', support_score=0.9), SpeakerTurn(start_ms=200, end_ms=800, speaker='A', support_score=0.5), SpeakerTurn(start_ms=400, end_ms=600, speaker='A', support_score=0.1)))
+
+tests/test_rc1033_precision_speaker.py:30: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_disjoint_scored_intervals_preserve_weighted_result" time="0.000" /><testcase classname="tests.test_rc1033_precision_speaker" name="test_unscored_turns_preserve_coverage_semantics" time="0.000" /><testcase classname="tests.test_rc1033_precision_speaker" name="test_invalid_explicit_support_cannot_become_full_support[nan]" time="0.000"><failure message="AssertionError: assert (False)&#10; +  where False = CueAssessment(speaker='A', score=1.0, ambiguous=False, overlap=False, alternatives=()).ambiguous">value = nan
+
+    @pytest.mark.parametrize('value', [float('nan'), float('inf'), -0.1, 1.01, '0.95', True, object()])
+    def test_invalid_explicit_support_cannot_become_full_support(value):
+        a = assessment([SpeakerTurn(0, 1000, 'A', value)])
+&gt;       assert a.ambiguous and a.score == 0
+E       AssertionError: assert (False)
+E        +  where False = CueAssessment(speaker='A', score=1.0, ambiguous=False, overlap=False, alternatives=()).ambiguous
+
+tests/test_rc1033_precision_speaker.py:45: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_invalid_explicit_support_cannot_become_full_support[inf]" time="0.000"><failure message="AssertionError: assert (False)&#10; +  where False = CueAssessment(speaker='A', score=1.0, ambiguous=False, overlap=False, alternatives=()).ambiguous">value = inf
+
+    @pytest.mark.parametrize('value', [float('nan'), float('inf'), -0.1, 1.01, '0.95', True, object()])
+    def test_invalid_explicit_support_cannot_become_full_support(value):
+        a = assessment([SpeakerTurn(0, 1000, 'A', value)])
+&gt;       assert a.ambiguous and a.score == 0
+E       AssertionError: assert (False)
+E        +  where False = CueAssessment(speaker='A', score=1.0, ambiguous=False, overlap=False, alternatives=()).ambiguous
+
+tests/test_rc1033_precision_speaker.py:45: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_invalid_explicit_support_cannot_become_full_support[-0.1]" time="0.000" /><testcase classname="tests.test_rc1033_precision_speaker" name="test_invalid_explicit_support_cannot_become_full_support[1.01]" time="0.000"><failure message="AssertionError: assert (False)&#10; +  where False = CueAssessment(speaker='A', score=1.0, ambiguous=False, overlap=False, alternatives=()).ambiguous">value = 1.01
+
+    @pytest.mark.parametrize('value', [float('nan'), float('inf'), -0.1, 1.01, '0.95', True, object()])
+    def test_invalid_explicit_support_cannot_become_full_support(value):
+        a = assessment([SpeakerTurn(0, 1000, 'A', value)])
+&gt;       assert a.ambiguous and a.score == 0
+E       AssertionError: assert (False)
+E        +  where False = CueAssessment(speaker='A', score=1.0, ambiguous=False, overlap=False, alternatives=()).ambiguous
+
+tests/test_rc1033_precision_speaker.py:45: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_invalid_explicit_support_cannot_become_full_support[0.95]" time="0.000"><failure message="TypeError: must be real number, not str">value = '0.95'
+
+    @pytest.mark.parametrize('value', [float('nan'), float('inf'), -0.1, 1.01, '0.95', True, object()])
+    def test_invalid_explicit_support_cannot_become_full_support(value):
+&gt;       a = assessment([SpeakerTurn(0, 1000, 'A', value)])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1033_precision_speaker.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1033_precision_speaker.py:9: in assessment
+    return assess_cues([Cue(0, 1000, 'test')], turns)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cues = [Cue(start_ms=0, end_ms=1000, text='test', x=960, y=970, karaoke=False, speaker='')]
+turns = [SpeakerTurn(start_ms=0, end_ms=1000, speaker='A', support_score='0.95')]
+
+    def assess_cues(cues, turns, *, ambiguity_margin=0.18, conservative=False):
+        """Flag low support, near-ties and conflicting annotated speaker intervals.
+    
+        Overlap here means conflicting annotated intervals, not acoustic proof of
+        simultaneous speech. Multiple overlapping turns for the same speaker are
+        unioned to prevent support scores exceeding the cue duration.
+        """
+        if not 0 &lt;= ambiguity_margin &lt;= 1:
+            raise ValueError('ambiguity_margin must be between 0 and 1')
+        from math import isfinite
+        index = turns if isinstance(turns, SpeakerTurnIndex) else SpeakerTurnIndex(turns)
+        result = []
+        for cue in cues:
+            a, b = int(cue.start_ms), int(cue.end_ms)
+            duration = b - a
+            if duration &lt;= 0:
+                result.append(CueAssessment('Chưa rõ', None, True, False)); continue
+            intervals = {}
+            spans = []
+            evidence = {}
+            for turn in index.intersecting(a, b):
+                start, end = max(a, int(turn.start_ms)), min(b, int(turn.end_ms))
+                if end &lt;= start: continue
+                speaker = str(turn.speaker).strip() or 'Chưa rõ'
+                intervals.setdefault(speaker, []).append((start, end))
+                spans.append((start, end, speaker))
+                score = getattr(turn, 'support_score', None)
+&gt;               if score is not None and isfinite(score):
+                                         ^^^^^^^^^^^^^^^
+E               TypeError: must be real number, not str
+
+src/vnvoice/speaker_quality.py:94: TypeError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_invalid_explicit_support_cannot_become_full_support[True]" time="0.000"><failure message="AssertionError: assert (False)&#10; +  where False = CueAssessment(speaker='A', score=1.0, ambiguous=False, overlap=False, alternatives=()).ambiguous">value = True
+
+    @pytest.mark.parametrize('value', [float('nan'), float('inf'), -0.1, 1.01, '0.95', True, object()])
+    def test_invalid_explicit_support_cannot_become_full_support(value):
+        a = assessment([SpeakerTurn(0, 1000, 'A', value)])
+&gt;       assert a.ambiguous and a.score == 0
+E       AssertionError: assert (False)
+E        +  where False = CueAssessment(speaker='A', score=1.0, ambiguous=False, overlap=False, alternatives=()).ambiguous
+
+tests/test_rc1033_precision_speaker.py:45: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_invalid_explicit_support_cannot_become_full_support[value6]" time="0.000"><failure message="TypeError: must be real number, not object">value = &lt;object object at 0x7f7ca86a1fb0&gt;
+
+    @pytest.mark.parametrize('value', [float('nan'), float('inf'), -0.1, 1.01, '0.95', True, object()])
+    def test_invalid_explicit_support_cannot_become_full_support(value):
+&gt;       a = assessment([SpeakerTurn(0, 1000, 'A', value)])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1033_precision_speaker.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1033_precision_speaker.py:9: in assessment
+    return assess_cues([Cue(0, 1000, 'test')], turns)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+cues = [Cue(start_ms=0, end_ms=1000, text='test', x=960, y=970, karaoke=False, speaker='')]
+turns = [SpeakerTurn(start_ms=0, end_ms=1000, speaker='A', support_score=&lt;object object at 0x7f7ca86a1fb0&gt;)]
+
+    def assess_cues(cues, turns, *, ambiguity_margin=0.18, conservative=False):
+        """Flag low support, near-ties and conflicting annotated speaker intervals.
+    
+        Overlap here means conflicting annotated intervals, not acoustic proof of
+        simultaneous speech. Multiple overlapping turns for the same speaker are
+        unioned to prevent support scores exceeding the cue duration.
+        """
+        if not 0 &lt;= ambiguity_margin &lt;= 1:
+            raise ValueError('ambiguity_margin must be between 0 and 1')
+        from math import isfinite
+        index = turns if isinstance(turns, SpeakerTurnIndex) else SpeakerTurnIndex(turns)
+        result = []
+        for cue in cues:
+            a, b = int(cue.start_ms), int(cue.end_ms)
+            duration = b - a
+            if duration &lt;= 0:
+                result.append(CueAssessment('Chưa rõ', None, True, False)); continue
+            intervals = {}
+            spans = []
+            evidence = {}
+            for turn in index.intersecting(a, b):
+                start, end = max(a, int(turn.start_ms)), min(b, int(turn.end_ms))
+                if end &lt;= start: continue
+                speaker = str(turn.speaker).strip() or 'Chưa rõ'
+                intervals.setdefault(speaker, []).append((start, end))
+                spans.append((start, end, speaker))
+                score = getattr(turn, 'support_score', None)
+&gt;               if score is not None and isfinite(score):
+                                         ^^^^^^^^^^^^^^^
+E               TypeError: must be real number, not object
+
+src/vnvoice/speaker_quality.py:94: TypeError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_unknown_identity_not_assigned[None]" time="0.001"><failure message="AssertionError: assert ('None' == 'Chưa rõ'&#10;  &#10;  - Chưa rõ&#10;  + None)">label = None
+
+    @pytest.mark.parametrize('label', [None, '', ' UNKNOWN ', 'Chưa xác định', 'Chưa rõ · Chưa xác định'])
+    def test_unknown_identity_not_assigned(label):
+        turns = [SpeakerTurn(0, 1000, label)]
+        a = assessment(turns)
+&gt;       assert a.speaker == 'Chưa rõ' and a.ambiguous
+E       AssertionError: assert ('None' == 'Chưa rõ'
+E         
+E         - Chưa rõ
+E         + None)
+
+tests/test_rc1033_precision_speaker.py:52: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_unknown_identity_not_assigned[]" time="0.000" /><testcase classname="tests.test_rc1033_precision_speaker" name="test_unknown_identity_not_assigned[ UNKNOWN ]" time="0.000"><failure message="AssertionError: assert ('UNKNOWN' == 'Chưa rõ'&#10;  &#10;  - Chưa rõ&#10;  + UNKNOWN)">label = ' UNKNOWN '
+
+    @pytest.mark.parametrize('label', [None, '', ' UNKNOWN ', 'Chưa xác định', 'Chưa rõ · Chưa xác định'])
+    def test_unknown_identity_not_assigned(label):
+        turns = [SpeakerTurn(0, 1000, label)]
+        a = assessment(turns)
+&gt;       assert a.speaker == 'Chưa rõ' and a.ambiguous
+E       AssertionError: assert ('UNKNOWN' == 'Chưa rõ'
+E         
+E         - Chưa rõ
+E         + UNKNOWN)
+
+tests/test_rc1033_precision_speaker.py:52: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_unknown_identity_not_assigned[Ch\u01b0a x\xe1c \u0111\u1ecbnh]" time="0.000"><failure message="AssertionError: assert ('Chưa xác định' == 'Chưa rõ'&#10;  &#10;  - Chưa rõ&#10;  + Chưa xác định)">label = 'Chưa xác định'
+
+    @pytest.mark.parametrize('label', [None, '', ' UNKNOWN ', 'Chưa xác định', 'Chưa rõ · Chưa xác định'])
+    def test_unknown_identity_not_assigned(label):
+        turns = [SpeakerTurn(0, 1000, label)]
+        a = assessment(turns)
+&gt;       assert a.speaker == 'Chưa rõ' and a.ambiguous
+E       AssertionError: assert ('Chưa xác định' == 'Chưa rõ'
+E         
+E         - Chưa rõ
+E         + Chưa xác định)
+
+tests/test_rc1033_precision_speaker.py:52: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_unknown_identity_not_assigned[Ch\u01b0a r\xf5 \xb7 Ch\u01b0a x\xe1c \u0111\u1ecbnh]" time="0.001"><failure message="AssertionError: assert ('Chưa rõ · Chưa xác định' == 'Chưa rõ'&#10;  &#10;  - Chưa rõ&#10;  + Chưa rõ · Chưa xác định)">label = 'Chưa rõ · Chưa xác định'
+
+    @pytest.mark.parametrize('label', [None, '', ' UNKNOWN ', 'Chưa xác định', 'Chưa rõ · Chưa xác định'])
+    def test_unknown_identity_not_assigned(label):
+        turns = [SpeakerTurn(0, 1000, label)]
+        a = assessment(turns)
+&gt;       assert a.speaker == 'Chưa rõ' and a.ambiguous
+E       AssertionError: assert ('Chưa rõ · Chưa xác định' == 'Chưa rõ'
+E         
+E         - Chưa rõ
+E         + Chưa rõ · Chưa xác định)
+
+tests/test_rc1033_precision_speaker.py:52: AssertionError</failure></testcase><testcase classname="tests.test_rc1033_precision_speaker" name="test_distinct_speakers_overlap_still_protected" time="0.000" /></testsuite></testsuites>

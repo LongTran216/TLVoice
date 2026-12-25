@@ -1,0 +1,12 @@
+test_single_read_and_truncated_rejected (test_rc1086_recognition_intelligence.PcmTests.test_single_read_and_truncated_rejected) ... ok
+test_all_dispositions (test_rc1086_recognition_intelligence.ReceiptTests.test_all_dispositions) ... ok
+test_gui_callbacks_publish_before_continuation (test_rc1086_recognition_intelligence.ReceiptTests.test_gui_callbacks_publish_before_continuation) ... ok
+test_gate_does_not_certify_routed (test_rc1086_recognition_intelligence.RoutingTests.test_gate_does_not_certify_routed) ... ok
+test_scope_and_manual_selection (test_rc1086_recognition_intelligence.RoutingTests.test_scope_and_manual_selection) ... ok
+test_typed_routing_and_staleness (test_rc1086_recognition_intelligence.RoutingTests.test_typed_routing_and_staleness) ... ok
+test_legacy_cache_cannot_downgrade_strict_words (test_rc1086_recognition_intelligence.StrictWorkerTests.test_legacy_cache_cannot_downgrade_strict_words) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.349s
+
+OK

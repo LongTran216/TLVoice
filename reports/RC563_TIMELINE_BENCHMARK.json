@@ -1,0 +1,13 @@
+{
+  "kind": "synthetic candidate counts, not measured FPS",
+  "width_px": 1920,
+  "expanded_dirty_width_px": 9,
+  "cue_candidates": {
+    "rc562": 10000,
+    "rc563": 81
+  },
+  "waveform_candidates": {
+    "rc562": 1736,
+    "rc563": 9
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "recent3",
+      "files": [
+        "tests/test_rc1041_autonomous_recognition.py",
+        "tests/test_rc1042_adaptive_multi_engine.py",
+        "tests/test_rc1043_contextual_speaker.py",
+        "tests/test_rc1044_narrative_reasoning.py",
+        "tests/test_rc1045_semantic_translation.py",
+        "tests/test_rc1046_intelligent_voice.py",
+        "tests/test_rc1047_motion_background.py",
+        "tests/test_rc1048_workspace_redesign.py",
+        "tests/test_rc1049_runtime_optimization.py"
+      ],
+      "status": "passed",
+      "log": "recent3.log",
+      "exit_code": 0,
+      "seconds": 7.304,
+      "junit_counts": {
+        "tests": 172,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent3.xml",
+      "execution_evidence": {
+        "report": "recent3.execution.json",
+        "planned_files": 9,
+        "collected_files": 9,
+        "passed_files": 9,
+        "missing_files": [],
+        "collected_tests": 172,
+        "passed_tests": 172,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 1,
+    "states": {
+      "passed": 1
+    },
+    "shards_with_evidence": 1,
+    "planned_files": 9,
+    "collected_files": 9,
+    "passed_files": 9,
+    "reported_counts": {
+      "tests": 172,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 172,
+    "all_shards_passed": true
+  }
+}

@@ -1,0 +1,12 @@
+[1797498811.835155] [b56424ccd8ef:6    :f]        vfs_fuse.c:413  UCX  ERROR failed to create VFS socket: Operation not permitted
+vi 0 clean raw 9 9
+vi 0 noise two_flank_background 539 329
+vi 1 clean raw 29 29
+vi 1 noise two_flank_background 54 47
+vi 2 clean raw 21 21
+vi 2 noise two_flank_background 69 32
+vi 3 clean raw 18 18
+vi 3 noise two_flank_background 401 48
+vi 4 clean raw 25 25
+vi 4 noise two_flank_background 100 91
+vi 5 clean raw 32 32

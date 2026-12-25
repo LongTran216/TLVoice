@@ -1,0 +1,10 @@
+{
+  "version": "18.0.218rc1036",
+  "fixture": "60 frames 640x360 10fps, 2 recurring exact BGR backgrounds with outlined caption, alternating 5-frame blocks, native OCR eng/OpenCV/FFmpeg",
+  "frames": 60,
+  "decoded_sha256": "07bd9e326bfad44bff9820f8831d387bcb4c3c69512bf0cb95c7aa0c1ee8fa20",
+  "elapsed_seconds": 2.222,
+  "ocr_calls": 12,
+  "visual_calls": 12,
+  "inpaint_calls": 12
+}

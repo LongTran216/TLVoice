@@ -1,0 +1,26 @@
+{
+  "version": "18.0.238rc1056",
+  "fixture": "12 lossless 360x200 synthetic frames; integer horizontal background motion 20px/frame; known caption boxes, OpenCV native; 3 repeats, median repair time only; no OCR or encoding in timing",
+  "fixed_caption": {
+    "frames": 12,
+    "mae_caption_roi": 25.290957,
+    "median_repair_ms": 147.706,
+    "motion_attempts": 11,
+    "motion_frames": 11,
+    "replaced_pixels": 3604,
+    "older_pixels": 0,
+    "older_frames": 0,
+    "retained_bytes": 275040
+  },
+  "moving_caption": {
+    "frames": 12,
+    "mae_caption_roi": 24.066284,
+    "median_repair_ms": 146.92,
+    "motion_attempts": 11,
+    "motion_frames": 11,
+    "replaced_pixels": 5923,
+    "older_pixels": 0,
+    "older_frames": 0,
+    "retained_bytes": 275040
+  }
+}

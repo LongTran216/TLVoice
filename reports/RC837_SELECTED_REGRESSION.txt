@@ -1,0 +1,2 @@
+84 passed in 2.92s
+Selected RC143, RC827–RC837 tests; synthetic PCM and algorithm regression only.

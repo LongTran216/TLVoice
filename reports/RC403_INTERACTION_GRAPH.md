@@ -1,0 +1,5 @@
+# RC403 Character Interaction Graph (experimental)
+- Added immutable turn-local role records: independent explicit speaker, explicit addressed recipient or bounded vocative, mentioned names in narration/quote, blocked speakers, question marker. Gaze does not prove recipient. Names within quote do not establish presence or speaker.
+- Graph API `story_interaction.graph`; experimental reply inference only via `parse_story(..., interaction_experiment=True)`; default off because no corpus gain. No UI toggle or persisted graph yet. Only whitespace-separated immediate question/reply with explicit anchor and answer marker, no named mentions or substantive following narration. No recursive anchors. Not a full scene graph; reply markers do not prove speaker.
+- Both default and experimental parses preserve 526205 and 784308 characters exactly; named 223 and 496, unknown 1451 and 3053, effects 40 and 24. No coverage improvement; no gold labels, no verified accuracy gain.
+- 248 selected regression tests passed, 915 Python files syntax checked. Media unchanged. No new dependencies. Windows GUI/DPI, real model inference, full suite and RAM/CPU acceptance unverified.

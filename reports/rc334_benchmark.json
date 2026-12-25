@@ -1,0 +1,8 @@
+{
+  "uncached": 317.97695099999146,
+  "cached": 20.241226000052848,
+  "frames": 20,
+  "runs": 7,
+  "parity": true,
+  "fixture": "synthetic identical repair crop, changing pixel outside crop; includes frame copies; no encoding/OCR"
+}

@@ -1,0 +1,62 @@
+{
+  "pairs": 4,
+  "missed": 1,
+  "extra": 1,
+  "cer_including_unpaired": 0.4782608695652174,
+  "max_early_ms": 0,
+  "paired_metrics": {
+    "paired_cues": 4,
+    "normalized_cer": 0.0,
+    "median_start_error_ms": 0.0,
+    "median_end_error_ms": 0.0,
+    "speaker_label_accuracy": 1.0,
+    "unknown_labels": 0,
+    "scope": "Manually paired cues; speaker labels must share mapping. Not DER; excludes unpaired cues."
+  },
+  "strict_content_including_unpaired": {
+    "policy": "nfc_case_punctuation_whitespace_per_pair_v1",
+    "reference_chars": 29,
+    "edits": 16,
+    "cer": 0.5517241379310345
+  },
+  "legacy_content_counts": {
+    "reference_chars": 23,
+    "edits": 11
+  },
+  "time_coverage": {
+    "reference_ms": 5000,
+    "prediction_ms": 5000,
+    "overlap_ms": 3000,
+    "missed_ms": 2000,
+    "extra_ms": 2000,
+    "recall": 0.6,
+    "precision": 0.6
+  },
+  "cue_coverage": {
+    "uncovered_reference_cues": 2,
+    "under_half_reference_cues": 2,
+    "uncovered_prediction_cues": 2,
+    "under_half_prediction_cues": 2
+  },
+  "paired_boundaries": {
+    "disjoint_pairs": 1,
+    "max_late_start_ms": 2000,
+    "max_early_end_ms": 0,
+    "max_late_end_ms": 2000
+  },
+  "speaker_including_missed": {
+    "labeled": 5,
+    "correct_overlapping": 3,
+    "incorrect_or_disjoint": 1,
+    "unknown_overlapping": 0,
+    "missing_prediction": 1,
+    "accuracy": 0.6
+  },
+  "scope": "Manually aligned cues, not DER; labels must share mapping; union coverage is not proof of speech; no automatic certification",
+  "report_provenance": {
+    "schema": 2,
+    "source_version": "18.0.242rc1060",
+    "input_sha256": "e096221ab9c861f5d17092c51839a1f35ea71621a929c2b4c1f20cf1e2f42393",
+    "release_certified": false
+  }
+}

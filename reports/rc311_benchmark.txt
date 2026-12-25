@@ -1,0 +1,10 @@
+/tmp/rc310/VNVoice
+story digest ceb52f25ad2a80db9973c9adaf74c15e43f3b42aa325051d9dc72f1c409eea65
+story median 0.487006
+ocr digest 3bc0ab3d71d75343643278bff3c156566ade613a5b03df50e20b77d1275f30db rows 300
+ocr median 0.193977
+/tmp/rc311/VNVoice
+story digest ceb52f25ad2a80db9973c9adaf74c15e43f3b42aa325051d9dc72f1c409eea65
+story median 0.400999
+ocr digest 3bc0ab3d71d75343643278bff3c156566ade613a5b03df50e20b77d1275f30db rows 300
+ocr median 0.02511

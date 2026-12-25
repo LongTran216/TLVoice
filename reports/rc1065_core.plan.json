@@ -1,0 +1,8 @@
+[
+  "tests/test_rc1065_adaptive_offline_translation.py",
+  "tests/test_rc1055_hymt_translation.py",
+  "tests/test_rc1035_offline_language.py",
+  "tests/test_rc1015_local_translation.py",
+  "tests/test_rc1026_contextual_language.py",
+  "tests/test_rc1045_semantic_translation.py"
+]

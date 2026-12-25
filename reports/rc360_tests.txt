@@ -1,0 +1,8 @@
+........................................................................ [ 82%]
+...............                                                          [100%]
+87 passed in 10.06s
+THU MUC MA NGUON: /tmp/rc360/VNVoice
+PHIEN BAN MA NGUON: 18.0.6rc360
+VNVOICE DANG IMPORT: /tmp/rc360/VNVoice/src/vnvoice/__init__.py
+PHIEN BAN DANG CHAY: 18.0.6rc360
+KET QUA: DUNG MA NGUON VA PHIEN BAN

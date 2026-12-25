@@ -1,0 +1,5 @@
+# RC100 – Professional Editing Workspace
+
+Base: RC99 source. Reference: supplied RC94 source, `_video_tab` (left subtitle table, right preview/inspector). Retain RC95–99 speech, timeline, production, export and cache code. Restore left browser by default on wide windows; retain responsive narrow-window fallback. Add direct add/delete/search controls, top panel toolbar, Preview focus with temporary visibility snapshot, and layout reset. Adjust player colors to neutral charcoal and teal. No new dependencies.
+
+Validation: 67 targeted tests passed (RC94–RC100), including three new static wiring checks. Python compileall passed. One RC97 assertion updated to the intentional new default. PySide6 unavailable in Linux build environment; no live Qt/DPI/Windows/model inference testing. Full regression suite not rerun. The earlier design mockup is not fully implemented: dedicated media bin, bottom navigation, independent model, mixer, and full automated pipeline remain outstanding. This is a targeted video editor layout revision, not a complete RC94 UI transplant across all pages.

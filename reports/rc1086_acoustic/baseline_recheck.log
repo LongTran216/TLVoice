@@ -1,0 +1,218 @@
+.FFFF.F....FFFF.FFFF.....FFFFF.FFFFFFFFFF.F.....                         [100%]
+=================================== FAILURES ===================================
+____________________ test_compact_workflow_source_contract _____________________
+tests/test_compact_graphite_rc34.py:18: in test_compact_workflow_source_contract
+    assert 'speaker_strip = _CompactCommandBar(*speaker_buttons)' in part
+E   assert 'speaker_strip = _CompactCommandBar(*speaker_buttons)' in '\n        """Dedicated speech recognition and subtitle translation workspace, shared with video editor."""\n        w....setWordWrap(True)\n        layout.addWidget(self.video_ai_status)\n        layout.addStretch(1)\n        return w\n\n'
+_________________________ test_translation_consistency _________________________
+tests/test_quality_center_next.py:28: in test_translation_consistency
+    assert len(issues)==1 and len(issues[0]['warnings'])==2
+E   AssertionError: assert (1 == 1 and 1 == 2)
+E    +  where 1 = len([{'row': 1, 'warnings': ['Thuật ngữ ưu tiên chưa xuất hiện trong bản dịch']}])
+E    +  and   1 = len(['Thuật ngữ ưu tiên chưa xuất hiện trong bản dịch'])
+__________________________ test_explicit_layout_order __________________________
+tests/test_rc105_audio_below_editor.py:10: in test_explicit_layout_order
+    positions=[code.index(m) for m in markers]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rc105_audio_below_editor.py:10: in <listcomp>
+    positions=[code.index(m) for m in markers]
+               ^^^^^^^^^^^^^
+E   ValueError: substring not found
+______________________ test_lock_wait_cancel_and_timeout _______________________
+tests/test_rc178_evidence_process.py:44: in test_lock_wait_cancel_and_timeout
+    with pytest.raises(TimeoutError):
+E   Failed: DID NOT RAISE TimeoutError
+______________ test_changed_checkpoint_preserves_existing_output _______________
+tests/test_rc215_base_reuse.py:33: in test_changed_checkpoint_preserves_existing_output
+    with pytest.raises(RuntimeError,match='Checkpoint giọng đã thay đổi'):
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'Checkpoint giọng đã thay đổi'
+E     Actual message: 'Audio câu đã thay đổi sau khi lập lịch hoặc kiểm chứng; hãy chạy lại.'
+_______________________________ test_story_focus _______________________________
+tests/test_rc304_subject.py:8: in test_story_focus
+    assert [s.speaker for s in rows if s.kind=='dialogue']==['La Thiên']*3
+E   AssertionError: assert ['La Thiên', ...', 'La Thiên'] == ['La Thiên', ...', 'La Thiên']
+E     
+E     At index 1 diff: 'Chưa xác định' != 'La Thiên'
+E     Use -v to get more diff
+______________ test_ai_controls_opt_in_and_manual_service_guarded ______________
+tests/test_rc304_subject.py:36: in test_ai_controls_opt_in_and_manual_service_guarded
+    assert 'ai.setCheckable(True)' in body and 'ai.setChecked(False)' in body
+E   AssertionError: assert ('ai.setCheckable(True)' in 'def _director_tab(self):\n    w = QWidget()\n    layout = QVBoxLayout(w)\n    layout.setSpacing(6)\n    layout.setCon...t.addStretch(1)\n    w.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)\n    return self._scroll_workspace(w)')
+_ test_memory[La Thi\xean \u0111\u1ee9ng d\u1eady. H\u1eafn nh\xecn M\xe3 Th\u1ed1ng. H\u1eafn n\xf3i: "\u0110i!"-Ch\u01b0a x\xe1c \u0111\u1ecbnh] _
+tests/test_rc306_memory.py:14: in test_memory
+    assert next(r for r in rows if r.kind=='dialogue').speaker==expected
+E   AssertionError: assert 'La Thiên' == 'Chưa xác định'
+E     
+E     - Chưa xác định
+E     + La Thiên
+_ test_memory[La Thi\xean \u0111\u1ee9ng d\u1eady. H\u1eafn th\u1edf d\xe0i. N\xe0ng n\xf3i: "\u0110i!"-Ch\u01b0a x\xe1c \u0111\u1ecbnh] _
+tests/test_rc306_memory.py:14: in test_memory
+    assert next(r for r in rows if r.kind=='dialogue').speaker==expected
+E   AssertionError: assert 'La Thiên' == 'Chưa xác định'
+E     
+E     - Chưa xác định
+E     + La Thiên
+_____________________________ test_managed_cleanup _____________________________
+tests/test_rc466_managed_runtime.py:41: in test_managed_cleanup
+    with pytest.raises(RuntimeError):rt.managed_review(source,rows)
+E   Failed: DID NOT RAISE RuntimeError
+_________________ test_mixer_pro_checks_narration_after_render _________________
+tests/test_rc51_workflow_regressions.py:46: in test_mixer_pro_checks_narration_after_render
+    render_mixed_video(video, output, narration=voice)
+src/vnvoice/video_mixer.py:109: in render_mixed_video
+    verify_mixed_tracks(staged)
+src/vnvoice/video_mixer.py:54: in verify_mixed_tracks
+    raw=subprocess.run([require_executable('ffprobe'),'-v','error','-show_entries',
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: in run
+    raise CalledProcessError(retcode, process.args,
+E   subprocess.CalledProcessError: Command '['/usr/bin/ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,start_time,duration', '-of', 'json', '/tmp/pytest-of-agent/pytest-7/test_mixer_pro_checks_narratio0/.video-mix-w15ghhvy/video.mp4']' returned non-zero exit status 1.
+_______________________________ test_gui_wiring ________________________________
+tests/test_rc551_point_asr.py:92: in test_gui_wiring
+    assert 'self.enqueue(recognize_point,source,a,b' in code
+E   assert 'self.enqueue(recognize_point,source,a,b' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+_________________________ test_classifier_session_only _________________________
+tests/test_rc568_experimental_gate.py:22: in test_classifier_session_only
+    assert '_ui_settings' not in section and 'os.environ' not in section
+E   AssertionError: assert ('_ui_settings' not in '\n        s...    main()\n'
+E     
+E     '_ui_settings' is contained here:
+E       gs = self._ui_settings
+E                   saved = [settings.value('av_review/'+k, '', type=str) for k in ('model','repo','weights')]
+E                   if not valid_model_paths(saved):
+E                       from .visual_model_setup import installed_paths
+E                       saved = installed_paths(Path(__file__).resolve().parents[2])...
+E     
+E     ...Full output truncated, use '-vv' to show)
+___________________ test_partial_single_keeps_grouped_decode ___________________
+tests/test_rc658_group_reuse.py:38: in test_partial_single_keeps_grouped_decode
+    assert out[0].text=='complete' and out.deep_report['single_context_hits']==0
+E   AssertionError: assert ('partial' == 'complete'
+E     
+E     - complete
+E     + partial)
+_______________ test_automatic_collection_skips_completed_groups _______________
+tests/test_rc668_mixed_store.py:82: in test_automatic_collection_skips_completed_groups
+    step(ui,pending); ui._video_run_missing_regions.assert_called_once(); ui._video_align_existing.assert_not_called()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:918: in assert_called_once
+    raise AssertionError(msg)
+E   AssertionError: Expected 'mock' to have been called once. Called 0 times.
+_______________________________ test_cache_epoch _______________________________
+tests/test_rc672_audio_quality.py:38: in test_cache_epoch
+    assert RECOVERY_EPOCHS['gap-packed-v2']=='18.0.45rc845'
+E   AssertionError: assert '18.0.48rc848' == '18.0.45rc845'
+E     
+E     - 18.0.45rc845
+E     ?       ^    ^
+E     + 18.0.48rc848
+E     ?       ^    ^
+______________________ test_director_advances_all_batches ______________________
+tests/test_rc675_recovery_queue.py:62: in test_director_advances_all_batches
+    ui._video_stage_mixed.assert_called_once_with('timing',[],[],'source','identity','state',[])
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:950: in assert_called_once_with
+    raise AssertionError(msg)
+E   AssertionError: Expected 'mock' to be called once. Called 0 times.
+____________ test_removed_legacy_translation_runtime_and_installers ____________
+tests/test_rc67_cleanup.py:12: in test_removed_legacy_translation_runtime_and_installers
+    assert not any(x in text.lower() for x in ('hy_mt','hy-mt','install_translation','portable_llama'))
+E   assert not True
+E    +  where True = any(<generator object test_removed_legacy_translation_runtime_and_installers.<locals>.<genexpr> at 0x7f6defc63300>)
+____________ test_render_rejects_invalid_transformed_audio[silent] _____________
+tests/test_rc714_render_integrity.py:26: in test_render_rejects_invalid_transformed_audio
+    with pytest.raises(ValueError,match='mất tiếng|không hợp lệ'):
+E   Failed: DID NOT RAISE ValueError
+__________ test_render_rejects_invalid_transformed_audio[wrong_rate] ___________
+tests/test_rc714_render_integrity.py:26: in test_render_rejects_invalid_transformed_audio
+    with pytest.raises(ValueError,match='mất tiếng|không hợp lệ'):
+E   Failed: DID NOT RAISE ValueError
+____________ test_render_rejects_invalid_transformed_audio[stereo] _____________
+tests/test_rc714_render_integrity.py:26: in test_render_rejects_invalid_transformed_audio
+    with pytest.raises(ValueError,match='mất tiếng|không hợp lệ'):
+E   Failed: DID NOT RAISE ValueError
+_____________ test_render_rejects_invalid_transformed_audio[empty] _____________
+tests/test_rc714_render_integrity.py:26: in test_render_rejects_invalid_transformed_audio
+    with pytest.raises(ValueError,match='mất tiếng|không hợp lệ'):
+E   Failed: DID NOT RAISE ValueError
+____________ test_quoted_scene_marker_does_not_reset[\u201c-\u201d] ____________
+tests/test_rc751_narrative_understanding.py:14: in test_quoted_scene_marker_does_not_reset
+    before,after=scene_snapshots(rows,IDX,turns=turns)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/story_scene_memory.py:83: in scene_snapshots
+    for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                     ^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+____________ test_quoted_scene_marker_does_not_reset[\u300c-\u300d] ____________
+tests/test_rc751_narrative_understanding.py:14: in test_quoted_scene_marker_does_not_reset
+    before,after=scene_snapshots(rows,IDX,turns=turns)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/story_scene_memory.py:83: in scene_snapshots
+    for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                     ^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+____________ test_quoted_scene_marker_does_not_reset[\u300e-\u300f] ____________
+tests/test_rc751_narrative_understanding.py:14: in test_quoted_scene_marker_does_not_reset
+    before,after=scene_snapshots(rows,IDX,turns=turns)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/story_scene_memory.py:83: in scene_snapshots
+    for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                     ^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+______________ test_quoted_scene_marker_does_not_reset[\xab-\xbb] ______________
+tests/test_rc751_narrative_understanding.py:14: in test_quoted_scene_marker_does_not_reset
+    before,after=scene_snapshots(rows,IDX,turns=turns)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/story_scene_memory.py:83: in scene_snapshots
+    for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                     ^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+_________________ test_quoted_scene_marker_does_not_reset["-"] _________________
+tests/test_rc751_narrative_understanding.py:14: in test_quoted_scene_marker_does_not_reset
+    before,after=scene_snapshots(rows,IDX,turns=turns)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/story_scene_memory.py:83: in scene_snapshots
+    for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                     ^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+___________ test_hidden_selected_count_is_visible_and_apply_retained ___________
+tests/test_rc754_professional_workspace.py:30: in test_hidden_selected_count_is_visible_and_apply_retained
+    method('refresh',summary=summary)(ui)
+src/vnvoice/review_workspace_dialog.py:109: in refresh
+    if self.alternatives: self.info.setText(self.info.text()+f' · {len(self.selected_alternatives())} dùng câu thay thế')
+       ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'alternatives'
+_______________ test_manual_reset_failure_blocks_dispatch[stop] ________________
+tests/test_rc817_recovery_history.py:48: in test_manual_reset_failure_blocks_dispatch
+    assert 'quyền ghi' in box.warning.call_args.args[-1]
+E   assert 'quyền ghi' in "'types.SimpleNamespace' object has no attribute '_video_auto_completion_settings'"
+=========================== short test summary info ============================
+FAILED tests/test_compact_graphite_rc34.py::test_compact_workflow_source_contract
+FAILED tests/test_quality_center_next.py::test_translation_consistency - Asse...
+FAILED tests/test_rc105_audio_below_editor.py::test_explicit_layout_order - V...
+FAILED tests/test_rc178_evidence_process.py::test_lock_wait_cancel_and_timeout
+FAILED tests/test_rc215_base_reuse.py::test_changed_checkpoint_preserves_existing_output
+FAILED tests/test_rc304_subject.py::test_story_focus - AssertionError: assert...
+FAILED tests/test_rc304_subject.py::test_ai_controls_opt_in_and_manual_service_guarded
+FAILED tests/test_rc306_memory.py::test_memory[La Thi\xean \u0111\u1ee9ng d\u1eady. H\u1eafn nh\xecn M\xe3 Th\u1ed1ng. H\u1eafn n\xf3i: "\u0110i!"-Ch\u01b0a x\xe1c \u0111\u1ecbnh]
+FAILED tests/test_rc306_memory.py::test_memory[La Thi\xean \u0111\u1ee9ng d\u1eady. H\u1eafn th\u1edf d\xe0i. N\xe0ng n\xf3i: "\u0110i!"-Ch\u01b0a x\xe1c \u0111\u1ecbnh]
+FAILED tests/test_rc466_managed_runtime.py::test_managed_cleanup - Failed: DI...
+FAILED tests/test_rc51_workflow_regressions.py::test_mixer_pro_checks_narration_after_render
+FAILED tests/test_rc551_point_asr.py::test_gui_wiring - assert 'self.enqueue(...
+FAILED tests/test_rc568_experimental_gate.py::test_classifier_session_only - ...
+FAILED tests/test_rc658_group_reuse.py::test_partial_single_keeps_grouped_decode
+FAILED tests/test_rc668_mixed_store.py::test_automatic_collection_skips_completed_groups
+FAILED tests/test_rc672_audio_quality.py::test_cache_epoch - AssertionError: ...
+FAILED tests/test_rc675_recovery_queue.py::test_director_advances_all_batches
+FAILED tests/test_rc67_cleanup.py::test_removed_legacy_translation_runtime_and_installers
+FAILED tests/test_rc714_render_integrity.py::test_render_rejects_invalid_transformed_audio[silent]
+FAILED tests/test_rc714_render_integrity.py::test_render_rejects_invalid_transformed_audio[wrong_rate]
+FAILED tests/test_rc714_render_integrity.py::test_render_rejects_invalid_transformed_audio[stereo]
+FAILED tests/test_rc714_render_integrity.py::test_render_rejects_invalid_transformed_audio[empty]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset[\u201c-\u201d]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset[\u300c-\u300d]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset[\u300e-\u300f]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset[\xab-\xbb]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset["-"]
+FAILED tests/test_rc754_professional_workspace.py::test_hidden_selected_count_is_visible_and_apply_retained
+FAILED tests/test_rc817_recovery_history.py::test_manual_reset_failure_blocks_dispatch[stop]
+29 failed, 19 passed in 8.53s

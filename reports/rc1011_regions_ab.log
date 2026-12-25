@@ -1,0 +1,10 @@
+18.0.192rc1010
+run=1 rows=3 inference_calls=3
+run=2 rows=3 inference_calls=3
+run=3 rows=3 inference_calls=3
+total_inference_calls= 9
+18.0.193rc1011
+run=1 rows=3 inference_calls=3
+run=2 rows=3 inference_calls=0
+run=3 rows=3 inference_calls=0
+total_inference_calls= 3

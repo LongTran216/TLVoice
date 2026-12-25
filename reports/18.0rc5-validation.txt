@@ -1,0 +1,4 @@
+RC5 Intelligent Character Director
+PYTHONPATH=src python -m pytest -q: 377 passed, 1 skipped (Linux environment).
+Python compileall: passed.
+No Windows GUI, actual model inference, DER or memory benchmark performed.

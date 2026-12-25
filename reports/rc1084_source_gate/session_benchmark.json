@@ -1,0 +1,16 @@
+{
+  "scope": "Synthetic scheduling geometry; no real ASR or latency measurement",
+  "baseline": {
+    "switch_target_ms": 20000,
+    "post_approval_target_ms": 20000
+  },
+  "candidate": {
+    "switch_target_ms": 10000,
+    "post_approval_target_ms": 10000
+  },
+  "gates": {
+    "switch_target_ms": true,
+    "post_approval_target_ms": true
+  },
+  "passed": true
+}

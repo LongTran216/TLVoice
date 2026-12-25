@@ -1,0 +1,3 @@
+# RC899 – Tái sử dụng bằng chứng vùng ngắn
+Trong chế độ phục hồi sâu, khoảng thiếu 100–199 ms sau lượt chính được xét bằng cache PCM gốc đúng ngữ cảnh, nếu có checkpoint. Không cấp thêm lượt ASR cho khoảng ngắn này. Kiểm tra tín hiệu PCM, thời gian và nội dung như các vùng khác; không chèn câu vượt biên. Báo cáo raw_short_cache_hits và raw_short_cache_gain_ms. raw_cache_first_ms đo độ phủ thực tế đến 1 ms, không phải độ chính xác nội dung.
+Kiểm thử: 144 trường hợp chọn lọc, gồm 3 mới (cache hợp lệ, cache thiếu, vượt biên). Dữ liệu tổng hợp và ASR giả lập; chưa benchmark model, Windows Qt, chưa hoàn thiện PA4 hay điều phối đa engine tổng quát. Không thay đổi model, ngân sách, hoặc giao diện.

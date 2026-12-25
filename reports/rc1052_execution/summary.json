@@ -1,0 +1,195 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "core",
+      "files": [
+        "tests/test_rc1052_adaptive_acoustic_recovery.py",
+        "tests/test_rc861_context_residual.py",
+        "tests/test_rc862_initial_context.py",
+        "tests/test_rc1008_gap.py",
+        "tests/test_rc1010_recovery_director.py"
+      ],
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 3.433,
+      "junit_counts": {
+        "tests": 34,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "core.xml",
+      "execution_evidence": {
+        "report": "core.execution.json",
+        "planned_files": 5,
+        "collected_files": 5,
+        "passed_files": 5,
+        "missing_files": [],
+        "collected_tests": 34,
+        "passed_tests": 34,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "legacy",
+      "files": [
+        "tests/test_asr_gap_recovery.py",
+        "tests/test_asr_stage_resume.py",
+        "tests/test_rc1031_recognition_orchestrator.py",
+        "tests/test_rc108_speech_production.py",
+        "tests/test_rc240_dialogue_recovery.py",
+        "tests/test_rc327_recognition.py",
+        "tests/test_rc328_budget.py",
+        "tests/test_rc77_runtime.py",
+        "tests/test_rc858_recovery_integrity.py",
+        "tests/test_rc859_recovery_overlap.py",
+        "tests/test_rc860_gap_residual.py",
+        "tests/test_rc863_internal_timing.py",
+        "tests/test_rc872_shared_gap_budget.py",
+        "tests/test_rc94_speech_first.py"
+      ],
+      "status": "passed",
+      "log": "legacy.log",
+      "exit_code": 0,
+      "seconds": 7.295,
+      "junit_counts": {
+        "tests": 111,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "legacy.xml",
+      "execution_evidence": {
+        "report": "legacy.execution.json",
+        "planned_files": 14,
+        "collected_files": 14,
+        "passed_files": 14,
+        "missing_files": [],
+        "collected_tests": 111,
+        "passed_tests": 111,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent1",
+      "files": [
+        "tests/test_rc1020_workflow_commit.py",
+        "tests/test_rc1021_atomic_storage.py",
+        "tests/test_rc1022_release_candidate.py",
+        "tests/test_rc1023_shared_speech_pcm.py",
+        "tests/test_rc1024_adaptive_padding_salvage.py",
+        "tests/test_rc1025_persistent_character.py",
+        "tests/test_rc1026_contextual_language.py",
+        "tests/test_rc1027_semantic_dubbing.py",
+        "tests/test_rc1028_visual_processing.py",
+        "tests/test_rc1029_unified_storage.py",
+        "tests/test_rc1030_quality_gate.py",
+        "tests/test_rc1032_acoustic_reasoning.py",
+        "tests/test_rc1033_precision_speaker.py",
+        "tests/test_rc1034_long_story.py",
+        "tests/test_rc1035_offline_language.py",
+        "tests/test_rc1036_natural_speech_clock.py"
+      ],
+      "status": "passed",
+      "log": "recent1.log",
+      "exit_code": 0,
+      "seconds": 16.22,
+      "junit_counts": {
+        "tests": 256,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent1.xml",
+      "execution_evidence": {
+        "report": "recent1.execution.json",
+        "planned_files": 16,
+        "collected_files": 16,
+        "passed_files": 16,
+        "missing_files": [],
+        "collected_tests": 256,
+        "passed_tests": 256,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent2_rerun",
+      "files": [
+        "tests/test_rc1037_temporal_visual.py",
+        "tests/test_rc1038_professional_workspace.py",
+        "tests/test_rc1039_shared_checkpoint_fingerprints.py",
+        "tests/test_rc1040_production_evidence.py",
+        "tests/test_rc1041_autonomous_recognition.py",
+        "tests/test_rc1042_adaptive_multi_engine.py",
+        "tests/test_rc1043_contextual_speaker.py",
+        "tests/test_rc1044_narrative_reasoning.py",
+        "tests/test_rc1045_semantic_translation.py",
+        "tests/test_rc1046_intelligent_voice.py",
+        "tests/test_rc1047_motion_background.py",
+        "tests/test_rc1048_workspace_redesign.py",
+        "tests/test_rc1049_runtime_optimization.py",
+        "tests/test_rc1050_integrated_acceptance.py",
+        "tests/test_rc1051_recognition_geometry.py"
+      ],
+      "status": "passed",
+      "log": "recent2_rerun.log",
+      "exit_code": 0,
+      "seconds": 18.464,
+      "junit_counts": {
+        "tests": 285,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent2_rerun.xml",
+      "execution_evidence": {
+        "report": "recent2_rerun.execution.json",
+        "planned_files": 15,
+        "collected_files": 15,
+        "passed_files": 15,
+        "missing_files": [],
+        "collected_tests": 285,
+        "passed_tests": 285,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 4,
+    "states": {
+      "passed": 4
+    },
+    "shards_with_evidence": 4,
+    "planned_files": 50,
+    "collected_files": 50,
+    "passed_files": 50,
+    "reported_counts": {
+      "tests": 686,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 686,
+    "all_shards_passed": true
+  },
+  "note": "First invocation interrupted by external time limit; final shard run independently with a fresh isolated data directory."
+}

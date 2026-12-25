@@ -1,0 +1,167 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "counts": {
+    "tests": 546,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "files": 33,
+  "shards": [
+    {
+      "name": "core",
+      "files": [
+        "tests/test_rc1065_adaptive_offline_translation.py",
+        "tests/test_rc1055_hymt_translation.py",
+        "tests/test_rc1035_offline_language.py",
+        "tests/test_rc1015_local_translation.py",
+        "tests/test_rc1026_contextual_language.py",
+        "tests/test_rc1045_semantic_translation.py"
+      ],
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 3.228,
+      "junit_counts": {
+        "tests": 106,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "core.xml",
+      "execution_evidence": {
+        "report": "core.execution.json",
+        "planned_files": 6,
+        "collected_files": 6,
+        "passed_files": 6,
+        "missing_files": [],
+        "collected_tests": 106,
+        "passed_tests": 106,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "translation",
+      "files": [
+        "tests/test_gemini53.py",
+        "tests/test_rc106_batch_translation.py",
+        "tests/test_rc160_contextual_translation.py",
+        "tests/test_rc503_translation_voice.py",
+        "tests/test_rc752_semantic_translation.py",
+        "tests/test_rc93_smart_translation.py",
+        "tests/test_translation52.py",
+        "tests/test_v62_export_translation.py"
+      ],
+      "status": "passed",
+      "log": "translation.log",
+      "exit_code": 0,
+      "seconds": 4.184,
+      "junit_counts": {
+        "tests": 48,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "translation.xml",
+      "execution_evidence": {
+        "report": "translation.execution.json",
+        "planned_files": 8,
+        "collected_files": 8,
+        "passed_files": 8,
+        "missing_files": [],
+        "collected_tests": 48,
+        "passed_tests": 48,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent1",
+      "files": [
+        "tests/test_rc1040_production_evidence.py",
+        "tests/test_rc1046_intelligent_voice.py",
+        "tests/test_rc1047_motion_background.py",
+        "tests/test_rc1048_workspace_redesign.py",
+        "tests/test_rc1049_runtime_optimization.py",
+        "tests/test_rc1050_integrated_acceptance.py",
+        "tests/test_rc1051_recognition_geometry.py",
+        "tests/test_rc1052_adaptive_acoustic_recovery.py",
+        "tests/test_rc1053_cross_scene_speaker.py",
+        "tests/test_rc1054_deep_narrative.py"
+      ],
+      "status": "passed",
+      "log": "recent1.log",
+      "exit_code": 0,
+      "seconds": 16.04,
+      "junit_counts": {
+        "tests": 197,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent1.xml",
+      "execution_evidence": {
+        "report": "recent1.execution.json",
+        "planned_files": 10,
+        "collected_files": 10,
+        "passed_files": 10,
+        "missing_files": [],
+        "collected_tests": 197,
+        "passed_tests": 197,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent2",
+      "files": [
+        "tests/test_rc1056_natural_voice_director.py",
+        "tests/test_rc1057_temporal_reconstruction.py",
+        "tests/test_rc1058_smart_workspace.py",
+        "tests/test_rc1059_cpu_performance.py",
+        "tests/test_rc1060_quality_acceptance.py",
+        "tests/test_rc1061_recognition_director.py",
+        "tests/test_rc1062_speech_completeness.py",
+        "tests/test_rc1063_speaker_resolution.py",
+        "tests/test_rc1064_narrative_evidence.py"
+      ],
+      "status": "passed",
+      "log": "recent2.log",
+      "exit_code": 0,
+      "seconds": 10.008,
+      "junit_counts": {
+        "tests": 195,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent2.xml",
+      "execution_evidence": {
+        "report": "recent2.execution.json",
+        "planned_files": 9,
+        "collected_files": 9,
+        "passed_files": 9,
+        "missing_files": [],
+        "collected_tests": 195,
+        "passed_tests": 195,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "note": "Final combined runner hit external time limit after recent1; recent2 rerun independently and verified."
+}

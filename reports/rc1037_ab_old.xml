@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="9" time="0.345" timestamp="2026-12-15T03:03:41.094788+00:00" hostname="c0d6cd63b473"><testcase classname="tests.test_rc1037_temporal_visual" name="test_returning_ocr_roi_reuses_two_states" time="0.031"><failure message="assert ([50, 100, 50, 100, 50] == [50, 100]&#10;  &#10;  Left contains 3 more items, first extra item: 50&#10;  &#10;  Full diff:&#10;    [&#10;        50,&#10;        100,&#10;  +     50,&#10;  +     100,&#10;  +     50,&#10;    ])">def test_returning_ocr_roi_reuses_two_states():
+        t=SubtitleBoxTracker(ROI,1,1,threshold=13)
+        calls=[]
+        def read(f):
+            calls.append(int(f[70,0,0]))
+            return [BOX] if calls[-1]==50 else []
+        for i,level in enumerate([50,100,50,100,50]):
+            assert t.update(frame(level),i,read)==([BOX] if level==50 else [])
+&gt;       assert calls==[50,100] and t.hits==3
+E       assert ([50, 100, 50, 100, 50] == [50, 100]
+E         
+E         Left contains 3 more items, first extra item: 50
+E         
+E         Full diff:
+E           [
+E               50,
+E               100,
+E         +     50,
+E         +     100,
+E         +     50,
+E           ])
+
+tests/test_rc1037_temporal_visual.py:23: AssertionError</failure></testcase><testcase classname="tests.test_rc1037_temporal_visual" name="test_return_before_refresh_recovers_exact_boxes_without_postponing_new_ocr" time="0.002"><failure message="assert [] == [(40, 78, 24, 16)]&#10;  &#10;  Right contains one more item: (40, 78, 24, 16)&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     (&#10;  -         40,&#10;  -         78,&#10;  -         24,&#10;  -         16,&#10;  -     ),&#10;  - ]">def test_return_before_refresh_recovers_exact_boxes_without_postponing_new_ocr():
+        t=SubtitleBoxTracker(ROI,30,3,threshold=13)
+        calls=[]
+        def read(f): calls.append(int(f[70,0,0])); return [BOX]
+        assert t.update(frame(50),0,read)==[BOX]
+        assert t.update(frame(100),1,read)==[]
+&gt;       assert t.update(frame(50),2,read)==[BOX]
+E       assert [] == [(40, 78, 24, 16)]
+E         
+E         Right contains one more item: (40, 78, 24, 16)
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     (
+E         -         40,
+E         -         78,
+E         -         24,
+E         -         16,
+E         -     ),
+E         - ]
+
+tests/test_rc1037_temporal_visual.py:31: AssertionError</failure></testcase><testcase classname="tests.test_rc1037_temporal_visual" name="test_equal_luminance_colour_change_withholds_old_boxes" time="0.001"><failure message="assert [(40, 78, 24, 16)] == []&#10;  &#10;  Left contains one more item: (40, 78, 24, 16)&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     (&#10;  +         40,&#10;  +         78,&#10;  +         24,&#10;  +         16,&#10;  +     ),&#10;  + ]">def test_equal_luminance_colour_change_withholds_old_boxes():
+        a=np.full((128,192,3),29,np.uint8); b=a.copy()
+        a[78:94,40:64]=(255,0,0); b[78:94,40:64]=(0,0,97)
+        assert np.array_equal(cv2.cvtColor(a,cv2.COLOR_BGR2GRAY),cv2.cvtColor(b,cv2.COLOR_BGR2GRAY))
+        t=SubtitleBoxTracker(ROI,30,3,threshold=13)
+        assert t.update(a,0,lambda _: [BOX])==[BOX]
+&gt;       assert t.update(b,1,lambda _: pytest.fail('too early'))==[]
+E       assert [(40, 78, 24, 16)] == []
+E         
+E         Left contains one more item: (40, 78, 24, 16)
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     (
+E         +         40,
+E         +         78,
+E         +         24,
+E         +         16,
+E         +     ),
+E         + ]
+
+tests/test_rc1037_temporal_visual.py:41: AssertionError</failure></testcase><testcase classname="tests.test_rc1037_temporal_visual" name="test_ocr_lru_budget_preserves_exactness" time="0.001"><failure message="assert [50, 100, 50, 150, 50, 100] == [50, 100, 150, 100]&#10;  &#10;  At index 2 diff: 50 != 150&#10;  Left contains 2 more items, first extra item: 50&#10;  &#10;  Full diff:&#10;    [&#10;        50,&#10;        100,&#10;  +     50,&#10;        150,&#10;  +     50,&#10;        100,&#10;    ]">def test_ocr_lru_budget_preserves_exactness():
+        t=SubtitleBoxTracker(ROI,1,1,threshold=13,max_bytes=2*192*64*3)
+        calls=[]
+        for i,level in enumerate([50,100,50,150,50,100]):
+            t.update(frame(level),i,lambda f: calls.append(int(f[70,0,0])) or [BOX])
+&gt;       assert calls==[50,100,150,100]
+E       assert [50, 100, 50, 150, 50, 100] == [50, 100, 150, 100]
+E         
+E         At index 2 diff: 50 != 150
+E         Left contains 2 more items, first extra item: 50
+E         
+E         Full diff:
+E           [
+E               50,
+E               100,
+E         +     50,
+E               150,
+E         +     50,
+E               100,
+E           ]
+
+tests/test_rc1037_temporal_visual.py:50: AssertionError</failure></testcase><testcase classname="tests.test_rc1037_temporal_visual" name="test_pro_recurrent_context_native_parity" time="0.011"><failure message="assert (10 == 2)&#10; +  where 10 = len([1, 1, 1, 1, 1, 1, ...])">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fc573f9d350&gt;
+
+    def test_pro_recurrent_context_native_parity(monkeypatch):
+        monkeypatch.setattr(pro,'visual_boxes',lambda *a: [])
+        native=pro._repair_patch; calls=[]
+        def counted(*args): calls.append(1); return native(*args)
+        expected=[pro.repair_checked(frame(n),[BOX],ROI)[0] for n in (50,100)]
+        monkeypatch.setattr(pro,'_repair_patch',counted)
+        cache=pro.ProPatchCache()
+        for i in range(10):
+            f=frame((50,100)[i%2]); f[0,0]=i
+            got,ok=pro.repair_checked(f,[BOX],ROI,patch_cache=cache)
+            e=expected[i%2].copy(); e[0,0]=i
+            assert ok and np.array_equal(got,e)
+&gt;       assert len(calls)==2 and cache.hits==8
+E       assert (10 == 2)
+E        +  where 10 = len([1, 1, 1, 1, 1, 1, ...])
+
+tests/test_rc1037_temporal_visual.py:64: AssertionError</failure></testcase><testcase classname="tests.test_rc1037_temporal_visual" name="test_balanced_recurrent_context_native_parity" time="0.009"><failure message="assert 10 == 2&#10; +  where 10 = len([1, 1, 1, 1, 1, 1, ...])">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fc573f9dcd0&gt;
+
+    def test_balanced_recurrent_context_native_parity(monkeypatch):
+        expected=[repair_balanced_frame(frame(n),[BOX]) for n in (50,100)]
+        native=cv2.inpaint; calls=[]
+        def counted(*a): calls.append(1); return native(*a)
+        monkeypatch.setattr(cv2,'inpaint',counted)
+        cache=BalancedRepairCache()
+        for i in range(10):
+            assert np.array_equal(repair_balanced_frame(frame((50,100)[i%2]),[BOX],cache=cache),expected[i%2])
+&gt;       assert len(calls)==2
+E       assert 10 == 2
+E        +  where 10 = len([1, 1, 1, 1, 1, 1, ...])
+
+tests/test_rc1037_temporal_visual.py:74: AssertionError</failure></testcase><testcase classname="tests.test_rc1037_temporal_visual" name="test_balanced_cache_hit_mutation_isolated" time="0.001"><failure message="assert np.False_&#10; +  where np.False_ = &lt;function all at 0x7fc5957d32b0&gt;(array([[[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n  ... 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]]], dtype=uint8) == 1)&#10; +    where &lt;function all at 0x7fc5957d32b0&gt; = np.all&#10; +    and   array([[[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n  ... 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]]], dtype=uint8) = apply(array([[[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]],\n\n       [[0, 0, 0],\n        [0, 0, 0],\n  ... 0, 0],\n        [0, 0, 0]],\n\n       [[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]]], dtype=uint8), (), &lt;function test_balanced_cache_hit_mutation_isolated.&lt;locals&gt;.&lt;lambda&gt; at 0x7fc573f2b740&gt;)&#10; +      where apply = &lt;vnvoice.balanced_subtitle_removal.BalancedRepairCache object at 0x7fc580216fd0&gt;.apply">def test_balanced_cache_hit_mutation_isolated():
+        cache=BalancedRepairCache(); crop=np.zeros((4,4,3),np.uint8)
+        cache.apply(crop,(),lambda: crop+1)
+        cache.apply(crop,(),lambda: pytest.fail('miss'))[:]=9
+&gt;       assert np.all(cache.apply(crop,(),lambda: pytest.fail('miss'))==1)
+E       assert np.False_
+E        +  where np.False_ = &lt;function all at 0x7fc5957d32b0&gt;(array([[[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n  ... 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]]], dtype=uint8) == 1)
+E        +    where &lt;function all at 0x7fc5957d32b0&gt; = np.all
+E        +    and   array([[[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n  ... 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]]], dtype=uint8) = apply(array([[[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]],\n\n       [[0, 0, 0],\n        [0, 0, 0],\n  ... 0, 0],\n        [0, 0, 0]],\n\n       [[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]]], dtype=uint8), (), &lt;function test_balanced_cache_hit_mutation_isolated.&lt;locals&gt;.&lt;lambda&gt; at 0x7fc573f2b740&gt;)
+E        +      where apply = &lt;vnvoice.balanced_subtitle_removal.BalancedRepairCache object at 0x7fc580216fd0&gt;.apply
+
+tests/test_rc1037_temporal_visual.py:80: AssertionError</failure></testcase><testcase classname="tests.test_rc1037_temporal_visual" name="test_visual_candidate_recurrent_roi" time="0.001"><failure message="assert 5 == 2&#10; +  where 5 = len([1, 1, 1, 1, 1])">monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7fc5800a3d10&gt;
+
+    def test_visual_candidate_recurrent_roi(monkeypatch):
+        calls=[]
+        monkeypatch.setattr(pro,'visual_boxes',lambda f,r: calls.append(1) or [BOX])
+        cache=pro.VisualBoxCache()
+        for i in range(5):
+            f=frame((50,100)[i%2]); f[0,0]=i
+            assert cache.get(f,ROI)==[BOX]
+&gt;       assert len(calls)==2
+E       assert 5 == 2
+E        +  where 5 = len([1, 1, 1, 1, 1])
+
+tests/test_rc1037_temporal_visual.py:89: AssertionError</failure></testcase><testcase classname="tests.test_rc1037_temporal_visual" name="test_cache_limits_dtype_and_copy" time="0.000"><failure message="ModuleNotFoundError: No module named 'vnvoice.exact_visual_cache'">def test_cache_limits_dtype_and_copy():
+&gt;       from vnvoice.exact_visual_cache import ExactVisualCache
+E       ModuleNotFoundError: No module named 'vnvoice.exact_visual_cache'
+
+tests/test_rc1037_temporal_visual.py:92: ModuleNotFoundError</failure></testcase></testsuite></testsuites>

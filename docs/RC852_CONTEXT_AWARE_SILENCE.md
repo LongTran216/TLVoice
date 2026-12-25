@@ -1,0 +1,5 @@
+# RC852 — Context-Aware Silence Verification
+
+RC851 checked the entire expanded recognition window. Nonzero context could mask an exactly silent target cue. RC852 passes original cue sample bounds into Speech-First for conservative review. The same core-only zero check applies before accepting a nonempty cached result and before inference. The full context is still passed to the model for nonzero cores. Ordinary review is unchanged. The original checkpoint is not replaced by a skipped result. Invalid core bounds raise an error. The policy applies only with known language and exact-silence shortcut enabled. This is not a speech detector; any nonzero sample retains eligibility. No new dependency/model.
+
+Seven new tests cover cache hit/miss, zero/nonzero core, invalid bounds and worker integration. Selected regression: 218 passed in 5.62 seconds, Linux, mocked ASR. The first integration test run failed because the test did not mock the faster_whisper import; fixed fixture and reran the entire selection. No actual ASR accuracy/RTF or Windows GUI validation. No forced alignment, music separation, preview changes, or whole-engine upgrade.

@@ -1,0 +1,4 @@
+# RC328 – Adaptive Inference Budget (candidate)
+Base RC327. Skip disabled recovery before model/gate initialization and PCM I/O, honor cancellation, clip VAD spans to the available PCM header duration, and avoid independent verification if there are no valid additions. Detect short PCM reads in independent verification. Existing two-pass acceptance, original cues, UI and dubbing code unchanged. No dependency changes.
+
+Selected regression: 144 passed in 4.83s; separate initial group: 17 passed (overlapping tests). Five new parametrized cases. 812 Python files parsed. Tests exercise synthetic PCM and mock inference, not actual Whisper/Sherpa inference. No full-suite, Windows GUI, portable or end-to-end quality/speed claim. Prior backlog remains open: real-model recognition and TTS, narrative accuracy, workspace, resource coordination and production verification.

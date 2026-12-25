@@ -1,0 +1,678 @@
+{
+  "note": "Actual offline runs on original story. Existing reference labels informed earlier development; not held-out accuracy. All changes are unconfirmed source-grounded character suggestions; no Qwen inference.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "proposals": 25,
+  "rules": {
+    "explicit-private-state": 4,
+    "post-completed-clause": 14,
+    "post-explicit-continuation": 2,
+    "post-completed-prefix": 5
+  },
+  "change_counts": {
+    "named": 25
+  },
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2580,
+      "unknown": 1593,
+      "named": 975,
+      "provisional": 12,
+      "seconds": [
+        3.7694100879999723,
+        3.8110588769999936
+      ],
+      "median_seconds": 3.790234482499983,
+      "reference": {
+        "26": {
+          "matched": 19,
+          "unknown": 7,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 57,
+          "unknown": 29,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2580,
+      "unknown": 1568,
+      "named": 1000,
+      "provisional": 12,
+      "seconds": [
+        3.882738522000011,
+        3.964856488999999
+      ],
+      "median_seconds": 3.923797505500005,
+      "reference": {
+        "26": {
+          "matched": 19,
+          "unknown": 7,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 57,
+          "unknown": 29,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 25,
+  "private_thoughts_reclassified": 4,
+  "reassigned": 0,
+  "changes": [
+    {
+      "row": 1832,
+      "start": 198511,
+      "end": 198653,
+      "text": "\"Huyền Đồ lục giai lực lượng cao hơn Huyền Đồ ngũ giai gấp đôi, tùy ý một chưởng có thể đập chết tươi yêu thú nhất giai, quá mẹ nó sướng rồi!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-private-state",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "thought",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "explicit-private-state",
+        "witnesses": [
+          {
+            "row": 1831,
+            "start": 198471,
+            "end": 198511,
+            "quote": " La Thiên trong lòng âm thầm hưng phấn: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 1882,
+      "start": 203849,
+      "end": 203888,
+      "text": "\"Lang Vương của ta, BOSS nhỏ của ta...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-private-state",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "thought",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "explicit-private-state",
+        "witnesses": [
+          {
+            "row": 1881,
+            "start": 203809,
+            "end": 203849,
+            "quote": " La Thiên trong lòng thở dài một tiếng: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 2590,
+      "start": 274812,
+      "end": 274985,
+      "text": "\"La Thiên ca ca, song tạc lật mấy lần vậy a, ta tính tính toán toán nha, một hai được hai, nhị nhị được... được... nhiều bao nhiêu ít bấy nhiêu? Thằng mập ngươi biết không?\"",
+      "previous": "Chưa xác định",
+      "speaker": "Lý Tuyết Nhi",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "Lý Tuyết Nhi",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 2591,
+            "start": 274986,
+            "end": 275053,
+            "quote": "Lý Tuyết Nhi tính toán cả buổi mà chưa rõ ràng, nhìn Phùng Lôi hỏi."
+          }
+        ]
+      }
+    },
+    {
+      "row": 3002,
+      "start": 318339,
+      "end": 318391,
+      "text": "\"Ta không đủ là theo lẽ công bằng làm việc mà thôi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Kiếm Sơn",
+      "method": "context-source-postposed-post-explicit-continuation",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Kiếm Sơn",
+        "rule": "post-explicit-continuation",
+        "witnesses": [
+          {
+            "row": 3003,
+            "start": 318392,
+            "end": 318436,
+            "quote": "La Kiếm Sơn âm lãnh cười một tiếng, lại nói:"
+          }
+        ]
+      }
+    },
+    {
+      "row": 3110,
+      "start": 328790,
+      "end": 328923,
+      "text": "\"Lôi béo, cái chậu phân đó của ngươi rốt cuộc là từ đâu ra vậy? Toàn là hàng hiếm đó, lại còn thối muốn chết, quả thực quá tài tình.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 3111,
+            "start": 328924,
+            "end": 328958,
+            "quote": "La Thiên nhịn không được cười nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 3230,
+      "start": 345512,
+      "end": 345645,
+      "text": "\"Lôi béo, cái chậu phân đó của ngươi rốt cuộc là từ đâu ra vậy? Toàn là hàng hiếm đó, lại còn thối muốn chết, quả thực quá tài tình.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 3231,
+            "start": 345646,
+            "end": 345680,
+            "quote": "La Thiên nhịn không được cười nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 3342,
+      "start": 357646,
+      "end": 357679,
+      "text": "\"Vậy thì có gì khác với phế vật?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-prefix",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-prefix",
+        "witnesses": [
+          {
+            "row": 3343,
+            "start": 357680,
+            "end": 357747,
+            "quote": "La Thiên vuốt vuốt con dao găm tinh xảo trong tay, rất tùy tiện nói"
+          }
+        ]
+      }
+    },
+    {
+      "row": 3390,
+      "start": 361434,
+      "end": 361530,
+      "text": "\"Trời đất ơi, La lão đệ, ngươi đây là mấy ngày không tắm rồi a, như từ núi dã nhân chui ra vậy.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Quần",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "Tống Nhạn Quần",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 3391,
+            "start": 361531,
+            "end": 361564,
+            "quote": "Tống Nhạn Quần bịt mũi nói thẳng."
+          }
+        ]
+      }
+    },
+    {
+      "row": 3406,
+      "start": 362925,
+      "end": 363077,
+      "text": "\"Còn Tống trưởng lão Tống trưởng lão mãi, một chút cũng không coi ta là bằng hữu, ngươi nếu coi ta là bằng hữu thì đã gọi ta một tiếng Tống đại ca rồi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Quần",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "Tống Nhạn Quần",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 3407,
+            "start": 363078,
+            "end": 363114,
+            "quote": "Tống Nhạn Quần giả bộ không vui nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 3568,
+      "start": 380964,
+      "end": 381037,
+      "text": "\"La trưởng lão, người của ta ngươi còn chưa có tư cách ra tay giáo huấn.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 3569,
+            "start": 381038,
+            "end": 381112,
+            "quote": "La Thiên đi đến trước, khí thế không chút nào yếu, bình tĩnh tự nhiên nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 3696,
+      "start": 392967,
+      "end": 393024,
+      "text": "\"Thằng chó tạp chủng, xem lão tử thu thập ngươi thế nào!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Tiêu Sơn",
+      "method": "context-source-postposed-private-state",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "thought",
+      "evidence": {
+        "actor": "La Tiêu Sơn",
+        "rule": "explicit-private-state",
+        "witnesses": [
+          {
+            "row": 3695,
+            "start": 392916,
+            "end": 392967,
+            "quote": "La Tiêu Sơn dữ tợn nở nụ cười, nội tâm cuồng tiếu: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 3878,
+      "start": 417919,
+      "end": 418030,
+      "text": "\"Không cần, cứ coi như không có gì xảy ra vậy. Bọn họ nhưng là 'khách quý' của ta, phải chăm sóc tốt mới được!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Kiếm Sơn",
+      "method": "context-source-postposed-post-explicit-continuation",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Kiếm Sơn",
+        "rule": "post-explicit-continuation",
+        "witnesses": [
+          {
+            "row": 3879,
+            "start": 418031,
+            "end": 418070,
+            "quote": "La Kiếm Sơn hai mắt nhắm lại, nói tiếp:"
+          }
+        ]
+      }
+    },
+    {
+      "row": 3954,
+      "start": 425639,
+      "end": 425695,
+      "text": "\"Không tệ cái đầu quỷ a, suýt chút nữa dọa chết ta rồi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-prefix",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-prefix",
+        "witnesses": [
+          {
+            "row": 3955,
+            "start": 425696,
+            "end": 425732,
+            "quote": "La Thiên không có ý tốt tức giận nói"
+          }
+        ]
+      }
+    },
+    {
+      "row": 4510,
+      "start": 478646,
+      "end": 478790,
+      "text": "\"La Thiên, ngươi quá độc ác rồi, ngay cả huynh đệ đồng tộc cũng không tha, bọn họ với ngươi không oán không cừu, ngươi vậy mà cũng ra tay được!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Kiếm Sơn",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Kiếm Sơn",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 4511,
+            "start": 478791,
+            "end": 478823,
+            "quote": "La Kiếm Sơn làm bộ đau lòng nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 4532,
+      "start": 480459,
+      "end": 480520,
+      "text": "\"Có bản lĩnh thì các ngươi động vào lão tử một chút thử xem!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-prefix",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-prefix",
+        "witnesses": [
+          {
+            "row": 4533,
+            "start": 480521,
+            "end": 480564,
+            "quote": "La Thiên cuồng vọng không chút kiêng dè nói"
+          }
+        ]
+      }
+    },
+    {
+      "row": 4566,
+      "start": 483187,
+      "end": 483369,
+      "text": "\"Hắn nói lão tử có tội các ngươi liền như chó lao ra, lão tử nói hắn có tội ngươi lại đòi bằng chứng? La Liệt, ta thấy Chấp Pháp Đường của ngươi cũng không cần thiết tồn tại nữa đi?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-prefix",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-prefix",
+        "witnesses": [
+          {
+            "row": 4567,
+            "start": 483370,
+            "end": 483392,
+            "quote": "La Thiên hung hăng nói"
+          }
+        ]
+      }
+    },
+    {
+      "row": 4862,
+      "start": 514780,
+      "end": 514870,
+      "text": "\"Chết tiệt, cái màn khoe mẽ này bá đạo vãi cả ra, một ngày nào đó lão tử cũng sẽ như vậy.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-private-state",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "thought",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "explicit-private-state",
+        "witnesses": [
+          {
+            "row": 4861,
+            "start": 514741,
+            "end": 514780,
+            "quote": " La Thiên trong lòng có chút khó chịu: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 4958,
+      "start": 522864,
+      "end": 522893,
+      "text": "\"Thế giới của ta thú vị chứ.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Huyết Ẩm",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "Huyết Ẩm",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 4959,
+            "start": 522894,
+            "end": 522919,
+            "quote": "Huyết Ẩm điên cuồng quát."
+          }
+        ]
+      }
+    },
+    {
+      "row": 5184,
+      "start": 544491,
+      "end": 544536,
+      "text": "\"Lui xuống trước đi, mọi chuyện có ta ở đây.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Chu Diệu Tông",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "Chu Diệu Tông",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 5185,
+            "start": 544537,
+            "end": 544563,
+            "quote": "Chu Diệu Tông trầm tư nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 5618,
+      "start": 591865,
+      "end": 591980,
+      "text": "\"Suýt chút nữa bị ngươi hại chết, uống nhiều nước như vậy giờ tỉnh táo chưa, biết con cương thi kia lợi hại không?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 5619,
+            "start": 591981,
+            "end": 592008,
+            "quote": "La Thiên không giận dữ nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 5642,
+      "start": 595120,
+      "end": 595212,
+      "text": "\"Thằng béo, ngươi đừng chỉ lo thôn phệ tinh huyết, chuyện ta giao cho ngươi cũng đừng quên.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 5643,
+            "start": 595213,
+            "end": 595235,
+            "quote": "La Thiên nhắc nhở nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 5801,
+      "start": 619648,
+      "end": 619722,
+      "text": "\"Ngươi nếu là nữ thì ta nhất định một cước đạp ngươi vào Thái Bình Dương.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 5802,
+            "start": 619723,
+            "end": 619754,
+            "quote": "La Thiên không tốt giận dữ nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 5879,
+      "start": 629544,
+      "end": 629604,
+      "text": "\"Bất quá, ngươi phải nói cho ta biết trước ngươi tên là gì.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 5880,
+            "start": 629605,
+            "end": 629627,
+            "quote": "La Thiên dừng lại hỏi."
+          }
+        ]
+      }
+    },
+    {
+      "row": 5889,
+      "start": 630078,
+      "end": 630113,
+      "text": "\"Đại ca ca, huynh sẽ bắt muội sao?\"",
+      "previous": "Chưa xác định",
+      "speaker": "An Thuần Thuần",
+      "method": "context-source-postposed-post-completed-prefix",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "An Thuần Thuần",
+        "rule": "post-completed-prefix",
+        "witnesses": [
+          {
+            "row": 5890,
+            "start": 630114,
+            "end": 630175,
+            "quote": "An Thuần Thuần vừa ăn thịt, hai mắt to tròn nhìn La Thiên hỏi"
+          }
+        ]
+      }
+    },
+    {
+      "row": 5911,
+      "start": 632195,
+      "end": 632209,
+      "text": "\"Móc tay nhé.\"",
+      "previous": "Chưa xác định",
+      "speaker": "An Thuần Thuần",
+      "method": "context-source-postposed-post-completed-clause",
+      "change": "named",
+      "subtype_before": "dialogue",
+      "subtype_after": "dialogue",
+      "evidence": {
+        "actor": "An Thuần Thuần",
+        "rule": "post-completed-clause",
+        "witnesses": [
+          {
+            "row": 5912,
+            "start": 632210,
+            "end": 632261,
+            "quote": "An Thuần Thuần duỗi ngón út ra, rất nghiêm túc nói."
+          }
+        ]
+      }
+    }
+  ]
+}

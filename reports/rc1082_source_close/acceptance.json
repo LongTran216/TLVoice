@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "source_sha256": "9a3597e7720b2d863a97d824343ecdcc8573c476bb858b03d3007425cea0e889",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "scope": "Source candidate checks, mocked providers and static syntax. Full Windows/DPI/model/portable acceptance NOT performed.",
+  "groups": {
+    "real_media_fixture": {
+      "exit_code": 0,
+      "tests": 6,
+      "passed": true,
+      "seconds": 1.034
+    },
+    "other_unittest_regression": {
+      "exit_code": 0,
+      "tests": 16,
+      "passed": true,
+      "seconds": 0.27
+    },
+    "mixed_handoff": {
+      "exit_code": 0,
+      "tests": 18,
+      "passed": true,
+      "seconds": 1.568
+    },
+    "legacy_recovery": {
+      "exit_code": 0,
+      "tests": 15,
+      "passed": true,
+      "seconds": 0.18
+    },
+    "session_integrity": {
+      "exit_code": 0,
+      "tests": 10,
+      "passed": true,
+      "seconds": 0.223
+    },
+    "unified_convergence": {
+      "exit_code": 0,
+      "tests": 27,
+      "passed": true,
+      "seconds": 0.201
+    },
+    "convergence": {
+      "exit_code": 0,
+      "tests": 23,
+      "passed": true,
+      "seconds": 0.21
+    },
+    "acoustic_recovery": {
+      "exit_code": 0,
+      "tests": 19,
+      "passed": true,
+      "seconds": 0.202
+    },
+    "quality_controller": {
+      "exit_code": 0,
+      "tests": 24,
+      "passed": true,
+      "seconds": 0.192
+    },
+    "gap_cache_regression": {
+      "exit_code": 0,
+      "tests": 7,
+      "passed": true,
+      "seconds": 0.151
+    },
+    "recognition_orchestrator": {
+      "exit_code": 0,
+      "tests": 28,
+      "passed": true,
+      "seconds": 0.954
+    },
+    "recovery_controller": {
+      "exit_code": 0,
+      "tests": 21,
+      "passed": true,
+      "seconds": 0.606
+    },
+    "architecture_refactor": {
+      "exit_code": 0,
+      "tests": 19,
+      "passed": true,
+      "seconds": 3.391
+    },
+    "outcome": {
+      "exit_code": 0,
+      "tests": 22,
+      "passed": true,
+      "seconds": 0.486
+    },
+    "recent": {
+      "exit_code": 0,
+      "tests": 90,
+      "passed": true,
+      "seconds": 0.463
+    },
+    "core": {
+      "exit_code": 0,
+      "tests": 66,
+      "passed": true,
+      "seconds": 3.663
+    }
+  },
+  "release_certified": false,
+  "syntax": {
+    "files": 1958,
+    "errors": [],
+    "passed": true
+  },
+  "architecture": {
+    "modules": 499,
+    "edges": 1917,
+    "cycles": 6,
+    "passed": true
+  },
+  "benchmark": {
+    "passed": true,
+    "gates": {
+      "baseline_correct": true,
+      "candidate_correct": true,
+      "recovery_regression_parity": true,
+      "micro_accounted": true,
+      "map_routed": true,
+      "partition_conserved": true,
+      "fragmented_budget_retained": true,
+      "fragmented_residual_retained": true,
+      "zero_ctc_avoided": true,
+      "nontransitive_conflict": true,
+      "stale_review_preserved": true
+    },
+    "baseline": "18.0.263rc1081"
+  },
+  "session_benchmark": {
+    "passed": true,
+    "gates": {
+      "switch_target_ms": true,
+      "post_approval_target_ms": true
+    }
+  },
+  "mixed_benchmark": {
+    "passed": true,
+    "gates": {
+      "only_new_targets": true,
+      "no_repeated_target": true,
+      "back_to_auto": true
+    }
+  },
+  "version": "18.0.264rc1082",
+  "version_consistent": true,
+  "source_unchanged": true,
+  "focused_tests_passed": 411,
+  "source_gate_passed": true,
+  "full_regression": "not_run",
+  "windows_dpi": "not_run",
+  "real_model_quality": "not_run",
+  "portable_offline": "not_run"
+}

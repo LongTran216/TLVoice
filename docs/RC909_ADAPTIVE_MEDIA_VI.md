@@ -1,0 +1,2 @@
+# RC909 – Chi tiết Timeline theo vùng
+Kiểm tra nguồn, zoom/cuộn đến vùng cần xem, chọn menu Preview > Tạo chi tiết vùng Timeline. Tối đa 8 nguồn mỗi lớp, 120 giây mỗi audio và 600 giây tổng audio, 512 điểm. Nếu vùng hiển thị dài hơn giới hạn, lấy đoạn giữa phần giao với nguồn. Dữ liệu chi tiết chỉ thay thế đúng khoảng nguồn được giải mã; overview vẫn độc lập. Không tự chạy khi cuộn. Dùng cache hiện có. Chưa nghiệm thu Qt/Windows, chưa tự ẩn điều khiển, chưa thay đổi engine ASR. Nhóm hồi quy rộng vượt thời gian; 39 kiểm thử mục tiêu đạt.

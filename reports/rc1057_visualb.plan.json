@@ -1,0 +1,18 @@
+[
+  "tests/test_rc670_media_diagnostics.py",
+  "tests/test_rc7_ocr_preview_parity.py",
+  "tests/test_rc7_ocr_throughput.py",
+  "tests/test_rc7_removal_geometry.py",
+  "tests/test_rc7_removal_workspace.py",
+  "tests/test_rc956_media_cache_budget.py",
+  "tests/test_rc959_stale_media_abort.py",
+  "tests/test_removal_layout_12317.py",
+  "tests/test_removal_preview_layout_12315.py",
+  "tests/test_removal_pro_152.py",
+  "tests/test_removal_pro_1571.py",
+  "tests/test_subtitle_removal_1232.py",
+  "tests/test_subtitle_removal_1233.py",
+  "tests/test_subtitle_removal_1234.py",
+  "tests/test_subtitle_removal_1235.py",
+  "tests/test_video_ocr_extraction.py"
+]

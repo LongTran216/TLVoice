@@ -1,0 +1,4 @@
+# RC486 — Automatic Speaker Review (experimental)
+Trong Nhận dạng > Phân vai & gán giọng, chọn Tự tìm vai nghi sai (thử nghiệm). Khôi phục hoặc xác nhận 2–4 mẫu mỗi danh tính, ít nhất hai danh tính. Hệ thống chọn tối đa 128 câu ứng viên, loại mẫu tham chiếu, câu khóa, vùng chồng lấn và câu dưới 1 giây. Ưu tiên cảnh báo âm thanh hiện hành, vai chưa rõ, rồi vai đã gán; phân bổ luân phiên giữa các nhãn cùng mức ưu tiên. Ngân sách embedding vẫn 64, bao gồm mẫu tham chiếu; không phải mọi ứng viên đều được suy luận. Không cần Qwen cho chế độ này. Duyệt thủ công, giữ bảo vệ timecode và TTS của RC485.
+
+Kiểm thử: 23 kiểm thử trọng tâm, 809 kiểm thử hồi quy RC4xx + RC250/372/381. Dữ liệu giả lập, chưa nghiệm thu model thật hoặc GUI Windows. Chưa tự đề xuất mẫu tham chiếu hay chẩn đoán chi tiết mẫu bị gán nhầm. Không khẳng định tăng độ chính xác thực tế.

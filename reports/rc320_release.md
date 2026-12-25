@@ -1,0 +1,6 @@
+# RC320 – Unified Studio Completion (limited source candidate)
+Base RC319. No new dependencies or models. Windows 11 CPU-only remains target.
+- Typography: combine signed row and column spacing controls into one compact row; keep column control hidden in single-column mode, preserve preset values and signal connections. No change to rendering or spacing range. Qt runtime unavailable; GUI layout and DPI not verified.
+- Vertical layout: bypass secondary column-split cache for texts over 4096 characters, consistent with existing geometry cache policy; preserve text and output geometry.
+- Smart encoder: invalid/nonfinite duration or bitrate falls back to existing profile without sample encoding; detect incomplete-source diagnostics anywhere in sample encoding log even with zero exit; cancellation checked during log read. No change to encoding profiles.
+- 184 selected regression tests passed in 7.23 s (12 new parametrized cases); includes FFmpeg ASS render and prior RC311–319 tests. Full suite not run. Native models, Windows GUI/DPI, Portable Offline and end-to-end speed not verified. No claim of whole RC320 scope completion. Prior backlog remains: unified story reasoning and gold labels, ASR/OCR/Sherpa accuracy, native TTS, workspace/inspector, dynamic resources, media recovery, music.

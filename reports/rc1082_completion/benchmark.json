@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "scope": "Generated PCM and scripted providers, not real-model recognition accuracy, RTF, or Windows RAM.",
+  "baseline_version": "18.0.263rc1081",
+  "candidate_version": "18.0.264rc1082",
+  "baseline": {
+    "version": "18.0.263rc1081",
+    "prior": {
+      "duplicate_partial": {
+        "reservations": 1,
+        "calls": 1,
+        "rows": [
+          [
+            0.2,
+            0.7,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            0,
+            3200,
+            "independent_partial_coverage"
+          ],
+          [
+            11200,
+            16000,
+            "independent_partial_coverage"
+          ]
+        ]
+      },
+      "covered_discovery": {
+        "calls": 1,
+        "rows": [
+          [
+            0,
+            1,
+            "xin chào"
+          ]
+        ]
+      },
+      "ctc_partial": {
+        "rows": [
+          [
+            200,
+            700,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            0,
+            3200,
+            "ctc_partial_coverage"
+          ],
+          [
+            11200,
+            16000,
+            "ctc_partial_coverage"
+          ]
+        ]
+      },
+      "timing_conflict": {
+        "rows": [],
+        "residual": [
+          [
+            0,
+            16000,
+            "independent_only_no_verified_timecode"
+          ]
+        ]
+      },
+      "low_gain": {
+        "calls": 2,
+        "rows": [
+          [
+            0.0,
+            0.1,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            1600,
+            32000,
+            "no_material_gain"
+          ]
+        ],
+        "followups": 0,
+        "handoff": 1
+      }
+    },
+    "cases": {
+      "fragmentation": {
+        "observe_boundary": 3200
+      },
+      "micro": 0,
+      "map_route": false,
+      "ctc_zero": {
+        "calls": 1,
+        "rows": 0,
+        "remaining": 1
+      },
+      "timing_triple": {
+        "rows": 1,
+        "conflicts": 0
+      },
+      "stale": {
+        "rows": 1,
+        "review": 0
+      }
+    }
+  },
+  "candidate": {
+    "version": "18.0.264rc1082",
+    "prior": {
+      "duplicate_partial": {
+        "reservations": 1,
+        "calls": 1,
+        "rows": [
+          [
+            0.2,
+            0.7,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            0,
+            3200,
+            "independent_partial_coverage"
+          ],
+          [
+            11200,
+            16000,
+            "independent_partial_coverage"
+          ]
+        ]
+      },
+      "covered_discovery": {
+        "calls": 1,
+        "rows": [
+          [
+            0,
+            1,
+            "xin chào"
+          ]
+        ]
+      },
+      "ctc_partial": {
+        "rows": [
+          [
+            200,
+            700,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            0,
+            3200,
+            "ctc_partial_coverage"
+          ],
+          [
+            11200,
+            16000,
+            "ctc_partial_coverage"
+          ]
+        ]
+      },
+      "timing_conflict": {
+        "rows": [],
+        "residual": [
+          [
+            0,
+            16000,
+            "independent_only_no_verified_timecode"
+          ]
+        ]
+      },
+      "low_gain": {
+        "calls": 2,
+        "rows": [
+          [
+            0.0,
+            0.1,
+            "xin chào"
+          ]
+        ],
+        "residual": [
+          [
+            1600,
+            32000,
+            "no_material_gain"
+          ]
+        ],
+        "followups": 0,
+        "handoff": 1
+      }
+    },
+    "cases": {
+      "fragmentation": {
+        "continue_checkpoint": 800,
+        "review_residual": 1600,
+        "review_original_audio": 800
+      },
+      "micro": 1264,
+      "map_route": true,
+      "ctc_zero": {
+        "calls": 0,
+        "rows": 0,
+        "remaining": 1
+      },
+      "timing_triple": {
+        "rows": 0,
+        "conflicts": 1
+      },
+      "stale": {
+        "rows": 1,
+        "review": 1
+      }
+    }
+  },
+  "gates": {
+    "baseline_correct": true,
+    "candidate_correct": true,
+    "recovery_regression_parity": true,
+    "micro_accounted": true,
+    "map_routed": true,
+    "partition_conserved": true,
+    "fragmented_budget_retained": true,
+    "fragmented_residual_retained": true,
+    "zero_ctc_avoided": true,
+    "nontransitive_conflict": true,
+    "stale_review_preserved": true
+  },
+  "passed": true
+}

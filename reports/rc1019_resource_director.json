@@ -1,0 +1,12 @@
+{
+  "version": "18.0.201rc1019",
+  "environment": "Linux; selected pytest tests; mocked native models and budgets; FFmpeg regression included",
+  "targeted_group": {"passed": 54, "new_tests": 13},
+  "additional_resource_group": {"passed": 83},
+  "rc1018_regression": {"passed": 357},
+  "overlap_rc807": 6,
+  "distinct_passed": 488,
+  "ab_same_new_tests": {"rc1018_passed": 1, "rc1018_failed": 12, "rc1019_passed": 13, "rc1019_failed": 0},
+  "native_model_benchmark": false,
+  "windows_gui_acceptance": false
+}

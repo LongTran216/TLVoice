@@ -1,0 +1,39 @@
+{
+  "platform": "Linux",
+  "python": "3.12.16",
+  "planning_only": [
+    {
+      "cues": 100,
+      "rc1003": {
+        "planning_passes": 4,
+        "median_ms": 1.897
+      },
+      "rc1004": {
+        "planning_passes": 1,
+        "median_ms": 0.834
+      }
+    },
+    {
+      "cues": 500,
+      "rc1003": {
+        "planning_passes": 16,
+        "median_ms": 38.684
+      },
+      "rc1004": {
+        "planning_passes": 1,
+        "median_ms": 3.422
+      }
+    },
+    {
+      "cues": 1000,
+      "rc1003": {
+        "planning_passes": 32,
+        "median_ms": 143.179
+      },
+      "rc1004": {
+        "planning_passes": 1,
+        "median_ms": 6.211
+      }
+    }
+  ]
+}

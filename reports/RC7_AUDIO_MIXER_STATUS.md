@@ -1,0 +1,2 @@
+# Audio Mixer development snapshot
+403 passed, 1 skipped (Linux). Five new tests, including actual FFmpeg rendering, unequal source lengths, invalid gains and failure preserving existing output. Python compilation passed. No Windows Qt or real AI model acceptance. Single-pass loudnorm targets -16 LUFS; measured compliance is not guaranteed. Mixer exports independent WAV, not live timeline audio. Active cancellation, fades, live preview, video integration and all other RC7 backlog remain open. Existing package version is deliberately unchanged; this is not a release.

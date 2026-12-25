@@ -1,0 +1,26 @@
+{
+  "scope": "real decoded audio; uncaptioned windows including placeholder; no VAD or ASR model; not verified missing dialogue",
+  "duration_s": 527.0711875,
+  "cue_count": 149,
+  "gap_count": 82,
+  "windows": 90,
+  "window_seconds": 307.851,
+  "acoustic_classes": {
+    "steady_energy": 42,
+    "uncertain": 40,
+    "dynamic": 8
+  },
+  "routes": {
+    "speech_band": 76,
+    "speech_band_local_gain": 14
+  },
+  "route_seconds": {
+    "speech_band": 253.561,
+    "speech_band_local_gain": 54.29
+  },
+  "median_preprocessing_seconds": {
+    "rc245_filtered": 0.21477649200005544,
+    "rc246_adaptive": 0.2631240399996386
+  },
+  "preserves_sample_count": true
+}

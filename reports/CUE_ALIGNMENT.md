@@ -1,0 +1,3 @@
+# Precision Cue Alignment development
+Base: RC7 Track Control Preview. Existing modules and installer retained.
+27 targeted tests passed on Linux (see CUE_ALIGNMENT_TESTS.txt). Full regression timed out; partial output in CUE_ALIGNMENT_REGRESSION.txt. Python compilation passed. No PySide6 or actual Whisper weights in this environment; GUI, inference and Windows acceptance not verified. No claim of improved measured accuracy. Exact original-language text matching only, no automatic translation matching. Search radius 2500 ms; no crossing existing adjacent cue boundaries or speech gaps over 650 ms. User confirms all proposals; undo per row. Existing imported cue locks are skipped. All earlier backlog remains open.

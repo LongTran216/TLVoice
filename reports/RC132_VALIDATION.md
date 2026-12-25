@@ -1,0 +1,11 @@
+# RC132 — Professional Video Workspace: group live preview
+Base: RC131 source ZIP. Group timeline drag now uses the existing 45 ms single-shot preview timer, seeks to the dragged cue's shifted start, and displays captions using temporary shifted intervals without mutating the authoritative table. Karaoke timing uses the temporary interval. Release, Escape and cancellation caused by changed cue data stop the pending timer and restore committed caption rendering. Escape seeks to original group anchor. Left/right keyboard shortcuts now move the selected group atomically (100 ms, Shift 1000 ms) using existing bounded group delta and existing group commit validation/undo, rather than moving only one cue. Existing group commit guards remain authoritative; temporary preview may show a proposed move that is subsequently rejected for overlap or locked speakers. No new dependencies.
+
+Validation: 116 focused tests passed in 4.71 s, including four new RC132 tests using extracted methods/mocks, plus previous ASR, production, fit cache, timeline and caption regression tests. Python AST checked. No PySide6 available in this environment: no Qt event-loop GUI or Windows startup test, no real AI inference, full regression, real-film quality or performance benchmark. Preview seek/frame latency and visual karaoke sync not measured. No claim of complete workspace scope.
+
+## Carry-forward backlog
+- Workspace: group live preview and group keyboard move implemented, GUI acceptance pending. Separate bilingual tracks, direct subtitle resize, audition comparison, responsive Windows GUI and unified project state remain open.
+- ASR: AI source separation, acoustic classification beyond RMS routing, automatic within-cue missing-word restoration, OCR/ASR cross-verification, adaptive VAD, full CER/WER/recall benchmark, all-path multi-engine checkpoints.
+- Production: cross-configuration reuse, global CPU/RAM scheduler, model failure recovery, real end-to-end benchmark.
+- Dubbing: casting accuracy and gender validation, emotion/prosody listening validation, stronger speech completeness validation, incremental final mixing, global TTS cache identity, production integration of content QC, exact alignment on real films.
+- Release: full regression, Windows startup, portable/offline build and actual CPU-only model validation. Preserve previous reports and constraints.

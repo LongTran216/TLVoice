@@ -1,0 +1,103 @@
+{
+  "version": "18.0.222rc1040",
+  "release_certified": false,
+  "groups": [
+    {
+      "group": "focus",
+      "files": [
+        "tests/test_rc1040_production_evidence.py",
+        "tests/test_rc199_release_hardening.py",
+        "tests/test_rc177_production_acceptance.py",
+        "tests/test_rc235_acceptance.py",
+        "tests/test_rc236_portable_runtime.py",
+        "tests/test_rc219_production_stability.py",
+        "tests/test_rc1022_release_candidate.py"
+      ],
+      "counts": {
+        "tests": 97,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "group": "recent",
+      "files": [
+        "tests/test_rc1020_workflow_commit.py",
+        "tests/test_rc1021_atomic_storage.py",
+        "tests/test_rc1023_shared_speech_pcm.py",
+        "tests/test_rc1024_adaptive_padding_salvage.py",
+        "tests/test_rc1025_persistent_character.py",
+        "tests/test_rc1026_contextual_language.py",
+        "tests/test_rc1027_semantic_dubbing.py",
+        "tests/test_rc1028_visual_processing.py",
+        "tests/test_rc1029_unified_storage.py",
+        "tests/test_rc1030_quality_gate.py",
+        "tests/test_rc1031_recognition_orchestrator.py",
+        "tests/test_rc1032_acoustic_reasoning.py",
+        "tests/test_rc1033_precision_speaker.py",
+        "tests/test_rc1034_long_story.py",
+        "tests/test_rc1035_offline_language.py",
+        "tests/test_rc1036_natural_speech_clock.py",
+        "tests/test_rc1037_temporal_visual.py",
+        "tests/test_rc1038_professional_workspace.py",
+        "tests/test_rc1039_shared_checkpoint_fingerprints.py"
+      ],
+      "counts": {
+        "tests": 309,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "group": "acceptance",
+      "files": [
+        "tests/test_acceptance_metrics.py",
+        "tests/test_rc1012_precision_acceptance.py",
+        "tests/test_rc145_recognition_acceptance.py",
+        "tests/test_rc153_acceptance_suite.py",
+        "tests/test_rc170_recognition_acceptance.py",
+        "tests/test_rc236_verification_evidence.py",
+        "tests/test_rc439_acceptance_evidence.py",
+        "tests/test_rc490_identity_acceptance.py",
+        "tests/test_rc570_integrated_evidence.py",
+        "tests/test_rc642_acceptance.py",
+        "tests/test_rc651_acceptance.py",
+        "tests/test_rc653_acoustic_acceptance.py",
+        "tests/test_rc669_acceptance_and_lifecycle.py",
+        "tests/test_rc717_acceptance_integrity.py",
+        "tests/test_rc736_system_deep_audit.py",
+        "tests/test_rc745_release_evidence.py",
+        "tests/test_rc755_production_validation.py",
+        "tests/test_rc7_integrated_acceptance.py",
+        "tests/test_rc7_next_acceptance.py"
+      ],
+      "counts": {
+        "tests": 106,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "passed": 512,
+  "new_tests": 25,
+  "unique_files": 45,
+  "collection": {
+    "reported_collected": 8103,
+    "status": "timeout after collection output",
+    "note": "Before three final integration tests; not an executed or certified suite."
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "models_tested": false,
+  "gui_tested": false,
+  "missing_modules": [
+    "PySide6",
+    "faster_whisper",
+    "sherpa_onnx",
+    "vieneu"
+  ],
+  "source_sha256": "0531545cd10f078e8be3ade8eabb890856414f9bdcb92ec090933c2be7df067a"
+}

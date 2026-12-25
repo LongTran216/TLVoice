@@ -1,0 +1,44 @@
+{
+  "eight_short_residuals": {
+    "calls": 8,
+    "audio_seconds": 6.0,
+    "recovered": 0,
+    "unresolved": 8,
+    "deferred": 0,
+    "status": "partial",
+    "recovered_intervals": [],
+    "blocked_hits": 0
+  },
+  "bounded_resume": [
+    {
+      "calls": 1,
+      "audio_seconds": 0.75,
+      "recovered": 0,
+      "unresolved": 1,
+      "deferred": 0,
+      "status": "partial",
+      "recovered_intervals": [],
+      "blocked_hits": 0
+    },
+    {
+      "calls": 1,
+      "audio_seconds": 0.75,
+      "recovered": 0,
+      "unresolved": 1,
+      "deferred": 0,
+      "status": "partial",
+      "recovered_intervals": [],
+      "blocked_hits": 0
+    },
+    {
+      "calls": 1,
+      "audio_seconds": 0.75,
+      "recovered": 0,
+      "unresolved": 1,
+      "deferred": 0,
+      "status": "partial",
+      "recovered_intervals": [],
+      "blocked_hits": 0
+    }
+  ]
+}

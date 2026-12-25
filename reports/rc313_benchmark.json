@@ -1,0 +1,11 @@
+{
+  "sample_seconds": 180,
+  "selection_old": 0.4233195520000663,
+  "selection_new": 0.16926317700006166,
+  "pairs_candidates": 5990,
+  "ranking_old_single": 4.688196910999977,
+  "ranking_new_median": 0.02591310600007546,
+  "signal_old": 0.008409940999968057,
+  "signal_new": 0.0028724119999878894,
+  "output_parity": true
+}

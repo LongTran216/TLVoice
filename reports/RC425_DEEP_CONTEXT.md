@@ -1,0 +1,5 @@
+# RC425 – Deep Context Intelligence
+
+Scope: explicit continuation bridges (same physical line, comma-delimited, named speaker + nói tiếp / tiếp tục nói) between two dialogue fragments. No generic turn alternation, no inferred speaker as positive evidence. Existing conflicting roles, direct vocative, conflicting outer anchors and thought boundaries veto the bridge. No changes to media, dependencies, UI, or source offsets. The bridge is deliberately narrow; broader context understanding, aliases and untagged turns remain unresolved.
+
+Validation: `PYTHONPATH=src:. pytest -q tests/test_rc4*.py` — 340 passed (16 new parametrized cases). Three corpus relationship-observer comparison against saved RC424 baseline: 65→65, 234→234, 535→537; both new segments explicitly connected by a named continuation tag, manually reviewed. No prior assigned speaker or method changed, all offsets preserved, concatenated text equals original (1,542,504 characters; 11,657 segments). Graph edge counts unchanged (5/12/25). Coverage 836/5827 = 14.35%; not accuracy. No independent gold set or full regression, Windows/DPI, LLM, RAM or media acceptance. No new model or dependency.

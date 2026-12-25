@@ -1,0 +1,329 @@
+{
+  "scope": "True bundled WAV and supplied reference SRT; scripted decoder; synthetic accept-all, not human or real ASR benchmark.",
+  "baseline": {
+    "version": "18.0.267rc1085",
+    "calls": 3,
+    "decoded_samples": 39984,
+    "hypotheses": [
+      [
+        0,
+        "Wait here."
+      ],
+      [
+        1,
+        "We need to move now."
+      ],
+      [
+        2,
+        "I will not see you tomorrow."
+      ]
+    ],
+    "proposed": [
+      [
+        1,
+        "We need to move now."
+      ],
+      [
+        2,
+        "I will not see you tomorrow."
+      ]
+    ],
+    "conflicting_or_empty": 0,
+    "metrics": {
+      "reference_chars": 42,
+      "prediction_chars": 45,
+      "edits": 3,
+      "cer": 0.07142857142857142,
+      "reference_cues": 3,
+      "prediction_cues": 3,
+      "short_prediction_cues": 0,
+      "coverage": {
+        "reference_ms": 2499,
+        "prediction_ms": 2499,
+        "overlap_ms": 2499,
+        "missed_ms": 0,
+        "extra_ms": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "boundaries": {
+        "repeated": {
+          "reference_cues": 0,
+          "matched": 0,
+          "onset": null,
+          "offset": null,
+          "max_error_ms": null,
+          "policy": "Equal counts, ordered nonoverlapping occurrences, pairwise temporal intersection"
+        },
+        "matched": 2,
+        "matched_reference_ids": [
+          "c3ab189c05c2f6990271a6908e747f0735228111b8247b1fcf0e16dfc9af7622",
+          "eae231686c911eb11d8644b4890d324fa6ce2a0e085097d4a914c7723f762387"
+        ],
+        "reference_cues": 3,
+        "prediction_cues": 3,
+        "reference_match_rate": 0.6666666666666666,
+        "onset": {
+          "median_absolute_ms": 0.0,
+          "p90_absolute_ms": 0,
+          "p95_absolute_ms": 0,
+          "median_signed_ms": 0.0,
+          "within_100ms": 1.0
+        },
+        "offset": {
+          "median_absolute_ms": 0.0,
+          "p90_absolute_ms": 0,
+          "p95_absolute_ms": 0,
+          "median_signed_ms": 0.0,
+          "within_100ms": 1.0
+        },
+        "scope": "Unique exact text with overlapping time only; excludes repeated, split, merged, nonoverlapping and mismatched text. Negative signed error means early."
+      },
+      "scope": "Normalized concatenated text CER and interval coverage; plus boundary error on a strict matched subset; not speaker accuracy. Reference must be human verified and correspond to the same media and language."
+    },
+    "diagnostics": {
+      "uncovered_reference_cues": 0,
+      "under_half_reference_cues": 0,
+      "uncovered_prediction_cues": 0,
+      "under_half_prediction_cues": 0,
+      "strict_content": {
+        "policy": "nfc_case_punctuation_whitespace_v1",
+        "reference_chars": 56,
+        "edits": 4,
+        "cer": 0.07142857142857142
+      },
+      "temporal_content": {
+        "policy": "overlap_component_cer_v1",
+        "reference_chars": 42,
+        "edits": 3,
+        "cer": 0.07142857142857142,
+        "components": 3,
+        "unmatched_reference_components": 0,
+        "unmatched_prediction_components": 0
+      },
+      "wer": 0.08333333333333333,
+      "reference_word_units": 12,
+      "word_edits": 1,
+      "word_policy": "Whitespace units after Unicode normalization; Vietnamese units may be syllables; unsupported/auto language not scored."
+    },
+    "incorrect_proposals": 1,
+    "input_metrics": {
+      "reference_chars": 42,
+      "prediction_chars": 42,
+      "edits": 4,
+      "cer": 0.09523809523809523,
+      "reference_cues": 3,
+      "prediction_cues": 3,
+      "short_prediction_cues": 0,
+      "coverage": {
+        "reference_ms": 2499,
+        "prediction_ms": 2499,
+        "overlap_ms": 2499,
+        "missed_ms": 0,
+        "extra_ms": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "boundaries": {
+        "repeated": {
+          "reference_cues": 0,
+          "matched": 0,
+          "onset": null,
+          "offset": null,
+          "max_error_ms": null,
+          "policy": "Equal counts, ordered nonoverlapping occurrences, pairwise temporal intersection"
+        },
+        "matched": 2,
+        "matched_reference_ids": [
+          "c3ab189c05c2f6990271a6908e747f0735228111b8247b1fcf0e16dfc9af7622",
+          "de3f2553268567611a175914fb47a1e6474f42cbcee60cdf1e6139975acb0cc0"
+        ],
+        "reference_cues": 3,
+        "prediction_cues": 3,
+        "reference_match_rate": 0.6666666666666666,
+        "onset": {
+          "median_absolute_ms": 0.0,
+          "p90_absolute_ms": 0,
+          "p95_absolute_ms": 0,
+          "median_signed_ms": 0.0,
+          "within_100ms": 1.0
+        },
+        "offset": {
+          "median_absolute_ms": 0.0,
+          "p90_absolute_ms": 0,
+          "p95_absolute_ms": 0,
+          "median_signed_ms": 0.0,
+          "within_100ms": 1.0
+        },
+        "scope": "Unique exact text with overlapping time only; excludes repeated, split, merged, nonoverlapping and mismatched text. Negative signed error means early."
+      },
+      "scope": "Normalized concatenated text CER and interval coverage; plus boundary error on a strict matched subset; not speaker accuracy. Reference must be human verified and correspond to the same media and language."
+    }
+  },
+  "candidate": {
+    "version": "18.0.268rc1086",
+    "calls": 5,
+    "decoded_samples": 72608,
+    "hypotheses": [
+      [
+        0,
+        "Wait here."
+      ],
+      [
+        1,
+        "We need to move now."
+      ],
+      [
+        2,
+        ""
+      ]
+    ],
+    "proposed": [
+      [
+        1,
+        "We need to move now."
+      ]
+    ],
+    "conflicting_or_empty": 1,
+    "metrics": {
+      "reference_chars": 42,
+      "prediction_chars": 42,
+      "edits": 0,
+      "cer": 0.0,
+      "reference_cues": 3,
+      "prediction_cues": 3,
+      "short_prediction_cues": 0,
+      "coverage": {
+        "reference_ms": 2499,
+        "prediction_ms": 2499,
+        "overlap_ms": 2499,
+        "missed_ms": 0,
+        "extra_ms": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "boundaries": {
+        "repeated": {
+          "reference_cues": 0,
+          "matched": 0,
+          "onset": null,
+          "offset": null,
+          "max_error_ms": null,
+          "policy": "Equal counts, ordered nonoverlapping occurrences, pairwise temporal intersection"
+        },
+        "matched": 3,
+        "matched_reference_ids": [
+          "c3ab189c05c2f6990271a6908e747f0735228111b8247b1fcf0e16dfc9af7622",
+          "de3f2553268567611a175914fb47a1e6474f42cbcee60cdf1e6139975acb0cc0",
+          "eae231686c911eb11d8644b4890d324fa6ce2a0e085097d4a914c7723f762387"
+        ],
+        "reference_cues": 3,
+        "prediction_cues": 3,
+        "reference_match_rate": 1.0,
+        "onset": {
+          "median_absolute_ms": 0,
+          "p90_absolute_ms": 0,
+          "p95_absolute_ms": 0,
+          "median_signed_ms": 0,
+          "within_100ms": 1.0
+        },
+        "offset": {
+          "median_absolute_ms": 0,
+          "p90_absolute_ms": 0,
+          "p95_absolute_ms": 0,
+          "median_signed_ms": 0,
+          "within_100ms": 1.0
+        },
+        "scope": "Unique exact text with overlapping time only; excludes repeated, split, merged, nonoverlapping and mismatched text. Negative signed error means early."
+      },
+      "scope": "Normalized concatenated text CER and interval coverage; plus boundary error on a strict matched subset; not speaker accuracy. Reference must be human verified and correspond to the same media and language."
+    },
+    "diagnostics": {
+      "uncovered_reference_cues": 0,
+      "under_half_reference_cues": 0,
+      "uncovered_prediction_cues": 0,
+      "under_half_prediction_cues": 0,
+      "strict_content": {
+        "policy": "nfc_case_punctuation_whitespace_v1",
+        "reference_chars": 56,
+        "edits": 0,
+        "cer": 0.0
+      },
+      "temporal_content": {
+        "policy": "overlap_component_cer_v1",
+        "reference_chars": 42,
+        "edits": 0,
+        "cer": 0.0,
+        "components": 3,
+        "unmatched_reference_components": 0,
+        "unmatched_prediction_components": 0
+      },
+      "wer": 0.0,
+      "reference_word_units": 12,
+      "word_edits": 0,
+      "word_policy": "Whitespace units after Unicode normalization; Vietnamese units may be syllables; unsupported/auto language not scored."
+    },
+    "incorrect_proposals": 0,
+    "input_metrics": {
+      "reference_chars": 42,
+      "prediction_chars": 42,
+      "edits": 4,
+      "cer": 0.09523809523809523,
+      "reference_cues": 3,
+      "prediction_cues": 3,
+      "short_prediction_cues": 0,
+      "coverage": {
+        "reference_ms": 2499,
+        "prediction_ms": 2499,
+        "overlap_ms": 2499,
+        "missed_ms": 0,
+        "extra_ms": 0,
+        "recall": 1.0,
+        "precision": 1.0
+      },
+      "boundaries": {
+        "repeated": {
+          "reference_cues": 0,
+          "matched": 0,
+          "onset": null,
+          "offset": null,
+          "max_error_ms": null,
+          "policy": "Equal counts, ordered nonoverlapping occurrences, pairwise temporal intersection"
+        },
+        "matched": 2,
+        "matched_reference_ids": [
+          "c3ab189c05c2f6990271a6908e747f0735228111b8247b1fcf0e16dfc9af7622",
+          "de3f2553268567611a175914fb47a1e6474f42cbcee60cdf1e6139975acb0cc0"
+        ],
+        "reference_cues": 3,
+        "prediction_cues": 3,
+        "reference_match_rate": 0.6666666666666666,
+        "onset": {
+          "median_absolute_ms": 0.0,
+          "p90_absolute_ms": 0,
+          "p95_absolute_ms": 0,
+          "median_signed_ms": 0.0,
+          "within_100ms": 1.0
+        },
+        "offset": {
+          "median_absolute_ms": 0.0,
+          "p90_absolute_ms": 0,
+          "p95_absolute_ms": 0,
+          "median_signed_ms": 0.0,
+          "within_100ms": 1.0
+        },
+        "scope": "Unique exact text with overlapping time only; excludes repeated, split, merged, nonoverlapping and mismatched text. Negative signed error means early."
+      },
+      "scope": "Normalized concatenated text CER and interval coverage; plus boundary error on a strict matched subset; not speaker accuracy. Reference must be human verified and correspond to the same media and language."
+    }
+  },
+  "gates": {
+    "version": true,
+    "no_wrong_proposal": true,
+    "agreed_correction": true,
+    "fewer_scripted_edits": true,
+    "bounded_calls": true,
+    "unchanged_timecodes": true
+  },
+  "passed": true
+}

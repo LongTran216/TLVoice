@@ -1,0 +1,17 @@
+{
+  "cues": 10000,
+  "targets": 100,
+  "median_ms": 199.5993310000017,
+  "output_sha256": "acba3f408db216c0135bb490ee32d959f7d201a42212ea4947ae392df1c075a6",
+  "calls": 180,
+  "recovered": 90,
+  "planned": 100,
+  "deferred": 10,
+  "unresolved": 0,
+  "query_intervals": 50000,
+  "query_targets": 2000,
+  "query_median_ms": 4155.064076000002,
+  "query_sha256": "ac6f1770d42d8357664e8e53488b61f61edfe8d7d233ee4db5f2d6b54a35d571",
+  "query_matches": 2000,
+  "linear_pair_checks": 100000000
+}

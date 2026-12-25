@@ -1,0 +1,21 @@
+{
+  "version": "18.0.224rc1042",
+  "repeated": {
+    "distinct_anchor_pcm": 1,
+    "classifier_calls": 4,
+    "binary_context_candidate": true,
+    "binary_profile": true,
+    "combined_profile": true,
+    "combined_inferred": true,
+    "direct_labels_preserved": true
+  },
+  "distinct": {
+    "distinct_anchor_pcm": 3,
+    "classifier_calls": 4,
+    "binary_context_candidate": true,
+    "binary_profile": true,
+    "combined_profile": true,
+    "combined_inferred": true,
+    "direct_labels_preserved": true
+  }
+}

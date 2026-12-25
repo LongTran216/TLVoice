@@ -1,0 +1,3 @@
+Selected RC820–RC831 tests: 85 passed in 2.56s.
+Direct subset: 35 passed in 1.29s (included in 85).
+No full application or Windows/real-model benchmark performed.

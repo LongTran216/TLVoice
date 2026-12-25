@@ -1,0 +1,112 @@
+{
+  "scope": "Real source WAV, scripted hypotheses; decoder workload not wall-clock or WER.",
+  "baseline": {
+    "version": "18.0.266rc1084",
+    "first_samples": [
+      33728,
+      35968
+    ],
+    "next_samples": [
+      7360,
+      24960
+    ],
+    "pending": [
+      [
+        500,
+        960
+      ]
+    ],
+    "saved": [],
+    "next_proposals": [],
+    "next_deferred": 0,
+    "confirmed": [
+      [
+        500,
+        960
+      ]
+    ],
+    "packed_cues": [
+      [
+        100,
+        200,
+        "bad"
+      ],
+      [
+        550,
+        800,
+        "ok"
+      ]
+    ],
+    "context_cues": [
+      [
+        100,
+        200,
+        "bad"
+      ],
+      [
+        550,
+        800,
+        "ok"
+      ]
+    ],
+    "packed_rejected": 0,
+    "context_rejected": 0
+  },
+  "candidate": {
+    "version": "18.0.267rc1085",
+    "first_samples": [
+      33728,
+      35968
+    ],
+    "next_samples": [
+      24960
+    ],
+    "pending": [
+      [
+        500,
+        960
+      ]
+    ],
+    "saved": [
+      [
+        500,
+        960
+      ]
+    ],
+    "next_proposals": [],
+    "next_deferred": 0,
+    "confirmed": [
+      [
+        500,
+        960
+      ]
+    ],
+    "packed_cues": [
+      [
+        550,
+        800,
+        "ok"
+      ]
+    ],
+    "context_cues": [
+      [
+        550,
+        800,
+        "ok"
+      ]
+    ],
+    "packed_rejected": 1,
+    "context_rejected": 1
+  },
+  "gates": {
+    "version": true,
+    "first_pass_parity": true,
+    "exact_handoff": true,
+    "next_samples": true,
+    "complete": true,
+    "no_fabrication": true,
+    "packed_pcm_guard": true,
+    "context_pcm_guard": true
+  },
+  "passed": true
+}

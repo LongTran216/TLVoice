@@ -1,0 +1,7 @@
+input chars 637185
+RC308-equivalent (new pass disabled)
+segments 5953 human assigned 504 unknown 2158 median seconds 0.3659736610006803 source and default TTS integrity PASS
+RC309
+segments 5953 human assigned 509 unknown 2153 median seconds 0.3970694789995832 source and default TTS integrity PASS
+new methods Counter({'context-scene-evidence': 2, 'context-scene-system-reply': 2, 'context-scene-thought': 1})
+changed roles 5

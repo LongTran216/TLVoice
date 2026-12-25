@@ -1,0 +1,362 @@
+{
+  "schema": 2,
+  "source_version": "18.0.268rc1086",
+  "source_sha256": "f14a62da45ccb58825c0ccdc5c6741ae587b3ecd247d18bb547053911b074b1e",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "release_certified": false,
+  "scope": "RC1086 source validation, distinct from target/quality/portable evidence.",
+  "groups": {
+    "rc1086": {
+      "name": "rc1086",
+      "status": "passed",
+      "log": "rc1086.log",
+      "exit_code": 0,
+      "seconds": 0.367,
+      "tests": 17,
+      "passed": true,
+      "modules": [
+        "test_rc1086_multi_evidence"
+      ]
+    },
+    "within_cue": {
+      "name": "within_cue",
+      "status": "passed",
+      "log": "within_cue.log",
+      "exit_code": 0,
+      "seconds": 0.114,
+      "tests": 7,
+      "passed": true,
+      "modules": [
+        "test_rc1086_within_cue"
+      ]
+    },
+    "closure": {
+      "name": "closure",
+      "status": "passed",
+      "log": "closure.log",
+      "exit_code": 0,
+      "seconds": 0.215,
+      "tests": 8,
+      "passed": true,
+      "modules": [
+        "test_rc1086_closure"
+      ]
+    },
+    "task_lifecycle": {
+      "name": "task_lifecycle",
+      "status": "passed",
+      "log": "task_lifecycle.log",
+      "exit_code": 0,
+      "seconds": 1.769,
+      "tests": 12,
+      "passed": true,
+      "modules": [
+        "test_rc1086_task_lifecycle"
+      ]
+    },
+    "workflow_publication": {
+      "name": "workflow_publication",
+      "status": "passed",
+      "log": "workflow_publication.log",
+      "exit_code": 0,
+      "seconds": 2.573,
+      "tests": 15,
+      "passed": true,
+      "modules": [
+        "test_rc1086_workflow_publication"
+      ]
+    },
+    "recognition_intelligence": {
+      "name": "recognition_intelligence",
+      "status": "passed",
+      "log": "recognition_intelligence.log",
+      "exit_code": 0,
+      "seconds": 0.518,
+      "tests": 7,
+      "passed": true,
+      "modules": [
+        "test_rc1086_recognition_intelligence"
+      ]
+    },
+    "adaptive_convergence": {
+      "name": "adaptive_convergence",
+      "status": "passed",
+      "log": "adaptive_convergence.log",
+      "exit_code": 0,
+      "seconds": 0.268,
+      "tests": 12,
+      "passed": true,
+      "modules": [
+        "test_rc1086_adaptive_convergence"
+      ]
+    },
+    "decision": {
+      "name": "decision",
+      "status": "passed",
+      "log": "decision.log",
+      "exit_code": 0,
+      "seconds": 0.421,
+      "tests": 15,
+      "passed": true,
+      "modules": [
+        "test_rc1085_decision"
+      ]
+    },
+    "region_attempts": {
+      "name": "region_attempts",
+      "status": "passed",
+      "log": "region_attempts.log",
+      "exit_code": 0,
+      "seconds": 0.368,
+      "tests": 15,
+      "passed": true,
+      "modules": [
+        "test_rc1084_region_attempts"
+      ]
+    },
+    "timing_scope": {
+      "name": "timing_scope",
+      "status": "passed",
+      "log": "timing_scope.log",
+      "exit_code": 0,
+      "seconds": 0.317,
+      "tests": 12,
+      "passed": true,
+      "modules": [
+        "test_rc1083_timing_scope"
+      ]
+    },
+    "real_media_fixture": {
+      "name": "real_media_fixture",
+      "status": "passed",
+      "log": "real_media_fixture.log",
+      "exit_code": 0,
+      "seconds": 1.121,
+      "tests": 6,
+      "passed": true,
+      "modules": [
+        "test_rc1082_media_acceptance"
+      ]
+    },
+    "other_unittest_regression": {
+      "name": "other_unittest_regression",
+      "status": "passed",
+      "log": "other_unittest_regression.log",
+      "exit_code": 0,
+      "seconds": 0.268,
+      "tests": 16,
+      "passed": true,
+      "modules": [
+        "test_speaker_casting",
+        "test_speaker_supervisor",
+        "test_balanced_removal_12331",
+        "test_162_appearance"
+      ]
+    },
+    "mixed_handoff": {
+      "name": "mixed_handoff",
+      "status": "passed",
+      "log": "mixed_handoff.log",
+      "exit_code": 0,
+      "seconds": 1.381,
+      "tests": 18,
+      "passed": true,
+      "modules": [
+        "test_rc1082_mixed_handoff"
+      ]
+    },
+    "legacy_recovery": {
+      "name": "legacy_recovery",
+      "status": "passed",
+      "log": "legacy_recovery.log",
+      "exit_code": 0,
+      "seconds": 0.215,
+      "tests": 15,
+      "passed": true,
+      "modules": [
+        "test_rc1082_legacy_recovery_bridge"
+      ]
+    },
+    "session_integrity": {
+      "name": "session_integrity",
+      "status": "passed",
+      "log": "session_integrity.log",
+      "exit_code": 0,
+      "seconds": 0.265,
+      "tests": 10,
+      "passed": true,
+      "modules": [
+        "test_rc1082_session_integrity"
+      ]
+    },
+    "unified_convergence": {
+      "name": "unified_convergence",
+      "status": "passed",
+      "log": "unified_convergence.log",
+      "exit_code": 0,
+      "seconds": 0.267,
+      "tests": 27,
+      "passed": true,
+      "modules": [
+        "test_rc1082_unified_convergence"
+      ]
+    },
+    "convergence": {
+      "name": "convergence",
+      "status": "passed",
+      "log": "convergence.log",
+      "exit_code": 0,
+      "seconds": 0.267,
+      "tests": 23,
+      "passed": true,
+      "modules": [
+        "test_rc1081_convergence"
+      ]
+    },
+    "acoustic_recovery": {
+      "name": "acoustic_recovery",
+      "status": "passed",
+      "log": "acoustic_recovery.log",
+      "exit_code": 0,
+      "seconds": 0.317,
+      "tests": 19,
+      "passed": true,
+      "modules": [
+        "test_rc1080_acoustic_recovery"
+      ]
+    },
+    "quality_controller": {
+      "name": "quality_controller",
+      "status": "passed",
+      "log": "quality_controller.log",
+      "exit_code": 0,
+      "seconds": 0.267,
+      "tests": 24,
+      "passed": true,
+      "modules": [
+        "test_rc1079_quality_controller"
+      ]
+    },
+    "gap_cache_regression": {
+      "name": "gap_cache_regression",
+      "status": "passed",
+      "log": "gap_cache_regression.log",
+      "exit_code": 0,
+      "seconds": 0.165,
+      "tests": 7,
+      "passed": true,
+      "modules": [
+        "test_rc1008_gap"
+      ]
+    },
+    "recognition_orchestrator": {
+      "name": "recognition_orchestrator",
+      "status": "passed",
+      "log": "recognition_orchestrator.log",
+      "exit_code": 0,
+      "seconds": 0.919,
+      "tests": 28,
+      "passed": true,
+      "modules": [
+        "test_rc1078_recognition_orchestrator"
+      ]
+    },
+    "recovery_controller": {
+      "name": "recovery_controller",
+      "status": "passed",
+      "log": "recovery_controller.log",
+      "exit_code": 0,
+      "seconds": 0.515,
+      "tests": 21,
+      "passed": true,
+      "modules": [
+        "test_rc1077_recovery_controller"
+      ]
+    },
+    "architecture_refactor": {
+      "name": "architecture_refactor",
+      "status": "passed",
+      "log": "architecture_refactor.log",
+      "exit_code": 0,
+      "seconds": 3.628,
+      "tests": 19,
+      "passed": true,
+      "modules": [
+        "test_rc1076_architecture"
+      ]
+    },
+    "outcome": {
+      "name": "outcome",
+      "status": "passed",
+      "log": "outcome.log",
+      "exit_code": 0,
+      "seconds": 0.522,
+      "tests": 22,
+      "passed": true,
+      "modules": [
+        "test_rc1075_outcome"
+      ]
+    },
+    "recent": {
+      "name": "recent",
+      "status": "passed",
+      "log": "recent.log",
+      "exit_code": 0,
+      "seconds": 0.521,
+      "tests": 90,
+      "passed": true,
+      "modules": [
+        "test_rc1067_dual_upgrade",
+        "test_rc1068_dual_evidence",
+        "test_rc1069_exchange_preflight",
+        "test_rc1070_target_context",
+        "test_rc1071_postposed_boundary"
+      ]
+    },
+    "core": {
+      "name": "core",
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 3.784,
+      "tests": 66,
+      "passed": true,
+      "modules": [
+        "test_rc1003_review",
+        "test_rc1004_session",
+        "test_rc1005_context",
+        "test_rc1006_integrity",
+        "test_rc1007_runtime",
+        "test_rc1008_gap"
+      ]
+    }
+  },
+  "candidate_benchmark": {
+    "name": "candidate_benchmark",
+    "status": "passed",
+    "log": "candidate_benchmark.log",
+    "exit_code": 0,
+    "seconds": 0.267,
+    "valid": true,
+    "scope": "scripted decoder; not model accuracy"
+  },
+  "paired_benchmark": {
+    "status": "not_run",
+    "requested": false
+  },
+  "full_regression": "not_run",
+  "target_acceptance": "not_run",
+  "real_model_quality": "not_run",
+  "portable_offline": "not_run",
+  "source_checks_passed": true,
+  "syntax": {
+    "files": 1985,
+    "errors": [],
+    "passed": true
+  },
+  "source_unchanged": true,
+  "controlled_benchmark_passed": null,
+  "status": "source_passed",
+  "test_executions_passed": 531
+}

@@ -1,0 +1,8 @@
+# RC536 — Incremental AV Evidence Reuse
+
+- Separate runtime/source/model fingerprint from the selected window plan. Changed plans may reuse matching, completed local diagnostics from the most recent opt-in report. No cross-scene identity inference or TTS assignment.
+- Reuse exact windows with complete scored association/ambiguous visual evidence and a positive recorded call cost, or valid no-face evidence with zero calls. Incomplete/deferred windows are not reused on changed plans. Exact-plan hits still restore the original report, including unresolved windows; select fresh scan to retry all.
+- Charge cached ASD calls against the 24-call logical budget. Scan only missing windows with the remainder. If new windows exist but all 24 calls are reserved by cached evidence, fall back to a full fresh scan. This policy is conservative and may favor cached evidence over new windows. Frame limit remains 1200; no new models.
+- Recompute attribution and coverage against current cues, reject mismatched scan coverage and invalid accounting; show cached vs newly scanned windows and actual new ASD calls. Corrected RC530 mocked fixture to emit the requested centered window rather than an unrelated start timestamp.
+- Cache remains a single slot, 512 KiB, opt-in, local, without saved photos, raw logits, or embeddings. RC535 cache invalidates once. Source signature is metadata rather than full content hash. Cached windows do not produce thumbnails; only freshly scanned windows do.
+- Six new tests cover partial reuse, subset reuse, no-face/deferred retry, budget fallback, weight invalidation, malformed cost. Linux regression uses mocked models; no Windows GUI, real Light-ASD/YuNet inference, cross-scene recognition or measured wall-clock improvement verified.

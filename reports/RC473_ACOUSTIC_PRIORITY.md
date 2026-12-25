@@ -1,0 +1,4 @@
+# RC473 – Acoustic Evidence Intelligence
+Independent verifier now clips residual targets to source PCM, splits into <=25 s windows, resolves cached results before ranking pending targets, and ranks only if the remaining budget cannot cover all pending windows and at least one fits. Exact digital silence is reported separately. Spectral evidence is advisory, not VAD or proof of speech; no new model or dependency. Existing subtitle timing and manual approval are retained. Long-window split uses balanced boundaries, not word timing. Independent results still provisional. No new VAD detector or timecode-shift classification.
+
+Validation: 17 selected independent recovery tests passed (including 3 new RC473 cases); 705 selected RC4xx regression tests passed. No real model inference, Windows GUI/DPI, RAM or real corpus recall benchmark. Source only; experimental.

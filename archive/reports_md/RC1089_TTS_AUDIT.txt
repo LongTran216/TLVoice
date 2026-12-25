@@ -1,0 +1,45 @@
+VNVoice RC1089 - Original VieNeu TTS / RC1088 rollback audit
+=============================================================
+
+Base:
+- Restored from VNVoice_RC1087_940MX_Balanced_TTS_TaskCenter.zip.
+- Removed RC1088 multi-engine additions: Piper/XTTS/VITS engine registry,
+  voice-engine binding CLI, Piper/VieNeu installer scripts, multi-engine docs,
+  and RC1088-specific tests.
+- Restored pyproject.toml, db.py, main.py, pipeline.py and service.py from RC1087.
+- Original VieNeu TTS remains the only integrated TTS engine.
+- Existing voice-library WAV reference flow and task-center guidance are retained.
+
+TTS behavior retained from RC1087:
+- VieNeu ONNX on CPU for this 940MX setup.
+- Resource admission and serialized model scope.
+- CPU-thread budget and calibrated thread selection.
+- Long text chunking, WAV-per-chunk output and resumable checkpoints.
+- Reference-audio integrity checks.
+- Output validation and atomic WAV publication.
+- Bounded idle model lifetime and memory-aware release.
+- No forced precision/sample-rate reduction or quality-changing normalization.
+
+Audit interpretation of user log:
+- Qt FFmpeg 9.0.2 message is informational, not itself a failure.
+- Qt precise-timer warning means a high-resolution 20 ms timer could not be
+  created and Qt fell back to a coarse timer. It is a warning, not proof of
+  TTS failure. It should not be hidden or globally suppressed.
+- Piper install log confirms piper-tts==1.9.2 and the Vietnamese preset
+  downloaded successfully. This is separate from Qt timer warnings.
+- FFmpeg identified the 58:48.67 H.264/AAC MP4. The supplied excerpt shows
+  no decoding error.
+
+Automated checks run against the RC1087 base:
+- Python compileall: passed.
+- TTS/resource/task-center tests: 59 passed.
+- Pipeline/integrity/shared-audio tests: 45 passed.
+- Total: 104 passed.
+
+Important:
+- Source-level automated tests are not a live benchmark on the user's laptop.
+- REMOVE_OPTIONAL_PIPER.bat removes piper-tts from this project's .venv.
+  It optionally deletes models\piper after explicit confirmation.
+- No original VieNeu model, voice-library WAV, project audio or checkpoints
+  are deleted by this cleanup script.
+- Run uv sync after installing this release to synchronize dependencies.

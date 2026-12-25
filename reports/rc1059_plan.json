@@ -1,0 +1,54 @@
+{
+  "core": [
+    "tests/test_rc1059_cpu_performance.py",
+    "tests/test_rc250_identity_verification.py",
+    "tests/test_rc478_rival_identity.py",
+    "tests/test_rc507_clause_stream.py",
+    "tests/test_rc1056_natural_voice_director.py",
+    "tests/test_rc742_natural_voice.py"
+  ],
+  "speaker": [
+    "tests/test_rc87_speaker_guard.py",
+    "tests/test_rc372_speaker_identity.py",
+    "tests/test_rc381_speaker_overlap.py",
+    "tests/test_rc393_identity_recovery.py",
+    "tests/test_rc479_speaker_context.py",
+    "tests/test_rc972_speaker_inference_pruning.py",
+    "tests/test_rc973_speaker_evidence_integrity.py",
+    "tests/test_rc975_mixed_speaker_preflight.py",
+    "tests/test_rc978_casting_pcm_identity.py",
+    "tests/test_rc980_identity_review_integrity.py",
+    "tests/test_rc981_speaker_correction.py",
+    "tests/test_rc998_speaker_handoff.py",
+    "tests/test_rc1033_precision_speaker.py",
+    "tests/test_rc1043_contextual_speaker.py",
+    "tests/test_rc1053_cross_scene_speaker.py"
+  ],
+  "voice_runtime": [
+    "tests/test_pause_recovery_rc25.py",
+    "tests/test_rc193_dubbing_sync.py",
+    "tests/test_rc228_audio_director.py",
+    "tests/test_rc233_audio_intelligence.py",
+    "tests/test_rc1036_natural_speech_clock.py",
+    "tests/test_rc1046_intelligent_voice.py",
+    "tests/test_rc1019_resource_director.py",
+    "tests/test_rc1023_shared_speech_pcm.py",
+    "tests/test_rc1039_shared_checkpoint_fingerprints.py",
+    "tests/test_rc1049_runtime_optimization.py",
+    "tests/test_rc1051_recognition_geometry.py"
+  ],
+  "recent": [
+    "tests/test_rc1041_autonomous_recognition.py",
+    "tests/test_rc1042_adaptive_multi_engine.py",
+    "tests/test_rc1044_narrative_reasoning.py",
+    "tests/test_rc1045_semantic_translation.py",
+    "tests/test_rc1047_motion_background.py",
+    "tests/test_rc1052_adaptive_acoustic_recovery.py",
+    "tests/test_rc1054_deep_narrative.py",
+    "tests/test_rc1057_temporal_reconstruction.py",
+    "tests/test_rc1048_workspace_redesign.py",
+    "tests/test_rc1058_smart_workspace.py",
+    "tests/test_recognition_workspace_rc31.py",
+    "tests/test_recognition_workspace_rc32.py"
+  ]
+}

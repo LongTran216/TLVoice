@@ -1,0 +1,24 @@
+{
+  "baseline": {
+    "version": "18.0.198rc1016",
+    "ocr_calls": 12,
+    "detected_boxes": 24,
+    "seconds": 2.336,
+    "duration": 6.0,
+    "frames": null,
+    "audio_streams": 0,
+    "decoded_video_hash": "SHA256=a49fab9c819f49ccb216cfda2ac9300da19e134e86324d37653e80e1300a26b3"
+  },
+  "current": {
+    "version": "18.0.199rc1017",
+    "ocr_calls": 1,
+    "detected_boxes": 2,
+    "seconds": 0.733,
+    "duration": 6.0,
+    "frames": null,
+    "audio_streams": 0,
+    "decoded_video_hash": "SHA256=a49fab9c819f49ccb216cfda2ac9300da19e134e86324d37653e80e1300a26b3"
+  },
+  "same_decoded_output": true,
+  "ocr_calls_saved": 11
+}

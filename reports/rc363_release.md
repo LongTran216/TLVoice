@@ -1,0 +1,10 @@
+# RC363 – Music Subtitle Intelligence (source candidate)
+
+- Explicit opt-in dialogue/music/mixed profile. Music and mixed currently share the same direct Whisper policy, not an automatic audio classifier. Disable speech VAD for primary recognition, preserve repeated lyric rows at separate times, keep sustained segment bounds and flag uncertain lyrics. External pre-separated vocal stem can be used for primary only; equal PCM sample count is checked but alignment must be confirmed by the user. No neural separation or new dependencies.
+- Music gap scan identifies uncovered nonzero PCM, not proven singing. Review uses contiguous original audio, up to 600 ms real context each side, optional speech-band filtering for largest residual, manual approval, checkpoints and final residual counts. Limits: 32 new calls / 120 seconds of input audio per review. Long instrumental gaps may consume budget; no proven improvement in real-world lyric recognition. Dialogue path retains RC362 behavior; final independent report identifies remaining sub-200ms regions.
+- Enhanced LRC export on primary recognition: complete, ordered native word evidence only; otherwise line-level LRC. Import strips inline tags and retains line text/time. No syllable-level forced alignment or persistent word editing; no automatic re-export after edits.
+- Portable builder and inventory verifier derive names from verified source version rather than stale RC312 hardcoding. Two outdated regression fixtures corrected (Timeline index and decoded PCM identity); no weakening of assertions. All four baseline failures reproduced in RC362.
+- Five protected dubbing/runtime modules byte-identical: subtitle_dubbing, autonomous, production_emotion, engine, tts_idle. subtitle_ai adds opt-in music dispatch; dialogue behavior remains default.
+- Tests use fake ASR and synthetic PCM, real FFmpeg for decode where installed. No actual Whisper/Sherpa/VieNeu/Qt GUI, Windows build, DPI or offline portable qualification. No real CER/WER/recall/speed measurements. Other backlog remains open.
+
+Final full suite: 3413 passed, 7 skipped, 0 failed (138.03 seconds). Source/runtime version verification passed.

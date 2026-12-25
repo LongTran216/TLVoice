@@ -1,0 +1,47 @@
+test_ambiguous_repeat (__main__.Anchors.test_ambiguous_repeat) ... ok
+test_ctc_preserves_geometry (__main__.Anchors.test_ctc_preserves_geometry) ... ok
+test_low_probability (__main__.Anchors.test_low_probability) ... ok
+test_no_native (__main__.Anchors.test_no_native) ... ok
+test_no_vad (__main__.Anchors.test_no_vad) ... ok
+test_positive (__main__.Anchors.test_positive) ... ok
+test_review_only_no_ctc (__main__.Anchors.test_review_only_no_ctc) ... ok
+test_split_rows (__main__.Anchors.test_split_rows) ... ok
+test_wrong_location (__main__.Anchors.test_wrong_location) ... ok
+test_ambiguity (__main__.Frames.test_ambiguity) ... ok
+test_named_address_and_lock (__main__.Frames.test_named_address_and_lock) ... ok
+test_post (__main__.Frames.test_post) ... ok
+test_post_next_line_not_speaker (__main__.Frames.test_post_next_line_not_speaker) ... ok
+test_subject_object (__main__.Frames.test_subject_object) ... ok
+test_system (__main__.Frames.test_system) ... ok
+test_system_not_dialogue (__main__.Frames.test_system_not_dialogue) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.075s
+
+OK
+test_budget_priority_retains_every_group (__main__.Narrative.test_budget_priority_retains_every_group) ... ok
+test_budget_resume_all_groups (__main__.Narrative.test_budget_resume_all_groups) ... ok
+test_excerpt_exact_identity_offset (__main__.Narrative.test_excerpt_exact_identity_offset) ... ok
+test_excerpt_overflow_retries_without_edge (__main__.Narrative.test_excerpt_overflow_retries_without_edge) ... ok
+test_manual_and_conflict (__main__.Narrative.test_manual_and_conflict) ... ok
+test_partial_quote_not_narration (__main__.Narrative.test_partial_quote_not_narration) ... ok
+test_scene_boundary_both_sides (__main__.Narrative.test_scene_boundary_both_sides) ... ok
+test_selected_target_scope (__main__.Narrative.test_selected_target_scope) ... ok
+test_source_events (__main__.Narrative.test_source_events) ... ok
+test_source_negatives (__main__.Narrative.test_source_negatives) ... ok
+test_benchmark_route_exposes_rescan (__main__.Recovery.test_benchmark_route_exposes_rescan) ... ok
+test_budget_handoff (__main__.Recovery.test_budget_handoff) ... ok
+test_cancel (__main__.Recovery.test_cancel) ... ok
+test_disagreement_no_insert (__main__.Recovery.test_disagreement_no_insert) ... ok
+test_group_reuse_recover_two_cores (__main__.Recovery.test_group_reuse_recover_two_cores) ... ok
+test_normal_mode_preserved (__main__.Recovery.test_normal_mode_preserved) ... ok
+test_partial_core_residual_is_not_declared_complete (__main__.Recovery.test_partial_core_residual_is_not_declared_complete) ... ok
+test_plan_share_and_bounds (__main__.Recovery.test_plan_share_and_bounds) ... ok
+test_project_veto (__main__.Recovery.test_project_veto) ... ok
+test_project_words_not_existing_neighbors (__main__.Recovery.test_project_words_not_existing_neighbors) ... ok
+test_silence_not_recovered (__main__.Recovery.test_silence_not_recovered) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.145s
+
+OK

@@ -1,0 +1,319 @@
+FFFFFFFF.FFFF                                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_mixed_asr_output_rejected[bad0] _____________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected0/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7ce37360>
+bad = (0, 2, 'bad')
+
+    @pytest.mark.parametrize('bad', [(0, 2, 'bad'), (float('nan'), .5, 'bad'), (False, .5, 'bad'), (.6, .5, 'bad'), (.3, .5, None), (.3, 2, '')])
+    def test_mixed_asr_output_rejected(fixture, tmp_path, monkeypatch, bad):
+        from vnvoice.model_smoke import run_model_smoke
+        class FakeWhisper:
+            def __init__(self, *a, **k): pass
+            def transcribe(self, *a, **k):
+                return iter(types.SimpleNamespace(start=x,end=y,text=t) for x,y,t in [(0,.2,'good'),bad]), None
+        monkeypatch.setitem(sys.modules,'faster_whisper',types.SimpleNamespace(WhisperModel=FakeWhisper))
+>       with pytest.raises(RuntimeError, match='Invalid ASR'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1022_release_candidate.py:36: Failed
+_____________________ test_mixed_asr_output_rejected[bad1] _____________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected1/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7ce37230>
+bad = (nan, 0.5, 'bad')
+
+    @pytest.mark.parametrize('bad', [(0, 2, 'bad'), (float('nan'), .5, 'bad'), (False, .5, 'bad'), (.6, .5, 'bad'), (.3, .5, None), (.3, 2, '')])
+    def test_mixed_asr_output_rejected(fixture, tmp_path, monkeypatch, bad):
+        from vnvoice.model_smoke import run_model_smoke
+        class FakeWhisper:
+            def __init__(self, *a, **k): pass
+            def transcribe(self, *a, **k):
+                return iter(types.SimpleNamespace(start=x,end=y,text=t) for x,y,t in [(0,.2,'good'),bad]), None
+        monkeypatch.setitem(sys.modules,'faster_whisper',types.SimpleNamespace(WhisperModel=FakeWhisper))
+>       with pytest.raises(RuntimeError, match='Invalid ASR'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1022_release_candidate.py:36: Failed
+_____________________ test_mixed_asr_output_rejected[bad2] _____________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected2/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7c751a30>
+bad = (False, 0.5, 'bad')
+
+    @pytest.mark.parametrize('bad', [(0, 2, 'bad'), (float('nan'), .5, 'bad'), (False, .5, 'bad'), (.6, .5, 'bad'), (.3, .5, None), (.3, 2, '')])
+    def test_mixed_asr_output_rejected(fixture, tmp_path, monkeypatch, bad):
+        from vnvoice.model_smoke import run_model_smoke
+        class FakeWhisper:
+            def __init__(self, *a, **k): pass
+            def transcribe(self, *a, **k):
+                return iter(types.SimpleNamespace(start=x,end=y,text=t) for x,y,t in [(0,.2,'good'),bad]), None
+        monkeypatch.setitem(sys.modules,'faster_whisper',types.SimpleNamespace(WhisperModel=FakeWhisper))
+>       with pytest.raises(RuntimeError, match='Invalid ASR'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1022_release_candidate.py:36: Failed
+_____________________ test_mixed_asr_output_rejected[bad3] _____________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected3/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7c771150>
+bad = (0.6, 0.5, 'bad')
+
+    @pytest.mark.parametrize('bad', [(0, 2, 'bad'), (float('nan'), .5, 'bad'), (False, .5, 'bad'), (.6, .5, 'bad'), (.3, .5, None), (.3, 2, '')])
+    def test_mixed_asr_output_rejected(fixture, tmp_path, monkeypatch, bad):
+        from vnvoice.model_smoke import run_model_smoke
+        class FakeWhisper:
+            def __init__(self, *a, **k): pass
+            def transcribe(self, *a, **k):
+                return iter(types.SimpleNamespace(start=x,end=y,text=t) for x,y,t in [(0,.2,'good'),bad]), None
+        monkeypatch.setitem(sys.modules,'faster_whisper',types.SimpleNamespace(WhisperModel=FakeWhisper))
+>       with pytest.raises(RuntimeError, match='Invalid ASR'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1022_release_candidate.py:36: Failed
+_____________________ test_mixed_asr_output_rejected[bad4] _____________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected4/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7c7719d0>
+bad = (0.3, 0.5, None)
+
+    @pytest.mark.parametrize('bad', [(0, 2, 'bad'), (float('nan'), .5, 'bad'), (False, .5, 'bad'), (.6, .5, 'bad'), (.3, .5, None), (.3, 2, '')])
+    def test_mixed_asr_output_rejected(fixture, tmp_path, monkeypatch, bad):
+        from vnvoice.model_smoke import run_model_smoke
+        class FakeWhisper:
+            def __init__(self, *a, **k): pass
+            def transcribe(self, *a, **k):
+                return iter(types.SimpleNamespace(start=x,end=y,text=t) for x,y,t in [(0,.2,'good'),bad]), None
+        monkeypatch.setitem(sys.modules,'faster_whisper',types.SimpleNamespace(WhisperModel=FakeWhisper))
+        with pytest.raises(RuntimeError, match='Invalid ASR'):
+>           run_model_smoke('asr',str(fixture),'small',tmp_path)
+
+tests/test_rc1022_release_candidate.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+engine = 'asr'
+speech = '/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected4/speech.wav'
+model = 'small'
+tmp = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected4')
+
+    def run_model_smoke(engine, speech, model, tmp, *, portable_root=None):
+        from vnvoice.runtime_diagnostics import configure_ffmpeg, require_executable
+        import subprocess
+        import math
+        import soundfile as sf
+        import numpy as np
+        from vnvoice.db import init_db
+        init_db()
+        root = Path(tmp)
+        if engine == 'tts':
+            from vnvoice.engine import VieNeuEngine
+            out = root/'tts-smoke.wav'
+            VieNeuEngine().synthesize('Xin chào. Đây là bài kiểm tra giọng đọc tiếng Việt.', str(out))
+            audio, rate = sf.read(out, dtype='float32')
+            if not rate or not audio.size or not np.isfinite(audio).all() or np.max(np.abs(audio)) < 1e-4:
+                raise RuntimeError('Invalid or silent TTS output')
+            return {'duration':len(audio)/rate,'sample_rate':rate}
+        if portable_root is not None:
+            ffmpeg = Path(portable_root) / 'tools/ffmpeg/bin/ffmpeg.exe'
+            if not ffmpeg.is_file() or not ffmpeg.resolve().is_relative_to(Path(portable_root).resolve()):
+                raise RuntimeError('Missing bundled FFmpeg')
+            ffmpeg = str(ffmpeg)
+        else:
+            configure_ffmpeg()
+            ffmpeg = require_executable('ffmpeg')
+        wav = root/(engine+'-speech.wav')
+        subprocess.run([ffmpeg, '-nostdin','-v','error','-y','-i',speech,'-t','30','-ac','1','-ar','16000',str(wav)],check=True, creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+        info_wav = sf.info(wav)
+        if info_wav.samplerate != 16000 or info_wav.frames <= 0:
+            raise RuntimeError('Invalid speech fixture')
+        seconds = info_wav.frames / info_wav.samplerate
+        if engine == 'asr':
+            from vnvoice.model_manager import inspect_model
+            from faster_whisper import WhisperModel
+            info = inspect_model(model, portable_root)
+            if portable_root is not None and not all((Path(info['path'])/name).resolve().is_relative_to(Path(portable_root).resolve()) for name in ('model.bin','config.json','tokenizer.json')):
+                raise RuntimeError('Whisper model escapes bundle')
+            if not info['ready']:
+                raise RuntimeError('Missing local Whisper model: '+str(info['missing']))
+            worker = WhisperModel(info['path'], device='cpu', compute_type='int8', cpu_threads=2, local_files_only=True)
+            segments, _ = worker.transcribe(str(wav), beam_size=1)
+>           rows = [s for s in segments if s.text.strip() and math.isfinite(s.start) and math.isfinite(s.end) and 0 <= s.start < s.end <= seconds + .1]
+                                           ^^^^^^^^^^^^
+E           AttributeError: 'NoneType' object has no attribute 'strip'
+
+src/vnvoice/model_smoke.py:47: AttributeError
+_____________________ test_mixed_asr_output_rejected[bad5] _____________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected5/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_mixed_asr_output_rejected5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7cce7550>
+bad = (0.3, 2, '')
+
+    @pytest.mark.parametrize('bad', [(0, 2, 'bad'), (float('nan'), .5, 'bad'), (False, .5, 'bad'), (.6, .5, 'bad'), (.3, .5, None), (.3, 2, '')])
+    def test_mixed_asr_output_rejected(fixture, tmp_path, monkeypatch, bad):
+        from vnvoice.model_smoke import run_model_smoke
+        class FakeWhisper:
+            def __init__(self, *a, **k): pass
+            def transcribe(self, *a, **k):
+                return iter(types.SimpleNamespace(start=x,end=y,text=t) for x,y,t in [(0,.2,'good'),bad]), None
+        monkeypatch.setitem(sys.modules,'faster_whisper',types.SimpleNamespace(WhisperModel=FakeWhisper))
+>       with pytest.raises(RuntimeError, match='Invalid ASR'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1022_release_candidate.py:36: Failed
+_________________ test_malformed_speaker_output_rejected[bad0] _________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_malformed_speaker_output_0/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_malformed_speaker_output_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7cce6850>
+bad = [False, 200, 'Speaker']
+
+    @pytest.mark.parametrize('bad', [[False,200,'Speaker'],[0,200,'   '],[0,float('nan'),'Speaker'],None])
+    def test_malformed_speaker_output_rejected(fixture,tmp_path,monkeypatch,bad):
+        from vnvoice import model_smoke,sherpa_speaker
+        def fake(req):
+            Path(req['output']).write_text(json.dumps({'turns':[[0,100,'A'],bad]}))
+        monkeypatch.setattr(sherpa_speaker,'run',fake)
+>       with pytest.raises(RuntimeError,match='Invalid or missing speaker turns'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1022_release_candidate.py:45: Failed
+_________________ test_malformed_speaker_output_rejected[bad1] _________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_malformed_speaker_output_1/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_malformed_speaker_output_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7c7d4d70>
+bad = [0, 200, '   ']
+
+    @pytest.mark.parametrize('bad', [[False,200,'Speaker'],[0,200,'   '],[0,float('nan'),'Speaker'],None])
+    def test_malformed_speaker_output_rejected(fixture,tmp_path,monkeypatch,bad):
+        from vnvoice import model_smoke,sherpa_speaker
+        def fake(req):
+            Path(req['output']).write_text(json.dumps({'turns':[[0,100,'A'],bad]}))
+        monkeypatch.setattr(sherpa_speaker,'run',fake)
+>       with pytest.raises(RuntimeError,match='Invalid or missing speaker turns'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1022_release_candidate.py:45: Failed
+_________________ test_malformed_speaker_output_rejected[None] _________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_malformed_speaker_output_3/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_malformed_speaker_output_3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7c74e430>
+bad = None
+
+    @pytest.mark.parametrize('bad', [[False,200,'Speaker'],[0,200,'   '],[0,float('nan'),'Speaker'],None])
+    def test_malformed_speaker_output_rejected(fixture,tmp_path,monkeypatch,bad):
+        from vnvoice import model_smoke,sherpa_speaker
+        def fake(req):
+            Path(req['output']).write_text(json.dumps({'turns':[[0,100,'A'],bad]}))
+        monkeypatch.setattr(sherpa_speaker,'run',fake)
+        with pytest.raises(RuntimeError,match='Invalid or missing speaker turns'):
+>           model_smoke.run_model_smoke('sherpa',str(fixture),'small',tmp_path)
+
+tests/test_rc1022_release_candidate.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/model_smoke.py:57: in run_model_smoke
+    if not rows or any(len(row) < 3 or not (0 <= row[0] < row[1] <= seconds*1000+100) or not isinstance(row[2],str) or not row[2] for row in rows):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7fee7cd2f370>
+
+>   if not rows or any(len(row) < 3 or not (0 <= row[0] < row[1] <= seconds*1000+100) or not isinstance(row[2],str) or not row[2] for row in rows):
+                       ^^^^^^^^
+E   TypeError: object of type 'NoneType' has no len()
+
+src/vnvoice/model_smoke.py:57: TypeError
+_________________ test_silent_source_rejected_before_inference _________________
+
+fixture = PosixPath('/tmp/pytest-of-root/pytest-52/test_silent_source_rejected_be0/speech.wav')
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_silent_source_rejected_be0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fee7c7ad0f0>
+
+    def test_silent_source_rejected_before_inference(fixture,tmp_path,monkeypatch):
+        import numpy as np
+        import soundfile as sf
+        from vnvoice import model_smoke,sherpa_speaker
+        sf.write(fixture,np.zeros(16000),16000)
+        def fake(req):
+            pytest.fail('Inference called on silent input')
+        monkeypatch.setattr(sherpa_speaker,'run',fake)
+        with pytest.raises(RuntimeError,match='silent speech'):
+>           model_smoke.run_model_smoke('sherpa',str(fixture),'small',tmp_path)
+
+tests/test_rc1022_release_candidate.py:57: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/model_smoke.py:55: in run_model_smoke
+    run({'model_dir':str(require_models(Path(portable_root)/'models/sherpa_onnx' if portable_root is not None else None)),'wav':str(wav),'output':str(out),'cpu_threads':2})
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+req = {'cpu_threads': 2, 'model_dir': '/tmp/pytest-of-root/pytest-52/test_silent_source_rejected_be0', 'output': '/tmp/pytes...ected_be0/sherpa-smoke.json', 'wav': '/tmp/pytest-of-root/pytest-52/test_silent_source_rejected_be0/sherpa-speech.wav'}
+
+    def fake(req):
+>       pytest.fail('Inference called on silent input')
+E       Failed: Inference called on silent input
+
+tests/test_rc1022_release_candidate.py:54: Failed
+_____________ test_inventory_ignores_unsupported_whisper_directory _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_inventory_ignores_unsuppo0')
+
+    def test_inventory_ignores_unsupported_whisper_directory(tmp_path):
+        spec = importlib.util.spec_from_file_location('verify_rc1022',ROOT/'portable_build/verify_portable.py')
+        module = importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        folder=tmp_path/'models/whisper/unknown';folder.mkdir(parents=True)
+        for name in ('model.bin','config.json','tokenizer.json'):
+            (folder/name).write_bytes(b'fixture')
+>       assert 'complete Whisper model' in module.verify(tmp_path, models_only=True)
+E       AssertionError: assert 'complete Whisper model' in ['VieNeu Turbo ONNX inventory', 'sherpa_segmentation', 'sherpa_embedding']
+E        +  where ['VieNeu Turbo ONNX inventory', 'sherpa_segmentation', 'sherpa_embedding'] = <function verify at 0x7fee7c7ea480>(PosixPath('/tmp/pytest-of-root/pytest-52/test_inventory_ignores_unsuppo0'), models_only=True)
+E        +    where <function verify at 0x7fee7c7ea480> = <module 'verify_rc1022' from '/tmp/rc1022baseline/VNVoice/portable_build/verify_portable.py'>.verify
+
+tests/test_rc1022_release_candidate.py:65: AssertionError
+----------------------------- Captured stdout call -----------------------------
+VieNeu Turbo ONNX inventory: MISSING / OUTSIDE BUNDLE
+MISSING sherpa_segmentation /tmp/pytest-of-root/pytest-52/test_inventory_ignores_unsuppo0/models/sherpa_onnx/segmentation.onnx
+MISSING sherpa_embedding /tmp/pytest-of-root/pytest-52/test_inventory_ignores_unsuppo0/models/sherpa_onnx/embedding.onnx
+OPTIONAL ASR paraformer-zh NOT INSTALLED / INCOMPLETE
+OPTIONAL ASR sensevoice NOT INSTALLED / INCOMPLETE
+NOTE: static checks do not verify codec assets, actual model inference or GUI startup.
+FAILED: VieNeu Turbo ONNX inventory, sherpa_segmentation, sherpa_embedding
+_____________________ test_explicit_offline_build_contract _____________________
+
+    def test_explicit_offline_build_contract():
+        text=(ROOT/'portable_build/build_portable.ps1').read_text()
+        for token in ('[switch]$OfflineBuild', '$SkipModelDownload = $true', "'--offline'", "'--no-python-downloads'", "$env:UV_OFFLINE = '1'", "$env:UV_PYTHON_DOWNLOADS = 'never'"):
+>           assert token in text
+E           assert '[switch]$OfflineBuild' in 'param(\n [string]$FFmpegBin = "",\n [string]$Whisper = "small",\n [string]$VieNeuRepo = "",\n [switch]$SkipModelDownl...rification failed\' }\n}\nWrite-Host \'CANDIDATE ONLY. Test ALL AI functions without Internet before distribution.\'\n'
+
+tests/test_rc1022_release_candidate.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc1022_release_candidate.py::test_mixed_asr_output_rejected[bad0] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1022_release_candidate.py::test_mixed_asr_output_rejected[bad1] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1022_release_candidate.py::test_mixed_asr_output_rejected[bad2] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1022_release_candidate.py::test_mixed_asr_output_rejected[bad3] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1022_release_candidate.py::test_mixed_asr_output_rejected[bad4] - AttributeError: 'NoneType' object has no attribute 'strip'
+FAILED tests/test_rc1022_release_candidate.py::test_mixed_asr_output_rejected[bad5] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1022_release_candidate.py::test_malformed_speaker_output_rejected[bad0] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1022_release_candidate.py::test_malformed_speaker_output_rejected[bad1] - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1022_release_candidate.py::test_malformed_speaker_output_rejected[None] - TypeError: object of type 'NoneType' has no len()
+FAILED tests/test_rc1022_release_candidate.py::test_silent_source_rejected_before_inference - Failed: Inference called on silent input
+FAILED tests/test_rc1022_release_candidate.py::test_inventory_ignores_unsupported_whisper_directory - AssertionError: assert 'complete Whisper model' in ['VieNeu Turbo ONNX inventory', 'sherpa_segmentation', 'sherpa_embedding']
+ +  where ['VieNeu Turbo ONNX inventory', 'sherpa_segmentation', 'sherpa_embedding'] = <function verify at 0x7fee7c7ea480>(PosixPath('/tmp/pytest-of-root/pytest-52/test_inventory_ignores_unsuppo0'), models_only=True)
+ +    where <function verify at 0x7fee7c7ea480> = <module 'verify_rc1022' from '/tmp/rc1022baseline/VNVoice/portable_build/verify_portable.py'>.verify
+FAILED tests/test_rc1022_release_candidate.py::test_explicit_offline_build_contract - assert '[switch]$OfflineBuild' in 'param(\n [string]$FFmpegBin = "",\n [string]$Whisper = "small",\n [string]$VieNeuRepo = "",\n [switch]$SkipModelDownl...rification failed\' }\n}\nWrite-Host \'CANDIDATE ONLY. Test ALL AI functions without Internet before distribution.\'\n'
+12 failed, 1 passed in 1.02s

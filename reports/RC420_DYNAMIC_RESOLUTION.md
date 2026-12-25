@@ -1,0 +1,4 @@
+# RC420 – Dynamic Character Resolution
+Base: RC419. Version 18.0.6rc420.
+Changes: story_resolution.py, shared before/post clause fallback, explicit titled names, same-line bounded pronoun continuity, demonstrative ownership of current utterance. No global alias merges, no new dependencies. 15 new test cases; 305 selected tests passed (RC400–420, RC300/301/303). AST: 951 Python files.
+Corpus: Chí Cao Chúa Tể 58 -> 59; Đô Thị Vạn Giới Chí Tôn 227 -> 227; Biến Thân Tề Thiên Đại Thánh 523 -> 523. 11,657 spans and texts unchanged; no old speaker changed. New proposal: Tần Dịch from explicit current utterance ownership. No independent gold accuracy. Title and pronoun extensions added no corpus proposals; anonymous identity merging and cross-scene resolution remain unsolved. No actual model, Windows/DPI, full suite or CPU/RAM benchmark. Media unchanged.

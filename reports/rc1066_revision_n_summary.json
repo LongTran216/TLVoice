@@ -1,0 +1,80 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "source_preserved": true,
+  "model_inference": false,
+  "accuracy_measured": false,
+  "provider_integration_simulation": {
+    "8192": {
+      "planned_groups": 254,
+      "completed_targets": 2379,
+      "identity_hint_groups": 46,
+      "identity_event_groups": 1,
+      "failed": false,
+      "calls": 254,
+      "seconds": 1.531
+    },
+    "4096": {
+      "planned_groups": 725,
+      "completed_targets": 2379,
+      "identity_hint_groups": 67,
+      "identity_event_groups": 1,
+      "failed": false,
+      "calls": 725,
+      "seconds": 1.538
+    }
+  },
+  "targeted_tests_passed": 460,
+  "benchmark_scope": "independent M/N parse and planning; separate empty-response provider integration; full earlier combined run timed out",
+  "M": {
+    "segments": 5949,
+    "speech_and_thought": 2660,
+    "unknown": 1862,
+    "parse_seconds_single_run": 3.902,
+    "graph_build_seconds": null,
+    "planning": {
+      "8192": {
+        "planned_groups": 254,
+        "planned_targets": 2379,
+        "identity_hint_groups": 0,
+        "identity_event_groups": 0,
+        "hint_json_chars": 0,
+        "planning_and_retrieval_seconds": 0.079
+      },
+      "4096": {
+        "planned_groups": 725,
+        "planned_targets": 2379,
+        "identity_hint_groups": 0,
+        "identity_event_groups": 0,
+        "hint_json_chars": 0,
+        "planning_and_retrieval_seconds": 0.088
+      }
+    }
+  },
+  "N": {
+    "segments": 5949,
+    "speech_and_thought": 2660,
+    "unknown": 1862,
+    "parse_seconds_single_run": 3.982,
+    "graph_build_seconds": 0.229,
+    "planning": {
+      "8192": {
+        "planned_groups": 254,
+        "planned_targets": 2379,
+        "identity_hint_groups": 46,
+        "identity_event_groups": 1,
+        "hint_json_chars": 10777,
+        "planning_and_retrieval_seconds": 0.189
+      },
+      "4096": {
+        "planned_groups": 725,
+        "planned_targets": 2379,
+        "identity_hint_groups": 67,
+        "identity_event_groups": 1,
+        "hint_json_chars": 15222,
+        "planning_and_retrieval_seconds": 0.192
+      }
+    }
+  },
+  "speaker_change_count": 0
+}

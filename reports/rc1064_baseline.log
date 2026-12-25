@@ -1,0 +1,367 @@
+.......FFFFFFFFFFFFFF.......F.FF.                                        [100%]
+=================================== FAILURES ===================================
+_ test_evidence_type[info-enrich_dialogue_context-- L\xe2m Phong cung k\xednh n\xf3i.] _
+
+engine = <function enrich_dialogue_context at 0x7f23d4707740>, before = ''
+after = ' Lâm Phong cung kính nói.', subtype = 'info'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[info-enrich_semantic_attribution-L\xe2m Phong nh\xecn T\xf4 V\xe2n, n\xf3i:-] _
+
+engine = <function enrich_semantic_attribution at 0x7f23d4707920>
+before = 'Lâm Phong nhìn Tô Vân, nói:', after = '', subtype = 'info'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[info-enrich_scene_dialogue-L\xe2m Phong h\u1ecfi T\xf4 V\xe2n:-] _
+
+engine = <function enrich_scene_dialogue at 0x7f23d4707ec0>
+before = 'Lâm Phong hỏi Tô Vân:', after = '', subtype = 'info'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+__ test_evidence_type[info-enrich_retrospective-- L\xe2m Phong n\xf3i xong.] ___
+
+engine = <function enrich_retrospective at 0x7f23d472ccc0>, before = ''
+after = ' Lâm Phong nói xong.', subtype = 'info'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[info-enrich_explicit_post-- Ng\u01b0\u1eddi v\u1eeba n\xf3i ch\xednh l\xe0 L\xe2m Phong.] _
+
+engine = <function enrich_explicit_post at 0x7f23d472d300>, before = ''
+after = ' Người vừa nói chính là Lâm Phong.', subtype = 'info'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[info-enrich_evidence_fusion-- L\xe2m Phong n\xf3i v\u1edbi T\xf4 V\xe2n.] _
+
+engine = <function enrich_evidence_fusion at 0x7f23d472c5e0>, before = ''
+after = ' Lâm Phong nói với Tô Vân.', subtype = 'info'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[info-enrich_coreference-L\xe2m Phong g\u1eadt \u0111\u1ea7u.- H\u1eafn n\xf3i.] _
+
+engine = <function enrich_coreference at 0x7f23d472d1c0>
+before = 'Lâm Phong gật đầu.', after = ' Hắn nói.', subtype = 'info'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[system-enrich_dialogue_context-- L\xe2m Phong cung k\xednh n\xf3i.] _
+
+engine = <function enrich_dialogue_context at 0x7f23d4707740>, before = ''
+after = ' Lâm Phong cung kính nói.', subtype = 'system'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[system-enrich_semantic_attribution-L\xe2m Phong nh\xecn T\xf4 V\xe2n, n\xf3i:-] _
+
+engine = <function enrich_semantic_attribution at 0x7f23d4707920>
+before = 'Lâm Phong nhìn Tô Vân, nói:', after = '', subtype = 'system'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[system-enrich_scene_dialogue-L\xe2m Phong h\u1ecfi T\xf4 V\xe2n:-] _
+
+engine = <function enrich_scene_dialogue at 0x7f23d4707ec0>
+before = 'Lâm Phong hỏi Tô Vân:', after = '', subtype = 'system'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[system-enrich_retrospective-- L\xe2m Phong n\xf3i xong.] __
+
+engine = <function enrich_retrospective at 0x7f23d472ccc0>, before = ''
+after = ' Lâm Phong nói xong.', subtype = 'system'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[system-enrich_explicit_post-- Ng\u01b0\u1eddi v\u1eeba n\xf3i ch\xednh l\xe0 L\xe2m Phong.] _
+
+engine = <function enrich_explicit_post at 0x7f23d472d300>, before = ''
+after = ' Người vừa nói chính là Lâm Phong.', subtype = 'system'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[system-enrich_evidence_fusion-- L\xe2m Phong n\xf3i v\u1edbi T\xf4 V\xe2n.] _
+
+engine = <function enrich_evidence_fusion at 0x7f23d472c5e0>, before = ''
+after = ' Lâm Phong nói với Tô Vân.', subtype = 'system'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_evidence_type[system-enrich_coreference-L\xe2m Phong g\u1eadt \u0111\u1ea7u.- H\u1eafn n\xf3i.] _
+
+engine = <function enrich_coreference at 0x7f23d472d1c0>
+before = 'Lâm Phong gật đầu.', after = ' Hắn nói.', subtype = 'system'
+
+    @pytest.mark.parametrize('engine,before,after',CASES)
+    @pytest.mark.parametrize('subtype',['narration','info','system'])
+    def test_evidence_type(engine,before,after,subtype):
+        r=make(before,after,subtype,subtype)
+        original=[(x.start,x.end,x.text) for x in r]
+        apply(engine,r)
+>       assert r[1].speaker==(A if subtype=='narration' else UNKNOWN)
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:38: AssertionError
+_ test_retrospective_quote_boundaries[H\u1eafn \u0111\u1ecdc \u201cB\xed k\xedp. L\xe2m Phong n\xf3i:-Ch\u01b0a x\xe1c \u0111\u1ecbnh] _
+
+text = 'Hắn đọc “Bí kíp. Lâm Phong nói:', expected = 'Chưa xác định'
+
+    @pytest.mark.parametrize('text,expected', [('Hắn đọc “Bí kíp. Lâm Phong nói:',UNKNOWN),('Hắn đọc “Bí kíp”. Lâm Phong nói:',A),('Lâm Phong nhìn “vật phẩm”, nói:',UNKNOWN)])
+    def test_retrospective_quote_boundaries(text,expected):
+>       r=make(text);apply(enrich_retrospective,r);assert r[1].speaker==expected
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:49: AssertionError
+_ test_retrospective_quote_boundaries[L\xe2m Phong nh\xecn \u201cv\u1eadt ph\u1ea9m\u201d, n\xf3i:-Ch\u01b0a x\xe1c \u0111\u1ecbnh] _
+
+text = 'Lâm Phong nhìn “vật phẩm”, nói:', expected = 'Chưa xác định'
+
+    @pytest.mark.parametrize('text,expected', [('Hắn đọc “Bí kíp. Lâm Phong nói:',UNKNOWN),('Hắn đọc “Bí kíp”. Lâm Phong nói:',A),('Lâm Phong nhìn “vật phẩm”, nói:',UNKNOWN)])
+    def test_retrospective_quote_boundaries(text,expected):
+>       r=make(text);apply(enrich_retrospective,r);assert r[1].speaker==expected
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Lâm Phong
+
+tests/test_rc1064_narrative_evidence.py:49: AssertionError
+_ test_switch_guard[H\u1eafn \u0111\u1ecdc \u201cB\xed k\xedp. M\u1ed9t ng\u01b0\u1eddi kh\xe1c n\xf3i:-L\xe2m Phong] _
+
+text = 'Hắn đọc “Bí kíp. Một người khác nói:', expected = 'Lâm Phong'
+
+    @pytest.mark.parametrize('text,expected',[('Hắn đọc “Bí kíp. Một người khác nói:',A),('Một người khác nói:',UNKNOWN)])
+    def test_switch_guard(text,expected):
+        r=make(text);r[1].speaker=A;r[1].method='context-local-tag';r[1].review='suggested'
+>       guard_actor_switch(r);assert r[1].speaker==expected
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'Chưa xác định' == 'Lâm Phong'
+E         
+E         - Lâm Phong
+E         + Chưa xác định
+
+tests/test_rc1064_narrative_evidence.py:54: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[info-enrich_dialogue_context-- L\xe2m Phong cung k\xednh n\xf3i.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[info-enrich_semantic_attribution-L\xe2m Phong nh\xecn T\xf4 V\xe2n, n\xf3i:-] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[info-enrich_scene_dialogue-L\xe2m Phong h\u1ecfi T\xf4 V\xe2n:-] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[info-enrich_retrospective-- L\xe2m Phong n\xf3i xong.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[info-enrich_explicit_post-- Ng\u01b0\u1eddi v\u1eeba n\xf3i ch\xednh l\xe0 L\xe2m Phong.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[info-enrich_evidence_fusion-- L\xe2m Phong n\xf3i v\u1edbi T\xf4 V\xe2n.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[info-enrich_coreference-L\xe2m Phong g\u1eadt \u0111\u1ea7u.- H\u1eafn n\xf3i.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[system-enrich_dialogue_context-- L\xe2m Phong cung k\xednh n\xf3i.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[system-enrich_semantic_attribution-L\xe2m Phong nh\xecn T\xf4 V\xe2n, n\xf3i:-] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[system-enrich_scene_dialogue-L\xe2m Phong h\u1ecfi T\xf4 V\xe2n:-] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[system-enrich_retrospective-- L\xe2m Phong n\xf3i xong.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[system-enrich_explicit_post-- Ng\u01b0\u1eddi v\u1eeba n\xf3i ch\xednh l\xe0 L\xe2m Phong.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[system-enrich_evidence_fusion-- L\xe2m Phong n\xf3i v\u1edbi T\xf4 V\xe2n.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_evidence_type[system-enrich_coreference-L\xe2m Phong g\u1eadt \u0111\u1ea7u.- H\u1eafn n\xf3i.] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_retrospective_quote_boundaries[H\u1eafn \u0111\u1ecdc \u201cB\xed k\xedp. L\xe2m Phong n\xf3i:-Ch\u01b0a x\xe1c \u0111\u1ecbnh] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_retrospective_quote_boundaries[L\xe2m Phong nh\xecn \u201cv\u1eadt ph\u1ea9m\u201d, n\xf3i:-Ch\u01b0a x\xe1c \u0111\u1ecbnh] - AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Lâm Phong
+FAILED tests/test_rc1064_narrative_evidence.py::test_switch_guard[H\u1eafn \u0111\u1ecdc \u201cB\xed k\xedp. M\u1ed9t ng\u01b0\u1eddi kh\xe1c n\xf3i:-L\xe2m Phong] - AssertionError: assert 'Chưa xác định' == 'Lâm Phong'
+  
+  - Lâm Phong
+  + Chưa xác định
+17 failed, 16 passed in 0.38s

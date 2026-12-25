@@ -1,0 +1,3 @@
+# RC906 — Smart Media Visualization
+Sau Kiểm tra nguồn, mở menu dấu ba chấm của Preview → Tạo thumbnail và waveform. Tác vụ chạy trong hàng đợi, không chạy đồng thời với Preview. Timeline dùng một ảnh giữa clip và 256 bin đỉnh âm thanh cho chương được giải mã toàn bộ. Giới hạn 8 nguồn duy nhất mỗi lớp, tổng audio 600 giây, JPEG 128 KiB mỗi ảnh; chương vượt ngân sách giữ khối thời lượng. Dùng lại cache preview hiện hành. Kết quả bị bỏ nếu nguồn/cấu hình đổi hoặc snapshot tệp không còn hợp lệ. Không sửa MP4 hoặc nội dung nguồn.
+Kiểm thử: 209 kiểm thử chọn lọc, thêm kiểm tra FFmpeg trên video/audio tổng hợp. Chưa nghiệm thu Qt/Windows, chưa có benchmark model, chưa tự ẩn điều khiển, chưa đổi engine AI. Không phải timeline biên tập đầu ra.

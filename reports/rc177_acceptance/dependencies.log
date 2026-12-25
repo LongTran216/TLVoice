@@ -1,0 +1,4 @@
+Using Python 3.13.5 environment at: /opt/pyvenv
+Checked 507 packages in 6ms
+Found 1 incompatibility
+The package `moviepy` requires `pillow>=9.2.0,<12.0`, but `12.3.0` is installed

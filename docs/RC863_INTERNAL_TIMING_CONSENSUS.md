@@ -1,0 +1,2 @@
+# RC863 – Internal Timing Consensus
+Hai lượt ASR có thể đồng ý nội dung và biên ngoài nhưng khác biên nội bộ. So sánh các vị trí tiền tố văn bản đã chuẩn hóa có chung biên đầu hoặc cuối từ/đoạn. Nếu chênh lệch vượt 350 ms thì không tự động bổ sung vùng đó. Không yêu cầu chia câu giống hệt nhau; các biên không có đối ứng không được kiểm chứng. Ngưỡng 350 ms kế thừa từ kiểm tra biên ngoài, chưa hiệu chỉnh trên lời thoại thật. Không thêm lượt suy luận hoặc model. Giữ nguyên nội dung cũ và giao diện. Kiểm thử mô phỏng, chưa nghiệm thu Windows hoặc chất lượng ASR thực tế.

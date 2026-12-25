@@ -1,0 +1,7 @@
+[
+  "tests/test_dubbing_126.py",
+  "tests/test_rc1036_natural_speech_clock.py",
+  "tests/test_rc1056_natural_voice_director.py",
+  "tests/test_rc437_natural_dubbing.py",
+  "tests/test_rc60_adaptive_tts.py"
+]

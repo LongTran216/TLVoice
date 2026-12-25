@@ -1,0 +1,5 @@
+# RC883 – Shared Display Geometry
+
+Kế thừa RC882. Cửa sổ thiết kế tĩnh và lớp nền mờ trực tiếp sử dụng kích thước hiển thị nativeSize của QGraphicsVideoItem đang phát, giống bề mặt video trực tiếp, thay vì suy ra tỷ lệ từ kích thước pixel QImage. Nếu kích thước native không có hoặc không hợp lệ, dùng kích thước ảnh giải mã. Vùng cắt vẫn được ánh xạ vào tọa độ pixel ảnh. Thumbnail nền mờ dùng cạnh tối đa 24 pixel, theo tỷ lệ khung đầu ra, cùng một hàm ở hai đường preview. Không thay đổi bộ lọc FFmpeg, không thêm model.
+
+Kiểm thử 20 ca mới: 6 ca kích thước native mô phỏng, 4 ca thumbnail, 10 ca FFmpeg thực tế với SAR 2:1 và 1:2, các chế độ cover/contain/blur. Kiểm thử cover đối chiếu pixel gradient, contain đối chiếu chiều cao vùng sáng, blur kiểm tra phủ kín bằng nguồn trắng. Không chứng minh nền mờ khớp từng pixel hoặc Qt xử lý đúng SAR/metadata xoay; chưa kiểm tra runtime Qt/Windows, metadata xoay, phụ đề render và benchmark AI. Không thay đổi chất lượng mã hóa. Nhóm hồi quy chọn lọc: 174 đạt.

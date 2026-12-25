@@ -1,0 +1,18 @@
+{
+  "current": {
+    "rows": 120,
+    "unique_source": 10,
+    "provider_calls": 10,
+    "seconds": 0.12432849500055454,
+    "sha256": "5cdf8f0b8de7ba15246eacb27dbba8a577effb3f9b5c14b78266272550e431ca",
+    "mock_model": true
+  },
+  "baseline": {
+    "rows": 120,
+    "unique_source": 10,
+    "provider_calls": 120,
+    "seconds": 0.07036884099943563,
+    "sha256": "5cdf8f0b8de7ba15246eacb27dbba8a577effb3f9b5c14b78266272550e431ca",
+    "mock_model": true
+  }
+}

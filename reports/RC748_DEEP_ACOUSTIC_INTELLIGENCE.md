@@ -1,0 +1,4 @@
+# RC748 Deep Acoustic Intelligence
+Baseline RC747. Changes in acoustic_intelligence.py: exact zero fast path returns identical description, and rescue scheduler skips a candidate only when already fully covered by union of successful rescue detections. Maximum three VAD calls unchanged. Partially covered or failed candidates remain eligible. New counter covered_rescue_skips. No speech classification or ASR model changes.
+
+57 targeted tests passed in 1.47s, including five new tests. Candidate overlap tests use synthetic mocked acoustic evidence; real-world frequency of this situation is not established. Exact silence benchmark: float32 64000 samples, 7 batches of 500 calls, median per call RC747 0.118299 ms, RC748 0.024785 ms; identical result. No claim of end-to-end speedup. Nonzero input remains subject to normal analysis. No new dependencies. Linux environment; no Windows or actual model validation. Full regression not run.

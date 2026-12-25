@@ -1,0 +1,10 @@
+[
+  "tests/test_gemini53.py",
+  "tests/test_rc106_batch_translation.py",
+  "tests/test_rc160_contextual_translation.py",
+  "tests/test_rc503_translation_voice.py",
+  "tests/test_rc752_semantic_translation.py",
+  "tests/test_rc93_smart_translation.py",
+  "tests/test_translation52.py",
+  "tests/test_v62_export_translation.py"
+]

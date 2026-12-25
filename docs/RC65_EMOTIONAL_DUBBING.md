@@ -1,0 +1,5 @@
+# RC65 – Cross-Lingual Emotional Dubbing Pro
+
+Trong Video & Lồng tiếng, chọn Quản lý mẫu để gán các giọng đã đăng ký của cùng người đọc (có sự đồng ý), nghe mẫu và lưu JSON. Chọn Phân tích & duyệt cảm xúc nguồn sau khi đã chốt nội dung dịch, timecode và phân vai. Chọn câu, Sửa & khóa nhãn, lưu JSON. Nhãn thủ công giữ lại nhãn gốc của model để đối chứng; không phải điểm tin cậy. Báo cáo được dùng lại trong phiên làm việc, hoặc nạp từ JSON. Bỏ báo cáo đã lưu để phân tích lại. Nếu nguồn, nội dung, vai, ngôn ngữ hoặc thời gian thay đổi, phải phân tích lại. Chọn thư viện cảm xúc và bật căn khớp khi tạo TTS.
+
+Báo cáo gắn với metadata nguồn và toàn bộ danh sách câu; không phải chữ ký mật mã. Chỉ nạp báo cáo tin cậy do chính mình tạo. Không tự xác minh các biến thể có cùng người đọc. Nhãn thủ công không được tự động mang sang lần phân tích mới. Không đổi engine dịch; dịch theo ngữ cảnh và thời lượng vẫn tồn đọng. Chưa tích hợp batch/API, chưa thử Windows/PySide6 hoặc inference thật. Không có model hay mẫu giọng kèm ZIP.

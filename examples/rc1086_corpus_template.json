@@ -1,0 +1,43 @@
+{
+  "repeats": 3,
+  "defaults": {
+    "method": "asr",
+    "model": "medium",
+    "mode": "adaptive",
+    "alignment": "precise",
+    "recall": true,
+    "rescan_gaps": true
+  },
+  "clips": [
+    {
+      "id": "vi_clean",
+      "source": "D:/Test/vi_clean.mp4",
+      "reference": "D:/Test/vi_clean.srt",
+      "options": {
+        "language": "vi"
+      },
+      "reference_verified": false,
+      "reference_origin": ""
+    },
+    {
+      "id": "zh_noise",
+      "source": "D:/Test/zh_noise.mp4",
+      "reference": "D:/Test/zh_noise.srt",
+      "options": {
+        "language": "zh"
+      },
+      "reference_verified": false,
+      "reference_origin": ""
+    },
+    {
+      "id": "en_overlap",
+      "source": "D:/Test/en_overlap.mp4",
+      "reference": "D:/Test/en_overlap.srt",
+      "options": {
+        "language": "en"
+      },
+      "reference_verified": false,
+      "reference_origin": ""
+    }
+  ]
+}

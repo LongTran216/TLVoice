@@ -1,0 +1,7 @@
+# RC367 – Acoustic Evidence & Grouped Lyric Review
+
+Baseline RC366. Balanced deep dialogue and grouped music review rank pending groups using bounded spectral evidence from up to three longest targets per group (centre sample <=1 second each). In-band variable spectra receive priority for dialogue; music does not prefer variability over stable spectra. Quiet, stable, unknown and out-of-band targets remain eligible. This is not a speech/music classifier. Ranking only changes order, so limited budget can postpone lower-ranked valid speech; cached results are restored before ranking. No changes to Fast/Deep ranking.
+
+Filtered lyric residuals now share real-context grouping (<=1200 ms separation and <=25 seconds for normal bounded targets), preserving per-target checkpoint, native timing projection, manual approval and the shared call/audio budget. Primary groups still receive budget first. Three nearby targets: one primary and one filtered call in mock ASR fixture, versus one primary and three filtered calls in RC366's per-target loop. No measured real model speed or accuracy gain.
+
+116 selected tests passed in 8.78s (RC350–RC367 test glob, two new cases). Version verifier confirmed 18.0.6rc367. No dependencies or new models. No full pytest rerun, true ASR/Demucs inference, Windows GUI/DPI or Portable Offline acceptance. Spectral thresholds are existing heuristics, not tuned on real media. Checkpoints may invalidate on release changes. No automatic content classifier, forced lyric alignment or hard wall-clock limit added.

@@ -1,0 +1,7 @@
+# RC930 – Global Recovery Optimization (actual context scheduling)
+
+Kế thừa RC929. Bộ lập lịch đối chứng PCM gốc sử dụng độ dài ngữ cảnh có thể thực thi theo ngân sách hiện tại, thay vì chỉ xét độ dài chuẩn. Với ngữ cảnh vượt ngân sách, kiểm tra phần đệm PCM bằng 0 tuyệt đối qua fit_silent_padding; không cắt mục tiêu, không mở rộng ngân sách. Chi phí được ghi nhớ trong mỗi lượt lựa chọn và tính lại sau khi ngân sách/vùng phủ thay đổi. Giữ nguyên điều kiện ưu tiên theo chứng cứ, cùng chiến lược, hiệu suất và vùng phủ; bước thực thi vẫn kiểm tra lại ngân sách, PCM và vùng còn thiếu. Hai chỉ số mới raw_actual_cost_estimates, raw_actual_cost_trimmed là số lần ước lượng và số ước lượng có rút ngắn, không phải số lượt ASR.
+
+Kiểm thử tích hợp giả lập: cùng giới hạn 3 lượt, 12,2 giây, hai lượt chính tổng 7,3 giây. Đối chứng theo thứ tự cũ: 4,9 giây, thêm 200 ms vùng phủ; ưu tiên mới: 2,0 giây, thêm 800 ms vùng phủ. Các đầu ra ASR được giả lập; không chứng minh WER/CER hay tốc độ model thật. Đối chứng thứ tự cũ được mô phỏng bằng tắt lựa chọn theo chi phí trong cùng fixture. Không thay đổi số lượt gọi trong fixture. Không thêm model hoặc dependency.
+
+Phạm vi chưa nghiệm thu: toàn bộ pipeline, toàn bộ suite, Windows 11/DPI, benchmark ASR thật; chưa hợp nhất tất cả bộ lập lịch, chưa mở rộng liên kết checkpoint PCM cũ giữa nhóm vùng hoặc tự lập chỉ mục RC928. Chi phí tính thêm trong lập lịch có thể tăng I/O; chưa đo trên video thật.

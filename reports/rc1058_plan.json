@@ -1,0 +1,38 @@
+{
+  "core": [
+    "tests/test_rc1048_workspace_redesign.py",
+    "tests/test_rc1058_smart_workspace.py",
+    "tests/test_recognition_workspace_rc31.py",
+    "tests/test_recognition_workspace_rc32.py"
+  ],
+  "workspace": [
+    "tests/test_batch_158.py",
+    "tests/test_media_batch_audit.py",
+    "tests/test_rc1038_professional_workspace.py",
+    "tests/test_rc1040_production_evidence.py",
+    "tests/test_rc1055_hymt_translation.py",
+    "tests/test_rc197_batch_resume.py",
+    "tests/test_rc686_compact_commands.py",
+    "tests/test_rc687_command_extension.py",
+    "tests/test_rc907_workspace_design.py",
+    "tests/test_rc912_simple_workspace.py",
+    "tests/test_rc98_redesign.py",
+    "tests/test_rc99_smart_workspace.py"
+  ],
+  "recent": [
+    "tests/test_rc1041_autonomous_recognition.py",
+    "tests/test_rc1042_adaptive_multi_engine.py",
+    "tests/test_rc1043_contextual_speaker.py",
+    "tests/test_rc1044_narrative_reasoning.py",
+    "tests/test_rc1045_semantic_translation.py",
+    "tests/test_rc1046_intelligent_voice.py",
+    "tests/test_rc1047_motion_background.py",
+    "tests/test_rc1049_runtime_optimization.py",
+    "tests/test_rc1051_recognition_geometry.py",
+    "tests/test_rc1052_adaptive_acoustic_recovery.py",
+    "tests/test_rc1053_cross_scene_speaker.py",
+    "tests/test_rc1054_deep_narrative.py",
+    "tests/test_rc1056_natural_voice_director.py",
+    "tests/test_rc1057_temporal_reconstruction.py"
+  ]
+}

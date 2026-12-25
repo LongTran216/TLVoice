@@ -1,0 +1,4 @@
+# RC643 – Long TTS Export Isolation
+
+Bảo vệ xuất audio dài: từ chối đường dẫn nằm trong thư mục checkpoint 20 ký tự hex của kho dự án, kể cả checkpoint tác vụ khác; từ chối xuất trùng mẫu giọng (đường dẫn resolve hoặc cùng file). Kiểm tra trước tổng hợp. Mỗi lượt xuất sử dụng thư mục tạm riêng trên ổ đích, tự dọn khi thành công, lỗi hoặc hủy thông thường. Chỉ thay thế đích sau xác thực audio, mẫu giọng, hồ sơ model và trạng thái hủy. Không thay đổi checkpoint key, model, thuật toán phát âm hay cấu hình cache. Nếu nhiều tác vụ cùng chọn một đích hợp lệ, lượt commit cuối vẫn có thể ghi đè lượt trước; chưa có khóa đích toàn hệ thống hoặc bảo vệ thay đổi đường dẫn đồng thời. Dừng cưỡng bức tiến trình có thể để lại thư mục tạm. Kiểm thử chọn lọc 375 đạt, 5 kiểm thử mới; cập nhật mock output_path cũ để nhận keyword create_parent. Chưa chạy model thật, GUI Windows hoặc toàn hệ thống; chưa chứng minh tăng tốc. ZIP mã nguồn không kèm model.
+

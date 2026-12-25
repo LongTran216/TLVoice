@@ -1,0 +1,3 @@
+# RC979 – Chỉ mục timecode đối chứng âm thanh và hình ảnh
+Thay quét toàn bộ câu thoại bằng chỉ mục thời điểm bắt đầu, kết thúc và cực đại tích lũy. Giữ nguyên điều kiện đúng một câu bao trọn vùng hình ảnh, không thay đổi phân vai, không ghi đè nhãn khóa. Truy vấn O(log n), xây dựng O(n log n), bộ nhớ O(n).
+Kiểm thử 10.000 truy vấn ngẫu nhiên đối chứng vét cạn; 42 bài trực tiếp đạt, hai nhóm hồi quy 153 và 151 bài đạt (có thể trùng). Nhóm còn lại chưa hoàn thành do giới hạn thời gian. Benchmark tổng hợp 10.000 câu và 2.000 vùng, trung vị 3 lần, có tính thời gian xây chỉ mục: xem reports/rc979_benchmark.log. Không phải benchmark ONNX hoặc toàn pipeline. Chưa nghiệm thu Windows, Qt, DPI, DER hoặc model thật. Không cần model mới. Tính năng AV vẫn chỉ đọc và thử nghiệm.

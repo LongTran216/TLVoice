@@ -1,0 +1,22 @@
+........................................................................ [ 18%]
+........................................................................ [ 37%]
+........................................................................ [ 55%]
+...................................................................F.... [ 74%]
+........................................................................ [ 92%]
+.............................                                            [100%]
+=================================== FAILURES ===================================
+_____________________ test_removed_runtime_and_installers ______________________
+
+    def test_removed_runtime_and_installers():
+        for name in ('INSTALL_TRANSLATION.bat','scripts/install_translation.py','src/vnvoice/local_translation.py','src/vnvoice/translation_setup.py','src/vnvoice/portable_llama.py'):
+>           assert not (ROOT/name).exists()
+E           AssertionError: assert not True
+E            +  where True = exists()
+E            +    where exists = (PosixPath('/tmp/rc1022/VNVoice') / 'src/vnvoice/local_translation.py').exists
+
+tests/test_rc67_cleanup.py:9: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc67_cleanup.py::test_removed_runtime_and_installers - AssertionError: assert not True
+ +  where True = exists()
+ +    where exists = (PosixPath('/tmp/rc1022/VNVoice') / 'src/vnvoice/local_translation.py').exists
+1 failed, 388 passed in 29.68s

@@ -1,0 +1,5 @@
+# RC996 – Actual Model Activity Lease
+
+Phạm vi: điều phối lease Whisper CPU/int8 và RapidOCR trong resource_runtime. Trước đây tác vụ thuộc nhóm tương thích luôn touch lease khi thành công, dù không acquire model. RC996 so sánh bộ đếm hits + loads ở đầu/cuối scope ngoài cùng, chỉ touch khi có acquire thực tế. Vẫn reclaim theo RAM và profile tại biên tác vụ; giữ nguyên xử lý lỗi, nested scope, khóa, timer, model identity và TTL. Không thêm dependency/model.
+
+Kiểm thử đồng hồ giả lập cho từng cache: acquire tại t=0, kết thúc t=10; tác vụ không acquire tại t=30,60,90 không gia hạn; tại t=101 lease hết hạn theo TTL 90s. Acquire thực tế sau đó được gia hạn tới thời điểm kết thúc. Bản cũ sẽ touch ở t=90, giữ lease tại t=101. Đây là kiểm thử hành vi, không đo RAM thực tế hay tốc độ suy luận; có thể phát sinh nạp lại model nếu sử dụng lại sau TTL. Không thay đổi kết quả ASR/OCR. 33 kiểm thử trực tiếp và 96 hồi quy (bao gồm nhóm trực tiếp) đạt. Chưa nghiệm thu Windows/Qt/DPI, WER/DER, model thật và toàn suite.

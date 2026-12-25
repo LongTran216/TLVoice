@@ -1,0 +1,41 @@
+{
+  "baseline_version": "18.0.258rc1076",
+  "candidate_version": "18.0.259rc1077",
+  "added": [
+    "BENCHMARK_RC1077.bat",
+    "VERIFY_RC1077.bat",
+    "VERIFY_RC1077_FULL.bat",
+    "docs/RC1077_UNIFIED_RECOVERY_VI.md",
+    "reports/rc1077/acceptance.json",
+    "reports/rc1077/architecture.json",
+    "reports/rc1077/architecture_refactor.log",
+    "reports/rc1077/benchmark.json",
+    "reports/rc1077/core.log",
+    "reports/rc1077/outcome.log",
+    "reports/rc1077/recent.log",
+    "reports/rc1077/recovery_controller.log",
+    "scripts/benchmark_rc1077_recovery.py",
+    "scripts/verify_rc1077.py",
+    "src/vnvoice/video_recovery_controller.py",
+    "tests/test_rc1077_recovery_controller.py"
+  ],
+  "removed": [],
+  "modified": [
+    "CHANGELOG.md",
+    "README.md",
+    "pyproject.toml",
+    "src/vnvoice/__init__.py",
+    "src/vnvoice/auto_recovery_ledger.py",
+    "src/vnvoice/completion_checkpoint.py",
+    "src/vnvoice/main.py",
+    "src/vnvoice/recovery_stop.py",
+    "src/vnvoice/speech_workspace.py",
+    "src/vnvoice/subtitle_completion.py",
+    "tests/test_rc1004_session.py",
+    "tests/test_rc240_dialogue_recovery.py",
+    "tests/test_rc574_edit_recovery.py",
+    "tests/test_rc665_review_workspace.py",
+    "tests/test_rc898_review_aware_recovery.py",
+    "tests/test_rc92_startup_regression.py"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": "18.0.218rc1036",
+  "fixture": "24 synthetic 1000.5-ms PCM clips; no model inference",
+  "expected_frames": 576288,
+  "exact": {
+    "accepted": true,
+    "seconds": 0.08005337800022971,
+    "output_frames": 576288,
+    "inserted_gap_frames": 0,
+    "speech_pcm_identical": true,
+    "last_sample_end": 576288
+  },
+  "slack": {
+    "accepted": true,
+    "seconds": 0.053492718001507455,
+    "output_frames": 577488,
+    "inserted_gap_frames": 0,
+    "speech_pcm_identical": true,
+    "last_sample_end": 576288
+  },
+  "reference": {
+    "calls": 30,
+    "full_hashes": 1,
+    "hashed_bytes": 384044,
+    "seconds": 0.001792234999811626,
+    "file_bytes": 384044,
+    "all_hashes_equal": true
+  }
+}

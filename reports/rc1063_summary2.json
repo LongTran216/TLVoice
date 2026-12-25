@@ -1,0 +1,95 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "recent1",
+      "files": [
+        "tests/test_rc1050_integrated_acceptance.py",
+        "tests/test_rc1051_recognition_geometry.py",
+        "tests/test_rc1052_adaptive_acoustic_recovery.py",
+        "tests/test_rc1054_deep_narrative.py",
+        "tests/test_rc1055_hymt_translation.py",
+        "tests/test_rc1056_natural_voice_director.py"
+      ],
+      "status": "passed",
+      "log": "recent1.log",
+      "exit_code": 0,
+      "seconds": 9.566,
+      "junit_counts": {
+        "tests": 120,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent1.xml",
+      "execution_evidence": {
+        "report": "recent1.execution.json",
+        "planned_files": 6,
+        "collected_files": 6,
+        "passed_files": 6,
+        "missing_files": [],
+        "collected_tests": 120,
+        "passed_tests": 120,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent2",
+      "files": [
+        "tests/test_rc1057_temporal_reconstruction.py",
+        "tests/test_rc1058_smart_workspace.py",
+        "tests/test_rc1060_quality_acceptance.py",
+        "tests/test_rc1061_recognition_director.py",
+        "tests/test_rc1062_speech_completeness.py"
+      ],
+      "status": "passed",
+      "log": "recent2.log",
+      "exit_code": 0,
+      "seconds": 5.845,
+      "junit_counts": {
+        "tests": 114,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent2.xml",
+      "execution_evidence": {
+        "report": "recent2.execution.json",
+        "planned_files": 5,
+        "collected_files": 5,
+        "passed_files": 5,
+        "missing_files": [],
+        "collected_tests": 114,
+        "passed_tests": 114,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 2,
+    "states": {
+      "passed": 2
+    },
+    "shards_with_evidence": 2,
+    "planned_files": 11,
+    "collected_files": 11,
+    "passed_files": 11,
+    "reported_counts": {
+      "tests": 234,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 234,
+    "all_shards_passed": true
+  }
+}

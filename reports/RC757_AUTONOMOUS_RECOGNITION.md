@@ -1,0 +1,5 @@
+# RC757 – Autonomous Recognition
+
+Base: RC756. Changes: recognition_director.digital_silence requires a finite nonnegative interval fully within available PCM frames, rather than clipping the requested interval. recovery_stop.covers_current_gaps rejects malformed, reversed, empty, negative or noninteger intervals before interval union. This prevents vacuous coverage assertions from authorizing automatic recovery termination. Valid coverage and zero-only PCM behavior remain unchanged. No new dependency, model, inference budget or automatic text edits.
+
+Verification: 13 new parametrized cases; 150 selected regression cases passed in 6.27s on Linux. Tests exercise zero PCM, position preservation, out-of-bounds and invalid windows, valid contiguous coverage. No real ASR inference, Windows DPI, full-suite or runtime offline acceptance. No throughput improvement claimed; formerly skipped windows may require additional verification. Existing persisted stop markers are not migrated or invalidated by this change.

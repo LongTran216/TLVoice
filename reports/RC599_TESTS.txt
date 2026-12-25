@@ -1,0 +1,6 @@
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+......................................................                   [100%]
+198 passed in 10.80s
+
+Scope: selected TTS, dubbing, narration, stage reporting and identity tests. Model mocked in new tests; Windows GUI not executed.

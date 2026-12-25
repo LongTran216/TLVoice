@@ -1,0 +1,78 @@
+{
+  "version": "18.0.223rc1041",
+  "scope": "synthetic PCM, simulated ASR, real recovery scheduler",
+  "repeated": {
+    "call_cap": 8,
+    "calls": [
+      3,
+      4
+    ],
+    "decoded_seconds": 2.0,
+    "recovered_rows": [
+      [
+        1.05,
+        1.95,
+        "xin chào"
+      ],
+      [
+        3.05,
+        3.95,
+        "xin chào"
+      ],
+      [
+        5.05,
+        5.95,
+        "xin chào"
+      ]
+    ],
+    "unresolved": 0,
+    "exact_input_hits": 4,
+    "coverage_delta": {
+      "before_samples": 48000,
+      "after_samples": 4800,
+      "net_covered_samples": 43200,
+      "before_regions": 3,
+      "after_regions": 6,
+      "sample_rate": 16000,
+      "scope": "VAD coverage only; not verified transcript completeness"
+    }
+  },
+  "mixed_budget": {
+    "call_cap": 4,
+    "calls": [
+      3,
+      4,
+      3,
+      4
+    ],
+    "decoded_seconds": 4.0,
+    "recovered_rows": [
+      [
+        1.05,
+        1.95,
+        "xin chào"
+      ],
+      [
+        3.05,
+        3.95,
+        "xin chào"
+      ],
+      [
+        5.05,
+        5.95,
+        "xin chào"
+      ]
+    ],
+    "unresolved": 0,
+    "exact_input_hits": 2,
+    "coverage_delta": {
+      "before_samples": 48000,
+      "after_samples": 4800,
+      "net_covered_samples": 43200,
+      "before_regions": 3,
+      "after_regions": 6,
+      "sample_rate": 16000,
+      "scope": "VAD coverage only; not verified transcript completeness"
+    }
+  }
+}

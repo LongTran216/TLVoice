@@ -1,0 +1,10 @@
+[
+  "tests/test_rc1053_cross_scene_speaker.py",
+  "tests/test_rc171_speaker_intelligence.py",
+  "tests/test_rc185_speaker_completion.py",
+  "tests/test_rc578_shared_embedding.py",
+  "tests/test_rc972_speaker_inference_pruning.py",
+  "tests/test_rc973_speaker_evidence_integrity.py",
+  "tests/test_rc977_independent_merge_evidence.py",
+  "tests/test_speaker_refinement.py"
+]

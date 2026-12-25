@@ -1,0 +1,3 @@
+# RC983 – Speaker Review Queue
+
+Xếp đề xuất thủ công theo số khoảng đối chứng độc lập, giảm dần, rồi số dòng. Dùng thuật toán chọn khoảng kết thúc sớm nhất để tìm số khoảng không chồng lấn tối đa; khoảng tiếp giáp hợp lệ. Chỉ sử dụng chứng cứ đã qua proposals. Loại khỏi danh sách duyệt những câu không có cặp nghe hợp lệ. Hiển thị số mẫu, thêm nút Chọn ≥2 mẫu (thay thế lựa chọn hiện tại). Không tự áp dụng. Số mẫu không phải xác suất đúng. Cửa sổ lưu ánh xạ clip từ snapshot để không dựng lại toàn bộ đề xuất mỗi lần chuyển dòng; vẫn kiểm tra current() và resolve() trước áp dụng. Không đổi model/ngưỡng. Chưa kiểm thử Qt/Windows hoặc DER thực tế. 93 kiểm thử chọn lọc đạt; không phải toàn bộ suite.

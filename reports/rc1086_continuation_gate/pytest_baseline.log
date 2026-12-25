@@ -1,0 +1,56 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________ test_worker_context_one_inference _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_worker_context_one_infere0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa01c158b00>
+
+    def test_worker_context_one_inference(tmp_path,monkeypatch):
+        import wave, shutil, sys
+        from vnvoice import region_asr,model_manager,decoded_audio_cache,region_model_cache
+        source=tmp_path/'source.wav'
+        with wave.open(str(source),'wb') as f:
+            f.setparams((1,2,16000,0,'NONE','')); f.writeframes(bytes(16000*2*4))
+        monkeypatch.setattr(model_manager,'inspect_model',lambda *_:dict(ready=True,path=str(tmp_path/'model')))
+        monkeypatch.setattr(decoded_audio_cache,'prepare_audio',lambda src,dst,**kw:shutil.copyfile(src,dst))
+        calls=[]
+        class Model:
+            def transcribe(self,x,**kw):
+                calls.append(len(x))
+                return iter([row(.1,1.5,'before hello after',[word(.1,.2,'before'),word(.4,1.1,' hello'),word(1.4,1.5,' after')])]),S(language='en')
+        monkeypatch.setitem(sys.modules,'faster_whisper',S(WhisperModel=Model))
+        monkeypatch.setattr(region_model_cache,'acquire',lambda *a:(Model(),False))
+        monkeypatch.setattr(region_model_cache,'touch',lambda:None)
+        monkeypatch.setattr(region_model_cache,'reclaim',lambda:None)
+        result=region_asr.recognize_cue_regions.__wrapped__(source,[(0,1000,2000)],'en','small',context_bounds={0:(650,2350)})
+>       assert result==[(0,'hello')]
+E       AssertionError: assert [(0, '')] == [(0, 'hello')]
+E         
+E         At index 0 diff: (0, '') != (0, 'hello')
+E         
+E         Full diff:
+E           [
+E               (
+E                   0,
+E         -         'hello',
+E         ?          -----
+E         +         '',
+E               ),
+E           ]
+
+tests/test_rc593_context_review.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc593_context_review.py::test_worker_context_one_inference - AssertionError: assert [(0, '')] == [(0, 'hello')]
+  
+  At index 0 diff: (0, '') != (0, 'hello')
+  
+  Full diff:
+    [
+        (
+            0,
+  -         'hello',
+  ?          -----
+  +         '',
+        ),
+    ]
+1 failed in 0.23s

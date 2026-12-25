@@ -1,0 +1,88 @@
+{
+  "version": "18.0.268rc1086",
+  "source_sha256": "9f89efdc5ad317213a7a43f6a9aa10efd091d9b7d2dda01ced1b320333de2df9",
+  "input_zip_sha256": "740dfbbe572390a8702adbd6464f4428ebc7b49c9dd5d325b9f8b38f1bd3a783",
+  "production_certified": false,
+  "rc1087_started": false,
+  "source_status": "source_passed",
+  "groups": 24,
+  "test_executions": 512,
+  "new_workflow_executions": 15,
+  "syntax": {
+    "files": 1983,
+    "errors": [],
+    "passed": true
+  },
+  "target_status": "incomplete",
+  "target_probes": {
+    "target_python": "failed",
+    "target_os": "failed",
+    "package_version": "failed",
+    "dependencies": "passed",
+    "startup": "failed",
+    "regression": "failed",
+    "tts": "failed",
+    "asr": "failed",
+    "sherpa": "failed",
+    "dpi": "failed",
+    "source_integrity": "passed",
+    "speech_integrity": "passed",
+    "dependency_lock": "failed"
+  },
+  "mock_callback_replay": {
+    "scope": "mocked GUI callback outcomes, not model/Qt benchmark",
+    "baseline": {
+      "translation_stale": {
+        "state": "completed",
+        "progress": 100
+      },
+      "dubbing_stale": {
+        "state": "completed",
+        "progress": 100
+      },
+      "translation_export_failure": {
+        "state": "completed",
+        "progress": 100
+      },
+      "session_review": {
+        "state": "completed",
+        "progress": 100
+      },
+      "render_missing_output": {
+        "state": "completed",
+        "progress": 100
+      }
+    },
+    "candidate": {
+      "translation_stale": {
+        "state": "incomplete",
+        "progress": 0
+      },
+      "dubbing_stale": {
+        "state": "incomplete",
+        "progress": 0
+      },
+      "translation_export_failure": {
+        "state": "incomplete",
+        "progress": 99
+      },
+      "session_review": {
+        "state": "needs_review",
+        "progress": 99
+      },
+      "render_missing_output": {
+        "state": "failed",
+        "progress": 0
+      }
+    },
+    "baseline_false_completed": 5,
+    "candidate_false_completed": 0
+  },
+  "scope": "Structured workflow publication, batch reporting, RAM pause and recognition rejection; no engine changes",
+  "limitations": [
+    "source groups include repeated tests; not full pytest",
+    "Windows GUI and physical DPI not tested",
+    "real ASR/TTS models, lock and clean offline bundle unavailable",
+    "not transaction rollback or executable ticket replay"
+  ]
+}

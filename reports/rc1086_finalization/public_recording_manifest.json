@@ -1,0 +1,362 @@
+[
+  {
+    "lang": "vi",
+    "index": 0,
+    "file_name": "/vi_vn/test/10057024225045006889.wav",
+    "text": "Văn hóa và bộ lạc cổ xưa đã bắt đầu giữ những con vật này để dễ lấy sữa, tóc, thịt, và da.",
+    "duration": 11.34000015258789,
+    "wav": "vi_0.wav",
+    "sha256": "33318a8f837de6c2953248729f658292c31520b57aa36ee0fe55c234d55c4b54"
+  },
+  {
+    "lang": "vi",
+    "index": 1,
+    "file_name": "/vi_vn/test/10072308967409148015.wav",
+    "text": "Đối với Springboks, trận này đã giúp đội tuyển kết thúc chuỗi thua 5 trận liền.",
+    "duration": 7.260000228881836,
+    "wav": "vi_1.wav",
+    "sha256": "3211626fb751053176762108ee6825501ddd4400aff42ce9633f83c71b07d1de"
+  },
+  {
+    "lang": "vi",
+    "index": 2,
+    "file_name": "/vi_vn/test/10078277432407694754.wav",
+    "text": "Nó cũng tấn công mọi thứ trong nước; ngay cả khủng long khổng lồ như T. rex cũng không phải là đối thủ với nó.",
+    "duration": 10.020000457763672,
+    "wav": "vi_2.wav",
+    "sha256": "43febdf828f97a7efc3a45180a99d76747d3c45bf9143fbf8bf62d7c0adedc26"
+  },
+  {
+    "lang": "vi",
+    "index": 3,
+    "file_name": "/vi_vn/test/10093159547857080890.wav",
+    "text": "Số người có mặt quá lớn nên việc mọi người tới được nơi tổ chức lễ tang tại Quảng trường Thánh Peter là không thể.",
+    "duration": 11.15999984741211,
+    "wav": "vi_3.wav",
+    "sha256": "cca46c77040d86068a55feef4ef95b21289afba255b4a8db8b00d878545cf33f"
+  },
+  {
+    "lang": "vi",
+    "index": 4,
+    "file_name": "/vi_vn/test/1015279164912843543.wav",
+    "text": "Châu Âu là lục địa tương đối nhỏ nhưng có nhiều quốc gia độc lập. Thông thường, việc đi qua nhiều quốc gia đồng nghĩa với việc phải xin thị thực và xét hộ chiếu nhiều lần.",
+    "duration": 14.880000114440918,
+    "wav": "vi_4.wav",
+    "sha256": "37e2cb772dbdc7c4cc70aece3e508a3c56ff2cf7519f8e28d2b7e310d77fdeda"
+  },
+  {
+    "lang": "vi",
+    "index": 5,
+    "file_name": "/vi_vn/test/1015563747297542961.wav",
+    "text": "Mọi danh từ, kế bên từ Sie dành cho bạn, luôn bắt đầu bằng một chữ viết hoa, ngay cả khi ở giữa câu.",
+    "duration": 10.020000457763672,
+    "wav": "vi_5.wav",
+    "sha256": "8ac66d54510d2481167b649134d4674708e9fc2b6aa3890287a98f5fa83db313"
+  },
+  {
+    "lang": "vi",
+    "index": 6,
+    "file_name": "/vi_vn/test/10169179696365895477.wav",
+    "text": "Thông báo thông thường trong khu Metro chỉ được phát bằng tiếng Catalunya tuy nhiên với những sự cố bất ngờ thì thông báo sẽ được thực hiên qua hệ thống tự động bằng nhiều thứ tiếng gồm tiếng Tây Ban Nha, tiếng Anh, tiếng Pháp, tiếng Ả rập và tiếng Nhật.",
+    "duration": 22.559999465942383,
+    "wav": "vi_6.wav",
+    "sha256": "985195913a77e0889b14e85dd5628f12261d29d879ee272dd572da1a22855687"
+  },
+  {
+    "lang": "vi",
+    "index": 7,
+    "file_name": "/vi_vn/test/10185666587391780903.wav",
+    "text": "Các nguyên tố như canxi và kali được coi là kim loại. Dĩ nhiên, cũng có các kim loại như vàng và bạc.",
+    "duration": 8.399999618530273,
+    "wav": "vi_7.wav",
+    "sha256": "c06fd5f367fb476ad23068ff7dda4c5151e028c62f3f5e364fd993503e669d07"
+  },
+  {
+    "lang": "vi",
+    "index": 8,
+    "file_name": "/vi_vn/test/10188670312101823236.wav",
+    "text": "Hồ sơ, theo vụ rò rỉ, sẽ nhắc tới xung đột biên giới, điều Palestine muốn dựa trên đường biên giới trước cuộc Chiến tranh Trung Đông 1967.",
+    "duration": 13.739999771118164,
+    "wav": "vi_8.wav",
+    "sha256": "d1dcf34dd0757b8de5f5d891d1b4e1c0306b21372d459d7eac6c186eeb956dde"
+  },
+  {
+    "lang": "vi",
+    "index": 9,
+    "file_name": "/vi_vn/test/1020360004532126324.wav",
+    "text": "Trung Hoa cổ đại có một cách thức độc đáo để trình bày những niên đại khác nhau; mỗi một giai đoạn của Trung Hoa hoặc mỗi một gia tộc từng nắm giữ quyền lực tương ứng với một triều đại khác nhau.",
+    "duration": 16.3799991607666,
+    "wav": "vi_9.wav",
+    "sha256": "a7e0d97985f5e25b1ea2ccbbac32e65b1615ac330d5eaad61d4b0523495e0d2b"
+  },
+  {
+    "lang": "vi",
+    "index": 10,
+    "file_name": "/vi_vn/test/10205789067921017036.wav",
+    "text": "Blog là công cụ kích thích sự hợp tác và khuyến khích học sinh mở rộng việc học tập ra ngoài khuôn khổ lớp học truyền thống.",
+    "duration": 9.300000190734863,
+    "wav": "vi_10.wav",
+    "sha256": "f1fbdb4228de18fd1091283ad2249be453e2a0e41a076871504721652cf8d73f"
+  },
+  {
+    "lang": "vi",
+    "index": 11,
+    "file_name": "/vi_vn/test/10241630228065064831.wav",
+    "text": "Cụ thể, người ta cho rằng một người có thể phát hiện ai đó đang nói dối bằng việc giải nghĩa chính xác từng biểu hiện rất nhỏ.",
+    "duration": 10.020000457763672,
+    "wav": "vi_11.wav",
+    "sha256": "440adfbc6123029252dd3d875af0ea39bdebe897544e3b11fd4dac3caa711b41"
+  },
+  {
+    "lang": "vi",
+    "index": 12,
+    "file_name": "/vi_vn/test/10259306006333604242.wav",
+    "text": "Cái này gọi là độ pH của hóa chất. Bạn có thể tạo ra chất chỉ thị bằng nước ép bắp cải đỏ.",
+    "duration": 11.460000038146973,
+    "wav": "vi_12.wav",
+    "sha256": "c5e8882163f972be6313721e4fac968740caf80fb14b60cff1c0d547c67a194d"
+  },
+  {
+    "lang": "vi",
+    "index": 13,
+    "file_name": "/vi_vn/test/10259532564282505455.wav",
+    "text": "Tìm kiếm “Khóa học về môi trường thù địch” trên Internet có thể sẽ cung cấp cho bạn địa chỉ của một công ty địa phương.",
+    "duration": 10.739999771118164,
+    "wav": "vi_13.wav",
+    "sha256": "42b6699e96d5daada1a45135ea5cee233e5a2ee04f66494cb2bab592a39b02c5"
+  },
+  {
+    "lang": "vi",
+    "index": 14,
+    "file_name": "/vi_vn/test/10315066330134186872.wav",
+    "text": "Bệnh viện này đã làm theo quy trình kiểm soát lây nhiễm bao gồm cách ly bệnh nhân với các bệnh nhân khác để ngăn ngừa lây nhiễm có thể có cho những người khác.",
+    "duration": 13.859999656677246,
+    "wav": "vi_14.wav",
+    "sha256": "5ef51e213d39fa50e2b91d00df374c8e2680c5ca633e7561f2bae04e4e0c35e3"
+  },
+  {
+    "lang": "vi",
+    "index": 15,
+    "file_name": "/vi_vn/test/10342739006640083455.wav",
+    "text": "Tuy nhiên, sau khi thua gôn của đội trưởng, Ấn Độ chỉ thực hiện được 36 lần chạy và thua 7 gôn trước khi kết thúc hiệp thi đấu.",
+    "duration": 12.300000190734863,
+    "wav": "vi_15.wav",
+    "sha256": "6a22d09400e524e283764c8894e7e08d2ef35ae95764d576889854bb57b03507"
+  },
+  {
+    "lang": "vi",
+    "index": 16,
+    "file_name": "/vi_vn/test/10348723993292846786.wav",
+    "text": "Ông gọi những tin đồn này là \"cuộc tán gẫu về chính trị và sự điên rồ\".",
+    "duration": 6.599999904632568,
+    "wav": "vi_16.wav",
+    "sha256": "ac4c65f0c644b46f0ccac83f525113b6ae4007fea169c24b05c2e891cbcce5f1"
+  },
+  {
+    "lang": "vi",
+    "index": 17,
+    "file_name": "/vi_vn/test/103677662251086347.wav",
+    "text": "Cuomo, 53 tuổi, bắt đầu đảm nhiệm chức vụ thống đốc từ đầu năm nay. Tháng trước, ông đã ký dự luật hợp pháp hóa hôn nhân đồng giới.",
+    "duration": 11.520000457763672,
+    "wav": "vi_17.wav",
+    "sha256": "c4462ef6fbf46f2fdec9552d6bb9027b24c76f637b66f21e55aa4c795ec1a1a2"
+  },
+  {
+    "lang": "vi",
+    "index": 18,
+    "file_name": "/vi_vn/test/1036876241637854415.wav",
+    "text": "Giáo sư Pamela Ferguson của trường Đại học Dundee ghi nhận rằng \"có lẽ các nhà báo thực sự đang đi trên một con đường nguy hiểm khi công khai những hình ảnh, v.v. của các nghi phạm.\"",
+    "duration": 15.300000190734863,
+    "wav": "vi_18.wav",
+    "sha256": "b9e5bede8bba81e1a1a4561d2cd89113bf49f855f9ce9011e0b5431d41723bc6"
+  },
+  {
+    "lang": "vi",
+    "index": 19,
+    "file_name": "/vi_vn/test/10402105561395439139.wav",
+    "text": "Cuối cùng, có nhiều loài mèo nhỏ (gồm cả mèo nuôi trong nhà) ăn những con mồi nhỏ có số lượng lớn như côn trùng, các loài gặm nhấm, thằn lằn và chim.",
+    "duration": 12.180000305175781,
+    "wav": "vi_19.wav",
+    "sha256": "8a301488f56114107e0c4b66d294a789ad409989c4b6c5e886a735eda052ecce"
+  },
+  {
+    "lang": "zh",
+    "index": 0,
+    "file_name": "/cmn_hans_cn/test/10325559490685159122.wav",
+    "text": "特朗普与土耳其总统雷杰普·塔伊普·埃尔多安通话后发表了声明。",
+    "duration": 15.15999984741211,
+    "wav": "zh_0.wav",
+    "sha256": "8ef25b2f964e60f5aa25b11179d5a9c9182c66119c5333fc9e2e2d8e8d951b5f"
+  },
+  {
+    "lang": "zh",
+    "index": 1,
+    "file_name": "/cmn_hans_cn/test/149040922025982373.wav",
+    "text": "特朗普与土耳其总统雷杰普·塔伊普·埃尔多安通话后发表了声明。",
+    "duration": 7.980000019073486,
+    "wav": "zh_1.wav",
+    "sha256": "334a731a2acbff876ff3b7e204b7452eb401d4978c21759a2220080f294fd746"
+  },
+  {
+    "lang": "zh",
+    "index": 2,
+    "file_name": "/cmn_hans_cn/test/14716260585206763911.wav",
+    "text": "邓迪大学的 Pamela Ferguson 教授指出：“记者如果公布嫌疑人的照片等信息的话，似乎确实存在危害性。”",
+    "duration": 8.640000343322754,
+    "wav": "zh_2.wav",
+    "sha256": "565ac6c79e751d7924666ad3144d9baa6814dbadc1fd7fe150066c22f317d9de"
+  },
+  {
+    "lang": "zh",
+    "index": 3,
+    "file_name": "/cmn_hans_cn/test/18085818397836204673.wav",
+    "text": "邓迪大学的 Pamela Ferguson 教授指出：“记者如果公布嫌疑人的照片等信息的话，似乎确实存在危害性。”",
+    "duration": 15.079999923706055,
+    "wav": "zh_3.wav",
+    "sha256": "764e0b764c7cefa9c47d10ad43a0a5829fe8a7a46a90b1f9c8a96c5f47b58d5e"
+  },
+  {
+    "lang": "zh",
+    "index": 4,
+    "file_name": "/cmn_hans_cn/test/314154669869510753.wav",
+    "text": "邓迪大学的 Pamela Ferguson 教授指出：“记者如果公布嫌疑人的照片等信息的话，似乎确实存在危害性。”",
+    "duration": 10.739999771118164,
+    "wav": "zh_4.wav",
+    "sha256": "e83e6dca5f7ba9431647da4eda4bbc25bf66c62b0fbbb94c2d3d4d0dce0e9498"
+  },
+  {
+    "lang": "zh",
+    "index": 5,
+    "file_name": "/cmn_hans_cn/test/10369927130798325266.wav",
+    "text": "在昆达里尼瑜伽中，昆达里尼能量启迪能量通过瑜伽姿势、呼吸练习、念语和视觉形象被唤醒。",
+    "duration": 15.680000305175781,
+    "wav": "zh_5.wav",
+    "sha256": "7fe486fad6f5d25438efa3d201d4c95b1654ccd836985200e9f7dd6eeefbeaba"
+  },
+  {
+    "lang": "zh",
+    "index": 6,
+    "file_name": "/cmn_hans_cn/test/13272278541372870938.wav",
+    "text": "在昆达里尼瑜伽中，昆达里尼能量启迪能量通过瑜伽姿势、呼吸练习、念语和视觉形象被唤醒。",
+    "duration": 11.399999618530273,
+    "wav": "zh_6.wav",
+    "sha256": "db0630764c066c262bda92b7bec7ba486c5f9f15721491b2efc6ace006c44d5c"
+  },
+  {
+    "lang": "zh",
+    "index": 7,
+    "file_name": "/cmn_hans_cn/test/9584200288013257239.wav",
+    "text": "在昆达里尼瑜伽中，昆达里尼能量启迪能量通过瑜伽姿势、呼吸练习、念语和视觉形象被唤醒。",
+    "duration": 11.880000114440918,
+    "wav": "zh_7.wav",
+    "sha256": "f529dd3142a76734e971c8d88c61227b7fc9619824ca90267c5addb0da5437e2"
+  },
+  {
+    "lang": "zh",
+    "index": 8,
+    "file_name": "/cmn_hans_cn/test/7669819575583671099.wav",
+    "text": "他受到了新加坡副总理黄根成的欢迎，并与新加坡总理李显龙探讨了贸易和恐怖主义问题。",
+    "duration": 11.819999694824219,
+    "wav": "zh_8.wav",
+    "sha256": "652051e69758e2c24199f90df9ab21deff6612efe105226bd13730e40be30d9a"
+  },
+  {
+    "lang": "zh",
+    "index": 9,
+    "file_name": "/cmn_hans_cn/test/16984178234391746055.wav",
+    "text": "他受到了新加坡副总理黄根成的欢迎，并与新加坡总理李显龙探讨了贸易和恐怖主义问题。",
+    "duration": 8.100000381469727,
+    "wav": "zh_9.wav",
+    "sha256": "d2e7b5e53fe35e07996e13de02e51a48fc264cfbaf1b04e82c32defcbf1b805d"
+  },
+  {
+    "lang": "zh",
+    "index": 10,
+    "file_name": "/cmn_hans_cn/test/12920606526708767779.wav",
+    "text": "他受到了新加坡副总理黄根成的欢迎，并与新加坡总理李显龙探讨了贸易和恐怖主义问题。",
+    "duration": 12.520000457763672,
+    "wav": "zh_10.wav",
+    "sha256": "8796dcb6920b42b49822e400ae9dde0a671ce013e51608336ae4035931546c0e"
+  },
+  {
+    "lang": "zh",
+    "index": 11,
+    "file_name": "/cmn_hans_cn/test/17791005930196814474.wav",
+    "text": "当然，这个传统有其基督教神学的解释，但它很可能是基督诞生以前就存在的一种庆祝春天、祈求丰收的仪式。",
+    "duration": 14.15999984741211,
+    "wav": "zh_11.wav",
+    "sha256": "8ed34ba05c0c4e9848304161f879a275649f18c6fd0f11d6f24d4a17135fe0a7"
+  },
+  {
+    "lang": "zh",
+    "index": 12,
+    "file_name": "/cmn_hans_cn/test/9543874871524874019.wav",
+    "text": "当然，这个传统有其基督教神学的解释，但它很可能是基督诞生以前就存在的一种庆祝春天、祈求丰收的仪式。",
+    "duration": 16.700000762939453,
+    "wav": "zh_12.wav",
+    "sha256": "6769d6483fc546015f459df03d78f7612422134ae14f250eb798389b5cd6f4d5"
+  },
+  {
+    "lang": "zh",
+    "index": 13,
+    "file_name": "/cmn_hans_cn/test/6567034835218108721.wav",
+    "text": "由于分离和重组，变异在每一代的两个库之间来回变动。",
+    "duration": 8.220000267028809,
+    "wav": "zh_13.wav",
+    "sha256": "5ec857e10d9948540f187d8ea35a4364a9a70f37e220c05b96f91253e5bc1a2b"
+  },
+  {
+    "lang": "zh",
+    "index": 14,
+    "file_name": "/cmn_hans_cn/test/13317583624503091010.wav",
+    "text": "由于分离和重组，变异在每一代的两个库之间来回变动。",
+    "duration": 7.840000152587891,
+    "wav": "zh_14.wav",
+    "sha256": "9f6f2c01c3d409b6d86ef030da66e0eec14fd023d36a6222d1eec4cefc2da6ce"
+  },
+  {
+    "lang": "zh",
+    "index": 15,
+    "file_name": "/cmn_hans_cn/test/12933878060487367144.wav",
+    "text": "由于分离和重组，变异在每一代的两个库之间来回变动。",
+    "duration": 6.659999847412109,
+    "wav": "zh_15.wav",
+    "sha256": "6f5bd27977383744fc788d470b0a277c5687d2e98eb9f21908c5e90090427ad7"
+  },
+  {
+    "lang": "zh",
+    "index": 16,
+    "file_name": "/cmn_hans_cn/test/4048226328336996391.wav",
+    "text": "这些理论研究为什么某些人想要做他们所做的事情，以及他们所处的环境中哪些事情会让他们做或不做某些事情。",
+    "duration": 17.079999923706055,
+    "wav": "zh_16.wav",
+    "sha256": "dbe7b891cb88fb69e84ad5afb319b447be1054216836e55867dceb280a8ec9fc"
+  },
+  {
+    "lang": "zh",
+    "index": 17,
+    "file_name": "/cmn_hans_cn/test/11332085919094392943.wav",
+    "text": "这些理论研究为什么某些人想要做他们所做的事情，以及他们所处的环境中哪些事情会让他们做或不做某些事情。",
+    "duration": 11.699999809265137,
+    "wav": "zh_17.wav",
+    "sha256": "96a1e7c8c88d1e1753b26d651a1faec15e72f825ae246adb39943d5aef384213"
+  },
+  {
+    "lang": "zh",
+    "index": 18,
+    "file_name": "/cmn_hans_cn/test/12460789112089593115.wav",
+    "text": "这些理论研究为什么某些人想要做他们所做的事情，以及他们所处的环境中哪些事情会让他们做或不做某些事情。",
+    "duration": 9.84000015258789,
+    "wav": "zh_18.wav",
+    "sha256": "53cd21308f07e8b8f9256bffc1c927c2a90c4029666a957e51702c234da2bc62"
+  },
+  {
+    "lang": "zh",
+    "index": 19,
+    "file_name": "/cmn_hans_cn/test/16272218284004703131.wav",
+    "text": "虽然有一种实验性疫苗看似能够降低埃博拉病毒的死亡率，但迄今为止，还没明确证明任何药物适合治疗现有的感染。",
+    "duration": 10.859999656677246,
+    "wav": "zh_19.wav",
+    "sha256": "c93af206acd4e5372af02782fafb0e578c15b58796e095dfe54fa0158dc823d1"
+  }
+]

@@ -1,0 +1,365 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="25" skipped="0" tests="31" time="0.372" timestamp="2026-12-15T04:32:18.190925+00:00" hostname="c0d6cd63b473"><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_departure_removes_recent_presence[T\xf4 V\xe2n r\u1eddi \u0111i.]" time="0.001"><failure message="AssertionError: assert ('Tô Vân' in ('Lâm Phong', 'Tô Vân') and 'Tô Vân' not in ('Lâm Phong', 'Tô Vân'))&#10; +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=0, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active&#10; +  and   ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=2, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active">body = 'Tô Vân rời đi.'
+
+    @pytest.mark.parametrize('body',[
+        f'{B} rời đi.', f'{B} bước ra khỏi phòng.', f'{B} biến mất khỏi tầm mắt.'
+    ])
+    def test_departure_removes_recent_presence(body):
+        r=rows(('dialogue','“Chào.”'),('narration',body),('dialogue','“Chào.”'))
+        t={0:turn(0,A,B),2:turn(2,A,B)}
+        scene=scene_snapshots(r,IDX,turns=t); rel=relationship_snapshots(r,IDX,turns=t)
+&gt;       assert B in scene[0].active and B not in scene[1].active
+E       AssertionError: assert ('Tô Vân' in ('Lâm Phong', 'Tô Vân') and 'Tô Vân' not in ('Lâm Phong', 'Tô Vân'))
+E        +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=0, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active
+E        +  and   ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=2, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active
+
+tests/test_rc1044_narrative_reasoning.py:31: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_departure_removes_recent_presence[T\xf4 V\xe2n b\u01b0\u1edbc ra kh\u1ecfi ph\xf2ng.]" time="0.001"><failure message="AssertionError: assert ('Tô Vân' in ('Lâm Phong', 'Tô Vân') and 'Tô Vân' not in ('Lâm Phong', 'Tô Vân'))&#10; +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=0, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active&#10; +  and   ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=2, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active">body = 'Tô Vân bước ra khỏi phòng.'
+
+    @pytest.mark.parametrize('body',[
+        f'{B} rời đi.', f'{B} bước ra khỏi phòng.', f'{B} biến mất khỏi tầm mắt.'
+    ])
+    def test_departure_removes_recent_presence(body):
+        r=rows(('dialogue','“Chào.”'),('narration',body),('dialogue','“Chào.”'))
+        t={0:turn(0,A,B),2:turn(2,A,B)}
+        scene=scene_snapshots(r,IDX,turns=t); rel=relationship_snapshots(r,IDX,turns=t)
+&gt;       assert B in scene[0].active and B not in scene[1].active
+E       AssertionError: assert ('Tô Vân' in ('Lâm Phong', 'Tô Vân') and 'Tô Vân' not in ('Lâm Phong', 'Tô Vân'))
+E        +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=0, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active
+E        +  and   ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=2, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active
+
+tests/test_rc1044_narrative_reasoning.py:31: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_departure_removes_recent_presence[T\xf4 V\xe2n bi\u1ebfn m\u1ea5t kh\u1ecfi t\u1ea7m m\u1eaft.]" time="0.001"><failure message="AssertionError: assert ('Tô Vân' in ('Lâm Phong', 'Tô Vân') and 'Tô Vân' not in ('Lâm Phong', 'Tô Vân'))&#10; +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=0, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active&#10; +  and   ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=2, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active">body = 'Tô Vân biến mất khỏi tầm mắt.'
+
+    @pytest.mark.parametrize('body',[
+        f'{B} rời đi.', f'{B} bước ra khỏi phòng.', f'{B} biến mất khỏi tầm mắt.'
+    ])
+    def test_departure_removes_recent_presence(body):
+        r=rows(('dialogue','“Chào.”'),('narration',body),('dialogue','“Chào.”'))
+        t={0:turn(0,A,B),2:turn(2,A,B)}
+        scene=scene_snapshots(r,IDX,turns=t); rel=relationship_snapshots(r,IDX,turns=t)
+&gt;       assert B in scene[0].active and B not in scene[1].active
+E       AssertionError: assert ('Tô Vân' in ('Lâm Phong', 'Tô Vân') and 'Tô Vân' not in ('Lâm Phong', 'Tô Vân'))
+E        +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=0, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active
+E        +  and   ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=2, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active
+
+tests/test_rc1044_narrative_reasoning.py:31: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_no_departure_from_nonactual_event[T\xf4 V\xe2n \u0111\u1ecbnh r\u1eddi \u0111i.]" time="0.000" /><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_no_departure_from_nonactual_event[T\xf4 V\xe2n kh\xf4ng r\u1eddi \u0111i.]" time="0.000" /><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_no_departure_from_nonactual_event[L\xe2m Phong nh\u1edb T\xf4 V\xe2n r\u1eddi \u0111i.]" time="0.000" /><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_no_departure_from_nonactual_event[H\u1eafn \u0111\u1ecdc \u201cT\xf4 V\xe2n r\u1eddi \u0111i.\u201d]" time="0.001" /><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_return_restores_presence" time="0.000"><failure message="AssertionError: assert ('Tô Vân' not in ('Lâm Phong', 'Tô Vân'))&#10; +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=2, scene=0, speaker=None, recipient=None, active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active">def test_return_restores_presence():
+        r=rows(('dialogue','“Chào.”'),('narration',f'{B} rời đi.'),('dialogue','“Chào.”'),('narration',f'{B} quay trở lại.'),('dialogue','“Chào.”'))
+        t={0:turn(0,A,B),2:turn(2),4:turn(4)}
+        s=scene_snapshots(r,IDX,turns=t)
+&gt;       assert B not in s[1].active and B in s[1].blocked
+E       AssertionError: assert ('Tô Vân' not in ('Lâm Phong', 'Tô Vân'))
+E        +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=2, scene=0, speaker=None, recipient=None, active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active
+
+tests/test_rc1044_narrative_reasoning.py:47: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_direct_speech_can_supersede_departure" time="0.000"><failure message="AssertionError: assert ('Tô Vân' in ())&#10; +  where () = SceneSnapshot(row=1, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).blocked">def test_direct_speech_can_supersede_departure():
+        r=rows(('narration',f'{B} rời đi.'),('dialogue','“Chào.”'),('narration',' '),('dialogue','“Đây rồi.”'))
+        s=scene_snapshots(r,IDX,turns={1:turn(1,A,B),3:turn(3,B)})
+&gt;       assert B in s[0].blocked and B not in s[0].active
+E       AssertionError: assert ('Tô Vân' in ())
+E        +  where () = SceneSnapshot(row=1, scene=0, speaker='Lâm Phong', recipient='Tô Vân', active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).blocked
+
+tests/test_rc1044_narrative_reasoning.py:53: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_manual_guess_does_not_restore_presence" time="0.000"><failure message="AssertionError: assert ('Tô Vân' in ())&#10; +  where () = SceneSnapshot(row=1, scene=0, speaker=None, recipient=None, active=(), mentioned_only=(), focus=None, blocked=(), conflict=False).blocked">def test_manual_guess_does_not_restore_presence():
+        r=rows(('narration',f'{B} rời đi.'),('dialogue','“Chào.”'))
+        r[1].speaker=B;r[1].method='manual';r[1].review='confirmed'
+        s=scene_snapshots(r,IDX,turns={1:turn(1)})[0]
+&gt;       assert B in s.blocked and B not in s.active
+E       AssertionError: assert ('Tô Vân' in ())
+E        +  where () = SceneSnapshot(row=1, scene=0, speaker=None, recipient=None, active=(), mentioned_only=(), focus=None, blocked=(), conflict=False).blocked
+
+tests/test_rc1044_narrative_reasoning.py:60: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_multiple_resets_same_scene_id" time="0.000"><failure message="AssertionError: assert (1 == 2)&#10; +  where 1 = SceneSnapshot(row=1, scene=1, speaker=None, recipient=None, active=(), mentioned_only=(), focus=None, blocked=(), conflict=False).scene&#10; +  and   2 = RelationshipSnapshot(row=1, scene=2, edges=(), departed=(), candidate=None, reason='insufficient').scene">def test_multiple_resets_same_scene_id():
+        text=f'{B} rời đi.\n***\n{A} đứng dậy.\nBa ngày sau, {C} rời đi.'
+        r=rows(('narration',text),('dialogue','“Chào.”'))
+        t={1:turn(1)}
+        s=scene_snapshots(r,IDX,turns=t)[0]; rel=relationship_snapshots(r,IDX,turns=t)[0]
+&gt;       assert s.scene==rel.scene==2 and s.blocked==rel.departed==(C,)
+E       AssertionError: assert (1 == 2)
+E        +  where 1 = SceneSnapshot(row=1, scene=1, speaker=None, recipient=None, active=(), mentioned_only=(), focus=None, blocked=(), conflict=False).scene
+E        +  and   2 = RelationshipSnapshot(row=1, scene=2, edges=(), departed=(), candidate=None, reason='insufficient').scene
+
+tests/test_rc1044_narrative_reasoning.py:68: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_quote_or_attribute_not_relationship[H\u1eafn \u0111\u1ecdc s\xe1ch \u201cM\u1edf \u0111\u1ea7u. L\xe2m Phong l\xe0 anh trai c\u1ee7a T\xf4 V\xe2n. H\u1ebft.\u201d]" time="0.001"><failure message="AssertionError: assert not (Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=61, scene=0, turn=0),)&#10; +  where (Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=61, scene=0, turn=0),) = RelationshipSnapshot(row=1, scene=0, edges=(Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=61, scene=0, turn=0),), departed=(), candidate=None, reason='insufficient').edges">body = 'Hắn đọc sách “Mở đầu. Lâm Phong là anh trai của Tô Vân. Hết.”'
+
+    @pytest.mark.parametrize('body',[
+        f'Hắn đọc sách “Mở đầu. {A} là anh trai của {B}. Hết.”',
+        f'Người chơi: Mở đầu. {A} là anh trai của {B}.',
+    ])
+    def test_quote_or_attribute_not_relationship(body):
+        r=rows(('narration',body),('dialogue','“Chào.”'))
+&gt;       assert not relationship_snapshots(r,IDX,turns={1:turn(1)})[0].edges
+E       AssertionError: assert not (Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=61, scene=0, turn=0),)
+E        +  where (Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=61, scene=0, turn=0),) = RelationshipSnapshot(row=1, scene=0, edges=(Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=61, scene=0, turn=0),), departed=(), candidate=None, reason='insufficient').edges
+
+tests/test_rc1044_narrative_reasoning.py:76: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_quote_or_attribute_not_relationship[Ng\u01b0\u1eddi ch\u01a1i: M\u1edf \u0111\u1ea7u. L\xe2m Phong l\xe0 anh trai c\u1ee7a T\xf4 V\xe2n.]" time="0.000"><failure message="AssertionError: assert not (Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=53, scene=0, turn=0),)&#10; +  where (Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=53, scene=0, turn=0),) = RelationshipSnapshot(row=1, scene=0, edges=(Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=53, scene=0, turn=0),), departed=(), candidate=None, reason='insufficient').edges">body = 'Người chơi: Mở đầu. Lâm Phong là anh trai của Tô Vân.'
+
+    @pytest.mark.parametrize('body',[
+        f'Hắn đọc sách “Mở đầu. {A} là anh trai của {B}. Hết.”',
+        f'Người chơi: Mở đầu. {A} là anh trai của {B}.',
+    ])
+    def test_quote_or_attribute_not_relationship(body):
+        r=rows(('narration',body),('dialogue','“Chào.”'))
+&gt;       assert not relationship_snapshots(r,IDX,turns={1:turn(1)})[0].edges
+E       AssertionError: assert not (Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=53, scene=0, turn=0),)
+E        +  where (Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=53, scene=0, turn=0),) = RelationshipSnapshot(row=1, scene=0, edges=(Edge(source='Lâm Phong', target='Tô Vân', relation='anh trai', start=0, end=53, scene=0, turn=0),), departed=(), candidate=None, reason='insufficient').edges
+
+tests/test_rc1044_narrative_reasoning.py:76: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_quoted_scene_marker_does_not_clear_real_relationship" time="0.001"><failure message="AssertionError: assert [] == [('Lâm Phong'..., 'anh trai')]&#10;  &#10;  Right contains one more item: ('Lâm Phong', 'Tô Vân', 'anh trai')&#10;  &#10;  Full diff:&#10;  + []&#10;  - [&#10;  -     (&#10;  -         'Lâm Phong',&#10;  -         'Tô Vân',&#10;  -         'anh trai',&#10;  -     ),&#10;  - ]">def test_quoted_scene_marker_does_not_clear_real_relationship():
+        r=rows(('narration',f'{A} là anh trai của {B}. Hắn đọc sách “Ba ngày sau”.'),('dialogue','“Chào.”'))
+        t={1:turn(1)}
+        s=scene_snapshots(r,IDX,turns=t)[0];rel=relationship_snapshots(r,IDX,turns=t)[0]
+        assert s.scene==rel.scene==0
+&gt;       assert [(e.source,e.target,e.relation) for e in rel.edges]==[(A,B,'anh trai')]
+E       AssertionError: assert [] == [('Lâm Phong'..., 'anh trai')]
+E         
+E         Right contains one more item: ('Lâm Phong', 'Tô Vân', 'anh trai')
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     (
+E         -         'Lâm Phong',
+E         -         'Tô Vân',
+E         -         'anh trai',
+E         -     ),
+E         - ]
+
+tests/test_rc1044_narrative_reasoning.py:83: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_explicit_info_subtype_cannot_create_departure_or_reset" time="0.000"><failure message="AssertionError: assert (1 == 0)&#10; +  where 1 = RelationshipSnapshot(row=1, scene=1, edges=(), departed=('Trần Hải',), candidate=None, reason='insufficient').scene">def test_explicit_info_subtype_cannot_create_departure_or_reset():
+        r=rows(('narration',f'{B} rời đi. Ba ngày sau. {C} rời đi.','info'),('dialogue','“Chào.”'))
+        t={1:turn(1)}
+        s=scene_snapshots(r,IDX,turns=t)[0];rel=relationship_snapshots(r,IDX,turns=t)[0]
+&gt;       assert s.scene==rel.scene==0 and not s.blocked and not rel.departed
+E       AssertionError: assert (1 == 0)
+E        +  where 1 = RelationshipSnapshot(row=1, scene=1, edges=(), departed=('Trần Hải',), candidate=None, reason='insufficient').scene
+
+tests/test_rc1044_narrative_reasoning.py:89: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_mixed_attribute_line_excluded_from_project_hints" time="0.000"><failure message="AssertionError: assert ['Lâm Phong', 'Tô Vân'] == ['Tô Vân']&#10;  &#10;  At index 0 diff: 'Lâm Phong' != 'Tô Vân'&#10;  Left contains one more item: 'Tô Vân'&#10;  &#10;  Full diff:&#10;    [&#10;  +     'Lâm Phong',&#10;        'Tô Vân',&#10;    ]">def test_mixed_attribute_line_excluded_from_project_hints():
+        text=f'Người chơi: {A}\n{B} đứng dậy.'
+        hints=ProjectMemory((A,B),()).hints([{'kind':'narration','text':text}])
+&gt;       assert hints['known_names']==[B]
+E       AssertionError: assert ['Lâm Phong', 'Tô Vân'] == ['Tô Vân']
+E         
+E         At index 0 diff: 'Lâm Phong' != 'Tô Vân'
+E         Left contains one more item: 'Tô Vân'
+E         
+E         Full diff:
+E           [
+E         +     'Lâm Phong',
+E               'Tô Vân',
+E           ]
+
+tests/test_rc1044_narrative_reasoning.py:94: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_info_subtype_cannot_create_title_address" time="0.002"><failure message="AssertionError: assert 'Lâm Phong' is None&#10; +  where 'Lâm Phong' = Turn(row=2, speaker='Tô Vân', recipient='Lâm Phong', mentioned=(), blocked=(), question=False, conflict=False).recipient">def test_info_subtype_cannot_create_title_address():
+        r=rows(('narration',f'{A} là anh trai của {B}.','info'),('narration',f'{B} nói:'),('dialogue','“Anh, đợi đã!”'))
+&gt;       assert graph(r,IDX)[2].recipient is None
+E       AssertionError: assert 'Lâm Phong' is None
+E        +  where 'Lâm Phong' = Turn(row=2, speaker='Tô Vân', recipient='Lâm Phong', mentioned=(), blocked=(), question=False, conflict=False).recipient
+
+tests/test_rc1044_narrative_reasoning.py:98: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_movement_spans_after_attribute_still_exact" time="0.000"><failure message="AssertionError: assert (3 == 1)&#10; +  where 3 = len([Movement(actor='', state='reset', start=62, end=73), Movement(actor='Lâm Phong', state='departed', start=75, end=91), Movement(actor='Tô Vân', state='departed', start=94, end=107)])">def test_movement_spans_after_attribute_still_exact():
+        text=f'Người chơi: Ba ngày sau. {A} rời đi.\r\n{B} rời đi.'
+        events=list(narrative_updates(text,IDX,offset=50))
+&gt;       assert len(events)==1 and events[0].actor==B
+E       AssertionError: assert (3 == 1)
+E        +  where 3 = len([Movement(actor='', state='reset', start=62, end=73), Movement(actor='Lâm Phong', state='departed', start=75, end=91), Movement(actor='Tô Vân', state='departed', start=94, end=107)])
+
+tests/test_rc1044_narrative_reasoning.py:103: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_parse_observer_preserves_text_and_confirmed_rows" time="0.045"><failure message="AssertionError: assert ('Tô Vân' not in ('Lâm Phong', 'Tô Vân'))&#10; +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=3, scene=0, speaker=None, recipient=None, active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active">def test_parse_observer_preserves_text_and_confirmed_rows():
+        text=f'{A} hỏi {B}: “Đi đâu?”\n{B} rời đi.\n“Vâng.”'
+        scenes=[];rels=[]
+        r=parse_story(text,known_names=[A,B],scene_observer=scenes.append,relationship_observer=rels.append)
+        assert ''.join(x.text for x in r)==text
+        assert [s.scene for s in scenes[0]]==[s.scene for s in rels[0]]
+&gt;       assert B not in scenes[0][-1].active and B in scenes[0][-1].blocked
+E       AssertionError: assert ('Tô Vân' not in ('Lâm Phong', 'Tô Vân'))
+E        +  where ('Lâm Phong', 'Tô Vân') = SceneSnapshot(row=3, scene=0, speaker=None, recipient=None, active=('Lâm Phong', 'Tô Vân'), mentioned_only=(), focus=None, blocked=(), conflict=False).active
+
+tests/test_rc1044_narrative_reasoning.py:112: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_perspective_and_continuity_ignore_false_anchors[H\u1eafn \u0111\u1ecdc s\xe1ch \u201cM\u1edf \u0111\u1ea7u. L\xe2m Phong th\u1ea7m ngh\u0129:\u201d, r\u1ed3i d\u1eebng l\u1ea1i.--False]" time="0.001"><failure message="AssertionError: assert 'Lâm Phong' == 'Chưa xác định'&#10;  &#10;  - Chưa xác định&#10;  + Lâm Phong">body = 'Hắn đọc sách “Mở đầu. Lâm Phong thầm nghĩ:”, rồi dừng lại.'
+subtype = '', cached = False
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('body,subtype',[
+        (f'Hắn đọc sách “Mở đầu. {A} thầm nghĩ:”, rồi dừng lại.', ''),
+        (f'{A} đang ở một mình trong phòng.', 'info'),
+        (f'{A} tỉnh dậy. Hắn chợt nhớ ra.', 'info'),
+    ])
+    def test_perspective_and_continuity_ignore_false_anchors(body,subtype,cached):
+        from copy import copy
+        from vnvoice.story_scene_perspective import enrich_scene_perspective
+        from vnvoice.story_continuity import enrich_continuity
+        from vnvoice.story_context_memory import NarrativeContextMemory
+        original=rows(('narration',body,subtype),('dialogue','“Mình phải đi.”'))
+        for provider in (enrich_scene_perspective,enrich_continuity):
+            r=[copy(x) for x in original]
+            m=NarrativeContextMemory(r,IDX) if cached else None
+            provider(r,IDX,memory=m)
+&gt;           assert r[1].speaker==UNKNOWN
+E           AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E             
+E             - Chưa xác định
+E             + Lâm Phong
+
+tests/test_rc1044_narrative_reasoning.py:130: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_perspective_and_continuity_ignore_false_anchors[H\u1eafn \u0111\u1ecdc s\xe1ch \u201cM\u1edf \u0111\u1ea7u. L\xe2m Phong th\u1ea7m ngh\u0129:\u201d, r\u1ed3i d\u1eebng l\u1ea1i.--True]" time="0.001"><failure message="AssertionError: assert 'Lâm Phong' == 'Chưa xác định'&#10;  &#10;  - Chưa xác định&#10;  + Lâm Phong">body = 'Hắn đọc sách “Mở đầu. Lâm Phong thầm nghĩ:”, rồi dừng lại.'
+subtype = '', cached = True
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('body,subtype',[
+        (f'Hắn đọc sách “Mở đầu. {A} thầm nghĩ:”, rồi dừng lại.', ''),
+        (f'{A} đang ở một mình trong phòng.', 'info'),
+        (f'{A} tỉnh dậy. Hắn chợt nhớ ra.', 'info'),
+    ])
+    def test_perspective_and_continuity_ignore_false_anchors(body,subtype,cached):
+        from copy import copy
+        from vnvoice.story_scene_perspective import enrich_scene_perspective
+        from vnvoice.story_continuity import enrich_continuity
+        from vnvoice.story_context_memory import NarrativeContextMemory
+        original=rows(('narration',body,subtype),('dialogue','“Mình phải đi.”'))
+        for provider in (enrich_scene_perspective,enrich_continuity):
+            r=[copy(x) for x in original]
+            m=NarrativeContextMemory(r,IDX) if cached else None
+            provider(r,IDX,memory=m)
+&gt;           assert r[1].speaker==UNKNOWN
+E           AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E             
+E             - Chưa xác định
+E             + Lâm Phong
+
+tests/test_rc1044_narrative_reasoning.py:130: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_perspective_and_continuity_ignore_false_anchors[L\xe2m Phong \u0111ang \u1edf m\u1ed9t m\xecnh trong ph\xf2ng.-info-False]" time="0.001"><failure message="AssertionError: assert 'Lâm Phong' == 'Chưa xác định'&#10;  &#10;  - Chưa xác định&#10;  + Lâm Phong">body = 'Lâm Phong đang ở một mình trong phòng.', subtype = 'info'
+cached = False
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('body,subtype',[
+        (f'Hắn đọc sách “Mở đầu. {A} thầm nghĩ:”, rồi dừng lại.', ''),
+        (f'{A} đang ở một mình trong phòng.', 'info'),
+        (f'{A} tỉnh dậy. Hắn chợt nhớ ra.', 'info'),
+    ])
+    def test_perspective_and_continuity_ignore_false_anchors(body,subtype,cached):
+        from copy import copy
+        from vnvoice.story_scene_perspective import enrich_scene_perspective
+        from vnvoice.story_continuity import enrich_continuity
+        from vnvoice.story_context_memory import NarrativeContextMemory
+        original=rows(('narration',body,subtype),('dialogue','“Mình phải đi.”'))
+        for provider in (enrich_scene_perspective,enrich_continuity):
+            r=[copy(x) for x in original]
+            m=NarrativeContextMemory(r,IDX) if cached else None
+            provider(r,IDX,memory=m)
+&gt;           assert r[1].speaker==UNKNOWN
+E           AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E             
+E             - Chưa xác định
+E             + Lâm Phong
+
+tests/test_rc1044_narrative_reasoning.py:130: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_perspective_and_continuity_ignore_false_anchors[L\xe2m Phong \u0111ang \u1edf m\u1ed9t m\xecnh trong ph\xf2ng.-info-True]" time="0.001"><failure message="AssertionError: assert 'Lâm Phong' == 'Chưa xác định'&#10;  &#10;  - Chưa xác định&#10;  + Lâm Phong">body = 'Lâm Phong đang ở một mình trong phòng.', subtype = 'info', cached = True
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('body,subtype',[
+        (f'Hắn đọc sách “Mở đầu. {A} thầm nghĩ:”, rồi dừng lại.', ''),
+        (f'{A} đang ở một mình trong phòng.', 'info'),
+        (f'{A} tỉnh dậy. Hắn chợt nhớ ra.', 'info'),
+    ])
+    def test_perspective_and_continuity_ignore_false_anchors(body,subtype,cached):
+        from copy import copy
+        from vnvoice.story_scene_perspective import enrich_scene_perspective
+        from vnvoice.story_continuity import enrich_continuity
+        from vnvoice.story_context_memory import NarrativeContextMemory
+        original=rows(('narration',body,subtype),('dialogue','“Mình phải đi.”'))
+        for provider in (enrich_scene_perspective,enrich_continuity):
+            r=[copy(x) for x in original]
+            m=NarrativeContextMemory(r,IDX) if cached else None
+            provider(r,IDX,memory=m)
+&gt;           assert r[1].speaker==UNKNOWN
+E           AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E             
+E             - Chưa xác định
+E             + Lâm Phong
+
+tests/test_rc1044_narrative_reasoning.py:130: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_perspective_and_continuity_ignore_false_anchors[L\xe2m Phong t\u1ec9nh d\u1eady. H\u1eafn ch\u1ee3t nh\u1edb ra.-info-False]" time="0.001"><failure message="AssertionError: assert 'Lâm Phong' == 'Chưa xác định'&#10;  &#10;  - Chưa xác định&#10;  + Lâm Phong">body = 'Lâm Phong tỉnh dậy. Hắn chợt nhớ ra.', subtype = 'info', cached = False
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('body,subtype',[
+        (f'Hắn đọc sách “Mở đầu. {A} thầm nghĩ:”, rồi dừng lại.', ''),
+        (f'{A} đang ở một mình trong phòng.', 'info'),
+        (f'{A} tỉnh dậy. Hắn chợt nhớ ra.', 'info'),
+    ])
+    def test_perspective_and_continuity_ignore_false_anchors(body,subtype,cached):
+        from copy import copy
+        from vnvoice.story_scene_perspective import enrich_scene_perspective
+        from vnvoice.story_continuity import enrich_continuity
+        from vnvoice.story_context_memory import NarrativeContextMemory
+        original=rows(('narration',body,subtype),('dialogue','“Mình phải đi.”'))
+        for provider in (enrich_scene_perspective,enrich_continuity):
+            r=[copy(x) for x in original]
+            m=NarrativeContextMemory(r,IDX) if cached else None
+            provider(r,IDX,memory=m)
+&gt;           assert r[1].speaker==UNKNOWN
+E           AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E             
+E             - Chưa xác định
+E             + Lâm Phong
+
+tests/test_rc1044_narrative_reasoning.py:130: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_perspective_and_continuity_ignore_false_anchors[L\xe2m Phong t\u1ec9nh d\u1eady. H\u1eafn ch\u1ee3t nh\u1edb ra.-info-True]" time="0.001"><failure message="AssertionError: assert 'Lâm Phong' == 'Chưa xác định'&#10;  &#10;  - Chưa xác định&#10;  + Lâm Phong">body = 'Lâm Phong tỉnh dậy. Hắn chợt nhớ ra.', subtype = 'info', cached = True
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('body,subtype',[
+        (f'Hắn đọc sách “Mở đầu. {A} thầm nghĩ:”, rồi dừng lại.', ''),
+        (f'{A} đang ở một mình trong phòng.', 'info'),
+        (f'{A} tỉnh dậy. Hắn chợt nhớ ra.', 'info'),
+    ])
+    def test_perspective_and_continuity_ignore_false_anchors(body,subtype,cached):
+        from copy import copy
+        from vnvoice.story_scene_perspective import enrich_scene_perspective
+        from vnvoice.story_continuity import enrich_continuity
+        from vnvoice.story_context_memory import NarrativeContextMemory
+        original=rows(('narration',body,subtype),('dialogue','“Mình phải đi.”'))
+        for provider in (enrich_scene_perspective,enrich_continuity):
+            r=[copy(x) for x in original]
+            m=NarrativeContextMemory(r,IDX) if cached else None
+            provider(r,IDX,memory=m)
+&gt;           assert r[1].speaker==UNKNOWN
+E           AssertionError: assert 'Lâm Phong' == 'Chưa xác định'
+E             
+E             - Chưa xác định
+E             + Lâm Phong
+
+tests/test_rc1044_narrative_reasoning.py:130: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_perspective_true_solitude_remains_usable[False]" time="0.000" /><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_perspective_true_solitude_remains_usable[True]" time="0.000" /><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_info_not_independent_speaker_anchor[before-False]" time="0.000"><failure message="AssertionError: assert 'Lâm Phong' is None&#10; +  where 'Lâm Phong' = Turn(row=1, speaker='Lâm Phong', recipient=None, mentioned=(), blocked=(), question=False, conflict=False).speaker">cached = False, side = 'before'
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('side',['before','after'])
+    def test_info_not_independent_speaker_anchor(cached,side):
+        from vnvoice.story_clause import ClauseEvidence
+        items=[('narration',f'{A} nói:', 'info'),('dialogue','“Chào.”')] if side=='before' else [('dialogue','“Chào.”'),('narration',f'{A} nói.', 'info')]
+        r=rows(*items); i=1 if side=='before' else 0
+        turns=graph(r,IDX,evidence=ClauseEvidence(r,IDX) if cached else None)
+&gt;       assert turns[i].speaker is None
+E       AssertionError: assert 'Lâm Phong' is None
+E        +  where 'Lâm Phong' = Turn(row=1, speaker='Lâm Phong', recipient=None, mentioned=(), blocked=(), question=False, conflict=False).speaker
+
+tests/test_rc1044_narrative_reasoning.py:148: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_info_not_independent_speaker_anchor[before-True]" time="0.000"><failure message="AssertionError: assert 'Lâm Phong' is None&#10; +  where 'Lâm Phong' = Turn(row=1, speaker='Lâm Phong', recipient=None, mentioned=(), blocked=(), question=False, conflict=False).speaker">cached = True, side = 'before'
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('side',['before','after'])
+    def test_info_not_independent_speaker_anchor(cached,side):
+        from vnvoice.story_clause import ClauseEvidence
+        items=[('narration',f'{A} nói:', 'info'),('dialogue','“Chào.”')] if side=='before' else [('dialogue','“Chào.”'),('narration',f'{A} nói.', 'info')]
+        r=rows(*items); i=1 if side=='before' else 0
+        turns=graph(r,IDX,evidence=ClauseEvidence(r,IDX) if cached else None)
+&gt;       assert turns[i].speaker is None
+E       AssertionError: assert 'Lâm Phong' is None
+E        +  where 'Lâm Phong' = Turn(row=1, speaker='Lâm Phong', recipient=None, mentioned=(), blocked=(), question=False, conflict=False).speaker
+
+tests/test_rc1044_narrative_reasoning.py:148: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_info_not_independent_speaker_anchor[after-False]" time="0.001"><failure message="AssertionError: assert 'Lâm Phong' is None&#10; +  where 'Lâm Phong' = Turn(row=0, speaker='Lâm Phong', recipient=None, mentioned=(), blocked=(), question=False, conflict=False).speaker">cached = False, side = 'after'
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('side',['before','after'])
+    def test_info_not_independent_speaker_anchor(cached,side):
+        from vnvoice.story_clause import ClauseEvidence
+        items=[('narration',f'{A} nói:', 'info'),('dialogue','“Chào.”')] if side=='before' else [('dialogue','“Chào.”'),('narration',f'{A} nói.', 'info')]
+        r=rows(*items); i=1 if side=='before' else 0
+        turns=graph(r,IDX,evidence=ClauseEvidence(r,IDX) if cached else None)
+&gt;       assert turns[i].speaker is None
+E       AssertionError: assert 'Lâm Phong' is None
+E        +  where 'Lâm Phong' = Turn(row=0, speaker='Lâm Phong', recipient=None, mentioned=(), blocked=(), question=False, conflict=False).speaker
+
+tests/test_rc1044_narrative_reasoning.py:148: AssertionError</failure></testcase><testcase classname="tests.test_rc1044_narrative_reasoning" name="test_info_not_independent_speaker_anchor[after-True]" time="0.000"><failure message="AssertionError: assert 'Lâm Phong' is None&#10; +  where 'Lâm Phong' = Turn(row=0, speaker='Lâm Phong', recipient=None, mentioned=(), blocked=(), question=False, conflict=False).speaker">cached = True, side = 'after'
+
+    @pytest.mark.parametrize('cached',[False,True])
+    @pytest.mark.parametrize('side',['before','after'])
+    def test_info_not_independent_speaker_anchor(cached,side):
+        from vnvoice.story_clause import ClauseEvidence
+        items=[('narration',f'{A} nói:', 'info'),('dialogue','“Chào.”')] if side=='before' else [('dialogue','“Chào.”'),('narration',f'{A} nói.', 'info')]
+        r=rows(*items); i=1 if side=='before' else 0
+        turns=graph(r,IDX,evidence=ClauseEvidence(r,IDX) if cached else None)
+&gt;       assert turns[i].speaker is None
+E       AssertionError: assert 'Lâm Phong' is None
+E        +  where 'Lâm Phong' = Turn(row=0, speaker='Lâm Phong', recipient=None, mentioned=(), blocked=(), question=False, conflict=False).speaker
+
+tests/test_rc1044_narrative_reasoning.py:148: AssertionError</failure></testcase></testsuite></testsuites>

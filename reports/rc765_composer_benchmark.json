@@ -1,0 +1,42 @@
+{
+  "fixture": "2s 640x360 24fps testsrc2, 12s sine WAV, 6 loops",
+  "cpu_threads": 2,
+  "results": [
+    {
+      "kind": "full_reencode",
+      "seconds": [
+        4.869373788000303
+      ],
+      "median_seconds": 4.869373788000303,
+      "median_bytes": 1954702,
+      "resolution": "1280x720",
+      "fps": 24,
+      "crf": 25,
+      "preset": "medium"
+    },
+    {
+      "kind": "cycle_copy",
+      "seconds": [
+        2.119650303000526
+      ],
+      "median_seconds": 2.119650303000526,
+      "median_bytes": 1945400,
+      "resolution": "1280x720",
+      "fps": 24,
+      "crf": 25,
+      "preset": "medium"
+    },
+    {
+      "kind": "small_profile",
+      "seconds": [
+        1.514074733000598
+      ],
+      "median_seconds": 1.514074733000598,
+      "median_bytes": 823838,
+      "resolution": "854x480",
+      "fps": 15,
+      "crf": 27,
+      "preset": "slow"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "version": "18.0.221rc1039",
+  "wav_bytes": 16777260,
+  "requests": 12,
+  "sha256_update_bytes": 16777260,
+  "full_wav_hashes": 1,
+  "elapsed_seconds": 0.017767,
+  "stable_keys": true,
+  "distinct_keys": 3
+}

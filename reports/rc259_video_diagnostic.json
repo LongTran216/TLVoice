@@ -1,0 +1,8 @@
+{
+  "cues": 98,
+  "windows": 112,
+  "rejected_windows": 0,
+  "cues_with_rejected_window": 0,
+  "cues_without_window": 5,
+  "method": "WebRTC VAD mode 2, contiguous 20ms frames, not production Silero; no ONNX inference"
+}

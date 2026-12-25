@@ -1,0 +1,16 @@
+{
+  "selected_pytest_passed": 274,
+  "expanded_suite": "timed out; not certified",
+  "syntax_files": 1994,
+  "syntax_errors": [],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "dependencies": {
+    "PySide6": false,
+    "faster_whisper": false,
+    "pytest": true,
+    "soundfile": true
+  },
+  "production_certified": false,
+  "rc1087_started": false
+}

@@ -1,0 +1,74 @@
+{
+  "baseline": "RC1066 candidate ZIP",
+  "revision": "RC1066 revision B",
+  "baseline_seconds_median": 2.21674637000001,
+  "revision_seconds_median": 2.366147791000003,
+  "baseline_unknown": 1859,
+  "revision_unknown": 1853,
+  "new_suggestions": 6,
+  "old_labels_changed": 0,
+  "source_preserved": true,
+  "accuracy_measured": false,
+  "changes": [
+    {
+      "start": 107800,
+      "end": 107814,
+      "text": "\"Lôi Hổ Xông!\"",
+      "kind": "dialogue",
+      "speaker": "La Thiên",
+      "method": "context-narrative-bounded",
+      "review": "suggested",
+      "subtype": "dialogue"
+    },
+    {
+      "start": 202879,
+      "end": 202891,
+      "text": "\"Cuồng Bạo!\"",
+      "kind": "dialogue",
+      "speaker": "La Thiên",
+      "method": "context-narrative-bounded",
+      "review": "suggested",
+      "subtype": "dialogue"
+    },
+    {
+      "start": 366324,
+      "end": 366333,
+      "text": "\"Cảm ơn.\"",
+      "kind": "dialogue",
+      "speaker": "La Thiên",
+      "method": "context-narrative-bounded",
+      "review": "suggested",
+      "subtype": "dialogue"
+    },
+    {
+      "start": 371586,
+      "end": 371600,
+      "text": "\"Cuồng Bạo!!!\"",
+      "kind": "dialogue",
+      "speaker": "La Thiên",
+      "method": "context-narrative-bounded",
+      "review": "suggested",
+      "subtype": "dialogue"
+    },
+    {
+      "start": 441002,
+      "end": 441047,
+      "text": "\"Nói rõ ràng cho lão tử, rốt cuộc là vật gì?\"",
+      "kind": "dialogue",
+      "speaker": "Phùng Lôi",
+      "method": "context-narrative-bounded",
+      "review": "suggested",
+      "subtype": "dialogue"
+    },
+    {
+      "start": 553111,
+      "end": 553198,
+      "text": "\"Tiên sư bà ngoại nhà nó chứ, lão tử không tin không giết được bọn chó má các ngươi...\"",
+      "kind": "dialogue",
+      "speaker": "La Thiên",
+      "method": "context-narrative-bounded",
+      "review": "suggested",
+      "subtype": "dialogue"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  "tests/test_rc1047_motion_background.py",
+  "tests/test_rc1048_workspace_redesign.py",
+  "tests/test_rc1049_runtime_optimization.py",
+  "tests/test_rc1057_temporal_reconstruction.py"
+]

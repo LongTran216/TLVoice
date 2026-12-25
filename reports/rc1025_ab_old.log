@@ -1,0 +1,235 @@
+FFFFFFFFFF.FF                                                            [100%]
+=================================== FAILURES ===================================
+____________________ test_same_role_overlap_not_independent ____________________
+
+    def test_same_role_overlap_not_independent():
+        cues=[cue(0,2000),cue(1500,3500),cue(4000,6000),cue(7000,9000)]
+>       assert cm.regions(cues,'A')==[(4100,5900),(7100,8900)]
+E       assert [(100, 1900),... (7100, 8900)] == [(4100, 5900), (7100, 8900)]
+E         
+E         At index 0 diff: (100, 1900) != (4100, 5900)
+E         Left contains one more item: (7100, 8900)
+E         
+E         Full diff:
+E           [
+E         +     (
+E         +         100,
+E         +         1900,
+E         +     ),
+E               (
+E                   4100,
+E                   5900,
+E               ),
+E               (
+E                   7100,
+E                   8900,
+E               ),
+E           ]
+
+tests/test_rc1025_persistent_character.py:16: AssertionError
+_________________________ test_chronological_sampling __________________________
+
+    def test_chronological_sampling():
+        cues=[cue(6000,8000),cue(0,2000),cue(3000,5000)]
+>       assert cm.regions(cues,'A')==[(100,1900),(3100,4900),(6100,7900)]
+E       assert [(6100, 7900)... (3100, 4900)] == [(100, 1900),... (6100, 7900)]
+E         
+E         At index 0 diff: (6100, 7900) != (100, 1900)
+E         
+E         Full diff:
+E           [
+E         +     (
+E         +         6100,
+E         +         7900,
+E         +     ),
+E               (
+E                   100,
+E                   1900,
+E               ),
+E               (
+E                   3100,
+E                   4900,
+E               ),
+E         -     (
+E         -         6100,
+E         -         7900,
+E         -     ),
+E           ]
+
+tests/test_rc1025_persistent_character.py:22: AssertionError
+_________________________ test_duplicate_pcm_rejected __________________________
+
+fake_profile = (<function extract_profile at 0x7f09c9bc4180>, PosixPath('/tmp/pytest-of-root/pytest-2/test_duplicate_pcm_rejected0/source'), [], [1, 1])
+
+    def test_duplicate_pcm_rejected(fake_profile):
+        f,p,pcm,calls=fake_profile; pcm.extend([.1,.1])
+>       with pytest.raises(ValueError): f(p,[(0,2000),(3000,5000)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1025_persistent_character.py:51: Failed
+_______________ test_duplicate_pcm_not_counted_when_third_unique _______________
+
+fake_profile = (<function extract_profile at 0x7f09c9bc4180>, PosixPath('/tmp/pytest-of-root/pytest-2/test_duplicate_pcm_not_counted0/source'), [], [1, 1, 1])
+
+    def test_duplicate_pcm_not_counted_when_third_unique(fake_profile):
+        f,p,pcm,calls=fake_profile; pcm.extend([.1,.1,.2])
+>       assert len(f(p,[(0,2000),(3000,5000),(6000,8000)])[1])==2
+E       assert 3 == 2
+E        +  where 3 = len([[1.0, 0.0], [1.0, 0.0], [1.0, 0.0]])
+
+tests/test_rc1025_persistent_character.py:57: AssertionError
+_________________ test_repeated_span_rejected_before_inference _________________
+
+fake_profile = (<function extract_profile at 0x7f09c9bc4180>, PosixPath('/tmp/pytest-of-root/pytest-2/test_repeated_span_rejected_be0/source'), [], [1, 1])
+
+    def test_repeated_span_rejected_before_inference(fake_profile):
+        f,p,pcm,calls=fake_profile; pcm.extend([.1,.2])
+>       with pytest.raises(ValueError): f(p,[(0,2000),(0,2000)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1025_persistent_character.py:63: Failed
+___________________ test_cache_hit_callback_source_mutation ____________________
+
+fake_profile = (<function extract_profile at 0x7f09c9bc4180>, PosixPath('/tmp/pytest-of-root/pytest-2/test_cache_hit_callback_source0/source'), [], [1, 1])
+
+    def test_cache_hit_callback_source_mutation(fake_profile):
+        f,p,pcm,calls=fake_profile; pcm.extend([.1,.2]); spans=[(0,2000),(3000,5000)]
+        f(p,spans)
+        def mutate(*_):
+            stamp=p.stat(); p.write_bytes(b'b'); os.utime(p,ns=(stamp.st_atime_ns,stamp.st_mtime_ns))
+>       with pytest.raises(ValueError): f(p,spans,progress=mutate)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1025_persistent_character.py:72: Failed
+________________________ test_cache_hit_callback_cancel ________________________
+
+fake_profile = (<function extract_profile at 0x7f09c9bc4180>, PosixPath('/tmp/pytest-of-root/pytest-2/test_cache_hit_callback_cancel0/source'), [], [1, 1])
+
+    def test_cache_hit_callback_cancel(fake_profile):
+        f,p,pcm,calls=fake_profile; pcm.extend([.1,.2]); spans=[(0,2000),(3000,5000)]
+        f(p,spans); cancel=Event()
+>       with pytest.raises(InterruptedError): f(p,spans,cancel=cancel,progress=lambda *_:cancel.set())
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'InterruptedError'>
+
+tests/test_rc1025_persistent_character.py:79: Failed
+____________________ test_cache_hit_callback_model_mutation ____________________
+
+fake_profile = (<function extract_profile at 0x7f09c9bc4180>, PosixPath('/tmp/pytest-of-root/pytest-2/test_cache_hit_callback_model_0/source'), [], [1, 1])
+
+    def test_cache_hit_callback_model_mutation(fake_profile):
+        f,p,pcm,calls=fake_profile; pcm.extend([.1,.2]); spans=[(0,2000),(3000,5000)]
+        f(p,spans)
+>       with pytest.raises(ValueError): f(p,spans,progress=lambda *_:(p.parent/'embedding.onnx').write_bytes(b'changed'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1025_persistent_character.py:86: Failed
+________________________ test_optimistic_save_conflict _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_optimistic_save_conflict0')
+
+    def test_optimistic_save_conflict(tmp_path):
+        p=tmp_path/'series.json'; samples=[[1,0],[1,.01]]
+        cm.save(p,'A','old','m',samples); bank=cm.load(p)
+        cm.save(p,'A','new','m',samples)
+>       with pytest.raises(ValueError): cm.save(p,'A','stale','m',samples,expected_bank=bank)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: save() got an unexpected keyword argument 'expected_bank'
+
+tests/test_rc1025_persistent_character.py:94: TypeError
+________________________ test_generic_identity_refused _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_generic_identity_refused0')
+
+    def test_generic_identity_refused(tmp_path):
+>       with pytest.raises(ValueError): cm.save(tmp_path/'x.json','Nam (ước lượng)','','m',[[1,0],[1,.01]])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1025_persistent_character.py:99: Failed
+_______________________ test_successful_confirmed_update _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_successful_confirmed_upda0')
+
+    def test_successful_confirmed_update(tmp_path):
+        p=tmp_path/'series.json'; samples=[[1,0],[1,.01]]
+        cm.save(p,'A','old','m',samples)
+>       cm.save(p,'A','new','m',samples,expected_bank=cm.load(p))
+E       TypeError: save() got an unexpected keyword argument 'expected_bank'
+
+tests/test_rc1025_persistent_character.py:116: TypeError
+_____________________ test_library_locked_by_other_writer ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_library_locked_by_other_w0')
+
+    def test_library_locked_by_other_writer(tmp_path):
+        from vnvoice.production_runtime import ProjectLock
+        p=tmp_path/'series.json'; samples=[[1,0],[1,.01]]
+        cm.save(p,'A','old','m',samples)
+        lock=ProjectLock(p.with_name(p.name+'.lock')); lock.acquire()
+        try:
+>           with pytest.raises(RuntimeError): cm.save(p,'A','new','m',samples)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1025_persistent_character.py:126: Failed
+=========================== short test summary info ============================
+FAILED tests/test_rc1025_persistent_character.py::test_same_role_overlap_not_independent - assert [(100, 1900),... (7100, 8900)] == [(4100, 5900), (7100, 8900)]
+  
+  At index 0 diff: (100, 1900) != (4100, 5900)
+  Left contains one more item: (7100, 8900)
+  
+  Full diff:
+    [
+  +     (
+  +         100,
+  +         1900,
+  +     ),
+        (
+            4100,
+            5900,
+        ),
+        (
+            7100,
+            8900,
+        ),
+    ]
+FAILED tests/test_rc1025_persistent_character.py::test_chronological_sampling - assert [(6100, 7900)... (3100, 4900)] == [(100, 1900),... (6100, 7900)]
+  
+  At index 0 diff: (6100, 7900) != (100, 1900)
+  
+  Full diff:
+    [
+  +     (
+  +         6100,
+  +         7900,
+  +     ),
+        (
+            100,
+            1900,
+        ),
+        (
+            3100,
+            4900,
+        ),
+  -     (
+  -         6100,
+  -         7900,
+  -     ),
+    ]
+FAILED tests/test_rc1025_persistent_character.py::test_duplicate_pcm_rejected - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1025_persistent_character.py::test_duplicate_pcm_not_counted_when_third_unique - assert 3 == 2
+ +  where 3 = len([[1.0, 0.0], [1.0, 0.0], [1.0, 0.0]])
+FAILED tests/test_rc1025_persistent_character.py::test_repeated_span_rejected_before_inference - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1025_persistent_character.py::test_cache_hit_callback_source_mutation - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1025_persistent_character.py::test_cache_hit_callback_cancel - Failed: DID NOT RAISE <class 'InterruptedError'>
+FAILED tests/test_rc1025_persistent_character.py::test_cache_hit_callback_model_mutation - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1025_persistent_character.py::test_optimistic_save_conflict - TypeError: save() got an unexpected keyword argument 'expected_bank'
+FAILED tests/test_rc1025_persistent_character.py::test_generic_identity_refused - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1025_persistent_character.py::test_successful_confirmed_update - TypeError: save() got an unexpected keyword argument 'expected_bank'
+FAILED tests/test_rc1025_persistent_character.py::test_library_locked_by_other_writer - Failed: DID NOT RAISE <class 'RuntimeError'>
+12 failed, 1 passed in 0.28s

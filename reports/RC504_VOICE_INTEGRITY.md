@@ -1,0 +1,8 @@
+# RC504 — Voice Checkpoint Integrity & Performance Telemetry
+
+- With known local model inventory, rehash distinct selected reference content before final output/review and before writing newly synthesized base/fragment checkpoints. Detect same-size same-mtime substitutions. Checks use cancellation-aware SHA256, not a snapshot of native SDK weights.
+- Known-inventory clause recovery cache namespace includes reference fingerprint. Old clause cache entries are left intact but are not reused in that mode. Base checkpoint namespace remains RC503-compatible.
+- Validate source signature of borrowed clause audio during read and at final publication/review. Do not publish a result when the borrowed file changes.
+- Report model_profile_checks, model_profile_seconds and reference_recheck_seconds in timing output (and review report). The time fields are nondeterministic; isolated worker test validates them separately while preserving exact comparison of other fields and samples.
+- No new model or dependency. Unknown model inventory still uses legacy compatibility. Actual loaded SDK weights are not identified, same-metadata replacement of cached audio itself is not detected by signature checks, and concurrent mutation cannot be ruled out completely. Additional reference reads cost I/O; no demonstrated speedup. No native model/Windows GUI or full-system acceptance.
+- 3 new tests; focused regression 15 passed; expanded regression 1013 passed. Initial expanded run failed the exact direct/worker report equality due solely to new timing fields; updated assertion to validate those fields separately. Compileall successful.

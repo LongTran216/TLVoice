@@ -1,0 +1,59 @@
+{
+  "scope": "Actual fixture PCM plus reference-derived speech regions, not model inference or WER.",
+  "baseline": {
+    "version": "18.0.264rc1082",
+    "edge_counts": [
+      1,
+      1
+    ],
+    "reviewed": [],
+    "unchanged": true,
+    "full_suspects": 0,
+    "partial_suspects": 0,
+    "stale": "legacy",
+    "invalid_map": "available",
+    "uncovered": 15856
+  },
+  "candidate": {
+    "version": "18.0.266rc1084",
+    "edge_counts": [
+      1,
+      1
+    ],
+    "reviewed": [
+      [
+        150,
+        500,
+        "Kiểm tra biên đầu câu"
+      ],
+      [
+        150,
+        1250,
+        "Câu ít giao vùng VAD · cần nghe"
+      ],
+      [
+        1000,
+        1250,
+        "Kiểm tra biên cuối câu"
+      ]
+    ],
+    "unchanged": true,
+    "full_suspects": 1,
+    "partial_suspects": 0,
+    "stale": "stale",
+    "invalid_map": "invalid",
+    "uncovered": 15856
+  },
+  "gates": {
+    "version": true,
+    "edge_detection_parity": true,
+    "exact_review_windows": true,
+    "no_mutation": true,
+    "silent_cue_suspect": true,
+    "partial_not_negative": true,
+    "stale_blocked": true,
+    "malformed_map_rejected": true,
+    "recall_geometry_parity": true
+  },
+  "passed": true
+}

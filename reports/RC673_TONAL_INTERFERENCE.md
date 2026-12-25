@@ -1,0 +1,7 @@
+# RC673 – Adaptive Noise & Speech Intelligence
+
+Adds one conservative alternate recovery route for coherent narrowband interference from 1800–5500 Hz, 1–12 second mono 16 kHz windows. Frequency and amplitude stability, spectral concentration, residual energy and attenuation gates are mandatory. Rejects pure tones, changing frequencies/amplitudes, clipping, nonfinite PCM and unsupported window lengths. No extra ASR calls, no source mutation, no sample-clock modification. Changed recovery epochs invalidate stale alternate recovery caches. This is not speech detection or music separation; a stationary musical tone could satisfy the heuristic. Existing alternate route is retained if rejected.
+
+Synthetic two-second signal: 440 Hz amplitude .025 and 730 Hz amplitude .015, with 2713.7 Hz interference amplitude .12. Compared existing speech-band+gain versus new recovery view, normalized output gain against known clean reference. RMS error 0.0848608464 vs 0.0000242956; median 0.805 ms vs 4.395 ms over ten calls, Linux, OpenBLAS one thread. Both outputs 32000 samples. Not a real speech benchmark; no inference speed or WER claim.
+
+108 selected tests passed in 2.49 s, including 5 new tests. Python syntax checked. Full suite, Windows GUI and actual ASR video not tested. Broad noise/music separation, automatic encoder selection, persistent acceptance and separate inference timing remain outstanding.

@@ -1,0 +1,1 @@
+Synthetic 3000 sorted matching cues, median of 3, exact output parity. RC135 0.551352s; RC136 0.063819s. Python comparison only, excludes OCR and ASR inference.

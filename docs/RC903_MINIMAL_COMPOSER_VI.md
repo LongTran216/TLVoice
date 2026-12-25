@@ -1,0 +1,2 @@
+# RC903
+Thanh Preview: Nguồn/Audio/Mẫu, màn hình, tua, -10s/Phát/+10s/Dừng, thời gian, toàn màn hình, menu ⋯. Nút Mở riêng được ẩn; Phát tự mở nguồn. Menu chứa âm lượng, tốc độ, phát lại, mở ngoài, xem khung xuất và bố cục. Các chức năng cũ giữ nguyên. Không thêm model. Engine không cộng trùng mã quan sát chiến lược trong một tác vụ. Chưa nghiệm thu Qt/Windows/DPI hoặc benchmark ASR thực tế. Cần kiểm tra menu tại DPI 100/125/150/200%, âm lượng, tốc độ, khung dọc, Esc và đổi nguồn. Chưa hợp nhất toàn bộ ASR/VAD/CTC, chưa thêm timeline/waveform.

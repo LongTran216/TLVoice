@@ -1,0 +1,4 @@
+.............                                                            [100%]
+13 passed in 0.23s
+compileall exit: 0
+Windows/PySide6 GUI and AI models not tested.

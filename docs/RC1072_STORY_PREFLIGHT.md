@@ -1,0 +1,2 @@
+# Story ownership preflight
+Balanced mode skips both inference phases only when every target has an empty ownership scope, after local, source-owner and anonymous hints are added. The existing validator cannot accept any such target. Mixed groups and deep mode are unchanged. Skipped groups count as inspected, not verified; explicit counters distinguish them. No new model. Tests use simulated providers, not actual model timing. Windows GUI remains unverified.

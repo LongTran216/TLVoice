@@ -1,0 +1,21 @@
+test_cancel (__main__.Session.test_cancel) ... ok
+test_chapter_frames (__main__.Session.test_chapter_frames) ... ok
+test_clip_pairs (__main__.Session.test_clip_pairs) ... ok
+test_exact_pcm (__main__.Session.test_exact_pcm) ... ok
+test_failed_encode (__main__.Session.test_failed_encode) ... ok
+test_failed_rename (__main__.Session.test_failed_rename) ... ok
+test_lock (__main__.Session.test_lock) ... ok
+test_missing_model (__main__.Session.test_missing_model) ... ok
+test_mp3 (__main__.Session.test_mp3) ... ok
+test_optional_review (__main__.Session.test_optional_review) ... ok
+test_receipt (__main__.Session.test_receipt) ... ok
+test_reference_change (__main__.Session.test_reference_change) ... ok
+test_repeat (__main__.Session.test_repeat) ... ok
+test_silence (__main__.Session.test_silence) ... ok
+test_source_change (__main__.Session.test_source_change) ... ok
+test_tamper (__main__.Session.test_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.829s
+
+OK

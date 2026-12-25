@@ -1,0 +1,113 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "core",
+      "files": [
+        "tests/test_rc1062_speech_completeness.py",
+        "tests/test_rc127_completeness.py",
+        "tests/test_rc133_omission_recovery.py",
+        "tests/test_rc357_internal_omissions.py",
+        "tests/test_rc586_internal_gap.py",
+        "tests/test_rc720_precision_recognition.py",
+        "tests/test_rc812_precision_recovery.py",
+        "tests/test_rc916_review_routing.py",
+        "tests/test_rc325_recognition_report.py",
+        "tests/test_rc841_selective_evidence.py",
+        "tests/test_rc747_unified_recognition.py",
+        "tests/test_rc587_recovery_priority.py",
+        "tests/test_rc874_recovery_decision.py"
+      ],
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 5.239,
+      "junit_counts": {
+        "tests": 110,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "core.xml",
+      "execution_evidence": {
+        "report": "core.execution.json",
+        "planned_files": 13,
+        "collected_files": 13,
+        "passed_files": 13,
+        "missing_files": [],
+        "collected_tests": 110,
+        "passed_tests": 110,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recognition",
+      "files": [
+        "tests/test_adaptive_asr_141.py",
+        "tests/test_asr_gap_recovery.py",
+        "tests/test_asr_resume_next.py",
+        "tests/test_rc141_recognition_director.py",
+        "tests/test_rc150_inference_director.py",
+        "tests/test_rc825_inference_director.py",
+        "tests/test_rc826_unified_inference.py",
+        "tests/test_rc859_recovery_overlap.py",
+        "tests/test_rc1031_recognition_orchestrator.py",
+        "tests/test_rc1041_autonomous_recognition.py",
+        "tests/test_rc1051_recognition_geometry.py",
+        "tests/test_rc1052_adaptive_acoustic_recovery.py",
+        "tests/test_rc149_pipeline_recovery.py",
+        "tests/test_rc140_exact_region_reuse.py",
+        "tests/test_rc585_recovery_evidence.py",
+        "tests/test_rc1061_recognition_director.py"
+      ],
+      "status": "passed",
+      "log": "recognition.log",
+      "exit_code": 0,
+      "seconds": 4.834,
+      "junit_counts": {
+        "tests": 145,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recognition.xml",
+      "execution_evidence": {
+        "report": "recognition.execution.json",
+        "planned_files": 16,
+        "collected_files": 16,
+        "passed_files": 16,
+        "missing_files": [],
+        "collected_tests": 145,
+        "passed_tests": 145,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 2,
+    "states": {
+      "passed": 2
+    },
+    "shards_with_evidence": 2,
+    "planned_files": 29,
+    "collected_files": 29,
+    "passed_files": 29,
+    "reported_counts": {
+      "tests": 255,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 255,
+    "all_shards_passed": true
+  }
+}

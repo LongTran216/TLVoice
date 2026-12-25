@@ -1,0 +1,5 @@
+# RC579 – Deep Recognition Intelligence (candidate)
+
+Phát hiện: recover_selectively ghi vùng bị từ chối ngân sách vào unresolved nhưng bỏ qua pending ở nhánh lượt đầu và nhánh thử lại ngữ cảnh. Khi bật adaptive_gaps, chuyển các vùng gap này sang pending dạng discovery, giữ nguyên unresolved và không chuyển các câu hiện hữu. Không thay đổi ngân sách chung, điều kiện kích hoạt verifier, tiêu chí chèn phụ đề hay mặc định model. Nếu ngân sách chung hết, verifier vẫn không được suy luận; nếu còn ngân sách hoặc có cache hợp lệ, verifier có thể bổ sung bằng chứng. Bằng chứng độc lập không có timecode đã xác nhận không được tự chèn.
+
+Kiểm thử mô phỏng: hai vùng bị chặn có 2 handoff thay vì 0; một lượt Whisper thực tế theo bộ đếm giả lập, không tăng ngân sách. Khi dự báo cục bộ từ chối và ngân sách chung còn, verifier giả lập bổ sung văn bản nhưng không chèn subtitle. 4 test mới; nhóm chọn lọc 139 đạt. Chưa chạy hồi quy toàn bộ, model thật, GUI/DPI/RAM Windows; chưa chứng minh tăng tốc hay giảm tỷ lệ sót lời thoại trên video thực tế. Không bổ sung model/thư viện. Đồng bộ marker source release (trước đó còn RC574).

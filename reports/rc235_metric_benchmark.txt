@@ -1,0 +1,3 @@
+old distance 3 median_ms 561.8715240000256 samples_ms [571.6149, 561.8715, 569.4828, 546.2698, 552.8749]
+distance distance 3 median_ms 0.18413199995848117 samples_ms [15.958, 0.1674, 0.1623, 0.1916, 0.1841]
+Synthetic 2000 Unicode characters, 3 edits; evaluation only, not inference.

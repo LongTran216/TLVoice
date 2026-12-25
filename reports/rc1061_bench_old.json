@@ -1,0 +1,56 @@
+{
+  "version": "18.0.242rc1060",
+  "fixture": "30 s synthetic PCM, simulated decoders",
+  "remaining_audio_seconds": 1.5,
+  "cases": {
+    "retry": {
+      "accepted": 0,
+      "calls": 0,
+      "decoded_samples": 0,
+      "deferred": 2,
+      "prior_audio_seconds": 10.5,
+      "total_audio_seconds": 10.5,
+      "unchanged_long": true,
+      "report": {
+        "eligible": 2,
+        "planned": 1,
+        "calls": 0,
+        "accepted": 0,
+        "deferred": 2,
+        "budget_denied": 1,
+        "infeasible": 0,
+        "padding_reduced": 0,
+        "budget_deferred": 0,
+        "planned_samples": 54400,
+        "decoded_samples": 0,
+        "planned_groups": 1,
+        "grouped_cues": 0,
+        "unmatched": 0
+      }
+    },
+    "independent": {
+      "accepted": 0,
+      "calls": 0,
+      "decoded_samples": 0,
+      "budget_denied": 2,
+      "prior_audio_seconds": 10.5,
+      "total_audio_seconds": 10.5,
+      "original_preserved": true,
+      "output": [
+        [
+          0,
+          0.5,
+          "hello"
+        ]
+      ],
+      "report": {
+        "calls": 0,
+        "audio_seconds": 0.0,
+        "budget_denied": 2,
+        "accepted": 0,
+        "unresolved": 0,
+        "cache_hits": 0
+      }
+    }
+  }
+}

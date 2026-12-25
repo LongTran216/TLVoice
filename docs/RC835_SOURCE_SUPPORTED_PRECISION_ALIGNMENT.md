@@ -1,0 +1,10 @@
+# RC835 – Source-Supported Precision Alignment
+
+## Cause and scope
+The original segment start/end may be lost during word splitting and semantic reconstruction, while `word_bounds` uses valid word timestamps. The main Whisper non-fast alignment path now carries original external segment edges as secondary evidence. Internal split edges retain their word timing; source metadata is discarded when different nested cue texts are merged. Fast and explicit CTC modes retain their previous alignment behavior.
+
+## Decision
+Default head/tail expansion limits remain 160 ms. An original segment edge may increase the bound to at most 320 ms, never beyond that original edge for the extra allowance. All existing isolated VAD, continuous PCM, neighbouring cue, overlap, karaoke and cancellation protections remain. No change to text, no unconditional restoration of a segment envelope, no additional ASR call. `source_supported_head` and `source_supported_tail` count extended edges beyond the default limit in recognition diagnostics. The final audit remains read-only and uses its original independent limits; it does not retain source-edge indices across subsequent recovery/reordering.
+
+## Evidence and tradeoffs
+Synthetic PCM: reference 500–1500 ms; word timing 750–1250 ms; ordinary 160 ms limits leave both boundaries unresolved, while RC835 restores 500–1500 ms with supporting ASR envelope, PCM and VAD. No VAD, discontinuous PCM, neighbour conflict or excessive expansion still prevents the corresponding extension. Eight new tests; 93 selected tests passed in 2.97 seconds (Linux, Python environment shown in report). PCM/VAD and ASR segment timestamps are not independent lexical proof: padding, background music and missed words may still cause ambiguity, and longer checks can marginally increase CPU work. No new multilingual forced-alignment model; no real-speech WER/recall or boundary error benchmark, full-suite or Windows/Qt/DPI acceptance. Preview/export unchanged. Source ZIP only, not a bundled portable runtime.

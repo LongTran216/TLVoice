@@ -1,0 +1,2 @@
+# Known issues
+PySide6 unavailable in build environment; installation attempt failed. GUI and gestures not verified. Timeline audio track is empty; no thumbnail extraction or multitrack mixing. Large subtitle tables and long video performance unmeasured. Undo limited to timeline edits; row identity guard is conservative but not a persistent cue ID. Existing advanced options can consume height when expanded. Windows and AI engines not validated.

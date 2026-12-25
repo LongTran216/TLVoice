@@ -1,0 +1,17 @@
+[
+  "tests/test_rc1020_workflow_commit.py",
+  "tests/test_rc1021_atomic_storage.py",
+  "tests/test_rc1022_release_candidate.py",
+  "tests/test_rc1023_shared_speech_pcm.py",
+  "tests/test_rc1024_adaptive_padding_salvage.py",
+  "tests/test_rc1025_persistent_character.py",
+  "tests/test_rc1026_contextual_language.py",
+  "tests/test_rc1027_semantic_dubbing.py",
+  "tests/test_rc1028_visual_processing.py",
+  "tests/test_rc1029_unified_storage.py",
+  "tests/test_rc1030_quality_gate.py",
+  "tests/test_rc1031_recognition_orchestrator.py",
+  "tests/test_rc1032_acoustic_reasoning.py",
+  "tests/test_rc1033_precision_speaker.py",
+  "tests/test_rc1034_long_story.py"
+]

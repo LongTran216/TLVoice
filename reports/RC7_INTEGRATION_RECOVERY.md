@@ -1,0 +1,8 @@
+# RC7 Integration & Recovery
+Base: RC7 Manual Timing Workspace. No new release number; development snapshot.
+
+Implemented: translation checkpoint/resume, validated OCR fixed-ROI time interval transfer (32 intervals maximum), optional RapidOCR dependency and preservation in INSTALL.bat, checksum validation and preparation progress/cancellation. No automatic model download during inference. OPUS-MT remains removed. Existing model folders are not deleted.
+
+Tests: PYTHONPATH=src pytest -q tests/test_rc7_completion.py tests/test_local_translation.py tests/test_ocr_batch_rc7.py tests/test_ocr_timing_refinement.py tests/test_video_ocr_extraction.py tests/test_rapid_setup.py --disable-warnings: 27 passed in 4.45s. compileall passed. Translation inference mocked; real Tesseract/FFmpeg tests included. No full regression, no Windows UI, no dependency lock resolution, no real HY-MT or RapidOCR inference. Manual uv sync must include --extra rapidocr to retain that optional package. Checkpoint writes after each translated cue, keyed by source cue list, model and server file identity (metadata, not content hash). To force retranslation remove corresponding checkpoint after backup. Region transfer is current-session only, confidence heuristics do not guarantee subtitle identity; user must review. More than 32 disjoint intervals rejected rather than silently dropping or merging gaps.
+
+Open: all previous backlog and cumulative roadmap gates remain active, in particular native PTS, auto tracking, missing short captions, dual OCR, persistent OCR, adaptive CPU/RAM, model lifecycle, speaker benchmarks, synchronized realtime mixer, project automation and portable release. Not a completed RC7 release.

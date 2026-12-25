@@ -1,0 +1,22 @@
+.venv/
+.uv/
+__pycache__/
+*.py[cod]
+*.db
+data/
+exports/
+logs/
+build/
+dist/
+*.spec
+
+# Generated caches & runtime artifacts
+.vnvoice-chapter-cache/
+.vnvoice-cycle-cache/
+.vnvoice-loudness-cache/
+.vnvoice-mux-cache/
+.env
+.env.*
+!.env.example
+reports/local_benchmarks/
+*.tmp

@@ -1,0 +1,3 @@
+# RC1066 revision B – internal candidate
+Expands explicit speech tags and adds bounded same-paragraph two-anchor quote bridging. Existing labels unchanged on the supplied novel; six new proposals, no validated ground truth. Bridge did not add proposals on that novel. No new model. This is not a production release or completion of unified narrative intelligence. Scoped anonymous identity merging, scene memory and selective AI remain unresolved. Windows GUI and real inference not verified.
+Run VERIFY_RC1066.bat. Export review rows using `.venv\Scripts\python.exe scripts\audit_rc1066_review.py source.txt review.csv`.

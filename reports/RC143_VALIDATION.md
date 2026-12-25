@@ -1,0 +1,8 @@
+# RC143 – Precision Timecode Intelligence
+Base RC142; version 18.0.6rc143. No new dependencies.
+- Precise mode retains conservative onset refinement; requires exact zero for most skipped prefix frames. Adds bounded tail trimming on exact zero PCM, only after audible evidence, with 40 ms margin and minimum cue duration. Nonzero quiet tails protected. Balanced/fast unchanged.
+- Precise mode selects changed or VAD-disagreeing cues for optional Chinese CTC, up to four per 60-second bucket. No model download; absent/incompatible model leaves acoustic result and records status. Explicit CTC still evaluates all eligible cues. Existing speaker boundary guard retained. CTC instance shared lazily with recall and omission stages; Whisper released before loading CTC. Not a global verification queue.
+- Fully nested distinct transcripts are merged as separate lines in preceding cue rather than dropped; this preserves text but not independent speaker timing. Partial overlaps retain prior clipping policy. No claim of overlap recovery.
+- Coverage output includes timing decision counts before recovery, selective CTC counts/status, updated UI label and tooltip.
+- Selected regression tests: 146 passed, 1 skipped; synthetic audio and mocked CTC; no real inference, Windows GUI, full suite, portable build or actual performance comparison.
+- Remaining: full global verification budget across engines, calibrated speech/music/noise classification, hard-subtitle auto detection, full workspace redesign, two-sided forced alignment beyond supported Chinese model, independent overlap tracks, real-data acceptance and RC144 hybrid improvements. Existing early onset heuristics and digital tail rule cannot reliably distinguish speech/music; no guaranteed timecode accuracy.

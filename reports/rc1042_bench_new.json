@@ -1,0 +1,54 @@
+{
+  "version": "18.0.224rc1042",
+  "cases": [
+    {
+      "scenario": "uncertain_starvation",
+      "model_loads": [
+        "sensevoice",
+        "paraformer-zh"
+      ],
+      "decode_calls": 2,
+      "decoded_samples": 32000,
+      "applied": 1,
+      "last_corrected": true,
+      "requested": {
+        "sensevoice": 1,
+        "paraformer-zh": 1
+      },
+      "preflight_excluded": {
+        "uncertain_original_audio": 5
+      }
+    },
+    {
+      "scenario": "overlap_starvation",
+      "model_loads": [
+        "sensevoice",
+        "paraformer-zh"
+      ],
+      "decode_calls": 2,
+      "decoded_samples": 32000,
+      "applied": 1,
+      "last_corrected": true,
+      "requested": {
+        "sensevoice": 1,
+        "paraformer-zh": 1
+      },
+      "preflight_excluded": {
+        "overlap": 5
+      }
+    },
+    {
+      "scenario": "missing_second",
+      "model_loads": [],
+      "decode_calls": 0,
+      "decoded_samples": 0,
+      "applied": 0,
+      "last_corrected": false,
+      "requested": {
+        "sensevoice": 0,
+        "paraformer-zh": 0
+      },
+      "preflight_excluded": {}
+    }
+  ]
+}

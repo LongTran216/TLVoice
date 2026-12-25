@@ -1,0 +1,78 @@
+{
+  "version": "18.0.206rc1024",
+  "fixture": "synthetic PCM; fake decoder",
+  "cases": [
+    {
+      "mode": "balanced",
+      "first_padding_nonzero": false,
+      "calls": 1,
+      "audio_seconds": 1.0,
+      "coverage_gain_ms": 400,
+      "remaining_ms": 400,
+      "deferred": 1,
+      "cues": [
+        [
+          1000,
+          1400,
+          "test"
+        ]
+      ],
+      "padding_evidence_reads": 2,
+      "padding_evidence_hits": 4
+    },
+    {
+      "mode": "balanced",
+      "first_padding_nonzero": true,
+      "calls": 1,
+      "audio_seconds": 1.0,
+      "coverage_gain_ms": 400,
+      "remaining_ms": 400,
+      "deferred": 1,
+      "cues": [
+        [
+          2500,
+          2900,
+          "test"
+        ]
+      ],
+      "padding_evidence_reads": 4,
+      "padding_evidence_hits": 8
+    },
+    {
+      "mode": "deep",
+      "first_padding_nonzero": false,
+      "calls": 1,
+      "audio_seconds": 1.0,
+      "coverage_gain_ms": 400,
+      "remaining_ms": 400,
+      "deferred": 1,
+      "cues": [
+        [
+          1000,
+          1400,
+          "test"
+        ]
+      ],
+      "padding_evidence_reads": 2,
+      "padding_evidence_hits": 4
+    },
+    {
+      "mode": "deep",
+      "first_padding_nonzero": true,
+      "calls": 1,
+      "audio_seconds": 1.0,
+      "coverage_gain_ms": 400,
+      "remaining_ms": 400,
+      "deferred": 1,
+      "cues": [
+        [
+          2500,
+          2900,
+          "test"
+        ]
+      ],
+      "padding_evidence_reads": 4,
+      "padding_evidence_hits": 8
+    }
+  ]
+}

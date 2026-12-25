@@ -1,0 +1,81 @@
+{
+  "baseline": {
+    "version": "18.0.197rc1015",
+    "scope": "synthetic PCM, no real TTS",
+    "1500": {
+      "review_starts_ms": [
+        0,
+        1000
+      ],
+      "blocked_rows": [
+        2
+      ],
+      "tail_removed_frames": 0,
+      "export": "blocked",
+      "reason": "Câu 2 vượt cuối video 0.50s khi giữ giọng tự nhiên; không xuất track thiếu lời."
+    },
+    "2200": {
+      "review_starts_ms": [
+        0,
+        1000
+      ],
+      "blocked_rows": [],
+      "tail_removed_frames": 0,
+      "export": "ok",
+      "frames": 52800,
+      "nonzero_frames": 21600,
+      "starts_ms": [
+        0,
+        1000
+      ],
+      "actual_speed": [
+        1.0,
+        1.0
+      ]
+    },
+    "synthesis_calls": 8
+  },
+  "candidate": {
+    "version": "18.0.198rc1016",
+    "scope": "synthetic PCM, no real TTS",
+    "1500": {
+      "review_starts_ms": [
+        0,
+        750
+      ],
+      "blocked_rows": [],
+      "tail_removed_frames": 12000,
+      "export": "ok",
+      "frames": 36000,
+      "nonzero_frames": 21600,
+      "starts_ms": [
+        0,
+        750
+      ],
+      "actual_speed": [
+        1.0,
+        1.0
+      ]
+    },
+    "2200": {
+      "review_starts_ms": [
+        0,
+        750
+      ],
+      "blocked_rows": [],
+      "tail_removed_frames": 6000,
+      "export": "ok",
+      "frames": 52800,
+      "nonzero_frames": 21600,
+      "starts_ms": [
+        0,
+        750
+      ],
+      "actual_speed": [
+        1.0,
+        1.0
+      ]
+    },
+    "synthesis_calls": 8
+  }
+}

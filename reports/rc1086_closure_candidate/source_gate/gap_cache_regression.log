@@ -1,0 +1,14 @@
+test_benchmark (test_rc1008_gap.Gap.test_benchmark) ... ok
+test_damage (test_rc1008_gap.Gap.test_damage) ... ok
+test_distinct (test_rc1008_gap.Gap.test_distinct) ... ok
+test_identity (test_rc1008_gap.Gap.test_identity) ... ok
+test_limited_cache_probe (test_rc1008_gap.Gap.test_limited_cache_probe) ... ok
+test_no_budget (test_rc1008_gap.Gap.test_no_budget) ... ok
+test_resume (test_rc1008_gap.Gap.test_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.087s
+
+OK
+cold {'calls': 16, 'audio_seconds': 12.0, 'budget_denied': 0, 'accepted': 8, 'pass_hits': 0, 'saved_audio_seconds': 0.0, 'distinct_beam_adjustments': 0, 'cache_only_probes': 0, 'planned': 8, 'checked': 8, 'new_candidates': 8, 'deferred': 0, 'unresolved': 0, 'deferred_regions': [], 'unresolved_regions': [], 'status': 'checked', 'tight_retry_queued': 0, 'tight_retry_checked': 0, 'tight_retry_accepted': 0, 'tight_retry_deferred': 0, 'tight_retry_blocked_hits': 0, 'digital_silence_skipped': 0, 'digital_silence_samples': 0, 'digital_silent_rows_rejected': 0}
+warm {'calls': 0, 'audio_seconds': 0.0, 'budget_denied': 0, 'accepted': 8, 'pass_hits': 16, 'saved_audio_seconds': 12.0, 'distinct_beam_adjustments': 0, 'cache_only_probes': 0, 'planned': 8, 'checked': 8, 'new_candidates': 0, 'deferred': 0, 'unresolved': 0, 'deferred_regions': [], 'unresolved_regions': [], 'status': 'checked', 'tight_retry_queued': 0, 'tight_retry_checked': 0, 'tight_retry_accepted': 0, 'tight_retry_deferred': 0, 'tight_retry_blocked_hits': 0, 'digital_silence_skipped': 0, 'digital_silence_samples': 0, 'digital_silent_rows_rejected': 0}

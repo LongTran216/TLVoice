@@ -1,0 +1,10 @@
+[
+  "tests/test_rc1063_speaker_resolution.py",
+  "tests/test_rc251_turn_context.py",
+  "tests/test_rc759_turn_priority.py",
+  "tests/test_rc253_unified_speaker.py",
+  "tests/test_rc381_speaker_overlap.py",
+  "tests/test_rc1043_contextual_speaker.py",
+  "tests/test_rc250_identity_verification.py",
+  "tests/test_rc478_rival_identity.py"
+]

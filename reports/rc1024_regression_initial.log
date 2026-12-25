@@ -1,0 +1,27 @@
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 68%]
+...............F........................................................ [ 82%]
+........................................................................ [ 96%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+______________________ test_deep_projection_not_repeated _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-66/test_deep_projection_not_repea0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa2673337e0>
+
+    def test_deep_projection_not_repeated(tmp_path,monkeypatch):
+        from vnvoice import deep_gap_recovery as deep
+        from test_rc660_boundary_recovery import run
+        from test_rc659_strategy_dashboard import source
+        from test_rc356_deep_recall import Model,row
+>       original=deep.timed_rows; calls=[]
+                 ^^^^^^^^^^^^^^^
+E       AttributeError: module 'vnvoice.deep_gap_recovery' has no attribute 'timed_rows'
+
+tests/test_rc813_recovery_decision.py:50: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_rc813_recovery_decision.py::test_deep_projection_not_repeated - AttributeError: module 'vnvoice.deep_gap_recovery' has no attribute 'timed_rows'
+1 failed, 521 passed in 22.72s

@@ -1,0 +1,7 @@
+# RC521 – Compact Speaker Workspace
+
+Based on RC520. Hybrid approved PA2 + PA3. Existing callbacks retained. Quick presets are explicit actions: Fast disables optional voice classification, TTS suggestions and review marking; Balanced enables those existing options; Deep also opens manual experimental review. All presets select speaker identity mode and disable experimental cluster splitting; existing settings are not overridden at startup. Presets do not initiate inference. No new model or dependency.
+
+Live metrics count distinct assigned labels, assigned rows and unknown rows using the existing retry predicate; labels are not actual speaker counts or accuracy. Refreshes coalesced on model changes; no model inference for metrics. Existing shared progress/status retained. Advanced options, experimental review and existing voice binding/maintenance panel can be collapsed. Existing voice-group modes, retry restriction, model selector and manual callbacks retained. No automatic review chain, no new per-speaker confidence bars or new progress engine.
+
+Testing: Linux, PySide6 unavailable; AST/source-level wiring and pure logic tested; Windows GUI, DPI, theme and model inference not tested. RC520 recognition code unchanged. Expanded regression selection differs from prior RC520 selection. The regression was run before adding a final busy-queue preset guard; focused suite rerun afterwards. Not production GUI acceptance.

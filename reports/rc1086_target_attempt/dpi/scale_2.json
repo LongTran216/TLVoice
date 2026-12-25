@@ -1,0 +1,8 @@
+{
+  "status": "FAILED",
+  "platform": "linux",
+  "checks": [],
+  "note": "Geometry and screenshot smoke test only; manual DPI, playback and model acceptance still required.",
+  "qt_scale_factor": "2",
+  "error": "ModuleNotFoundError(\"No module named 'PySide6'\")"
+}

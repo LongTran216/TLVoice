@@ -1,0 +1,21 @@
+[
+  "tests/test_rc1025_persistent_character.py",
+  "tests/test_rc203_speaker_regions.py",
+  "tests/test_rc243_speaker_accuracy.py",
+  "tests/test_rc248_contextual_speaker.py",
+  "tests/test_rc249_speaker_boundary.py",
+  "tests/test_rc253_unified_speaker.py",
+  "tests/test_rc258_speaker_report.py",
+  "tests/test_rc372_speaker_identity.py",
+  "tests/test_rc381_speaker_overlap.py",
+  "tests/test_rc597_locked_speaker_binding.py",
+  "tests/test_rc729_deep_speaker.py",
+  "tests/test_rc762_adaptive_speaker_evidence.py",
+  "tests/test_rc763_intelligent_speaker_profile.py",
+  "tests/test_rc764_adaptive_speaker_recovery.py",
+  "tests/test_rc975_mixed_speaker_preflight.py",
+  "tests/test_rc981_speaker_correction.py",
+  "tests/test_rc998_speaker_handoff.py",
+  "tests/test_speaker_casting.py",
+  "tests/test_speaker_engines_106.py"
+]

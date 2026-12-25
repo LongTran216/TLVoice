@@ -1,0 +1,28 @@
+{
+  "kind": "synthetic event/candidate counts; no Qt FPS measurement",
+  "drag_rc1018": {
+    "repaint_requests": 3,
+    "final_interval": [
+      400,
+      500
+    ]
+  },
+  "drag_rc1017": {
+    "repaint_requests": 300,
+    "final_interval": [
+      400,
+      500
+    ]
+  },
+  "internal_source_waveform": {
+    "old_bucket_visits": 512,
+    "new_bucket_visits": 32,
+    "visible_parity": true
+  },
+  "short_cue": {
+    "actual_width_px": 0.1,
+    "painted_width_px": 4,
+    "old_hit": false,
+    "new_hit": true
+  }
+}

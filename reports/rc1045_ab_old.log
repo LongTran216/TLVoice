@@ -1,0 +1,290 @@
+F.FFFFFFFFF.....FFFF.                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_current_relationship_before_old_exact __________________
+
+    def test_current_relationship_before_old_exact():
+        c=timeline(); rows=context_rows(c,[10],{i:'vi'+str(i) for i in range(10)})['speaker_examples']
+>       assert [r['id'] for r in rows]==[5,0]
+E       assert [0, 5] == [5, 0]
+E         
+E         At index 0 diff: 0 != 5
+E         
+E         Full diff:
+E           [
+E         +     0,
+E               5,
+E         -     0,
+E           ]
+
+/tmp/rc1045_ab_test.py:19: AssertionError
+____________ test_distant_exact_does_not_crowd_out_current_speaker _____________
+
+    def test_distant_exact_does_not_crowd_out_current_speaker():
+        c=timeline(); c[1].speaker='B'; c[1].text='repeat B'; c[4].speaker='B'; c[9].speaker='B'; c[9].text='repeat B'
+        rows=context_rows(c,[9,10],{i:str(i) for i in range(9)})['speaker_examples']
+>       assert [r['id'] for r in rows]==[4,3,1,0]
+E       assert [1, 0, 4, 3] == [4, 3, 1, 0]
+E         
+E         At index 0 diff: 1 != 4
+E         
+E         Full diff:
+E           [
+E         +     1,
+E         +     0,
+E               4,
+E               3,
+E         -     1,
+E         -     0,
+E           ]
+
+/tmp/rc1045_ab_test.py:34: AssertionError
+__________ test_sparse_repair_marks_actual_requested_scene_transition __________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f93f03a6650>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_sparse_repair_marks_actua0')
+
+    def test_sparse_repair_marks_actual_requested_scene_transition(monkeypatch,tmp_path):
+        monkeypatch.setenv('LOCALAPPDATA',str(tmp_path)); monkeypatch.setattr(st,'limit',lambda _:0)
+        c=timeline()[:6]; calls=[]
+        def generate(payload,*args):
+            data=json.loads(payload['contents'][0]['parts'][0]['text']); calls.append(data)
+            ids=[r['id'] for r in data['lines']]
+            if len(calls)==1: ids=[1,2,3,5]
+            return json.dumps([{'id':i,'text':str(i)} for i in ids])
+        result=st.translate(c,'zh','vi','k','m','film','',12,None,None,generate,{'film':'film'})
+        assert len(calls)==2 and [x['id'] for x in calls[1]['lines']]==[0,4]
+>       assert calls[1]['lines'][1]['context_break']
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'context_break'
+
+/tmp/rc1045_ab_test.py:48: KeyError
+______________________ test_web_export_marks_scene_blocks ______________________
+
+    def test_web_export_marks_scene_blocks():
+        c=timeline(); rows=st.export_bundle(c,'zh','vi','film','')['lines']
+>       assert [r['context_block'] for r in rows]==[0]*3+[1]*8
+                ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'context_block'
+
+/tmp/rc1045_ab_test.py:56: KeyError
+______________ test_gemini_snapshot_protects_source_and_metadata _______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f93f03a6c40>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-144/test_gemini_snapshot_protects_0')
+
+    def test_gemini_snapshot_protects_source_and_metadata(monkeypatch,tmp_path):
+        monkeypatch.setenv('LOCALAPPDATA',str(tmp_path)); monkeypatch.setattr(st,'limit',lambda _:0)
+        c=[Cue(0,1000,'first',speaker='A'),Cue(1000,2000,'second',speaker='B')]
+        original=[replace(row) for row in c]; calls=[]
+        def generate(payload,*args):
+            data=json.loads(payload['contents'][0]['parts'][0]['text']); calls.append(data)
+            c[1].text='changed'; c[1].speaker='C'; c[1].end_ms=9000
+            return json.dumps([{'id':r['id'],'text':'vi'} for r in data['lines']])
+        result=st.translate(c,'zh','vi','k','m','film','',1,None,None,generate,{'film':'film'})
+>       assert calls[1]['lines'][0]['text']=='second'
+E       AssertionError: assert 'changed' == 'second'
+E         
+E         - second
+E         + changed
+
+/tmp/rc1045_ab_test.py:68: AssertionError
+_ test_numeric_marker_attached_to_entire_number[1.5% \u548c 2.5-1,5 v\xe0 2,5%] _
+
+source = '1.5% 和 2.5', target = '1,5 và 2,5%'
+
+    @pytest.mark.parametrize('source,target', [
+        ('1.5% 和 2.5','1,5 và 2,5%'),
+        ('12:30:45','12:30 45'),
+        ('-1.5 和 1.8','1,5 và -1,8'),
+        ('1.234.5% 和 2.234.5','1,234,5 và 2,234,5%'),
+        ('+2.5 和 2.9','2,5 và +2,9'),
+    ])
+    def test_numeric_marker_attached_to_entire_number(source,target):
+        c=Cue(0,1000,source)
+        warnings=[w for item in audit_translation([c],[replace(c,text=target)],'zh','vi') for w in item['warnings']]
+>       assert any('Dấu số' in w for w in warnings)
+E       assert False
+E        +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f056ab50>)
+
+/tmp/rc1045_ab_test.py:82: AssertionError
+_______ test_numeric_marker_attached_to_entire_number[12:30:45-12:30 45] _______
+
+source = '12:30:45', target = '12:30 45'
+
+    @pytest.mark.parametrize('source,target', [
+        ('1.5% 和 2.5','1,5 và 2,5%'),
+        ('12:30:45','12:30 45'),
+        ('-1.5 和 1.8','1,5 và -1,8'),
+        ('1.234.5% 和 2.234.5','1,234,5 và 2,234,5%'),
+        ('+2.5 和 2.9','2,5 và +2,9'),
+    ])
+    def test_numeric_marker_attached_to_entire_number(source,target):
+        c=Cue(0,1000,source)
+        warnings=[w for item in audit_translation([c],[replace(c,text=target)],'zh','vi') for w in item['warnings']]
+>       assert any('Dấu số' in w for w in warnings)
+E       assert False
+E        +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f00fa400>)
+
+/tmp/rc1045_ab_test.py:82: AssertionError
+_ test_numeric_marker_attached_to_entire_number[-1.5 \u548c 1.8-1,5 v\xe0 -1,8] _
+
+source = '-1.5 和 1.8', target = '1,5 và -1,8'
+
+    @pytest.mark.parametrize('source,target', [
+        ('1.5% 和 2.5','1,5 và 2,5%'),
+        ('12:30:45','12:30 45'),
+        ('-1.5 和 1.8','1,5 và -1,8'),
+        ('1.234.5% 和 2.234.5','1,234,5 và 2,234,5%'),
+        ('+2.5 和 2.9','2,5 và +2,9'),
+    ])
+    def test_numeric_marker_attached_to_entire_number(source,target):
+        c=Cue(0,1000,source)
+        warnings=[w for item in audit_translation([c],[replace(c,text=target)],'zh','vi') for w in item['warnings']]
+>       assert any('Dấu số' in w for w in warnings)
+E       assert False
+E        +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f056be00>)
+
+/tmp/rc1045_ab_test.py:82: AssertionError
+_ test_numeric_marker_attached_to_entire_number[1.234.5% \u548c 2.234.5-1,234,5 v\xe0 2,234,5%] _
+
+source = '1.234.5% 和 2.234.5', target = '1,234,5 và 2,234,5%'
+
+    @pytest.mark.parametrize('source,target', [
+        ('1.5% 和 2.5','1,5 và 2,5%'),
+        ('12:30:45','12:30 45'),
+        ('-1.5 和 1.8','1,5 và -1,8'),
+        ('1.234.5% 和 2.234.5','1,234,5 và 2,234,5%'),
+        ('+2.5 和 2.9','2,5 và +2,9'),
+    ])
+    def test_numeric_marker_attached_to_entire_number(source,target):
+        c=Cue(0,1000,source)
+        warnings=[w for item in audit_translation([c],[replace(c,text=target)],'zh','vi') for w in item['warnings']]
+>       assert any('Dấu số' in w for w in warnings)
+E       assert False
+E        +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f05bbed0>)
+
+/tmp/rc1045_ab_test.py:82: AssertionError
+_ test_numeric_marker_attached_to_entire_number[+2.5 \u548c 2.9-2,5 v\xe0 +2,9] _
+
+source = '+2.5 和 2.9', target = '2,5 và +2,9'
+
+    @pytest.mark.parametrize('source,target', [
+        ('1.5% 和 2.5','1,5 và 2,5%'),
+        ('12:30:45','12:30 45'),
+        ('-1.5 和 1.8','1,5 và -1,8'),
+        ('1.234.5% 和 2.234.5','1,234,5 và 2,234,5%'),
+        ('+2.5 和 2.9','2,5 và +2,9'),
+    ])
+    def test_numeric_marker_attached_to_entire_number(source,target):
+        c=Cue(0,1000,source)
+        warnings=[w for item in audit_translation([c],[replace(c,text=target)],'zh','vi') for w in item['warnings']]
+>       assert any('Dấu số' in w for w in warnings)
+E       assert False
+E        +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f00fb030>)
+
+/tmp/rc1045_ab_test.py:82: AssertionError
+_ test_translation_consistency_scoped_to_known_speaker_and_scene[A-15000-False] _
+
+speaker = 'A', gap = 15000, expect = False
+
+    @pytest.mark.parametrize('speaker,gap,expect',[('A',15000,False),('Chưa rõ',0,False),('Chưa rõ · Chưa xác định',0,False),('None',0,False),('A',0,True)])
+    def test_translation_consistency_scoped_to_known_speaker_and_scene(speaker,gap,expect):
+        c=[Cue(0,1000,'你好',speaker=speaker),Cue(1000+gap,2000+gap,'你好',speaker=speaker)]
+        out=[replace(c[0],text='Chào anh'),replace(c[1],text='Chào ngươi')]
+        warnings=[w for item in audit_translation(c,out,'zh','vi') for w in item['warnings']]
+>       assert any('Cùng câu nguồn' in w for w in warnings)==expect
+E       assert True == False
+E        +  where True = any(<generator object test_translation_consistency_scoped_to_known_speaker_and_scene.<locals>.<genexpr> at 0x7f93f05b9be0>)
+
+/tmp/rc1045_ab_test.py:103: AssertionError
+_ test_translation_consistency_scoped_to_known_speaker_and_scene[Ch\u01b0a r\xf5-0-False] _
+
+speaker = 'Chưa rõ', gap = 0, expect = False
+
+    @pytest.mark.parametrize('speaker,gap,expect',[('A',15000,False),('Chưa rõ',0,False),('Chưa rõ · Chưa xác định',0,False),('None',0,False),('A',0,True)])
+    def test_translation_consistency_scoped_to_known_speaker_and_scene(speaker,gap,expect):
+        c=[Cue(0,1000,'你好',speaker=speaker),Cue(1000+gap,2000+gap,'你好',speaker=speaker)]
+        out=[replace(c[0],text='Chào anh'),replace(c[1],text='Chào ngươi')]
+        warnings=[w for item in audit_translation(c,out,'zh','vi') for w in item['warnings']]
+>       assert any('Cùng câu nguồn' in w for w in warnings)==expect
+E       assert True == False
+E        +  where True = any(<generator object test_translation_consistency_scoped_to_known_speaker_and_scene.<locals>.<genexpr> at 0x7f93f05b8ee0>)
+
+/tmp/rc1045_ab_test.py:103: AssertionError
+_ test_translation_consistency_scoped_to_known_speaker_and_scene[Ch\u01b0a r\xf5 \xb7 Ch\u01b0a x\xe1c \u0111\u1ecbnh-0-False] _
+
+speaker = 'Chưa rõ · Chưa xác định', gap = 0, expect = False
+
+    @pytest.mark.parametrize('speaker,gap,expect',[('A',15000,False),('Chưa rõ',0,False),('Chưa rõ · Chưa xác định',0,False),('None',0,False),('A',0,True)])
+    def test_translation_consistency_scoped_to_known_speaker_and_scene(speaker,gap,expect):
+        c=[Cue(0,1000,'你好',speaker=speaker),Cue(1000+gap,2000+gap,'你好',speaker=speaker)]
+        out=[replace(c[0],text='Chào anh'),replace(c[1],text='Chào ngươi')]
+        warnings=[w for item in audit_translation(c,out,'zh','vi') for w in item['warnings']]
+>       assert any('Cùng câu nguồn' in w for w in warnings)==expect
+E       assert True == False
+E        +  where True = any(<generator object test_translation_consistency_scoped_to_known_speaker_and_scene.<locals>.<genexpr> at 0x7f93f05b9e50>)
+
+/tmp/rc1045_ab_test.py:103: AssertionError
+_ test_translation_consistency_scoped_to_known_speaker_and_scene[None-0-False] _
+
+speaker = 'None', gap = 0, expect = False
+
+    @pytest.mark.parametrize('speaker,gap,expect',[('A',15000,False),('Chưa rõ',0,False),('Chưa rõ · Chưa xác định',0,False),('None',0,False),('A',0,True)])
+    def test_translation_consistency_scoped_to_known_speaker_and_scene(speaker,gap,expect):
+        c=[Cue(0,1000,'你好',speaker=speaker),Cue(1000+gap,2000+gap,'你好',speaker=speaker)]
+        out=[replace(c[0],text='Chào anh'),replace(c[1],text='Chào ngươi')]
+        warnings=[w for item in audit_translation(c,out,'zh','vi') for w in item['warnings']]
+>       assert any('Cùng câu nguồn' in w for w in warnings)==expect
+E       assert True == False
+E        +  where True = any(<generator object test_translation_consistency_scoped_to_known_speaker_and_scene.<locals>.<genexpr> at 0x7f93f05b9cb0>)
+
+/tmp/rc1045_ab_test.py:103: AssertionError
+=========================== short test summary info ============================
+FAILED ../../rc1045_ab_test.py::test_current_relationship_before_old_exact - assert [0, 5] == [5, 0]
+  
+  At index 0 diff: 0 != 5
+  
+  Full diff:
+    [
+  +     0,
+        5,
+  -     0,
+    ]
+FAILED ../../rc1045_ab_test.py::test_distant_exact_does_not_crowd_out_current_speaker - assert [1, 0, 4, 3] == [4, 3, 1, 0]
+  
+  At index 0 diff: 1 != 4
+  
+  Full diff:
+    [
+  +     1,
+  +     0,
+        4,
+        3,
+  -     1,
+  -     0,
+    ]
+FAILED ../../rc1045_ab_test.py::test_sparse_repair_marks_actual_requested_scene_transition - KeyError: 'context_break'
+FAILED ../../rc1045_ab_test.py::test_web_export_marks_scene_blocks - KeyError: 'context_block'
+FAILED ../../rc1045_ab_test.py::test_gemini_snapshot_protects_source_and_metadata - AssertionError: assert 'changed' == 'second'
+  
+  - second
+  + changed
+FAILED ../../rc1045_ab_test.py::test_numeric_marker_attached_to_entire_number[1.5% \u548c 2.5-1,5 v\xe0 2,5%] - assert False
+ +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f056ab50>)
+FAILED ../../rc1045_ab_test.py::test_numeric_marker_attached_to_entire_number[12:30:45-12:30 45] - assert False
+ +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f00fa400>)
+FAILED ../../rc1045_ab_test.py::test_numeric_marker_attached_to_entire_number[-1.5 \u548c 1.8-1,5 v\xe0 -1,8] - assert False
+ +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f056be00>)
+FAILED ../../rc1045_ab_test.py::test_numeric_marker_attached_to_entire_number[1.234.5% \u548c 2.234.5-1,234,5 v\xe0 2,234,5%] - assert False
+ +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f05bbed0>)
+FAILED ../../rc1045_ab_test.py::test_numeric_marker_attached_to_entire_number[+2.5 \u548c 2.9-2,5 v\xe0 +2,9] - assert False
+ +  where False = any(<generator object test_numeric_marker_attached_to_entire_number.<locals>.<genexpr> at 0x7f93f00fb030>)
+FAILED ../../rc1045_ab_test.py::test_translation_consistency_scoped_to_known_speaker_and_scene[A-15000-False] - assert True == False
+ +  where True = any(<generator object test_translation_consistency_scoped_to_known_speaker_and_scene.<locals>.<genexpr> at 0x7f93f05b9be0>)
+FAILED ../../rc1045_ab_test.py::test_translation_consistency_scoped_to_known_speaker_and_scene[Ch\u01b0a r\xf5-0-False] - assert True == False
+ +  where True = any(<generator object test_translation_consistency_scoped_to_known_speaker_and_scene.<locals>.<genexpr> at 0x7f93f05b8ee0>)
+FAILED ../../rc1045_ab_test.py::test_translation_consistency_scoped_to_known_speaker_and_scene[Ch\u01b0a r\xf5 \xb7 Ch\u01b0a x\xe1c \u0111\u1ecbnh-0-False] - assert True == False
+ +  where True = any(<generator object test_translation_consistency_scoped_to_known_speaker_and_scene.<locals>.<genexpr> at 0x7f93f05b9e50>)
+FAILED ../../rc1045_ab_test.py::test_translation_consistency_scoped_to_known_speaker_and_scene[None-0-False] - assert True == False
+ +  where True = any(<generator object test_translation_consistency_scoped_to_known_speaker_and_scene.<locals>.<genexpr> at 0x7f93f05b9cb0>)
+14 failed, 7 passed in 0.14s

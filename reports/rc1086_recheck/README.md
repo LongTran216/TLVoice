@@ -1,0 +1,1 @@
+Source checkpoint only. Reject malformed speech spans. Updated two stale test fixtures to match extracted checkbox and full-map dispatcher contract. Full suite stopped on historical static assertion before fix; not rerun to completion. No model or Windows certification.

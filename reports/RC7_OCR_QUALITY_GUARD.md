@@ -1,0 +1,4 @@
+# RC7 OCR quality guard — 18.0.5rc17
+Default GUI language is simplified Chinese alone. Preview warns when >=80% of nonempty samples score below 0.45, including absent Han script in Chinese mode. Full non-hybrid OCR requires explicit confirmation before replacing existing cues when this gate fires. Raw results remain available; confidence is not calibrated accuracy. No dependency changes.
+
+28 targeted tests passed (quality guard, temporal consensus, extraction, batch, throughput). Real Tesseract Linux system model, supplied video first 3 samples: wide ROI mixed language unfiltered confidence 0.286, 0.359, 0.278; tight ROI (0.18,0.84,0.64,0.09) Chinese only outlined filter confidence 0.880,0.900,0.881; same text 我和谢氏太子区有过一段校园恋情, still contains a recognition error. Different settings, not a controlled model comparison. Full video, full regression, Windows GUI and Portable not verified. Prior backlog retained.

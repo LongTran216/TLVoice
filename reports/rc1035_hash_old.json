@@ -1,0 +1,25 @@
+{
+  "fixture": "130 MiB synthetic artifacts; no Qwen inference",
+  "rounds": [
+    {
+      "stage": "cold",
+      "hash_calls": 3,
+      "hashed_bytes": 136314880,
+      "seconds": 0.121905
+    },
+    {
+      "stage": "warm",
+      "hash_calls": 3,
+      "hashed_bytes": 136314880,
+      "seconds": 0.111877
+    },
+    {
+      "stage": "dll_changed",
+      "hash_calls": 3,
+      "hashed_bytes": 136314880,
+      "seconds": 0.12074
+    }
+  ],
+  "warm_same_identity": true,
+  "changed_identity": true
+}

@@ -1,0 +1,7 @@
+# RC220 – Adaptive RAM & Automatic Recovery
+
+Tác vụ lồng tiếng phụ đề thông thường từ GUI bật tự phục hồi khi worker trả về TTSMemoryPause có kiểu rõ ràng và có checkpoint. Worker cũ được dừng và giải phóng trước khi chờ. Chờ tối đa 45 giây, cần 3 mẫu liên tiếp cách nhau khoảng 1 giây với RAM khả dụng >= 2560 MiB. Không có telemetry thì không tự thử lại. Tối đa một lần khởi động lại; nếu tiếp tục thiếu RAM thì trả trạng thái tạm dừng để người dùng xử lý. Có thể hủy trong thời gian chờ. Ngưỡng nạp model 2048 MiB và ngưỡng khi chạy 768 MiB giữ nguyên. Khoảng dự phòng 512 MiB và thời gian chờ là chính sách bảo thủ chưa benchmark Windows.
+
+Không tự phát lại thao tác tái tạo câu, review-only, quality_retry hoặc tác vụ không có checkpoint. API worker mặc định không tự phục hồi; batch và audiobook chưa được tích hợp tự phục hồi. Lượt retry dùng lại khóa cache và quy trình render hiện tại, không bảo đảm bỏ qua mọi khâu hậu xử lý. Chỉ tiến trình con kết thúc đúng giao thức memory_pause mới được retry, không suy đoán OOM từ lỗi chung. Trong lúc chờ có thể giữ số tiến độ gần nhất; khi worker mới khởi động, tiến độ có thể trở về đầu rồi tăng theo checkpoint.
+
+Kiểm thử 107 đạt (9 kiểm thử RC220, gồm một kịch bản hai tiến trình Python thật với SDK mô phỏng). Không phải nghiệm thu áp lực RAM thật, VieNeu thật hay GUI/EXE Windows. Chưa chạy toàn bộ suite. Điều phối tài nguyên xuyên tiến trình, quota cache toàn cục và tự phục hồi batch/audiobook vẫn tồn đọng.

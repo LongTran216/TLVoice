@@ -1,0 +1,13 @@
+{
+  "frames": 60,
+  "roi": [
+    0,
+    800,
+    1920,
+    280
+  ],
+  "old_seconds": 0.28012469500004045,
+  "new_seconds": 0.02055624300010095,
+  "equal": true,
+  "scope": "exact static ROI; visual detection only"
+}

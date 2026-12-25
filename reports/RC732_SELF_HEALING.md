@@ -1,0 +1,5 @@
+# RC732 – Self-Healing Workflow
+
+Production manifest redundancy: atomic backup first, then primary, under existing project lock. Both copies are persisted before stage actions after invalidation. Restore primary if valid; recover backup only for missing or malformed primary. Quarantine malformed JSON; propagate I/O errors and avoid overwriting checkpoint when restoration fails. Existing StageDirector validates signatures, dependencies and outputs on reuse. No new dependencies/models.
+
+Real FFmpeg synthetic 2s video: corrupt primary, intact backup → four reused stages, zero executed; missing primary and missing ASS → two reused, two executed. Six new tests include missing/corrupt primary, primary authority, I/O errors, both corrupt and integration. Regression: 160 passed. Extra atomic JSON write per manifest update; overhead not separately benchmarked. Older projects have no backup until first successful persistence. No recovery from simultaneous loss of both copies; no adoption of untracked outputs. Linux test only; Windows/AI/end-to-end quality not certified.

@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "ghost_token": {
+      "calls": 2,
+      "decoded_samples": 32000,
+      "accepted": [
+        "real ghost"
+      ],
+      "seconds": 0.08845708600006219,
+      "avoided_seconds": 0,
+      "residual_plan": {}
+    },
+    "independent_ghost_token": {
+      "calls": 1,
+      "accepted": [
+        "real ghost"
+      ]
+    },
+    "quiet_nonzero": {
+      "calls": 2,
+      "decoded_samples": 32000,
+      "accepted": [
+        "real ghost"
+      ],
+      "seconds": 0.001609540000117704,
+      "avoided_seconds": 0,
+      "residual_plan": {}
+    },
+    "independent_text_only": {
+      "reasons": [
+        "independent_only_no_verified_timecode"
+      ],
+      "actions": {
+        "review_alignment": 16000
+      }
+    }
+  },
+  "candidate": {
+    "ghost_token": {
+      "calls": 1,
+      "decoded_samples": 16000,
+      "accepted": [],
+      "seconds": 0.12582660900011433,
+      "avoided_seconds": 1.0,
+      "residual_plan": {
+        "review_residual": 12800,
+        "inspect_source": 3200
+      }
+    },
+    "independent_ghost_token": {
+      "calls": 0,
+      "accepted": []
+    },
+    "quiet_nonzero": {
+      "calls": 2,
+      "decoded_samples": 32000,
+      "accepted": [
+        "real ghost"
+      ],
+      "seconds": 0.0013419459999113315,
+      "avoided_seconds": 0.0,
+      "residual_plan": {}
+    },
+    "independent_text_only": {
+      "reasons": [
+        "inference_budget",
+        "independent_only_no_verified_timecode"
+      ],
+      "actions": {
+        "review_alignment": 16000
+      }
+    }
+  }
+}

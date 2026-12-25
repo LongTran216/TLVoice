@@ -1,0 +1,3 @@
+# RC995 – Indexed PCM Recovery Evidence
+
+Chỉ mục hai đầu khoảng thời gian theo từng loại chứng cứ, tìm kiếm nhị phân và chọn tập ứng viên nhỏ hơn. Giữ nguyên exact hit, LRU, chiều suy diễn, thứ tự ưu tiên khi chứng cứ mâu thuẫn, số liệu thống kê và giới hạn 4096 mặc định. Không thay đổi ASR, VAD hay điều kiện chấp nhận phụ đề. Chi phí cập nhật danh sách O(n), truy vấn O(log n + k), trường hợp xấu O(n); thêm bộ nhớ chỉ mục O(n). Benchmark tổng hợp gồm 4096 lần thêm và 5000 truy vấn miss, xem reports/rc995_benchmark.log. Không phải benchmark ASR thật. 20.000 thao tác ngẫu nhiên đối chứng với thuật toán cũ, 28 kiểm thử trực tiếp và 72 hồi quy (có trùng). Chưa nghiệm thu Windows/Qt/DPI, WER/DER hay toàn bộ suite. Không cần model mới.

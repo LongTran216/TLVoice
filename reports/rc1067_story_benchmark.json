@@ -1,0 +1,212 @@
+{
+  "scene_context_planning": {
+    "4096": {
+      "budget_planning": {
+        "40": {
+          "chronological_pending": 22,
+          "priority_pending": 80
+        },
+        "100": {
+          "chronological_pending": 96,
+          "priority_pending": 200
+        }
+      },
+      "groups": 789,
+      "planned_targets": 2596,
+      "adjacent_narration_before": 3139,
+      "adjacent_narration_after": 3171,
+      "groups_with_added_edge": 31,
+      "scene_prefixes_clipped": 11,
+      "max_context_characters": 2000
+    },
+    "8192": {
+      "budget_planning": {
+        "40": {
+          "chronological_pending": 112,
+          "priority_pending": 211
+        },
+        "100": {
+          "chronological_pending": 276,
+          "priority_pending": 475
+        }
+      },
+      "groups": 272,
+      "planned_targets": 2596,
+      "adjacent_narration_before": 3184,
+      "adjacent_narration_after": 3192,
+      "groups_with_added_edge": 8,
+      "scene_prefixes_clipped": 10,
+      "max_context_characters": 5200
+    }
+  },
+  "note": "Actual offline runs on the original source, alternating independent baseline and candidate processes. Reference labels informed development and are not a held-out accuracy estimate. No Qwen inference. All changes are unconfirmed suggestions.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "source_turn_proposals": 4,
+  "rules": {
+    "heard-turn": 1,
+    "interrupted-turn": 1,
+    "post-reported-turn": 1,
+    "literal-repeated-turn": 1
+  },
+  "change_counts": {
+    "named": 4
+  },
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2596,
+      "unknown": 1649,
+      "named": 935,
+      "provisional": 12,
+      "seconds": [
+        3.6012997620000533,
+        3.6076632440000367
+      ],
+      "median_seconds": 3.604481503000045,
+      "reference": {
+        "26": {
+          "matched": 18,
+          "unknown": 8,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 56,
+          "unknown": 30,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2596,
+      "unknown": 1645,
+      "named": 939,
+      "provisional": 12,
+      "seconds": [
+        3.671658412999932,
+        3.680466915000011
+      ],
+      "median_seconds": 3.6760626639999714,
+      "reference": {
+        "26": {
+          "matched": 18,
+          "unknown": 8,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 56,
+          "unknown": 30,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 4,
+  "reassigned": 0,
+  "withdrawn": 0,
+  "changes": [
+    {
+      "row": 238,
+      "start": 29986,
+      "end": 30043,
+      "text": "\"Mau cởi ra đi, kiến bò vào trong quần áo của ngươi rồi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-turn-heard-turn",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "heard-turn",
+        "witnesses": [
+          {
+            "row": 239,
+            "start": 30044,
+            "end": 30066,
+            "quote": "Nghe La Thiên nói vậy,"
+          }
+        ]
+      }
+    },
+    {
+      "row": 2586,
+      "start": 274549,
+      "end": 274626,
+      "text": "\"Móa, ngươi điên rồi, một con mười cũng nổ, xem ngươi còn nổ được bao nhiêu.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-turn-interrupted-turn",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "interrupted-turn",
+        "witnesses": [
+          {
+            "row": 2587,
+            "start": 274627,
+            "end": 274657,
+            "quote": "La Thiên lời còn chưa nói hết,"
+          }
+        ]
+      }
+    },
+    {
+      "row": 3628,
+      "start": 386563,
+      "end": 386684,
+      "text": "\"Thủ đoạn của ta ngươi chắc hẳn rất rõ ràng. Ngươi nếu tám ngày sau không xuất hiện, hậu quả ngươi chắc hẳn rất rõ ràng.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Kiếm Sơn",
+      "method": "context-source-turn-post-reported-turn",
+      "change": "named",
+      "evidence": {
+        "actor": "La Kiếm Sơn",
+        "rule": "post-reported-turn",
+        "witnesses": [
+          {
+            "row": 3629,
+            "start": 386685,
+            "end": 386734,
+            "quote": "La Kiếm Sơn nói ra với vẻ mặt đoán định La Thiên."
+          }
+        ]
+      }
+    },
+    {
+      "row": 4576,
+      "start": 484191,
+      "end": 484207,
+      "text": "\"Tốt, tốt, tốt!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-turn-literal-repeated-turn",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "literal-repeated-turn",
+        "witnesses": [
+          {
+            "row": 4577,
+            "start": 484208,
+            "end": 484246,
+            "quote": "La Thiên liên tiếp nói ra ba chữ \"tốt\""
+          },
+          {
+            "row": 4576,
+            "start": 484191,
+            "end": 484207,
+            "quote": "\"Tốt, tốt, tốt!\""
+          }
+        ]
+      }
+    }
+  ]
+}

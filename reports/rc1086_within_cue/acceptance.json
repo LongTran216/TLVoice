@@ -1,0 +1,16 @@
+{
+  "scope": "within-cue prioritization; selected regression only",
+  "pytest_passed": 314,
+  "subtests_passed": 13,
+  "syntax_files": 1994,
+  "syntax_errors": [],
+  "production_certified": false,
+  "platform": "linux",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "dependencies": {
+    "PySide6": false,
+    "faster_whisper": false,
+    "pytest": true,
+    "soundfile": true
+  }
+}

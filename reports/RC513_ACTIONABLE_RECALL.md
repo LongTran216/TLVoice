@@ -1,0 +1,10 @@
+# RC513 — Actionable independent recall scheduling
+
+Base: RC512. Scope: optional independent recognition during subtitle recall, not the main Whisper inference or Hybrid OCR path.
+
+- The regional verification director previously reserved slots by priority but returned selected windows in input order. With a tighter actual inference limit, an empty Whisper window could consume the only decode before a later candidate that can be inserted immediately after text confirmation. In selective mode, execute valid Whisper-view candidates first, stable within each class; preserve empty windows for independent discovery and downstream CTC. Deep mode preserves existing order.
+- Reject nonempty candidate groups if none could satisfy the existing insertion conditions (bounds, non-overlap with existing cues, ordering, nonempty normalized text). Recheck against the current output immediately before independent decode, since previously accepted cues may invalidate a later candidate. Keep unresolved records; do not turn rejected views into empty-ASR discovery requests.
+- Do not release Whisper or prepare an independent evidence checkpoint when no window is selected. Resolve model availability before reserving optional regional budget.
+- Report independent_ineligible and independent_stale_skipped. Existing budget-deferred reporting remains separate. No changes to language/engine selection, thresholds, ASR input, cache identity or acceptance of independent-only text.
+
+Evidence: four new tests, 16 targeted tests passed; 1125 expanded regression tests passed (see RC513_TESTS.txt). In the one-call synthetic test, the old input ordering would spend its call on an empty region; the new scheduling confirms a valid later Whisper candidate. That is a logic test, not real speech accuracy or speed benchmarking. No Windows GUI, real model inference, full-suite acceptance or RAM/CPU benchmark was performed. Prioritization may defer independent-only discovery more often under a tight budget; those windows remain unresolved. No new model or dependency. Multi-engine optimization remains partial.

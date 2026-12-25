@@ -1,0 +1,5 @@
+.....FPS BENCH False 171299 171299 {'fps': 24, 'windows': [{'baseline_ssim': 0.999272, 'candidate_ssim': 0.999396, 'sample_savings': 0.014016528925619887, 'frames': 47, 'clip': 0, 'start': 0.0, 'accepted': False}], 'reason': 'quality_or_savings'}
+.FPS BENCH True 879802 879802 {'fps': 24, 'windows': [{'baseline_ssim': 0.996704, 'candidate_ssim': 0.960541, 'sample_savings': 0.2556695547213045, 'frames': 48, 'clip': 0, 'start': 0.0, 'accepted': False}], 'reason': 'quality_or_savings'}
+.NATIVE FPS BENCH 194826 186694 {'fps': 15, 'windows': [{'baseline_ssim': 0.99849, 'candidate_ssim': 0.998639, 'sample_savings': 0.053088721294805574, 'frames': 60, 'clip': 0, 'start': 0.0, 'accepted': True}], 'reason': 'all_samples_passed'}
+......................................
+45 passed, 2 deselected in 16.22s

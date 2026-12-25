@@ -1,0 +1,8 @@
+# RC499 – Short Speech Recovery (experimental)
+Base: RC498. No new dependencies or models.
+
+The uncovered-audio scan already supplied real context (up to 300 ms each side) to the first VAD pass for gaps shorter than 200 ms, but its alternate recovery view was restricted to the short gap itself. RC499 reuses the context already read for the alternate view and clips all resulting detections to the uncovered residual. Existing subtitles are not changed. The minimum free gap and residual remain 100 ms; the separate candidate-window defaults remain unchanged. An exactly zero residual now skips alternate VAD regardless of surrounding context. This is not an energy threshold and does not exclude nonzero quiet PCM. Counters `short_context_alternate_calls` and `extra_context_samples` distinguish extra work. The alternate window may be longer, increasing inference cost for some short gaps. Context can also create false positives at cue boundaries; review remains necessary.
+
+Synthetic detector test: a 150 ms gap with no primary detection is missed by a detector requiring at least 200 ms on the old isolated alternate path; the new path supplies 750 ms real context and returns only the 150 ms gap. Separate tests cover exact-zero residuals and short silent gaps surrounded by nonzero PCM. These do not establish real Silero VAD recall or ASR quality. No changes to overlap separation, ASR model, or embedding. Windows GUI and real-model acceptance remain open.
+
+Regression: 914 passed (RC4xx and RC250/262/372/381); focused 18 passed (RC240 + RC499, overlapping with regression by 3 tests). Python compileall passed.

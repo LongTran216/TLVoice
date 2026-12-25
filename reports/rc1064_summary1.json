@@ -1,0 +1,161 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "core",
+      "files": [
+        "tests/test_rc1064_narrative_evidence.py",
+        "tests/test_rc395_dialogue_context.py",
+        "tests/test_rc396_semantic_attribution.py",
+        "tests/test_rc399_scene_dialogue.py",
+        "tests/test_rc383_actor_switch.py",
+        "tests/test_rc384_actor_attribution.py"
+      ],
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 3.201,
+      "junit_counts": {
+        "tests": 117,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "core.xml",
+      "execution_evidence": {
+        "report": "core.execution.json",
+        "planned_files": 6,
+        "collected_files": 6,
+        "passed_files": 6,
+        "missing_files": [],
+        "collected_tests": 117,
+        "passed_tests": 117,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "story1",
+      "files": [
+        "tests/test_97_director_emotion.py",
+        "tests/test_character_director.py",
+        "tests/test_character_management37.py",
+        "tests/test_director_manual38.py",
+        "tests/test_rc1014_narrative_continuity.py",
+        "tests/test_rc1034_long_story.py",
+        "tests/test_rc1044_narrative_reasoning.py",
+        "tests/test_rc295_story_director.py",
+        "tests/test_rc296_narrative.py",
+        "tests/test_rc297_contextual_pass.py",
+        "tests/test_rc298_scene_context.py",
+        "tests/test_rc299_scene_evidence.py",
+        "tests/test_rc300_semantic.py",
+        "tests/test_rc301_batch.py",
+        "tests/test_rc302_structure.py",
+        "tests/test_rc304_subject.py",
+        "tests/test_rc305_actor.py",
+        "tests/test_rc306_memory.py",
+        "tests/test_rc308_global.py",
+        "tests/test_rc309_scene.py"
+      ],
+      "status": "passed",
+      "log": "story1.log",
+      "exit_code": 0,
+      "seconds": 10.354,
+      "junit_counts": {
+        "tests": 216,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "story1.xml",
+      "execution_evidence": {
+        "report": "story1.execution.json",
+        "planned_files": 20,
+        "collected_files": 20,
+        "passed_files": 20,
+        "missing_files": [],
+        "collected_tests": 216,
+        "passed_tests": 216,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "story2",
+      "files": [
+        "tests/test_rc310_unified.py",
+        "tests/test_rc311_shared_optimization.py",
+        "tests/test_rc321_quality.py",
+        "tests/test_rc322_sequence_lease.py",
+        "tests/test_rc374_narrative_continuation.py",
+        "tests/test_rc392_feedback_recovery.py",
+        "tests/test_rc393_identity_recovery.py",
+        "tests/test_rc394_relationship_resources.py",
+        "tests/test_rc397_evidence_budget.py",
+        "tests/test_rc398_turn_memory.py",
+        "tests/test_rc400_narrative_integration.py",
+        "tests/test_rc401_contextual_semantics.py",
+        "tests/test_rc402_semantic_roles.py",
+        "tests/test_rc403_interaction.py",
+        "tests/test_rc404_scene_memory.py",
+        "tests/test_rc405_context_coreference.py",
+        "tests/test_rc406_sequence_reasoning.py",
+        "tests/test_rc407_scoring.py",
+        "tests/test_rc408_clause_integration.py",
+        "tests/test_rc409_ownership_feedback.py",
+        "tests/test_rc1054_deep_narrative.py"
+      ],
+      "status": "passed",
+      "log": "story2.log",
+      "exit_code": 0,
+      "seconds": 5.744,
+      "junit_counts": {
+        "tests": 327,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "story2.xml",
+      "execution_evidence": {
+        "report": "story2.execution.json",
+        "planned_files": 21,
+        "collected_files": 21,
+        "passed_files": 21,
+        "missing_files": [],
+        "collected_tests": 327,
+        "passed_tests": 327,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 3,
+    "states": {
+      "passed": 3
+    },
+    "shards_with_evidence": 3,
+    "planned_files": 47,
+    "collected_files": 47,
+    "passed_files": 47,
+    "reported_counts": {
+      "tests": 660,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 660,
+    "all_shards_passed": true
+  }
+}

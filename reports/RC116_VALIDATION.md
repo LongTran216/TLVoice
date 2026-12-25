@@ -1,0 +1,5 @@
+# RC116 – Dubbing Conflict Audit
+
+Base: RC115. In unaligned dubbing review, count all overlapping cue intervals and record the largest pairwise overlap for each cue, including nested intervals. Reset previous overlap metrics before calculation and check cancellation between cues. Touching endpoints do not count. Review records raw subtitle-window overflow separately from available-slot overflow and reports measured audio length and unity alignment speed in off mode, even for blocked rows. GUI review displays the overlap count and maximum duration. Existing export policy remains: off mode permits overlap but rejects speech past video end; no automatic truncation or new TTS engine. Unity alignment speed is relative to already normalized TTS speed.
+
+68 focused tests passed (4 new), including FFmpeg integration and simulated TTS. Syntax check: 458 source/test files. No new dependencies. No full regression, Windows GUI, real AI inference, or performance benchmark. Overlap audit worst case quadratic for dense overlapping intervals. No group dragging or separate bilingual track implementation. Existing RC107–115 outstanding work retained.

@@ -1,0 +1,16 @@
+[
+  {
+    "groups": 1000,
+    "old_seconds": 0.05452158000116469,
+    "new_seconds": 0.014478072000201792,
+    "speedup": 3.765803899884238,
+    "identical": true
+  },
+  {
+    "groups": 5000,
+    "old_seconds": 1.0155416750003496,
+    "new_seconds": 0.07613640199997462,
+    "speedup": 13.338451099917856,
+    "identical": true
+  }
+]

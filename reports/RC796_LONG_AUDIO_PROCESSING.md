@@ -1,0 +1,7 @@
+# RC796 — Long Audio Processing Intelligence
+
+Multi-chapter normalization uses individual 48 kHz signed 16-bit PCM WAV files and a safe relative-name FFconcat manifest, feeding a single AAC encoder. No full merged PCM file or Python copy of every chapter into that file. Persistent verified chapter cache still works; old raw PCM entries are not reused, and share the 512 MiB eviction budget with new WAV entries. Preview stays nonpersistent. Existing cancellation/source snapshot checks retained.
+
+Workspace estimate: sum of normalized chapter payloads plus 128 bytes per chapter; previous estimate included the largest chapter. Example 10 hours mono in ten equal chapters: 3,456 MB vs 3,801.6 MB, excluding cache and output. At mux, prior raw merged payload was also approximately 3,456 MB; improvement is removal of the merging copy and reduced normalization peak, not a halving of all temporary disk usage. Actual short stereo test: 384,540 bytes of WAV files, no merged PCM file. The persistent cache can consume additional disk space.
+
+Final targeted regression: 18 passed in 21.24 s. Includes mixed source sample rates, mono/stereo, chapter order, preview crossing a boundary, disk preflight, cancellation, resume, cache eviction, and real FFmpeg output. No Windows Qt, full suite, long-duration speed or memory benchmark. Standard WAV chapter size restricted to less than 4 GiB; split exceptionally long chapters. Existing PCM cache is cold on first RC796 run. No new dependency.

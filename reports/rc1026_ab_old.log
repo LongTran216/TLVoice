@@ -1,0 +1,281 @@
+FF...FFFFFF.F..FF                                                        [100%]
+=================================== FAILURES ===================================
+_ test_wrapped_prefix[{"translations":[{"id":0,"text":"M\u1ed9t"},{"id":1,"text":"ch\u01b0a] _
+
+raw = '{"translations":[{"id":0,"text":"Một"},{"id":1,"text":"chưa'
+
+    @pytest.mark.parametrize('raw', [
+        '{"translations":[{"id":0,"text":"Một"},{"id":1,"text":"chưa',
+        '{ "lines" : [{"id":0,"text":"Một"},',
+    ])
+    def test_wrapped_prefix(raw):
+>       assert st.parse_rows(raw,{0,1},partial=True)=={0:'Một'}
+E       AssertionError: assert {} == {0: 'Một'}
+E         
+E         Right contains 1 more item:
+E         {0: 'Một'}
+E         
+E         Full diff:
+E         + {}
+E         - {
+E         -     0: 'Một',
+E         - }
+
+tests/test_rc1026_contextual_language.py:14: AssertionError
+________ test_wrapped_prefix[{ "lines" : [{"id":0,"text":"M\u1ed9t"},] _________
+
+raw = '{ "lines" : [{"id":0,"text":"Một"},'
+
+    @pytest.mark.parametrize('raw', [
+        '{"translations":[{"id":0,"text":"Một"},{"id":1,"text":"chưa',
+        '{ "lines" : [{"id":0,"text":"Một"},',
+    ])
+    def test_wrapped_prefix(raw):
+>       assert st.parse_rows(raw,{0,1},partial=True)=={0:'Một'}
+E       AssertionError: assert {} == {0: 'Một'}
+E         
+E         Right contains 1 more item:
+E         {0: 'Một'}
+E         
+E         Full diff:
+E         + {}
+E         - {
+E         -     0: 'Một',
+E         - }
+
+tests/test_rc1026_contextual_language.py:14: AssertionError
+_________________ test_local_truncation_recovers_only_missing __________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa13c71cc30>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-12/test_local_truncation_recovers0')
+
+    def test_local_truncation_recovers_only_missing(monkeypatch,tmp_path):
+        monkeypatch.setenv('LOCALAPPDATA',str(tmp_path)); calls=[]; prompts=[]
+        monkeypatch.setattr(lt.runtime,'prepare_checkpoint',lambda opts:None)
+        class Session:
+            def __init__(self,cancel):pass
+            def __enter__(self):return self
+            def __exit__(self,*args):pass
+            def ensure_started(self):return self
+            def request(self,fn,*args):return fn(*args)
+        monkeypatch.setattr(lt.runtime,'ManagedSession',Session)
+        def api(path,body,timeout):
+            ids=[r['id'] for r in json.loads(body['messages'][1]['content'])['lines']];calls.append(ids)
+            prompts.append(body['messages'][0]['content'])
+            text='{"translations":[{"id":0,"text":"Một"},{"id":1,"text":"ha' if len(calls)==1 else json.dumps({'translations':[{'id':i,'text':'Hai'} for i in ids]})
+            return {'choices':[{'finish_reason':'length' if len(calls)==1 else 'stop','message':{'content':text}}]}
+        monkeypatch.setattr(lt.runtime,'api',api)
+        source=[Cue(0,1000,'一'),Cue(1000,2000,'二')]
+        out=lt.local_translate_cues(source,'zh','vi')
+>       assert calls==[[0,1],[1]] and [c.text for c in out]==['Một','Hai']
+E       assert ([[0, 1], [0], [1]] == [[0, 1], [1]]
+E         
+E         At index 1 diff: [0] != [1]
+E         Left contains one more item: [1]
+E         
+E         Full diff:
+E           [
+E               [
+E                   0,
+E                   1,
+E               ],
+E               [
+E         +         0,
+E         +     ],
+E         +     [
+E                   1,
+E               ],
+E           ])
+
+tests/test_rc1026_contextual_language.py:39: AssertionError
+___________________________ test_local_abnormal_stop ___________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa13c71df30>
+
+    def test_local_abnormal_stop(monkeypatch):
+        monkeypatch.setattr(lt.runtime,'api',lambda *a,**k:{'choices':[{'finish_reason':'content_filter','message':{'content':'[]'}}]})
+>       with pytest.raises(RuntimeError,match='kết thúc'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1026_contextual_language.py:45: Failed
+______________ test_mixed_scene_exact_example_is_terminology_only ______________
+
+    def test_mixed_scene_exact_example_is_terminology_only():
+        c=[Cue(i*1000,i*1000+900,'Lặp' if i in (0,6,7) else 'Khác',speaker='A') for i in range(8)]
+        c[7].start_ms=30000;c[7].end_ms=30900
+        examples=context_rows(c,[6,7],{i:'X' for i in range(6)})['speaker_examples']
+>       assert examples and all(r.get('prior_block') for r in examples)
+E       AssertionError: assert ([{'id': 0, 'source': 'Lặp', 'speaker': 'A', 'translation': 'X'}] and False)
+E        +  where False = all(<generator object test_mixed_scene_exact_example_is_terminology_only.<locals>.<genexpr> at 0x7fa13c9c5ff0>)
+
+tests/test_rc1026_contextual_language.py:52: AssertionError
+_______________________ test_blank_speaker_not_identity ________________________
+
+    def test_blank_speaker_not_identity():
+>       assert speaker_id(Cue(0,1000,'A',speaker='   '))==''
+E       AssertionError: assert '   ' == ''
+E         
+E         Strings contain only whitespace, escaping them using repr()
+E         - ''
+E         + '   '
+
+tests/test_rc1026_contextual_language.py:55: AssertionError
+_______________________ test_cancel_from_final_progress ________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa13c842f90>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-12/test_cancel_from_final_progres0')
+
+    def test_cancel_from_final_progress(monkeypatch,tmp_path):
+        monkeypatch.setenv('LOCALAPPDATA',str(tmp_path)); event=Event();n=0
+        def progress(done,total,msg):
+            nonlocal n
+            if done==total:
+                n+=1
+                if n==2:event.set()
+>       with pytest.raises(InterruptedError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'InterruptedError'>
+
+tests/test_rc1026_contextual_language.py:64: Failed
+_________________________ test_atomic_checkpoint_retry _________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa13c64e9c0>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-12/test_atomic_checkpoint_retry0')
+
+    def test_atomic_checkpoint_retry(monkeypatch,tmp_path):
+        from vnvoice import atomic_storage
+        monkeypatch.setenv('LOCALAPPDATA',str(tmp_path)); original=atomic_storage.os.replace; calls=[]
+        def replace(a,b):
+            calls.append(1)
+            if len(calls)==1:
+                error=PermissionError('locked');error.winerror=32;raise error
+            return original(a,b)
+        monkeypatch.setattr(atomic_storage.os,'replace',replace)
+>       out=st.translate([Cue(0,1000,'一')],'zh','vi','key','model','film','',1,None,None,lambda *a:'[{"id":0,"text":"Một"}]',{'film':'Dịch'},reuse_completed=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1026_contextual_language.py:77: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/smart_translation.py:173: in translate
+    request(list(range(i,j)));i=j
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/smart_translation.py:156: in request
+    children = request_one(pending.pop())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/smart_translation.py:140: in request_one
+    done.update(valid); save()
+                        ^^^^^^
+src/vnvoice/smart_translation.py:104: in save
+    os.replace(tmp,path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = '/tmp/pytest-of-root/pytest-12/test_atomic_checkpoint_retry0/VNVoice/gemini_checkpoints/tmpcn0cmonx.tmp'
+b = PosixPath('/tmp/pytest-of-root/pytest-12/test_atomic_checkpoint_retry0/VNVoice/gemini_checkpoints/5839689e3c1fd12b37ce7ecacd327c7498aca16be32f20d1bc563b57582c1337.json')
+
+    def replace(a,b):
+        calls.append(1)
+        if len(calls)==1:
+>           error=PermissionError('locked');error.winerror=32;raise error
+                                                              ^^^^^^^^^^^
+E           PermissionError: locked
+
+tests/test_rc1026_contextual_language.py:74: PermissionError
+_____ test_numeric_separator_advisory[\u4ef7\u683c12.34-Gi\xe1 12 34-True] _____
+
+source = '价格12.34', target = 'Giá 12 34', expected = True
+
+    @pytest.mark.parametrize('source,target,expected', [('价格12.34','Giá 12 34',True),('价格12.34','Giá 12,34',False),('价格1.234.567','Giá 1,234,567',False),('价格1.234.567','Giá 1,234 567',True)])
+    def test_numeric_separator_advisory(source,target,expected):
+        from vnvoice.translation_quality import audit_translation
+        from dataclasses import replace
+        cue=Cue(0,1000,source)
+        warnings=[w for x in audit_translation([cue],[replace(cue,text=target)],'zh','vi') for w in x['warnings']]
+>       assert any('Dấu số' in w for w in warnings)==expected
+E       assert False == True
+E        +  where False = any(<generator object test_numeric_separator_advisory.<locals>.<genexpr> at 0x7fa13c713780>)
+
+tests/test_rc1026_contextual_language.py:104: AssertionError
+_ test_numeric_separator_advisory[\u4ef7\u683c1.234.567-Gi\xe1 1,234 567-True] _
+
+source = '价格1.234.567', target = 'Giá 1,234 567', expected = True
+
+    @pytest.mark.parametrize('source,target,expected', [('价格12.34','Giá 12 34',True),('价格12.34','Giá 12,34',False),('价格1.234.567','Giá 1,234,567',False),('价格1.234.567','Giá 1,234 567',True)])
+    def test_numeric_separator_advisory(source,target,expected):
+        from vnvoice.translation_quality import audit_translation
+        from dataclasses import replace
+        cue=Cue(0,1000,source)
+        warnings=[w for x in audit_translation([cue],[replace(cue,text=target)],'zh','vi') for w in x['warnings']]
+>       assert any('Dấu số' in w for w in warnings)==expected
+E       assert False == True
+E        +  where False = any(<generator object test_numeric_separator_advisory.<locals>.<genexpr> at 0x7fa13c9c5150>)
+
+tests/test_rc1026_contextual_language.py:104: AssertionError
+________________________ test_word_boundary_consistency ________________________
+
+    def test_word_boundary_consistency():
+        from vnvoice.translation_quality import audit_translation
+        source=[Cue(0,1000,'你好',speaker='A'),Cue(1200,2200,'你好',speaker='A')]
+        from dataclasses import replace
+        out=[replace(source[0],text='không ăn'),replace(source[1],text='khôngăn')]
+>       assert any('Cùng câu nguồn' in w for x in audit_translation(source,out,'zh','vi') for w in x['warnings'])
+E       assert False
+E        +  where False = any(<generator object test_word_boundary_consistency.<locals>.<genexpr> at 0x7fa13c67ec00>)
+
+tests/test_rc1026_contextual_language.py:111: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc1026_contextual_language.py::test_wrapped_prefix[{"translations":[{"id":0,"text":"M\u1ed9t"},{"id":1,"text":"ch\u01b0a] - AssertionError: assert {} == {0: 'Một'}
+  
+  Right contains 1 more item:
+  {0: 'Một'}
+  
+  Full diff:
+  + {}
+  - {
+  -     0: 'Một',
+  - }
+FAILED tests/test_rc1026_contextual_language.py::test_wrapped_prefix[{ "lines" : [{"id":0,"text":"M\u1ed9t"},] - AssertionError: assert {} == {0: 'Một'}
+  
+  Right contains 1 more item:
+  {0: 'Một'}
+  
+  Full diff:
+  + {}
+  - {
+  -     0: 'Một',
+  - }
+FAILED tests/test_rc1026_contextual_language.py::test_local_truncation_recovers_only_missing - assert ([[0, 1], [0], [1]] == [[0, 1], [1]]
+  
+  At index 1 diff: [0] != [1]
+  Left contains one more item: [1]
+  
+  Full diff:
+    [
+        [
+            0,
+            1,
+        ],
+        [
+  +         0,
+  +     ],
+  +     [
+            1,
+        ],
+    ])
+FAILED tests/test_rc1026_contextual_language.py::test_local_abnormal_stop - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1026_contextual_language.py::test_mixed_scene_exact_example_is_terminology_only - AssertionError: assert ([{'id': 0, 'source': 'Lặp', 'speaker': 'A', 'translation': 'X'}] and False)
+ +  where False = all(<generator object test_mixed_scene_exact_example_is_terminology_only.<locals>.<genexpr> at 0x7fa13c9c5ff0>)
+FAILED tests/test_rc1026_contextual_language.py::test_blank_speaker_not_identity - AssertionError: assert '   ' == ''
+  
+  Strings contain only whitespace, escaping them using repr()
+  - ''
+  + '   '
+FAILED tests/test_rc1026_contextual_language.py::test_cancel_from_final_progress - Failed: DID NOT RAISE <class 'InterruptedError'>
+FAILED tests/test_rc1026_contextual_language.py::test_atomic_checkpoint_retry - PermissionError: locked
+FAILED tests/test_rc1026_contextual_language.py::test_numeric_separator_advisory[\u4ef7\u683c12.34-Gi\xe1 12 34-True] - assert False == True
+ +  where False = any(<generator object test_numeric_separator_advisory.<locals>.<genexpr> at 0x7fa13c713780>)
+FAILED tests/test_rc1026_contextual_language.py::test_numeric_separator_advisory[\u4ef7\u683c1.234.567-Gi\xe1 1,234 567-True] - assert False == True
+ +  where False = any(<generator object test_numeric_separator_advisory.<locals>.<genexpr> at 0x7fa13c9c5150>)
+FAILED tests/test_rc1026_contextual_language.py::test_word_boundary_consistency - assert False
+ +  where False = any(<generator object test_word_boundary_consistency.<locals>.<genexpr> at 0x7fa13c67ec00>)
+11 failed, 6 passed in 0.31s

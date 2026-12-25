@@ -1,0 +1,18 @@
+{
+  "repeats": 3,
+  "defaults": {
+    "method": "asr",
+    "model": "medium",
+    "language": "zh",
+    "mode": "adaptive",
+    "alignment": "precise",
+    "recall": true,
+    "workspace_policy": true
+  },
+  "clips": [
+    {"id": "clear_speech", "source": "media/clear.mp4", "reference": "media/clear.srt"},
+    {"id": "background_music", "source": "media/music.mp4", "reference": "media/music.srt"},
+    {"id": "hard_subtitle", "source": "media/hard.mp4", "reference": "media/hard.srt", "options": {"method": "ocr", "ocr_language": "chi_sim", "ocr_profile": "adaptive", "roi": [0.08, 0.70, 0.84, 0.29]}},
+    {"id": "hybrid", "source": "media/hybrid.mp4", "reference": "media/hybrid.srt", "options": {"method": "hybrid", "ocr_language": "chi_sim", "roi": [0.08, 0.70, 0.84, 0.29]}}
+  ]
+}

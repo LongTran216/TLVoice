@@ -1,0 +1,19 @@
+test_barriers (__main__.Review.test_barriers) ... ok
+test_budget (__main__.Review.test_budget) ... ok
+test_cancel (__main__.Review.test_cancel) ... ok
+test_drag (__main__.Review.test_drag) ... ok
+test_duplicates (__main__.Review.test_duplicates) ... ok
+test_interior (__main__.Review.test_interior) ... ok
+test_placeholder (__main__.Review.test_placeholder) ... ok
+test_regions (__main__.Review.test_regions) ... ok
+test_repeated (__main__.Review.test_repeated) ... ok
+test_reply (__main__.Review.test_reply) ... ok
+test_sparse (__main__.Review.test_sparse) ... ok
+test_speaker (__main__.Review.test_speaker) ... ok
+test_track_drift (__main__.Review.test_track_drift) ... ok
+test_translation (__main__.Review.test_translation) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.699s
+
+OK

@@ -1,0 +1,163 @@
+F.F.F.....FFFF                                                           [100%]
+=================================== FAILURES ===================================
+___________________ test_warm_hash_skips_unchanged_artifacts ___________________
+
+artifacts = PosixPath('/tmp/pytest-of-root/pytest-72/test_warm_hash_skips_unchanged0/app')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f650e10d6e0>
+
+    def test_warm_hash_skips_unchanged_artifacts(artifacts, monkeypatch):
+        calls = []
+        original = raw.digest
+        def count(path, cancel):
+            calls.append(path.name)
+            return original(path, cancel)
+        monkeypatch.setattr(raw, 'digest', count)
+        monkeypatch.setattr(memo, 'change_token', lambda p: p.stat().st_ctime_ns)
+        a = rt.CheckpointIdentity(artifacts)
+        b = rt.CheckpointIdentity(artifacts)
+>       assert a.key == b.key and len(calls) == 3
+E       AssertionError: assert ('b9ba4b115e6f...a65f2bcff6b91' == 'b9ba4b115e6f...a65f2bcff6b91'
+E         
+E         Skipping 53 identical leading characters in diff, use -v to show
+E           5f2bcff6b91 and 6 == 3)
+E        +  where 6 = len(['Qwen3.5-4B-Q4_K_M.gguf', 'llama-server.exe', 'runtime.dll', 'Qwen3.5-4B-Q4_K_M.gguf', 'llama-server.exe', 'runtime.dll'])
+
+tests/test_rc1035_offline_language.py:40: AssertionError
+_________________ test_change_token_detects_restored_metadata __________________
+
+artifacts = PosixPath('/tmp/pytest-of-root/pytest-72/test_change_token_detects_rest0/app')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f650e01c170>
+
+    def test_change_token_detects_restored_metadata(artifacts, monkeypatch):
+        from vnvoice import cache_eviction
+        model = rt.model_path(artifacts)
+        stamps = {p: cache_eviction.fingerprint(p) for p in (model, rt.executable(artifacts), rt.executable(artifacts).parent / 'runtime.dll')}
+        token = [1]
+        monkeypatch.setattr(cache_eviction, 'fingerprint', lambda p: stamps[p])
+        monkeypatch.setattr(memo, 'change_token', lambda p: token[0] if p == model else 1)
+        old = rt.CheckpointIdentity(artifacts)
+        model.write_bytes(b'other')
+        token[0] += 1
+>       with pytest.raises(RuntimeError): old.check()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'RuntimeError'>
+
+tests/test_rc1035_offline_language.py:68: Failed
+_____ test_style_edit_reuses_local_translation_and_preserves_new_metadata ______
+
+local = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}], [{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}]], starts=2, identity='model-a', valid=True)
+
+    def test_style_edit_reuses_local_translation_and_preserves_new_metadata(local):
+        source = [Cue(0, 1000, '你好', speaker='A')]
+        first = lt.local_translate_cues(source, 'zh', 'vi', reuse_completed=True)
+        styled = [replace(source[0], x=100, y=200, karaoke=True)]
+        second = lt.local_translate_cues(styled, 'zh', 'vi', reuse_completed=True)
+        assert second == [replace(styled[0], text=first[0].text)]
+>       assert len(local.calls) == local.starts == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}], [{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}]], starts=2, identity='model-a', valid=True).starts
+
+tests/test_rc1035_offline_language.py:108: AssertionError
+___________________ test_completed_read_does_not_extend_ttl ____________________
+
+local = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': '', 'duration_ms': 1000}]], starts=1, identity='model-a', valid=True)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-72/test_completed_read_does_not_e0')
+
+    def test_completed_read_does_not_extend_ttl(local, tmp_path):
+        source = [Cue(0,1000,'你好')]
+        lt.local_translate_cues(source,'zh','vi',reuse_completed=True)
+        path = next(tmp_path.rglob('local_translation_checkpoints/*.json'))
+        six_days_ago = time.time_ns() - 6*86400*10**9
+        os.utime(path, ns=(six_days_ago,six_days_ago))
+        stamp = path.stat().st_mtime_ns
+        lt.local_translate_cues(source,'zh','vi',reuse_completed=True)
+>       assert path.stat().st_mtime_ns == stamp and len(local.calls)==1
+E       AssertionError: assert (1797302522854055632 == 1796784122853836573)
+E        +  where 1797302522854055632 = os.stat_result(st_mode=33152, st_ino=695575, st_dev=27, st_nlink=1, st_uid=0, st_gid=0, st_size=151, st_atime=1797302522, st_mtime=1797302522, st_ctime=1797302522).st_mtime_ns
+E        +    where os.stat_result(st_mode=33152, st_ino=695575, st_dev=27, st_nlink=1, st_uid=0, st_gid=0, st_size=151, st_atime=1797302522, st_mtime=1797302522, st_ctime=1797302522) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-root/pytest-72/test_completed_read_does_not_e0/VNVoice/local_translation_checkpoints/b8295231fed2c0c65d69d83589c1e3af32087662bc69f19b4ea3af3372907525.json').stat
+
+tests/test_rc1035_offline_language.py:135: AssertionError
+_________ test_model_change_from_final_progress_never_marks_completed __________
+
+local = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': '', 'duration_ms': 1000}]], starts=1, identity='model-a', valid=False)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-72/test_model_change_from_final_p0')
+
+    def test_model_change_from_final_progress_never_marks_completed(local,tmp_path):
+        seen = 0
+        def progress(done,total,msg):
+            nonlocal seen
+            if done == total:
+                seen += 1
+                if seen == 2: local.valid = False
+        with pytest.raises(RuntimeError,match='model changed'):
+            lt.local_translate_cues([Cue(0,1000,'你好')],'zh','vi',progress=progress,reuse_completed=True)
+        checkpoint = json.loads(next(tmp_path.rglob('local_translation_checkpoints/*.json')).read_text())
+>       assert not checkpoint['completed']
+E       assert not True
+
+tests/test_rc1035_offline_language.py:148: AssertionError
+____________ test_local_input_snapshot_isolated_from_progress_edits ____________
+
+local = namespace(calls=[[{'id': 0, 'text': '再见', 'speaker': 'B', 'duration_ms': 1000}]], starts=1, identity='model-a', valid=True)
+
+    def test_local_input_snapshot_isolated_from_progress_edits(local):
+        source = [Cue(0,1000,'你好',speaker='A')]
+        def progress(done,total,msg):
+            if done == 0:
+                source[0].text = '再见'
+                source[0].speaker = 'B'
+        result = lt.local_translate_cues(source,'zh','vi',progress=progress)
+>       assert result[0].text == 'Dịch 你好' and result[0].speaker == 'A'
+E       AssertionError: assert ('Dịch 再见' == 'Dịch 你好'
+E         
+E         - Dịch 你好
+E         + Dịch 再见)
+
+tests/test_rc1035_offline_language.py:158: AssertionError
+_____________ test_initial_progress_cancellation_skips_model_hash ______________
+
+local = namespace(calls=[], starts=0, identity='model-a', valid=True)
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f650e151fd0>
+
+    def test_initial_progress_cancellation_skips_model_hash(local, monkeypatch):
+        event = Event()
+        def prepare(*args): pytest.fail('cancelled before model identity')
+        monkeypatch.setattr(rt,'prepare_checkpoint',prepare)
+        with pytest.raises(InterruptedError):
+>           lt.local_translate_cues([Cue(0,1000,'你好')],'zh','vi',cancel=event,progress=lambda *a:event.set())
+
+tests/test_rc1035_offline_language.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/local_translation.py:47: in local_translate_cues
+    identity=runtime.prepare_checkpoint(options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'cancel': <threading.Event at 0x7f650e10fe10: set>, 'checkpoint': True},)
+
+>   def prepare(*args): pytest.fail('cancelled before model identity')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: cancelled before model identity
+
+tests/test_rc1035_offline_language.py:164: Failed
+=========================== short test summary info ============================
+FAILED tests/test_rc1035_offline_language.py::test_warm_hash_skips_unchanged_artifacts - AssertionError: assert ('b9ba4b115e6f...a65f2bcff6b91' == 'b9ba4b115e6f...a65f2bcff6b91'
+  
+  Skipping 53 identical leading characters in diff, use -v to show
+    5f2bcff6b91 and 6 == 3)
+ +  where 6 = len(['Qwen3.5-4B-Q4_K_M.gguf', 'llama-server.exe', 'runtime.dll', 'Qwen3.5-4B-Q4_K_M.gguf', 'llama-server.exe', 'runtime.dll'])
+FAILED tests/test_rc1035_offline_language.py::test_change_token_detects_restored_metadata - Failed: DID NOT RAISE <class 'RuntimeError'>
+FAILED tests/test_rc1035_offline_language.py::test_style_edit_reuses_local_translation_and_preserves_new_metadata - AssertionError: assert 2 == 1
+ +  where 2 = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}], [{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}]], starts=2, identity='model-a', valid=True).starts
+FAILED tests/test_rc1035_offline_language.py::test_completed_read_does_not_extend_ttl - AssertionError: assert (1797302522854055632 == 1796784122853836573)
+ +  where 1797302522854055632 = os.stat_result(st_mode=33152, st_ino=695575, st_dev=27, st_nlink=1, st_uid=0, st_gid=0, st_size=151, st_atime=1797302522, st_mtime=1797302522, st_ctime=1797302522).st_mtime_ns
+ +    where os.stat_result(st_mode=33152, st_ino=695575, st_dev=27, st_nlink=1, st_uid=0, st_gid=0, st_size=151, st_atime=1797302522, st_mtime=1797302522, st_ctime=1797302522) = stat()
+ +      where stat = PosixPath('/tmp/pytest-of-root/pytest-72/test_completed_read_does_not_e0/VNVoice/local_translation_checkpoints/b8295231fed2c0c65d69d83589c1e3af32087662bc69f19b4ea3af3372907525.json').stat
+FAILED tests/test_rc1035_offline_language.py::test_model_change_from_final_progress_never_marks_completed - assert not True
+FAILED tests/test_rc1035_offline_language.py::test_local_input_snapshot_isolated_from_progress_edits - AssertionError: assert ('Dịch 再见' == 'Dịch 你好'
+  
+  - Dịch 你好
+  + Dịch 再见)
+FAILED tests/test_rc1035_offline_language.py::test_initial_progress_cancellation_skips_model_hash - Failed: cancelled before model identity
+7 failed, 7 passed in 0.32s

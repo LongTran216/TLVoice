@@ -1,0 +1,57 @@
+{
+  "baseline_mode": "F-style ablation: G identity and location collectors disabled; not separate executable",
+  "location_observations": 4,
+  "location_audit_rows": 105,
+  "identity_link_rows": 1,
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "runs": {
+    "F": {
+      "seconds_median": 3.1428895079998256,
+      "seconds": [
+        3.469280088999767,
+        3.1428895079998256,
+        3.1029552999998486
+      ],
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1808
+    },
+    "G": {
+      "seconds_median": 3.2136601669999436,
+      "seconds": [
+        3.1316744499999913,
+        3.2136601669999436,
+        3.3105226910001875
+      ],
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1807
+    }
+  },
+  "new_suggestions": 1,
+  "previous_labels_changed": 0,
+  "confirmed_labels_changed": 0,
+  "source_preserved": true,
+  "accuracy_measured": false,
+  "changes": [
+    {
+      "row": 340,
+      "start": 41869,
+      "end": 41943,
+      "text": "\"Nàng là ai nhỉ, cảm giác rất quen thuộc, thế nhưng lại không thể nhớ ra.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 41837,
+          "end": 41867,
+          "rule": "world-event-main-clause",
+          "objects": [],
+          "source": "La Thiên nhíu mày, lẩm bẩm nói"
+        }
+      ]
+    }
+  ]
+}

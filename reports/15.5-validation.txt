@@ -1,0 +1,4 @@
+....................                                                     [100%]
+20 passed in 2.47s
+
+Python compileall: passed. Tests use mocked TTS/OCR where applicable; FFmpeg actual. Windows GUI not tested.

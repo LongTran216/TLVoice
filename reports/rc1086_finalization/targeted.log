@@ -1,0 +1,16 @@
+.............F.............................................              [100%]
+=================================== FAILURES ===================================
+_________ test_negative_alternate_vad_stops_after_empty_supported_view _________
+tests/test_rc1086_acoustic_rescue.py:93: in test_negative_alternate_vad_stops_after_empty_supported_view
+    result,r=ar.rescue(None,f,[(500,1000)],[],'vi',dict(beam_size=3,patience=1),DecodeBudget(6,20))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/acoustic_rescue.py:178: in rescue
+    vote1=vad_support(first,first_lo,(a,b),cancel)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rc1086_acoustic_rescue.py:88: in <lambda>
+    monkeypatch.setattr(ar,'vad_support',lambda *a:next(votes))
+                                                   ^^^^^^^^^^^
+E   StopIteration
+=========================== short test summary info ============================
+FAILED tests/test_rc1086_acoustic_rescue.py::test_negative_alternate_vad_stops_after_empty_supported_view
+1 failed, 58 passed in 1.80s

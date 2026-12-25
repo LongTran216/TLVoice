@@ -1,0 +1,6 @@
+RC1073 release review (not Final)
+78/78 RC1072–1073 tests passed (21.98 s).
+RC1050 integrated acceptance: 34 passed (14.09 s) when rerun alone with plugin autoload disabled; earlier 12 s timeout was insufficient.
+RC1051–1054 isolated: 63 passed. RC177 acceptance: 4 passed.
+Existing production_acceptance.py already supports isolated shards, process tree cleanup and evidence validation. New Windows launcher uses that implementation rather than duplicating it.
+Full regression, Windows DPI, model quality and portable certification remain unverified. No engine changes or new models.

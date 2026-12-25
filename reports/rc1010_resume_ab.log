@@ -1,0 +1,10 @@
+18.0.191rc1009
+1 rows 2 calls 4 cache hits 0 deferred not reported
+2 rows 2 calls 0 cache hits 4 deferred not reported
+3 rows 2 calls 0 cache hits 4 deferred not reported
+4 rows 2 calls 0 cache hits 4 deferred not reported
+18.0.192rc1010
+1 rows 2 calls 4 cache hits 0 deferred 4
+2 rows 4 calls 4 cache hits 4 deferred 2
+3 rows 6 calls 4 cache hits 8 deferred 0
+4 rows 6 calls 0 cache hits 12 deferred 0

@@ -1,0 +1,34 @@
+{
+  "route": "legacy",
+  "repeated_clips": 20,
+  "source_seconds": 240.0,
+  "targets": 60,
+  "targets_with_proposal": 18,
+  "exact_targets": 12,
+  "wer": 0.725,
+  "cer": 0.7285714285714285,
+  "remaining_intervals": 58,
+  "remaining_ms": 129160,
+  "seconds": 6.864431290000084,
+  "rss_peak_mib": 252.44921875,
+  "budget": {
+    "calls": 12,
+    "audio_seconds": 179.0,
+    "call_limit": 48,
+    "audio_limit": 180,
+    "stages": {
+      "packed": {
+        "calls": 6,
+        "audio_seconds": 119.60000000000001
+      },
+      "deep": {
+        "calls": 6,
+        "audio_seconds": 59.4
+      }
+    }
+  },
+  "proposals": 18,
+  "cpu_threads": 4,
+  "model": "tiny int8",
+  "quality": "proposal only, repeated fixture, no applied changes"
+}

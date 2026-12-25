@@ -1,0 +1,9 @@
+# RC98 – Intelligent Production Studio (incremental implementation)
+Base: RC97 Professional Video Workspace. No mandatory dependencies added.
+
+Implemented: persistent dubbing provenance in video session autosave; compares source and audio path/stat signatures and existing dialogue/settings fingerprint before export, warns rather than deletes files. External audio or old sessions without provenance remain unverified. Speaker-to-voice bindings saved/restored (only available voices can be restored). Existing fingerprint does not cover voice reference contents or every emotion setting; stat signatures are not content hashes. No claim of acoustic verification. 
+Production audit adds structural metrics, short-fragment and gap review flags, integrates existing quality dialog/report and standalone CLI. Gaps are not proof of missing speech. Benchmark accepts ASS/SSA/SRT/VTT/LRC via existing reader and reports P95 on unique exact-text overlapping matches only. Portable candidate naming updated, build not verified.
+
+Validation: full intermediate suite 1542 passed, 6 skipped, 0 failed, 62.80s. After additional benchmark and dialog changes, selected suite 43 passed, 0 failed. Full suite not rerun after those changes. Python 3.11 grammar checked for 432 source/test files on Python 3.13. PySide6 absent, no Windows GUI or model inference verification. Real ASS structural audit: 770 cues, 432 under 1s, 238 normalized 1–2 chars, 167 internal gaps >=2s, union 762580 ms, overlap excess 0 ms. No human ground truth; no CER improvement claim.
+
+Remaining: independent speech-region track, full multi-object inspector, canonical data migration and dual text editor, UUID AI checkpoint, individual TTS regeneration, new CPU/RAM optimization and real benchmarks, Batch/API parity and actual offline portable build/acceptance. RC98 is an incremental source release, not completion of all planned milestones.

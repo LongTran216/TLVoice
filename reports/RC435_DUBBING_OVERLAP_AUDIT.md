@@ -1,0 +1,9 @@
+# RC435 – Dubbing overlap audit
+
+Base: RC434. Changes: `subtitle_dubbing.py`, version metadata and four regression tests.
+
+- Replace pairwise overlap enumeration with two boundary sweeps, a Fenwick maximum query for contained intervals and binary-search counts. O(n log n) time, O(n) space. Retains per-row count and maximum overlap, uses measured sample spans where available and rounds positive overlap upward to milliseconds.
+- Export timing report in off mode now includes measured overlap diagnostics before atomic publication. Does not alter the audio mixing policy: off mode explicitly permits overlapping voices; other alignment modes remain unchanged. No change to subtitles, TTS model, tempo caps or automatic alignment policy.
+- Tests: 465 passed (`PYTHONPATH=src:. pytest -q tests/test_rc4*.py tests/*dubbing*.py tests/test_rc115_shared_pcm.py tests/test_rc193_dubbing_sync.py tests/test_pause_recovery_rc25.py tests/test_alignment_modes88.py`). Four new tests: randomized comparison with brute force, 10,000 identical overlapping intervals, exact sample boundary, synthetic WAV export reporting overlap. Initial boundary-tie regression fixed before final run. 973 Python files parsed successfully.
+- Dense synthetic overlap benchmark, median of 3 sequential runs in Linux development environment, same inputs and identical counts/maxima: 1,000 intervals RC434 0.189455s, RC435 0.001445s; 3,000 intervals RC434 1.755289s, RC435 0.005240s. Only overlap diagnostics, not end-to-end dubbing. No real model inference, Windows/NTFS/DPI acceptance, RAM measurements or full-suite certification. No new dependencies/models.
+- Remaining: preventing overlap in explicitly unaligned mode would require a policy change; no changes to acoustic ASR recovery or music recognition in this release. Real voice quality and full media workflow still require acceptance.

@@ -1,0 +1,2 @@
+# RC185 validation
+Selected regression: 161 passed, 1 skipped in 11.50s. Five new tests in test_rc185_speaker_completion.py. Initial selected run: 41 passed before final dubbing changes. No full suite run this release. Linux environment, real AI models and Windows GUI/Portable not accepted. No measured end-to-end speed or DER improvement. Combined speed warning is heuristic; no speed cap change. See docs/RC185_SPEAKER_DUBBING_COMPLETION_VI.md.

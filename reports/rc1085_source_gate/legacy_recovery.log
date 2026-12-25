@@ -1,0 +1,21 @@
+
+test_bad_display (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_bad_display) ... ok
+test_corruption (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_corruption) ... ok
+test_cross_session (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_cross_session) ... ok
+test_empty_corrupt (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_empty_corrupt) ... ok
+test_incomplete (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_incomplete) ... ok
+test_missing_model (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_missing_model) ... ok
+test_persistence (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_persistence) ... ok
+test_retry_full (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_retry_full) ... ok
+test_retry_resume (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_retry_resume) ... ok
+test_reviewed_resume (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_reviewed_resume) ... ok
+test_roundtrip (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_roundtrip) ... ok
+test_scope (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_scope) ... ok
+test_snapshot (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_snapshot) ... ok
+test_timing (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_timing) ... ok
+test_union (test_rc1082_legacy_recovery_bridge.LegacyRecovery.test_union) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.016s
+
+OK

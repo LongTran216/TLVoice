@@ -1,0 +1,2445 @@
+{
+  "module_count": 517,
+  "import_edge_count": 2025,
+  "main": {
+    "lines": 12786,
+    "bytes": 878993,
+    "main_window_methods": 393,
+    "main_window_lines": 12472,
+    "largest_methods": [
+      {
+        "name": "_video_tab",
+        "start": 3078,
+        "end": 4352,
+        "lines": 1275
+      },
+      {
+        "name": "_video_ai_tab",
+        "start": 4602,
+        "end": 5435,
+        "lines": 834
+      },
+      {
+        "name": "_settings_tab",
+        "start": 11773,
+        "end": 12071,
+        "lines": 299
+      },
+      {
+        "name": "__init__",
+        "start": 74,
+        "end": 361,
+        "lines": 288
+      },
+      {
+        "name": "_video_subtitle_completion",
+        "start": 9210,
+        "end": 9421,
+        "lines": 212
+      },
+      {
+        "name": "_video_speaker_report",
+        "start": 8325,
+        "end": 8523,
+        "lines": 199
+      },
+      {
+        "name": "_music_tab",
+        "start": 10779,
+        "end": 10969,
+        "lines": 191
+      },
+      {
+        "name": "_director_tab",
+        "start": 1730,
+        "end": 1914,
+        "lines": 185
+      },
+      {
+        "name": "_subtitle_removal_tab",
+        "start": 2078,
+        "end": 2256,
+        "lines": 179
+      },
+      {
+        "name": "_video_acoustic_workspace",
+        "start": 8154,
+        "end": 8323,
+        "lines": 170
+      },
+      {
+        "name": "_video_recognize",
+        "start": 7227,
+        "end": 7389,
+        "lines": 163
+      },
+      {
+        "name": "_audit_shared_model_cache",
+        "start": 12073,
+        "end": 12229,
+        "lines": 157
+      },
+      {
+        "name": "_video_unified_speaker_review",
+        "start": 7888,
+        "end": 8024,
+        "lines": 137
+      },
+      {
+        "name": "_video_recognize_done",
+        "start": 7455,
+        "end": 7579,
+        "lines": 125
+      },
+      {
+        "name": "_docs_tab",
+        "start": 1485,
+        "end": 1600,
+        "lines": 116
+      },
+      {
+        "name": "_launch_worker",
+        "start": 660,
+        "end": 773,
+        "lines": 114
+      },
+      {
+        "name": "_video_draw_caption",
+        "start": 5829,
+        "end": 5927,
+        "lines": 99
+      },
+      {
+        "name": "_video_alignment_done",
+        "start": 9885,
+        "end": 9982,
+        "lines": 98
+      },
+      {
+        "name": "_video_visual_speaker_review",
+        "start": 8026,
+        "end": 8119,
+        "lines": 94
+      },
+      {
+        "name": "_video_generate_dubbing",
+        "start": 10351,
+        "end": 10444,
+        "lines": 94
+      },
+      {
+        "name": "_task_done",
+        "start": 893,
+        "end": 980,
+        "lines": 88
+      },
+      {
+        "name": "_video_diarize_impl",
+        "start": 7665,
+        "end": 7752,
+        "lines": 88
+      },
+      {
+        "name": "_apply_preferences",
+        "start": 12455,
+        "end": 12539,
+        "lines": 85
+      },
+      {
+        "name": "_video_split_speakers_done",
+        "start": 9756,
+        "end": 9838,
+        "lines": 83
+      },
+      {
+        "name": "_clone_tab",
+        "start": 1065,
+        "end": 1146,
+        "lines": 82
+      },
+      {
+        "name": "_refresh_asr_verifiers",
+        "start": 5477,
+        "end": 5558,
+        "lines": 82
+      },
+      {
+        "name": "_video_collect_mixed_next",
+        "start": 8959,
+        "end": 9039,
+        "lines": 81
+      },
+      {
+        "name": "_video_dub_review_done",
+        "start": 10446,
+        "end": 10525,
+        "lines": 80
+      },
+      {
+        "name": "_video_recognize_regions_done",
+        "start": 9641,
+        "end": 9719,
+        "lines": 79
+      },
+      {
+        "name": "_tasks_tab",
+        "start": 11404,
+        "end": 11482,
+        "lines": 79
+      }
+    ]
+  },
+  "eager_import_edge_count": 781,
+  "eager_import_cycles": [],
+  "dependency_cycles": [
+    [
+      "acoustic_intelligence",
+      "acoustic_recovery_views",
+      "acoustic_rescue",
+      "acoustic_runtime",
+      "adaptive_asr",
+      "adaptive_batch",
+      "adaptive_recovery_plan",
+      "adaptive_speech_repair",
+      "asr_checkpoint",
+      "asr_consensus",
+      "asr_evidence_cache",
+      "asr_recovery",
+      "asr_runtime",
+      "audio_mixer",
+      "audio_tools",
+      "audiobook_workspace",
+      "autonomous",
+      "balanced_subtitle_removal",
+      "book_jobs",
+      "book_worker",
+      "boundary_sync",
+      "character_director",
+      "chinese_asr",
+      "completeness_asr",
+      "completion_checkpoint",
+      "conflict_verification",
+      "context_boundary_guard",
+      "context_resume",
+      "contextual_denoise",
+      "coverage_asr",
+      "ctc_alignment",
+      "cue_alignment",
+      "cue_review_context",
+      "cue_risk",
+      "cue_timing_evidence",
+      "decoded_audio_cache",
+      "deep_gap_recovery",
+      "dialogue_model",
+      "dialogue_recovery",
+      "document_structure",
+      "dubbing_quality",
+      "dubbing_worker",
+      "dynamic_visual",
+      "emotion_review",
+      "emotional_dubbing",
+      "engine",
+      "evidence_lock",
+      "final_timing_audit",
+      "foreground_visual",
+      "fusion_review",
+      "gap_batch_asr",
+      "independent_content",
+      "independent_gap_review",
+      "job_manager",
+      "library_transaction",
+      "media_compatibility",
+      "media_integrity",
+      "model_smoke_worker",
+      "multi_evidence_recognition",
+      "music_subtitles",
+      "narration_content_cache",
+      "narration_intelligence",
+      "narration_memory",
+      "narration_quality",
+      "narration_revision",
+      "ocr_timing",
+      "ocr_tools",
+      "omission_evidence",
+      "omission_recovery",
+      "pipeline",
+      "pipeline_recovery",
+      "pre_dub_timing",
+      "precision_asr",
+      "precision_content",
+      "preferences",
+      "process_admission",
+      "production_caption",
+      "production_emotion",
+      "production_runtime",
+      "production_timing",
+      "rapid_model_cache",
+      "recall_alignment",
+      "recall_verifier",
+      "recognition_agreement",
+      "recognition_director",
+      "recognition_outcome",
+      "recognition_performance",
+      "recognition_quality_controller",
+      "recognition_rescan_cache",
+      "recovery_alignment",
+      "recovery_attempt_evidence",
+      "recovery_candidate_gate",
+      "recovery_content_audit",
+      "recovery_coverage_index",
+      "recovery_decision",
+      "recovery_policy",
+      "recovery_stop",
+      "region_asr",
+      "region_model_cache",
+      "regional_acoustic_evidence",
+      "removal_pro",
+      "resource_runtime",
+      "review_session",
+      "runtime_diagnostics",
+      "selected_gap_recovery",
+      "selected_timing",
+      "semantic_speech",
+      "service",
+      "session_integrity",
+      "shared_alignment_evidence",
+      "shared_region_cache",
+      "sherpa_speaker",
+      "short_gap_asr",
+      "smart_hybrid",
+      "smart_subtitle_removal",
+      "smart_translation",
+      "smart_video_encoder",
+      "speaker_diarization",
+      "speaker_embedding_cache",
+      "speaker_identity",
+      "speaker_identity_verify",
+      "speaker_turn_context",
+      "speaker_worker",
+      "speech_boundary_precision",
+      "speech_first",
+      "speech_map_cache",
+      "speech_pcm_identity",
+      "speech_preprocessing",
+      "speech_verification",
+      "speech_workspace",
+      "stereo_recovery",
+      "story_actor",
+      "story_adaptive",
+      "story_address",
+      "story_clause",
+      "story_context_coreference",
+      "story_context_memory",
+      "story_continuity",
+      "story_coreference",
+      "story_dialogue_context",
+      "story_discourse_grounding",
+      "story_dynamic_identity",
+      "story_dynamic_relationship",
+      "story_engine",
+      "story_event_bridge",
+      "story_events",
+      "story_evidence_fusion",
+      "story_exchange_graph",
+      "story_feedback",
+      "story_global",
+      "story_global_solver",
+      "story_identity",
+      "story_identity_graph",
+      "story_interaction",
+      "story_lead",
+      "story_local_evidence",
+      "story_memory",
+      "story_narrative_resolution",
+      "story_perspective",
+      "story_postposed_attribution",
+      "story_project_memory",
+      "story_quote_continuity",
+      "story_reader_author",
+      "story_registry",
+      "story_relationship",
+      "story_resolution",
+      "story_retrospective",
+      "story_role_ownership",
+      "story_roles",
+      "story_scene",
+      "story_scene_dialogue",
+      "story_scene_identity",
+      "story_scene_memory",
+      "story_scene_perspective",
+      "story_scene_state",
+      "story_scoring",
+      "story_semantic_attribution",
+      "story_semantic_frames",
+      "story_sequence",
+      "story_sequence_reasoning",
+      "story_source_ownership",
+      "story_structure",
+      "story_subject",
+      "story_turn_memory",
+      "story_unified",
+      "story_utterance_frame",
+      "story_world_identity",
+      "studio_sessions",
+      "subtitle_acceptance",
+      "subtitle_ai",
+      "subtitle_benchmark",
+      "subtitle_completion",
+      "subtitle_deep_review",
+      "subtitle_dubbing",
+      "subtitle_evidence_store",
+      "subtitle_recovery",
+      "subtitle_removal",
+      "task_decode_memo",
+      "task_outcome",
+      "task_runtime",
+      "text_tools",
+      "translation_quality",
+      "verification_priority",
+      "verified_strategy_memory",
+      "video_mixer",
+      "video_ocr",
+      "video_tools",
+      "vocal_separation",
+      "voice_classifier",
+      "voice_reference_quality",
+      "voice_storage",
+      "worker_entry",
+      "workflow_outcome"
+    ],
+    [
+      "acceptance_metrics",
+      "speaker_acceptance"
+    ],
+    [
+      "composer_cache_manager",
+      "composer_resources"
+    ],
+    [
+      "local_ai_runtime",
+      "story_narrative_v2"
+    ],
+    [
+      "model_cache_audit",
+      "model_quarantine"
+    ],
+    [
+      "visual_motion_evidence",
+      "visual_speech_probe"
+    ]
+  ],
+  "highest_fan_in": [
+    {
+      "module": "media_integrity",
+      "count": 60
+    },
+    {
+      "module": "resource_runtime",
+      "count": 52
+    },
+    {
+      "module": "story_structure",
+      "count": 52
+    },
+    {
+      "module": "story_unified",
+      "count": 46
+    },
+    {
+      "module": "video_tools",
+      "count": 43
+    },
+    {
+      "module": "speech_first",
+      "count": 41
+    },
+    {
+      "module": "runtime_diagnostics",
+      "count": 36
+    },
+    {
+      "module": "story_memory",
+      "count": 33
+    },
+    {
+      "module": "decoded_audio_cache",
+      "count": 27
+    },
+    {
+      "module": "atomic_storage",
+      "count": 24
+    },
+    {
+      "module": "character_director",
+      "count": 24
+    },
+    {
+      "module": "dialogue_recovery",
+      "count": 23
+    },
+    {
+      "module": "asr_word_evidence",
+      "count": 23
+    },
+    {
+      "module": "asr_checkpoint",
+      "count": 23
+    },
+    {
+      "module": "story_scene_memory",
+      "count": 20
+    },
+    {
+      "module": "cue_alignment",
+      "count": 19
+    },
+    {
+      "module": "db",
+      "count": 19
+    },
+    {
+      "module": "recognition_agreement",
+      "count": 18
+    },
+    {
+      "module": "asr_recovery",
+      "count": 18
+    },
+    {
+      "module": "model_manager",
+      "count": 18
+    },
+    {
+      "module": "interval_geometry",
+      "count": 17
+    },
+    {
+      "module": "config",
+      "count": 17
+    },
+    {
+      "module": "adaptive_asr",
+      "count": 15
+    },
+    {
+      "module": "cache_eviction",
+      "count": 15
+    },
+    {
+      "module": "chinese_asr",
+      "count": 15
+    },
+    {
+      "module": "autonomous",
+      "count": 14
+    },
+    {
+      "module": "production_runtime",
+      "count": 14
+    },
+    {
+      "module": "task_runtime",
+      "count": 14
+    },
+    {
+      "module": "voice_reference_quality",
+      "count": 14
+    },
+    {
+      "module": "story_subject",
+      "count": 14
+    }
+  ],
+  "highest_fan_out": [
+    {
+      "module": "main",
+      "count": 209
+    },
+    {
+      "module": "subtitle_ai",
+      "count": 51
+    },
+    {
+      "module": "character_director",
+      "count": 45
+    },
+    {
+      "module": "autonomous",
+      "count": 34
+    },
+    {
+      "module": "video_recovery_controller",
+      "count": 31
+    },
+    {
+      "module": "dialogue_recovery",
+      "count": 30
+    },
+    {
+      "module": "deep_gap_recovery",
+      "count": 24
+    },
+    {
+      "module": "pipeline_recovery",
+      "count": 19
+    },
+    {
+      "module": "region_asr",
+      "count": 19
+    },
+    {
+      "module": "subtitle_dubbing",
+      "count": 19
+    },
+    {
+      "module": "video_ocr",
+      "count": 19
+    },
+    {
+      "module": "story_narrative_v2",
+      "count": 18
+    },
+    {
+      "module": "pipeline",
+      "count": 17
+    },
+    {
+      "module": "story_scene_ai",
+      "count": 17
+    },
+    {
+      "module": "dubbing_worker",
+      "count": 16
+    },
+    {
+      "module": "music_subtitles",
+      "count": 16
+    },
+    {
+      "module": "coverage_asr",
+      "count": 15
+    },
+    {
+      "module": "subtitle_recovery",
+      "count": 15
+    },
+    {
+      "module": "book_jobs",
+      "count": 14
+    },
+    {
+      "module": "book_worker",
+      "count": 14
+    },
+    {
+      "module": "main_widgets",
+      "count": 14
+    },
+    {
+      "module": "point_asr",
+      "count": 14
+    },
+    {
+      "module": "gap_batch_asr",
+      "count": 13
+    },
+    {
+      "module": "mixed_review",
+      "count": 13
+    },
+    {
+      "module": "story_workspace_controller",
+      "count": 13
+    },
+    {
+      "module": "independent_gap_review",
+      "count": 12
+    },
+    {
+      "module": "speaker_diarization",
+      "count": 12
+    },
+    {
+      "module": "studio_sessions",
+      "count": 12
+    },
+    {
+      "module": "unified_av_workspace",
+      "count": 12
+    },
+    {
+      "module": "emotional_dubbing",
+      "count": 11
+    }
+  ],
+  "public_duplicate_symbols": {
+    "Checkpoint": [
+      {
+        "module": "story_ai_checkpoint",
+        "line": 21,
+        "kind": "ClassDef"
+      },
+      {
+        "module": "subtitle_review_checkpoint",
+        "line": 9,
+        "kind": "ClassDef"
+      }
+    ],
+    "Edge": [
+      {
+        "module": "story_dynamic_relationship",
+        "line": 14,
+        "kind": "ClassDef"
+      },
+      {
+        "module": "story_identity_graph",
+        "line": 30,
+        "kind": "ClassDef"
+      }
+    ],
+    "NoRedirect": [
+      {
+        "module": "story_local_client",
+        "line": 7,
+        "kind": "ClassDef"
+      },
+      {
+        "module": "story_semantic",
+        "line": 11,
+        "kind": "ClassDef"
+      }
+    ],
+    "TaskCancelled": [
+      {
+        "module": "task_runtime",
+        "line": 5,
+        "kind": "ClassDef"
+      },
+      {
+        "module": "task_supervisor",
+        "line": 11,
+        "kind": "ClassDef"
+      }
+    ],
+    "TaskContext": [
+      {
+        "module": "task_runtime",
+        "line": 7,
+        "kind": "ClassDef"
+      },
+      {
+        "module": "task_supervisor",
+        "line": 15,
+        "kind": "ClassDef"
+      }
+    ],
+    "Turn": [
+      {
+        "module": "story_interaction",
+        "line": 11,
+        "kind": "ClassDef"
+      },
+      {
+        "module": "studio_sessions",
+        "line": 21,
+        "kind": "ClassDef"
+      }
+    ],
+    "acquire": [
+      {
+        "module": "rapid_model_cache",
+        "line": 95,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "region_model_cache",
+        "line": 118,
+        "kind": "FunctionDef"
+      }
+    ],
+    "antecedent": [
+      {
+        "module": "story_context_coreference",
+        "line": 30,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_coreference",
+        "line": 14,
+        "kind": "FunctionDef"
+      }
+    ],
+    "atomic_json": [
+      {
+        "module": "autonomous",
+        "line": 71,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "emotional_dubbing",
+        "line": 17,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "music_long",
+        "line": 36,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "video_ocr",
+        "line": 27,
+        "kind": "FunctionDef"
+      }
+    ],
+    "audit": [
+      {
+        "module": "production_audit",
+        "line": 28,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_reader_author",
+        "line": 200,
+        "kind": "FunctionDef"
+      }
+    ],
+    "benchmark": [
+      {
+        "module": "music_runtime",
+        "line": 44,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "native_music",
+        "line": 167,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "removal_benchmark",
+        "line": 7,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "studio_tools_cli",
+        "line": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "tts_benchmark",
+        "line": 39,
+        "kind": "FunctionDef"
+      }
+    ],
+    "candidates": [
+      {
+        "module": "poppler_setup",
+        "line": 9,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_auto_review",
+        "line": 4,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "tesseract_runtime",
+        "line": 8,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_character_preview",
+        "line": 5,
+        "kind": "FunctionDef"
+      }
+    ],
+    "check": [
+      {
+        "module": "decoded_audio_cache",
+        "line": 48,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "session_integrity",
+        "line": 12,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speech_first",
+        "line": 9,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_scene_ai",
+        "line": 26,
+        "kind": "FunctionDef"
+      }
+    ],
+    "check_cancel": [
+      {
+        "module": "asr_setup",
+        "line": 26,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_unified",
+        "line": 22,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_dubbing",
+        "line": 12,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "video_ocr",
+        "line": 32,
+        "kind": "FunctionDef"
+      }
+    ],
+    "checkpoint_path": [
+      {
+        "module": "asr_checkpoint",
+        "line": 107,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_ai_checkpoint",
+        "line": 12,
+        "kind": "FunctionDef"
+      }
+    ],
+    "classify": [
+      {
+        "module": "model_cache_audit",
+        "line": 6,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "precision_content",
+        "line": 20,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recognition_outcome",
+        "line": 17,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recognition_source",
+        "line": 8,
+        "kind": "FunctionDef"
+      }
+    ],
+    "clear": [
+      {
+        "module": "context_resume",
+        "line": 31,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speech_evidence",
+        "line": 26,
+        "kind": "FunctionDef"
+      }
+    ],
+    "collect": [
+      {
+        "module": "story_context_coreference",
+        "line": 46,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_reader_author",
+        "line": 51,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_semantic_frames",
+        "line": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_source_ownership",
+        "line": 102,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_world_identity",
+        "line": 40,
+        "kind": "FunctionDef"
+      }
+    ],
+    "compact": [
+      {
+        "module": "speaker_alignment",
+        "line": 16,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_reconstruction",
+        "line": 10,
+        "kind": "FunctionDef"
+      }
+    ],
+    "compare": [
+      {
+        "module": "subtitle_benchmark",
+        "line": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "tts_precision_benchmark",
+        "line": 113,
+        "kind": "FunctionDef"
+      }
+    ],
+    "connect": [
+      {
+        "module": "db",
+        "line": 5,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "gemini_quota",
+        "line": 14,
+        "kind": "FunctionDef"
+      }
+    ],
+    "cue_coverage": [
+      {
+        "module": "dialogue_recovery",
+        "line": 24,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recognition_benchmark_metrics",
+        "line": 11,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recovery_benchmark",
+        "line": 12,
+        "kind": "FunctionDef"
+      }
+    ],
+    "cue_key": [
+      {
+        "module": "cue_timing_evidence",
+        "line": 17,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "emotion_review",
+        "line": 8,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "verified_strategy_memory",
+        "line": 17,
+        "kind": "FunctionDef"
+      }
+    ],
+    "dependencies": [
+      {
+        "module": "production_director",
+        "line": 6,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_model_setup",
+        "line": 157,
+        "kind": "FunctionDef"
+      }
+    ],
+    "digest": [
+      {
+        "module": "composer_cycle_cache",
+        "line": 24,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "decoded_audio_cache",
+        "line": 53,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "local_ai_runtime",
+        "line": 18,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "native_music",
+        "line": 30,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_evidence_store",
+        "line": 14,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "verified_strategy_memory",
+        "line": 14,
+        "kind": "FunctionDef"
+      }
+    ],
+    "download": [
+      {
+        "module": "asr_setup",
+        "line": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "local_ai_runtime",
+        "line": 21,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "sherpa_models",
+        "line": 37,
+        "kind": "FunctionDef"
+      }
+    ],
+    "eligible": [
+      {
+        "module": "story_event_bridge",
+        "line": 16,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_scene_ai",
+        "line": 20,
+        "kind": "FunctionDef"
+      }
+    ],
+    "evaluate": [
+      {
+        "module": "experimental_review_audit",
+        "line": 9,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "quality_acceptance",
+        "line": 18,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recognition_benchmark_metrics",
+        "line": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_identity_audit",
+        "line": 7,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speech_benchmark",
+        "line": 18,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_adaptive",
+        "line": 43,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_ai_evaluation",
+        "line": 5,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_quality_gate",
+        "line": 2,
+        "kind": "FunctionDef"
+      }
+    ],
+    "evidence": [
+      {
+        "module": "asr_evidence_cache",
+        "line": 39,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_discourse_grounding",
+        "line": 146,
+        "kind": "FunctionDef"
+      }
+    ],
+    "evidence_key": [
+      {
+        "module": "shared_alignment_evidence",
+        "line": 12,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_review_cache",
+        "line": 41,
+        "kind": "FunctionDef"
+      }
+    ],
+    "extract": [
+      {
+        "module": "asr_setup",
+        "line": 119,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "timeline_media",
+        "line": 197,
+        "kind": "FunctionDef"
+      }
+    ],
+    "ffmpeg_available": [
+      {
+        "module": "audio_tools",
+        "line": 31,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "video_tools",
+        "line": 332,
+        "kind": "FunctionDef"
+      }
+    ],
+    "fingerprint": [
+      {
+        "module": "cache_eviction",
+        "line": 28,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "smart_translation",
+        "line": 12,
+        "kind": "FunctionDef"
+      }
+    ],
+    "folder_for": [
+      {
+        "module": "preferences",
+        "line": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "regional_acoustic_evidence",
+        "line": 5,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "shared_region_cache",
+        "line": 9,
+        "kind": "FunctionDef"
+      }
+    ],
+    "fuse": [
+      {
+        "module": "fusion_review",
+        "line": 49,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_speaker_fusion",
+        "line": 48,
+        "kind": "FunctionDef"
+      }
+    ],
+    "identity": [
+      {
+        "module": "rapid_model_cache",
+        "line": 31,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_result_cache",
+        "line": 16,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speech_pcm_identity",
+        "line": 70,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "tts_calibration",
+        "line": 11,
+        "kind": "FunctionDef"
+      }
+    ],
+    "inspect": [
+      {
+        "module": "smart_video_encoder",
+        "line": 12,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "studio_tools_cli",
+        "line": 26,
+        "kind": "FunctionDef"
+      }
+    ],
+    "install": [
+      {
+        "module": "hymt_translation",
+        "line": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "local_ai_runtime",
+        "line": 69,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "native_music",
+        "line": 70,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "sherpa_models",
+        "line": 59,
+        "kind": "FunctionDef"
+      }
+    ],
+    "inventory": [
+      {
+        "module": "engine_preflight_130",
+        "line": 27,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "model_manager",
+        "line": 89,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "model_quarantine",
+        "line": 139,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "storage_director",
+        "line": 20,
+        "kind": "FunctionDef"
+      }
+    ],
+    "iou": [
+      {
+        "module": "visual_face_review",
+        "line": 45,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_tracklets",
+        "line": 5,
+        "kind": "FunctionDef"
+      }
+    ],
+    "key": [
+      {
+        "module": "asr_consensus",
+        "line": 15,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_review_cache",
+        "line": 45,
+        "kind": "FunctionDef"
+      }
+    ],
+    "key_for": [
+      {
+        "module": "composer_cycle_cache",
+        "line": 17,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_ai_checkpoint",
+        "line": 17,
+        "kind": "FunctionDef"
+      }
+    ],
+    "load": [
+      {
+        "module": "character_memory",
+        "line": 42,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_result_cache",
+        "line": 67,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "verified_strategy_memory",
+        "line": 30,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_review_cache",
+        "line": 51,
+        "kind": "FunctionDef"
+      }
+    ],
+    "locate": [
+      {
+        "module": "audiobook_timeline",
+        "line": 47,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "composer_timeline",
+        "line": 17,
+        "kind": "FunctionDef"
+      }
+    ],
+    "lookup": [
+      {
+        "module": "ocr_region_memory",
+        "line": 21,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "review_alternatives",
+        "line": 44,
+        "kind": "FunctionDef"
+      }
+    ],
+    "main": [
+      {
+        "module": "acceptance_metrics",
+        "line": 83,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "acceptance_suite",
+        "line": 164,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "book_worker",
+        "line": 237,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "dubbing_worker",
+        "line": 156,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "engine_preflight_130",
+        "line": 37,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "experimental_review_audit",
+        "line": 52,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "health_cli",
+        "line": 6,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "library_recovery_cli",
+        "line": 8,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "local_ai_runtime",
+        "line": 332,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "main",
+        "line": 12739,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "media_batch_audit",
+        "line": 41,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "model_smoke_worker",
+        "line": 10,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "ocr_setup",
+        "line": 98,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "precision_cli",
+        "line": 8,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "production_audit",
+        "line": 59,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "quality_acceptance",
+        "line": 93,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "quality_cli",
+        "line": 37,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "rapid_setup",
+        "line": 59,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recognition_acceptance",
+        "line": 267,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recovery_benchmark",
+        "line": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "release_gate",
+        "line": 28,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "removal_benchmark",
+        "line": 34,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "runtime_diagnostics",
+        "line": 189,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "smart_media_inspector",
+        "line": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_acoustic_fusion",
+        "line": 182,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_context_review",
+        "line": 130,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_identity_audit",
+        "line": 69,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_probe",
+        "line": 7,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_worker",
+        "line": 6,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speech_benchmark",
+        "line": 53,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "studio_tools_cli",
+        "line": 85,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_benchmark",
+        "line": 102,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_context_review",
+        "line": 134,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_removal",
+        "line": 263,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "tts_benchmark",
+        "line": 132,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "tts_precision_benchmark",
+        "line": 192,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "unified_av_review",
+        "line": 57,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_face_review",
+        "line": 112,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_identity_review",
+        "line": 60,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_inspector",
+        "line": 101,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_inspector_gui",
+        "line": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_model_setup",
+        "line": 209,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_speaker_fusion",
+        "line": 127,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_speech_probe",
+        "line": 119,
+        "kind": "FunctionDef"
+      }
+    ],
+    "make_stamp": [
+      {
+        "module": "pre_dub_timing",
+        "line": 11,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "production_audit",
+        "line": 8,
+        "kind": "FunctionDef"
+      }
+    ],
+    "managed_review": [
+      {
+        "module": "local_ai_runtime",
+        "line": 289,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_context_review",
+        "line": 97,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_context_review",
+        "line": 101,
+        "kind": "FunctionDef"
+      }
+    ],
+    "model_files": [
+      {
+        "module": "chinese_asr",
+        "line": 14,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "sherpa_speaker",
+        "line": 10,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "vocal_separation",
+        "line": 56,
+        "kind": "FunctionDef"
+      }
+    ],
+    "model_path": [
+      {
+        "module": "hymt_translation",
+        "line": 23,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "local_ai_runtime",
+        "line": 57,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "model_manager",
+        "line": 23,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "voice_classifier",
+        "line": 28,
+        "kind": "FunctionDef"
+      }
+    ],
+    "normalized": [
+      {
+        "module": "cue_alignment",
+        "line": 13,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "lyrics_alignment",
+        "line": 14,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "semantic_speech",
+        "line": 14,
+        "kind": "FunctionDef"
+      }
+    ],
+    "plan": [
+      {
+        "module": "acceptance_suite",
+        "line": 16,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "gemini_adaptive",
+        "line": 48,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "music_long",
+        "line": 13,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speech_first",
+        "line": 69,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_recovery",
+        "line": 10,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_face_review",
+        "line": 13,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_speech_probe",
+        "line": 13,
+        "kind": "FunctionDef"
+      }
+    ],
+    "positive": [
+      {
+        "module": "model_smoke_evidence",
+        "line": 7,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recognition_quality_controller",
+        "line": 15,
+        "kind": "FunctionDef"
+      }
+    ],
+    "prepare_audio": [
+      {
+        "module": "decoded_audio_cache",
+        "line": 85,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_active_speaker",
+        "line": 19,
+        "kind": "FunctionDef"
+      }
+    ],
+    "probe": [
+      {
+        "module": "asr_setup",
+        "line": 136,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "video_ocr",
+        "line": 41,
+        "kind": "FunctionDef"
+      }
+    ],
+    "propose": [
+      {
+        "module": "cue_alignment",
+        "line": 71,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_acoustic_fusion",
+        "line": 9,
+        "kind": "FunctionDef"
+      }
+    ],
+    "prune": [
+      {
+        "module": "decoded_audio_cache",
+        "line": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "shared_region_cache",
+        "line": 24,
+        "kind": "FunctionDef"
+      }
+    ],
+    "reclaim": [
+      {
+        "module": "rapid_model_cache",
+        "line": 59,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "region_model_cache",
+        "line": 66,
+        "kind": "FunctionDef"
+      }
+    ],
+    "record": [
+      {
+        "module": "cache_telemetry",
+        "line": 17,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "library_transaction",
+        "line": 28,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "quality_center",
+        "line": 17,
+        "kind": "FunctionDef"
+      }
+    ],
+    "release": [
+      {
+        "module": "rapid_model_cache",
+        "line": 48,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "region_model_cache",
+        "line": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "tts_idle",
+        "line": 75,
+        "kind": "FunctionDef"
+      }
+    ],
+    "render_subtitle_dubbing": [
+      {
+        "module": "dubbing_worker",
+        "line": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_dubbing",
+        "line": 900,
+        "kind": "FunctionDef"
+      }
+    ],
+    "request_review": [
+      {
+        "module": "speaker_context_review",
+        "line": 11,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_context_review",
+        "line": 9,
+        "kind": "FunctionDef"
+      }
+    ],
+    "request_translation": [
+      {
+        "module": "hymt_translation",
+        "line": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "local_translation",
+        "line": 20,
+        "kind": "FunctionDef"
+      }
+    ],
+    "resolve": [
+      {
+        "module": "story_discourse_grounding",
+        "line": 173,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_narrative_resolution",
+        "line": 14,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_reader_author",
+        "line": 183,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_source_ownership",
+        "line": 295,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "unified_av_resolution",
+        "line": 94,
+        "kind": "FunctionDef"
+      }
+    ],
+    "restore": [
+      {
+        "module": "composer_cycle_cache",
+        "line": 100,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "model_quarantine",
+        "line": 166,
+        "kind": "FunctionDef"
+      }
+    ],
+    "retry_rows": [
+      {
+        "module": "recovery_ledger",
+        "line": 52,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speech_timing",
+        "line": 59,
+        "kind": "FunctionDef"
+      }
+    ],
+    "review": [
+      {
+        "module": "speaker_context_review",
+        "line": 23,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_narrative_v2",
+        "line": 376,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_context_review",
+        "line": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_face_review",
+        "line": 87,
+        "kind": "FunctionDef"
+      }
+    ],
+    "review_summary": [
+      {
+        "module": "speaker_alignment",
+        "line": 379,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_ai_presets",
+        "line": 5,
+        "kind": "FunctionDef"
+      }
+    ],
+    "run": [
+      {
+        "module": "api",
+        "line": 69,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "sherpa_speaker",
+        "line": 14,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "unified_av_review",
+        "line": 51,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_speech_probe",
+        "line": 69,
+        "kind": "FunctionDef"
+      }
+    ],
+    "save": [
+      {
+        "module": "character_memory",
+        "line": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_result_cache",
+        "line": 82,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_review_cache",
+        "line": 63,
+        "kind": "FunctionDef"
+      }
+    ],
+    "scan": [
+      {
+        "module": "speech_first",
+        "line": 17,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_speech_probe",
+        "line": 38,
+        "kind": "FunctionDef"
+      }
+    ],
+    "scan_cached": [
+      {
+        "module": "recognition_rescan_cache",
+        "line": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speech_map_cache",
+        "line": 77,
+        "kind": "FunctionDef"
+      }
+    ],
+    "shift_cues": [
+      {
+        "module": "subtitle_ai",
+        "line": 770,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "timing_precision",
+        "line": 51,
+        "kind": "FunctionDef"
+      }
+    ],
+    "snapshot": [
+      {
+        "module": "cache_telemetry",
+        "line": 26,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_report",
+        "line": 7,
+        "kind": "FunctionDef"
+      }
+    ],
+    "source_signature": [
+      {
+        "module": "decoded_audio_cache",
+        "line": 32,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "media_integrity",
+        "line": 10,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "timeline_media",
+        "line": 20,
+        "kind": "FunctionDef"
+      }
+    ],
+    "source_unchanged": [
+      {
+        "module": "decoded_audio_cache",
+        "line": 39,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "media_integrity",
+        "line": 16,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "timeline_media",
+        "line": 23,
+        "kind": "FunctionDef"
+      }
+    ],
+    "status": [
+      {
+        "module": "hymt_translation",
+        "line": 27,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "rapid_model_cache",
+        "line": 21,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "region_model_cache",
+        "line": 24,
+        "kind": "FunctionDef"
+      }
+    ],
+    "summary": [
+      {
+        "module": "gemini_quota",
+        "line": 52,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "music_options",
+        "line": 44,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "review_workspace",
+        "line": 22,
+        "kind": "FunctionDef"
+      }
+    ],
+    "touch": [
+      {
+        "module": "rapid_model_cache",
+        "line": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "region_model_cache",
+        "line": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "tts_idle",
+        "line": 64,
+        "kind": "FunctionDef"
+      }
+    ],
+    "translate_cues": [
+      {
+        "module": "hymt_translation",
+        "line": 96,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_ai",
+        "line": 844,
+        "kind": "FunctionDef"
+      }
+    ],
+    "update": [
+      {
+        "module": "context_resume",
+        "line": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "story_scene_perspective",
+        "line": 125,
+        "kind": "FunctionDef"
+      }
+    ],
+    "valid": [
+      {
+        "module": "rapid_setup",
+        "line": 17,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_result_cache",
+        "line": 53,
+        "kind": "FunctionDef"
+      }
+    ],
+    "valid_interval": [
+      {
+        "module": "precision_asr",
+        "line": 15,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "speaker_evidence_guard",
+        "line": 5,
+        "kind": "FunctionDef"
+      }
+    ],
+    "verify": [
+      {
+        "module": "hymt_translation",
+        "line": 119,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "local_ai_runtime",
+        "line": 138,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "native_music",
+        "line": 39,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "subtitle_recovery",
+        "line": 76,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "visual_model_setup",
+        "line": 189,
+        "kind": "FunctionDef"
+      }
+    ],
+    "windows": [
+      {
+        "module": "coverage_asr",
+        "line": 37,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "recovery_attempt_evidence",
+        "line": 10,
+        "kind": "FunctionDef"
+      },
+      {
+        "module": "voice_classifier",
+        "line": 164,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  "oversized_definitions": [
+    {
+      "module": "main",
+      "name": "MainWindow",
+      "kind": "ClassDef",
+      "start": 68,
+      "end": 12539,
+      "lines": 12472
+    },
+    {
+      "module": "main",
+      "name": "_video_tab",
+      "kind": "FunctionDef",
+      "start": 3078,
+      "end": 4352,
+      "lines": 1275
+    },
+    {
+      "module": "subtitle_dubbing",
+      "name": "render_subtitle_dubbing",
+      "kind": "FunctionDef",
+      "start": 900,
+      "end": 1867,
+      "lines": 968
+    },
+    {
+      "module": "deep_gap_recovery",
+      "name": "recover_residual",
+      "kind": "FunctionDef",
+      "start": 102,
+      "end": 1013,
+      "lines": 912
+    },
+    {
+      "module": "main",
+      "name": "_video_ai_tab",
+      "kind": "FunctionDef",
+      "start": 4602,
+      "end": 5435,
+      "lines": 834
+    },
+    {
+      "module": "video_recovery_controller",
+      "name": "VideoRecoveryMixin",
+      "kind": "ClassDef",
+      "start": 10,
+      "end": 724,
+      "lines": 715
+    },
+    {
+      "module": "pipeline_recovery",
+      "name": "recover_selectively",
+      "kind": "FunctionDef",
+      "start": 18,
+      "end": 695,
+      "lines": 678
+    },
+    {
+      "module": "subtitle_ai",
+      "name": "transcribe_video",
+      "kind": "FunctionDef",
+      "start": 69,
+      "end": 733,
+      "lines": 665
+    },
+    {
+      "module": "long_video_workspace",
+      "name": "LongVideoWorkspace",
+      "kind": "ClassDef",
+      "start": 45,
+      "end": 558,
+      "lines": 514
+    },
+    {
+      "module": "story_workspace_controller",
+      "name": "StoryWorkspaceMixin",
+      "kind": "ClassDef",
+      "start": 23,
+      "end": 531,
+      "lines": 509
+    },
+    {
+      "module": "pro_timeline",
+      "name": "TimelineCanvas",
+      "kind": "ClassDef",
+      "start": 13,
+      "end": 461,
+      "lines": 449
+    },
+    {
+      "module": "pro_timeline",
+      "name": "ProTimeline",
+      "kind": "ClassDef",
+      "start": 464,
+      "end": 909,
+      "lines": 446
+    },
+    {
+      "module": "coverage_asr",
+      "name": "audit_coverage",
+      "kind": "FunctionDef",
+      "start": 45,
+      "end": 448,
+      "lines": 404
+    },
+    {
+      "module": "autonomous",
+      "name": "run_production",
+      "kind": "FunctionDef",
+      "start": 154,
+      "end": 544,
+      "lines": 391
+    },
+    {
+      "module": "asr_recovery",
+      "name": "recover_gaps",
+      "kind": "FunctionDef",
+      "start": 83,
+      "end": 430,
+      "lines": 348
+    },
+    {
+      "module": "gap_batch_asr",
+      "name": "recognize_packed",
+      "kind": "FunctionDef",
+      "start": 90,
+      "end": 411,
+      "lines": 322
+    },
+    {
+      "module": "main",
+      "name": "_settings_tab",
+      "kind": "FunctionDef",
+      "start": 11773,
+      "end": 12071,
+      "lines": 299
+    },
+    {
+      "module": "main",
+      "name": "__init__",
+      "kind": "FunctionDef",
+      "start": 74,
+      "end": 361,
+      "lines": 288
+    },
+    {
+      "module": "character_director",
+      "name": "parse_story",
+      "kind": "FunctionDef",
+      "start": 236,
+      "end": 520,
+      "lines": 285
+    },
+    {
+      "module": "pipeline",
+      "name": "synthesize_long",
+      "kind": "FunctionDef",
+      "start": 97,
+      "end": 377,
+      "lines": 281
+    },
+    {
+      "module": "job_manager",
+      "name": "JobStore",
+      "kind": "ClassDef",
+      "start": 38,
+      "end": 316,
+      "lines": 279
+    },
+    {
+      "module": "long_video_composer",
+      "name": "compose_long_video",
+      "kind": "FunctionDef",
+      "start": 765,
+      "end": 1037,
+      "lines": 273
+    },
+    {
+      "module": "recall_verifier",
+      "name": "confirm_pending",
+      "kind": "FunctionDef",
+      "start": 227,
+      "end": 483,
+      "lines": 257
+    },
+    {
+      "module": "video_recovery_controller",
+      "name": "_video_review_missing_regions",
+      "kind": "FunctionDef",
+      "start": 444,
+      "end": 700,
+      "lines": 257
+    },
+    {
+      "module": "story_narrative_v2",
+      "name": "_review",
+      "kind": "FunctionDef",
+      "start": 117,
+      "end": 370,
+      "lines": 254
+    }
+  ],
+  "parse_errors": []
+}

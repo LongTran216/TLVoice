@@ -1,0 +1,11 @@
+[
+  "tests/test_rc1030_quality_gate.py",
+  "tests/test_rc1031_recognition_orchestrator.py",
+  "tests/test_rc1032_acoustic_reasoning.py",
+  "tests/test_rc1033_precision_speaker.py",
+  "tests/test_rc1034_long_story.py",
+  "tests/test_rc1035_offline_language.py",
+  "tests/test_rc1036_natural_speech_clock.py",
+  "tests/test_rc1038_professional_workspace.py",
+  "tests/test_rc1039_shared_checkpoint_fingerprints.py"
+]

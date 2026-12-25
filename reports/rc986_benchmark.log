@@ -1,0 +1,2 @@
+2000 windows x 3s; median seconds legacy, mapped: 0.060644 0.042355
+Per 3s window avoided transient raw bytes + second float array: 288000 bytes; not RSS.

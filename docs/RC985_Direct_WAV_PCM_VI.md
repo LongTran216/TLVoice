@@ -1,0 +1,3 @@
+# RC985 – Direct WAV PCM
+Nhánh phân loại giọng dùng WAV chia sẻ ánh xạ trực tiếp payload PCM mono 16 kHz s16le, không tạo thêm file PCM. Đọc offset qua wave parser, kiểm tra mẫu cuối và giới hạn vùng ánh xạ. Hash đúng payload thay vì toàn bộ WAV để giữ khóa cache cũ. Nhánh FFmpeg raw giữ nguyên. Counter pcm_copy_bytes_avoided đo byte không phải sao chép. Không thay đổi model, ngưỡng, timecode hay chính sách phân vai.
+Kiểm thử: 39 trực tiếp, 116 hồi quy (trùng nhau); xem reports/rc985_*.log. Benchmark tổng hợp một giờ PCM, chỉ đo copy/hash và layout/hash, không đo ONNX hoặc toàn tác vụ. Chưa nghiệm thu Windows/Qt/DPI, model thật và toàn suite; không bao gồm runtime/model trong ZIP.

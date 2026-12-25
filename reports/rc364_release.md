@@ -1,0 +1,5 @@
+# RC364 – Offline Vocal Separation (experimental source candidate)
+
+Implemented optional local htdemucs CPU subprocess before music/mixed primary ASR. Separate Python environment installer, local official model configuration, source PCM timing validation, bounded checksummed vocal cache, cancellation, model progress and RAM estimate. Original-source gap review remains explicit/manual. No neural separation in dialogue mode. Five protected core dubbing/TTS modules byte-identical. See docs/RC364_VOCAL_SETUP.md.
+
+Final selected regression: 39 passed in 4.53s (real FFmpeg and child process; simulated model output/ASR). Full suite collected before final refinements: 3418 passed, 7 skipped in 143.00s (0:02:23). These are separate runs, not additive; final source not fully re-run. No Windows GUI/installer/Portable test, no real htdemucs inference (weights absent, DNS failure), no lyric recall or speed benchmark. New optional runtime is not included in ZIP. Unfinished: automatic content classifier, forced lyric alignment, syllable karaoke, per-phrase automatic original/vocal consensus and remaining project backlog.

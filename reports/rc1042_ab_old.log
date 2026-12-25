@@ -1,0 +1,612 @@
+FFFFFFFFFFFFF.F.                                                         [100%]
+=================================== FAILURES ===================================
+__________________ test_overlap_cannot_starve_eligible_window __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_overlap_cannot_starve_eli0')
+engines = namespace(calls=[('sensevoice', (0, 1, 2, 3, 4)), ('paraformer-zh', (0, 1, 2, 3, 4))], loads=['sensevoice', 'paraformer-zh'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+
+    def test_overlap_cannot_starve_eligible_window(tmp_path,engines):
+        raw=[row(0,24,-2.) for _ in range(5)]+[row(25,26)]
+        out,rep=run(tmp_path,raw)
+>       assert out[:5]==raw[:5] and out[5].text=='萧炎来到这里'
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         At index 0 diff: namespace(start=0, end=24, text='萧炎来到这里', words=[], avg_logprob=-2.0, no_speech_prob=0.1, compression_ratio=1.0) != namespace(start=0, end=24, text='萧言来到这里', words=[], avg_logprob=-2.0, no_speech_prob=0.1, compression_ratio=1.0)
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=24,
+E         -         text='萧言来到这里',
+E         ?                ^
+E         +         text='萧炎来到这里',
+E         ?                ^
+E                   words=[],
+E                   avg_logprob=-2.0,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E               ),
+E               namespace(
+E                   start=0,
+E                   end=24,
+E         -         text='萧言来到这里',
+E         ?                ^
+E         +         text='萧炎来到这里',
+E         ?                ^
+E                   words=[],
+E                   avg_logprob=-2.0,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E               ),
+E               namespace(
+E                   start=0,
+E                   end=24,
+E         -         text='萧言来到这里',
+E         ?                ^
+E         +         text='萧炎来到这里',
+E         ?                ^
+E                   words=[],
+E                   avg_logprob=-2.0,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E               ),
+E               namespace(
+E                   start=0,
+E                   end=24,
+E         -         text='萧言来到这里',
+E         ?                ^
+E         +         text='萧炎来到这里',
+E         ?                ^
+E                   words=[],
+E                   avg_logprob=-2.0,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E               ),
+E               namespace(
+E                   start=0,
+E                   end=24,
+E         -         text='萧言来到这里',
+E         ?                ^
+E         +         text='萧炎来到这里',
+E         ?                ^
+E                   words=[],
+E                   avg_logprob=-2.0,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E               ),
+E           ])
+
+tests/test_rc1042_adaptive_multi_engine.py:38: AssertionError
+_________________ test_overlap_with_non_candidate_is_excluded __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_overlap_with_non_candidat0')
+engines = namespace(calls=[('sensevoice', (0, 2)), ('paraformer-zh', (0, 2))], loads=['sensevoice', 'paraformer-zh'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+
+    def test_overlap_with_non_candidate_is_excluded(tmp_path,engines):
+        raw=[row(0,2),row(1,3,-.1),row(3,4)]
+        out,rep=run(tmp_path,raw)
+>       assert out[0] is raw[0] and out[1] is raw[1] and out[2].text=='萧炎来到这里'
+E       AssertionError: assert (namespace(start=0, end=2, text='萧炎来到这里', words=[], avg_logprob=-1.5, no_speech_prob=0.1, compression_ratio=1.0) is namespace(start=0, end=2, text='萧言来到这里', words=[], avg_logprob=-1.5, no_speech_prob=0.1, compression_ratio=1.0))
+
+tests/test_rc1042_adaptive_multi_engine.py:46: AssertionError
+_______________ test_uncertain_audio_never_loads_verifiers[0.61] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_uncertain_audio_never_loa0')
+engines = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+silence = 0.61
+
+    @pytest.mark.parametrize('silence',[.61,float('nan'),float('inf'),-1,'bad',True])
+    def test_uncertain_audio_never_loads_verifiers(tmp_path,engines,silence):
+        raw=[row(0,1,silence=silence)]
+        out,rep=run(tmp_path,raw)
+>       assert out==raw and not engines.loads and not engines.resolutions
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=1,
+E                   text='萧言来到这里',
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob=0.61,
+E                   compression_ratio=1.0,
+E               ),
+E           ] and not ['sensevoice'])
+E        +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+
+tests/test_rc1042_adaptive_multi_engine.py:54: AssertionError
+_______________ test_uncertain_audio_never_loads_verifiers[nan] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_uncertain_audio_never_loa1')
+engines = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+silence = nan
+
+    @pytest.mark.parametrize('silence',[.61,float('nan'),float('inf'),-1,'bad',True])
+    def test_uncertain_audio_never_loads_verifiers(tmp_path,engines,silence):
+        raw=[row(0,1,silence=silence)]
+        out,rep=run(tmp_path,raw)
+>       assert out==raw and not engines.loads and not engines.resolutions
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=1,
+E                   text='萧言来到这里',
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob=nan,
+E                   compression_ratio=1.0,
+E               ),
+E           ] and not ['sensevoice'])
+E        +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+
+tests/test_rc1042_adaptive_multi_engine.py:54: AssertionError
+_______________ test_uncertain_audio_never_loads_verifiers[inf] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_uncertain_audio_never_loa2')
+engines = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+silence = inf
+
+    @pytest.mark.parametrize('silence',[.61,float('nan'),float('inf'),-1,'bad',True])
+    def test_uncertain_audio_never_loads_verifiers(tmp_path,engines,silence):
+        raw=[row(0,1,silence=silence)]
+        out,rep=run(tmp_path,raw)
+>       assert out==raw and not engines.loads and not engines.resolutions
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=1,
+E                   text='萧言来到这里',
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob=inf,
+E                   compression_ratio=1.0,
+E               ),
+E           ] and not ['sensevoice'])
+E        +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+
+tests/test_rc1042_adaptive_multi_engine.py:54: AssertionError
+________________ test_uncertain_audio_never_loads_verifiers[-1] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_uncertain_audio_never_loa3')
+engines = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+silence = -1
+
+    @pytest.mark.parametrize('silence',[.61,float('nan'),float('inf'),-1,'bad',True])
+    def test_uncertain_audio_never_loads_verifiers(tmp_path,engines,silence):
+        raw=[row(0,1,silence=silence)]
+        out,rep=run(tmp_path,raw)
+>       assert out==raw and not engines.loads and not engines.resolutions
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=1,
+E                   text='萧言来到这里',
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob=-1,
+E                   compression_ratio=1.0,
+E               ),
+E           ] and not ['sensevoice'])
+E        +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+
+tests/test_rc1042_adaptive_multi_engine.py:54: AssertionError
+_______________ test_uncertain_audio_never_loads_verifiers[bad] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_uncertain_audio_never_loa4')
+engines = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+silence = 'bad'
+
+    @pytest.mark.parametrize('silence',[.61,float('nan'),float('inf'),-1,'bad',True])
+    def test_uncertain_audio_never_loads_verifiers(tmp_path,engines,silence):
+        raw=[row(0,1,silence=silence)]
+        out,rep=run(tmp_path,raw)
+>       assert out==raw and not engines.loads and not engines.resolutions
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=1,
+E                   text='萧言来到这里',
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob='bad',
+E                   compression_ratio=1.0,
+E               ),
+E           ] and not ['sensevoice'])
+E        +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+
+tests/test_rc1042_adaptive_multi_engine.py:54: AssertionError
+_______________ test_uncertain_audio_never_loads_verifiers[True] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_uncertain_audio_never_loa5')
+engines = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+silence = True
+
+    @pytest.mark.parametrize('silence',[.61,float('nan'),float('inf'),-1,'bad',True])
+    def test_uncertain_audio_never_loads_verifiers(tmp_path,engines,silence):
+        raw=[row(0,1,silence=silence)]
+        out,rep=run(tmp_path,raw)
+>       assert out==raw and not engines.loads and not engines.resolutions
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=1,
+E                   text='萧言来到这里',
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob=True,
+E                   compression_ratio=1.0,
+E               ),
+E           ] and not ['sensevoice'])
+E        +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+
+tests/test_rc1042_adaptive_multi_engine.py:54: AssertionError
+______________ test_missing_engine_avoids_both_loads[sensevoice] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_missing_engine_avoids_bot0')
+engines = namespace(calls=[], loads=[], resolutions=['sensevoice', 'paraformer-zh'], missing={'sensevoice'})
+missing = 'sensevoice'
+
+    @pytest.mark.parametrize('missing',['sensevoice','paraformer-zh'])
+    def test_missing_engine_avoids_both_loads(tmp_path,engines,missing):
+        engines.missing.add(missing)
+        raw=[row(0,1)]
+        out,rep=run(tmp_path,raw)
+        assert out==raw and not engines.loads
+>       assert rep['engine_readiness'][missing] is False
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'engine_readiness'
+
+tests/test_rc1042_adaptive_multi_engine.py:64: KeyError
+_____________ test_missing_engine_avoids_both_loads[paraformer-zh] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_missing_engine_avoids_bot1')
+engines = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing={'paraformer-zh'})
+missing = 'paraformer-zh'
+
+    @pytest.mark.parametrize('missing',['sensevoice','paraformer-zh'])
+    def test_missing_engine_avoids_both_loads(tmp_path,engines,missing):
+        engines.missing.add(missing)
+        raw=[row(0,1)]
+        out,rep=run(tmp_path,raw)
+>       assert out==raw and not engines.loads
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=0,
+E                   end=1,
+E                   text='萧言来到这里',
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E               ),
+E           ] and not ['sensevoice'])
+E        +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing={'paraformer-zh'}).loads
+
+tests/test_rc1042_adaptive_multi_engine.py:63: AssertionError
+__________________ test_quota_scans_past_unaffordable_top_100 __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_quota_scans_past_unafford0')
+engines = namespace(calls=[('sensevoice', (0, 1, 2, 3)), ('paraformer-zh', (0, 1, 2, 3))], loads=['sensevoice', 'paraformer-zh'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+
+    def test_quota_scans_past_unaffordable_top_100(tmp_path,engines):
+        raw=[row(i*26,i*26+25,-2.) for i in range(100)]+[row(2600,2601)]
+        out,rep=run(tmp_path,raw)
+>       assert out[-1].text=='萧炎来到这里'
+E       AssertionError: assert '萧言来到这里' == '萧炎来到这里'
+E         
+E         - 萧炎来到这里
+E         ?  ^
+E         + 萧言来到这里
+E         ?  ^
+
+tests/test_rc1042_adaptive_multi_engine.py:71: AssertionError
+_____________________ test_bad_confidence_is_ranked_safely _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_bad_confidence_is_ranked_0')
+engines = namespace(calls=[], loads=[], resolutions=[], missing=set())
+
+    def test_bad_confidence_is_ranked_safely(tmp_path,engines):
+        raw=[row(0,1,score='bad'),row(1,2)]
+>       out,rep=run(tmp_path,raw)
+                ^^^^^^^^^^^^^^^^^
+
+tests/test_rc1042_adaptive_multi_engine.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1042_adaptive_multi_engine.py:31: in run
+    result=apply_consensus('fake',raw,'zh',p,**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/asr_consensus.py:44: in apply_consensus
+    candidates.sort(key=lambda i: getattr(raw[i],'avg_logprob',0) if math.isfinite(getattr(raw[i],'avg_logprob',0)) else -100)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+i = 0
+
+>   candidates.sort(key=lambda i: getattr(raw[i],'avg_logprob',0) if math.isfinite(getattr(raw[i],'avg_logprob',0)) else -100)
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: must be real number, not str
+
+src/vnvoice/asr_consensus.py:44: TypeError
+________________________ test_invalid_and_empty_windows ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_invalid_and_empty_windows0')
+engines = namespace(calls=[('sensevoice', (0, 1, 2)), ('paraformer-zh', (0, 2))], loads=['sensevoice', 'paraformer-zh'], resolutions=['sensevoice', 'paraformer-zh'], missing=set())
+
+    def test_invalid_and_empty_windows(tmp_path,engines):
+        raw=[row(-1,0),row(1,2,text='!!!'),row(2,3)]
+        out,rep=run(tmp_path,raw)
+>       assert out[:2]==raw[:2] and out[2].text=='萧炎来到这里'
+E       AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+E         
+E         At index 0 diff: namespace(start=-1, end=0, text='萧炎来到这里', words=[], avg_logprob=-1.5, no_speech_prob=0.1, compression_ratio=1.0) != namespace(start=-1, end=0, text='萧言来到这里', words=[], avg_logprob=-1.5, no_speech_prob=0.1, compression_ratio=1.0)
+E         
+E         Full diff:
+E           [
+E               namespace(
+E                   start=-1,
+E                   end=0,
+E         -         text='萧言来到这里',
+E         ?                ^
+E         +         text='萧炎来到这里',
+E         ?                ^
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E               ),
+E               namespace(
+E                   start=1,
+E                   end=2,
+E                   text='!!!',
+E                   words=[],
+E                   avg_logprob=-1.5,
+E                   no_speech_prob=0.1,
+E                   compression_ratio=1.0,
+E               ),
+E           ])
+
+tests/test_rc1042_adaptive_multi_engine.py:86: AssertionError
+_______________ test_empty_callback_cancel_preserves_old_report ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-119/test_empty_callback_cancel_pre0')
+engines = namespace(calls=[], loads=[], resolutions=[], missing=set())
+
+    def test_empty_callback_cancel_preserves_old_report(tmp_path,engines):
+        p=tmp_path/'report.json'; p.write_text('old',encoding='utf-8'); event=threading.Event()
+>       with pytest.raises(InterruptedError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'InterruptedError'>
+
+tests/test_rc1042_adaptive_multi_engine.py:101: Failed
+=========================== short test summary info ============================
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_overlap_cannot_starve_eligible_window - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  At index 0 diff: namespace(start=0, end=24, text='萧炎来到这里', words=[], avg_logprob=-2.0, no_speech_prob=0.1, compression_ratio=1.0) != namespace(start=0, end=24, text='萧言来到这里', words=[], avg_logprob=-2.0, no_speech_prob=0.1, compression_ratio=1.0)
+  
+  Full diff:
+    [
+        namespace(
+            start=0,
+            end=24,
+  -         text='萧言来到这里',
+  ?                ^
+  +         text='萧炎来到这里',
+  ?                ^
+            words=[],
+            avg_logprob=-2.0,
+            no_speech_prob=0.1,
+            compression_ratio=1.0,
+        ),
+        namespace(
+            start=0,
+            end=24,
+  -         text='萧言来到这里',
+  ?                ^
+  +         text='萧炎来到这里',
+  ?                ^
+            words=[],
+            avg_logprob=-2.0,
+            no_speech_prob=0.1,
+            compression_ratio=1.0,
+        ),
+        namespace(
+            start=0,
+            end=24,
+  -         text='萧言来到这里',
+  ?                ^
+  +         text='萧炎来到这里',
+  ?                ^
+            words=[],
+            avg_logprob=-2.0,
+            no_speech_prob=0.1,
+            compression_ratio=1.0,
+        ),
+        namespace(
+            start=0,
+            end=24,
+  -         text='萧言来到这里',
+  ?                ^
+  +         text='萧炎来到这里',
+  ?                ^
+            words=[],
+            avg_logprob=-2.0,
+            no_speech_prob=0.1,
+            compression_ratio=1.0,
+        ),
+        namespace(
+            start=0,
+            end=24,
+  -         text='萧言来到这里',
+  ?                ^
+  +         text='萧炎来到这里',
+  ?                ^
+            words=[],
+            avg_logprob=-2.0,
+            no_speech_prob=0.1,
+            compression_ratio=1.0,
+        ),
+    ])
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_overlap_with_non_candidate_is_excluded - AssertionError: assert (namespace(start=0, end=2, text='萧炎来到这里', words=[], avg_logprob=-1.5, no_speech_prob=0.1, compression_ratio=1.0) is namespace(start=0, end=2, text='萧言来到这里', words=[], avg_logprob=-1.5, no_speech_prob=0.1, compression_ratio=1.0))
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_uncertain_audio_never_loads_verifiers[0.61] - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  Full diff:
+    [
+        namespace(
+            start=0,
+            end=1,
+            text='萧言来到这里',
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob=0.61,
+            compression_ratio=1.0,
+        ),
+    ] and not ['sensevoice'])
+ +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_uncertain_audio_never_loads_verifiers[nan] - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  Full diff:
+    [
+        namespace(
+            start=0,
+            end=1,
+            text='萧言来到这里',
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob=nan,
+            compression_ratio=1.0,
+        ),
+    ] and not ['sensevoice'])
+ +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_uncertain_audio_never_loads_verifiers[inf] - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  Full diff:
+    [
+        namespace(
+            start=0,
+            end=1,
+            text='萧言来到这里',
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob=inf,
+            compression_ratio=1.0,
+        ),
+    ] and not ['sensevoice'])
+ +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_uncertain_audio_never_loads_verifiers[-1] - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  Full diff:
+    [
+        namespace(
+            start=0,
+            end=1,
+            text='萧言来到这里',
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob=-1,
+            compression_ratio=1.0,
+        ),
+    ] and not ['sensevoice'])
+ +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_uncertain_audio_never_loads_verifiers[bad] - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  Full diff:
+    [
+        namespace(
+            start=0,
+            end=1,
+            text='萧言来到这里',
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob='bad',
+            compression_ratio=1.0,
+        ),
+    ] and not ['sensevoice'])
+ +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_uncertain_audio_never_loads_verifiers[True] - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  Full diff:
+    [
+        namespace(
+            start=0,
+            end=1,
+            text='萧言来到这里',
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob=True,
+            compression_ratio=1.0,
+        ),
+    ] and not ['sensevoice'])
+ +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing=set()).loads
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_missing_engine_avoids_both_loads[sensevoice] - KeyError: 'engine_readiness'
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_missing_engine_avoids_both_loads[paraformer-zh] - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  Full diff:
+    [
+        namespace(
+            start=0,
+            end=1,
+            text='萧言来到这里',
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob=0.1,
+            compression_ratio=1.0,
+        ),
+    ] and not ['sensevoice'])
+ +  where ['sensevoice'] = namespace(calls=[('sensevoice', (0,))], loads=['sensevoice'], resolutions=['sensevoice', 'paraformer-zh'], missing={'paraformer-zh'}).loads
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_quota_scans_past_unaffordable_top_100 - AssertionError: assert '萧言来到这里' == '萧炎来到这里'
+  
+  - 萧炎来到这里
+  ?  ^
+  + 萧言来到这里
+  ?  ^
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_bad_confidence_is_ranked_safely - TypeError: must be real number, not str
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_invalid_and_empty_windows - AssertionError: assert ([namespace(st...on_ratio=1.0)] == [namespace(st...on_ratio=1.0)]
+  
+  At index 0 diff: namespace(start=-1, end=0, text='萧炎来到这里', words=[], avg_logprob=-1.5, no_speech_prob=0.1, compression_ratio=1.0) != namespace(start=-1, end=0, text='萧言来到这里', words=[], avg_logprob=-1.5, no_speech_prob=0.1, compression_ratio=1.0)
+  
+  Full diff:
+    [
+        namespace(
+            start=-1,
+            end=0,
+  -         text='萧言来到这里',
+  ?                ^
+  +         text='萧炎来到这里',
+  ?                ^
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob=0.1,
+            compression_ratio=1.0,
+        ),
+        namespace(
+            start=1,
+            end=2,
+            text='!!!',
+            words=[],
+            avg_logprob=-1.5,
+            no_speech_prob=0.1,
+            compression_ratio=1.0,
+        ),
+    ])
+FAILED tests/test_rc1042_adaptive_multi_engine.py::test_empty_callback_cancel_preserves_old_report - Failed: DID NOT RAISE <class 'InterruptedError'>
+14 failed, 2 passed in 0.28s

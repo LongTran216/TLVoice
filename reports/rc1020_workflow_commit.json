@@ -1,0 +1,22 @@
+{
+  "version": "18.0.202rc1020",
+  "environment": "Linux Python 3.13, FFmpeg synthetic native workflow, selected tests",
+  "workflow_passed": 121,
+  "new_tests": 14,
+  "recent_regression_passed": 51,
+  "distinct_passed": 172,
+  "source_syntax_passed": 456,
+  "ab_first_13": {
+    "RC1019_passed": 2,
+    "RC1019_failed": 11,
+    "RC1020_passed": 13
+  },
+  "native_recovery": {
+    "reused": 3,
+    "executed": 1,
+    "source_duration_seconds": 2
+  },
+  "legacy_test_updated": "test_rc820_autonomous_recognition.py::test_worker_rejects_incomplete_batch (message regex only; baseline failure reproduced)",
+  "windows_gui_acceptance": false,
+  "real_model_acceptance": false
+}

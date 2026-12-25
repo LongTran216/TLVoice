@@ -1,0 +1,5 @@
+# RC638 – Verification I/O reuse
+
+Tái sử dụng SHA-256 trong phạm vi một lần review_chunks khi đường dẫn đã resolve, kích thước, mtime, device, inode và ctime không đổi. Giới hạn 512 định danh LRU; không lưu thêm cache trên đĩa. Các file khác đường dẫn vẫn được hash riêng để nhận diện nội dung giống nhau. Sau suy luận ASR vẫn kiểm tra lại hash và metadata trước khi lưu transcript. Mỗi câu được đối chứng riêng với văn bản tham chiếu. Báo cáo bổ sung audio_hash_reads (lượt thử đọc hash) và digest_reuses. Metadata không phải khóa nguyên tử; không bảo đảm phát hiện mọi sửa đổi đồng thời hoặc sửa đổi cố ý giữ metadata.
+
+Đối chứng giả lập: 10 tham chiếu cùng file, từ 11 lượt đọc hash xuống 2, một lượt ASR; 12 tham chiếu có persistent cache từ trước, chỉ một lượt đọc hash và không suy luận. Không thay đổi model, không bật INT8 hay cache thử nghiệm, không thêm tùy chọn. Chưa đo tốc độ thực tế trên Windows/VieNeu/Whisper. Đây là cải tiến I/O, không tăng tốc suy luận trực tiếp. Xem reports/rc638_selected_tests.log.

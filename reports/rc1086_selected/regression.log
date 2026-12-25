@@ -1,0 +1,3030 @@
+........................................................................ [  0%]
+..F....................................................F................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+....................................................F................... [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 15%]
+...........................................................F............ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 21%]
+............................................................................................................................ [ 23%]
+........................................................................ [ 23%]
+........................................................... [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 31%]
+.......................................................................F [ 32%]
+........................................................................ [ 33%]
+.................F...................................................... [ 34%]
+........................................................................ [ 34%]
+...........F...................................F........................ [ 35%]
+........................................................................ [ 36%]
+...................s.................................................... [ 37%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+..........................................F......F............FF...F.... [ 42%]
+......F.F.....................................................F......... [ 43%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+..............................................................F......... [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+.............................F.......................................... [ 61%]
+.....s.................................................................. [ 61%]
+........................................................................ [ 62%]
+................F....................................................... [ 63%]
+............................F.........................F.......F....F.... [ 64%]
+..............................F......................................... [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+.....F.......F.......................................................... [ 73%]
+............F.............................F..................F.......... [ 73%]
+.F......................................................F............... [ 74%]
+........................................................................ [ 75%]
+...........FFFF......................................................... [ 76%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+.....................................................................FFF [ 78%]
+FF.......................F.............................................. [ 79%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+....F................................................................... [ 82%]
+........................................................................ [ 83%]
+............................................F........................... [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+..........................................................F.FFF......... [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+.............Input #0, mov,mp4,m4a,3gp,3g2,mj2, from '/workspace/scratch/c6cdc976a25f/work/RC1086_deep/tests/media/rc54/overlap.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    encoder         : Lavf61.7.103
+  Duration: 00:00:12.00, start: 0.000000, bitrate: 65 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 160x90 [SAR 1:1 DAR 16:9], 3 kb/s, ........................................................... [ 97%]
+........................................................................ [ 98%]
+...........................................................F............ [ 99%]
+...................................................                      [100%]
+=================================== FAILURES ===================================
+________________________ test_resume_actual_entry_point ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_resume_actual_entry_point0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa129b57390>
+
+    def test_resume_actual_entry_point(tmp_path,monkeypatch):
+        import sys
+        from vnvoice import subtitle_ai, model_manager, asr_runtime, production_runtime
+        from vnvoice import adaptive_asr
+        source=tmp_path/'source.mp4'; source.write_bytes(b'fake')
+        model=tmp_path/'model'; model.mkdir(); (model/'model.bin').write_bytes(b'm')
+        monkeypatch.setattr(model_manager,'inspect_model',lambda *a: {'ready':True,'path':str(model)})
+        monkeypatch.setattr(production_runtime,'release_tts',lambda:None)
+        def extract(source,target,cancel=None):
+            with wave.open(str(target),'wb') as f:
+                f.setparams((1,2,16000,0,'NONE','')); f.writeframes(bytes(64000))
+            return {}
+        monkeypatch.setattr(asr_runtime,'extract_audio',extract)
+        calls=[]
+        loads=[]
+        class Model:
+            def __init__(self,*a,**k): loads.append(1)
+            def transcribe(self,*a,**k):
+                calls.append('primary')
+                return iter([S(start=.1,end=1.,text='八戒',avg_logprob=-.1,no_speech_prob=.1,compression_ratio=1.,words=[])]),S(language='zh')
+        monkeypatch.setitem(sys.modules,'faster_whisper',S(WhisperModel=Model))
+        monkeypatch.setattr(adaptive_asr,'retry_segments',lambda model,wav,rows,*args,**kwargs: calls.append('retry') or rows)
+        opts=dict(language='zh',recognition_mode='precise',gap_recovery=False,alignment_mode='fast',checkpoint_dir=tmp_path/'cache')
+        first=subtitle_ai.transcribe_video(str(source),**opts)
+        second=subtitle_ai.transcribe_video(str(source),**opts)
+        assert first==second and calls==['primary','retry']
+        assert len(loads)==1  # fully cached resume must not load Whisper
+        subtitle_ai.transcribe_video(str(source),**(opts|{'checkpoint_dir':None}))
+        assert calls==['primary','retry','primary','retry']
+>       assert len(loads)==2
+E       assert 1 == 2
+E        +  where 1 = len([1])
+
+tests/test_asr_stage_resume.py:90: AssertionError
+____________________ test_compact_workflow_source_contract _____________________
+
+    def test_compact_workflow_source_contract():
+        part=SRC.split('    def _video_ai_tab(self):',1)[1].split('    def _toggle_asr_advanced',1)[0]
+        assert 'other.setChecked(False)' in part
+        assert 'recognition_active_section' in part
+        assert 'recognition_panel_' not in part
+>       assert 'speaker_strip = _CompactCommandBar(*speaker_buttons)' in part
+E       assert 'speaker_strip = _CompactCommandBar(*speaker_buttons)' in '\n        """Dedicated speech recognition and subtitle translation workspace, shared with video editor."""\n        w....setWordWrap(True)\n        layout.addWidget(self.video_ai_status)\n        layout.addStretch(1)\n        return w\n\n'
+
+tests/test_compact_graphite_rc34.py:18: AssertionError
+_________________________ test_translation_consistency _________________________
+
+    def test_translation_consistency():
+        a=[Cue(0,1000,'孙悟空'),Cue(1000,2000,'孙悟空')]
+        b=[Cue(0,1000,'Tôn Ngộ Không'),Cue(1000,2000,'Ngộ Không')]
+        issues=audit_translation(a,b,'zh','vi',{'孙悟空':'Tôn Ngộ Không'})
+>       assert len(issues)==1 and len(issues[0]['warnings'])==2
+E       AssertionError: assert (1 == 1 and 1 == 2)
+E        +  where 1 = len([{'row': 1, 'warnings': ['Thuật ngữ ưu tiên chưa xuất hiện trong bản dịch']}])
+E        +  and   1 = len(['Thuật ngữ ưu tiên chưa xuất hiện trong bản dịch'])
+
+tests/test_quality_center_next.py:28: AssertionError
+__________________________ test_explicit_layout_order __________________________
+
+    def test_explicit_layout_order():
+        source=(Path(__file__).resolve().parents[1]/'src/vnvoice/main.py').read_text(encoding='utf-8')
+        tree=ast.parse(source)
+        node=next(n for n in ast.walk(tree) if isinstance(n, ast.FunctionDef) and n.name=='_video_tab')
+        code=ast.get_source_segment(source,node)
+        markers=['editor_layout.addWidget(self.pro_timeline)', 'editor_layout.addWidget(self.video_status)', 'editor_layout.addWidget(export_group)', 'layout.addWidget(editor_surface, 1)', 'layout.addWidget(options_toggle)', 'layout.addWidget(opts)']
+>       positions=[code.index(m) for m in markers]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc105_audio_below_editor.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+.0 = <list_iterator object at 0x7fa15cb1b3a0>
+
+>   positions=[code.index(m) for m in markers]
+               ^^^^^^^^^^^^^
+E   ValueError: substring not found
+
+tests/test_rc105_audio_below_editor.py:10: ValueError
+______________________ test_lock_wait_cancel_and_timeout _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_lock_wait_cancel_and_time0')
+
+    def test_lock_wait_cancel_and_timeout(tmp_path):
+        import threading
+        token=Event()
+        with evidence_lock(tmp_path,'ab'*32) as locked:
+            assert locked
+>           with pytest.raises(TimeoutError):
+E           Failed: DID NOT RAISE TimeoutError
+
+tests/test_rc178_evidence_process.py:44: Failed
+______________________________ test_single_flight ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_single_flight0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0af68a390>
+
+    def test_single_flight(tmp_path, monkeypatch):
+        monkeypatch.delenv('VNVOICE_DISABLE_SPEAKER_CACHE', raising=False)
+        (tmp_path/'model').write_bytes(b'model')
+        ctx = mp.get_context('spawn')
+        ready, results, start = ctx.Queue(), ctx.Queue(), ctx.Event()
+        workers = [ctx.Process(target=_worker,args=(str(tmp_path),ready,start,results)) for _ in range(2)]
+        try:
+            for p in workers: p.start()
+>           for p in workers: assert ready.get(timeout=15)
+                                     ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc198_simplification.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <multiprocessing.queues.Queue object at 0x7fa0af689150>, block = True
+timeout = 14.999995703999957
+
+    def get(self, block=True, timeout=None):
+        if self._closed:
+            raise ValueError(f"Queue {self!r} is closed")
+        if block and timeout is None:
+            with self._rlock:
+                res = self._recv_bytes()
+            self._sem.release()
+        else:
+            if block:
+                deadline = time.monotonic() + timeout
+            if not self._rlock.acquire(block, timeout):
+                raise Empty
+            try:
+                if block:
+                    timeout = deadline - time.monotonic()
+                    if not self._poll(timeout):
+>                       raise Empty
+E                       _queue.Empty
+
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/queues.py:114: Empty
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/vnvoice_offline.py", line 22, in <module>
+    sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 290, in run_path
+  File "<frozen runpy>", line 254, in _get_code_from_file
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/c6cdc976a25f/work/RC1086_deep/-q'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/spawn.py", line 131, in _main
+    prepare(preparation_data)
+  File "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/spawn.py", line 246, in prepare
+    _fixup_main_from_path(data['init_main_from_path'])
+  File "/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/multiprocessing/spawn.py", line 297, in _fixup_main_from_path
+    main_content = runpy.run_path(main_path,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 291, in run_path
+  File "<frozen runpy>", line 98, in _run_module_code
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/vnvoice_offline.py", line 22, in <module>
+    sys.argv=sys.argv[1:];runpy.run_path(sys.argv[0],run_name='__main__')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen runpy>", line 290, in run_path
+  File "<frozen runpy>", line 254, in _get_code_from_file
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/c6cdc976a25f/work/RC1086_deep/-q'
+______________ test_changed_checkpoint_preserves_existing_output _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_changed_checkpoint_preser0')
+
+    def test_changed_checkpoint_preserves_existing_output(tmp_path):
+        cache,p=seed(tmp_path); out=tmp_path/'out.wav'; out.write_bytes(b'old')
+        def progress(done,total,msg):
+            if msg.startswith('Căn chỉnh') and done==1:
+                sf.write(p,np.full(4800,0.4),24000)
+>       with pytest.raises(RuntimeError,match='Checkpoint giọng đã thay đổi'):
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Checkpoint giọng đã thay đổi'
+E         Actual message: 'Audio câu đã thay đổi sau khi lập lịch hoặc kiểm chứng; hãy chạy lại.'
+
+tests/test_rc215_base_reuse.py:33: AssertionError
+___________________ test_randomized_exact_match_equivalence ____________________
+
+    def test_randomized_exact_match_equivalence():
+        rng=random.Random(222)
+        for _ in range(100):
+            words=[W(rng.choice(['你','好','世界','a','Ａ','!','é','e\u0301']),a:=rng.randrange(0,5000),a+rng.randrange(-10,700)) for _ in range(50)]
+            index=ca._ExactWordIndex(iter(words))
+            for _ in range(15):
+                target=rng.choice(['你好','世界','aa','é','好','你世界','aé'])
+                lo=rng.randrange(0,4000); hi=lo+rng.randrange(0,2000)
+                expected=reference(words,target,lo,hi)
+>               assert index.matches(target,lo,hi)==expected
+E               assert set() == {(1900, 2601)}
+E                 
+E                 Extra items in the right set:
+E                 (1900, 2601)
+E                 Use -v to get more diff
+
+tests/test_rc222_exact_word_index.py:34: AssertionError
+______________________________ test_loopback_http ______________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0b1942510>
+
+    def test_loopback_http(monkeypatch):
+        import json, threading
+        from http.server import HTTPServer, BaseHTTPRequestHandler
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body=json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+                assert body['model']=='local-test'
+                self.send_response(200);self.end_headers()
+                self.wfile.write(json.dumps({'choices':[{'message':{'content':json.dumps({'speaker_id':0,'evidence':'Lan đáp.'})}}]}).encode())
+>       server=HTTPServer(('127.0.0.1',0),Handler)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc300_semantic.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py:452: in __init__
+    self.socket = socket.socket(self.address_family,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socket.py:232: PermissionError
+_______________________________ test_probe_local _______________________________
+
+    def test_probe_local():
+        import json,threading
+        from http.server import HTTPServer,BaseHTTPRequestHandler
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self):
+                assert self.path=='/v1/models'
+                self.send_response(200);self.end_headers();self.wfile.write(json.dumps({'data':[{'id':'model-a'},{'id':'model-a'},{'id':123}]}).encode())
+>       server=HTTPServer(('127.0.0.1',0),Handler);thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc301_batch.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socketserver.py:452: in __init__
+    self.socket = socket.socket(self.address_family,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socket.py:232: PermissionError
+_________________________ test_real_refused_connection _________________________
+
+    def test_real_refused_connection():
+        import socket
+>       with socket.socket() as sock:
+             ^^^^^^^^^^^^^^^
+
+tests/test_rc303_ai_availability.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <socket.socket fd=-1, family=0, type=0, proto=0>
+family = <AddressFamily.AF_INET: 2>, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, fileno = None
+
+    def __init__(self, family=-1, type=-1, proto=-1, fileno=None):
+        # For user code address family and type values are IntEnum members, but
+        # for the underlying _socket.socket they're just integers. The
+        # constructor of _socket.socket converts the given argument to an
+        # integer automatically.
+        if fileno is None:
+            if family == -1:
+                family = AF_INET
+            if type == -1:
+                type = SOCK_STREAM
+            if proto == -1:
+                proto = 0
+>       _socket.socket.__init__(self, family, type, proto, fileno)
+E       PermissionError: [Errno 1] Operation not permitted
+
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/socket.py:232: PermissionError
+_______________________________ test_story_focus _______________________________
+
+    def test_story_focus():
+        text='La Thiên trợn tròn hai mắt. Ánh mắt hắn đờ đẫn, cả người ngây dại:\n"Chuồng ngựa?!"\n\n"Mẹ nó, cái tình huống gì đây?"\n\nLa Thiên choáng váng. Hắn há hốc mồm, hai mắt đột nhiên mở to, rất lâu sau mới hoàn hồn.\n\n"Chuyện gì thế này?"'
+        rows=parse_story(text)
+>       assert [s.speaker for s in rows if s.kind=='dialogue']==['La Thiên']*3
+E       AssertionError: assert ['La Thiên', ...', 'La Thiên'] == ['La Thiên', ...', 'La Thiên']
+E         
+E         At index 1 diff: 'Chưa xác định' != 'La Thiên'
+E         Use -v to get more diff
+
+tests/test_rc304_subject.py:8: AssertionError
+______________ test_ai_controls_opt_in_and_manual_service_guarded ______________
+
+    def test_ai_controls_opt_in_and_manual_service_guarded():
+        source=(Path(__file__).parents[1]/'src/vnvoice/main.py').read_text()
+        tree=ast.parse(source)
+        fn=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_director_tab')
+        body=ast.unparse(fn)
+        # Managed experimental review was explicitly reintroduced in RC466.
+>       assert 'ai.setCheckable(True)' in body and 'ai.setChecked(False)' in body
+E       AssertionError: assert ('ai.setCheckable(True)' in 'def _director_tab(self):\n    w = QWidget()\n    layout = QVBoxLayout(w)\n    layout.setSpacing(6)\n    layout.setCon...t.addStretch(1)\n    w.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)\n    return self._scroll_workspace(w)')
+
+tests/test_rc304_subject.py:36: AssertionError
+_ test_memory[La Thi\xean \u0111\u1ee9ng d\u1eady. H\u1eafn nh\xecn M\xe3 Th\u1ed1ng. H\u1eafn n\xf3i: "\u0110i!"-Ch\u01b0a x\xe1c \u0111\u1ecbnh] _
+
+source = 'La Thiên đứng dậy. Hắn nhìn Mã Thống. Hắn nói: "Đi!"'
+expected = 'Chưa xác định'
+
+    @pytest.mark.parametrize('source,expected',[
+     ('Nghe tiếng chuông, La Thiên chuyển màn hình ra ngoài, hài lòng cười cười, lẩm bẩm: "Xong rồi."','La Thiên'),
+     ('La Thiên nuốt một ngụm nước bọt, lẩm bẩm nói: "Đi thôi."','La Thiên'),
+     ('"Chuyện tốt!" La Thiên hưng phấn nói.','La Thiên'),
+     ('La Thiên đứng dậy. Hắn nhìn Mã Thống. Hắn nói: "Đi!"','Chưa xác định'),
+     ('La Thiên đứng dậy.\n***\nHắn nói: "Đi!"','Chưa xác định'),
+     ('La Thiên đứng dậy. Hắn thở dài. Nàng nói: "Đi!"','Chưa xác định'),
+    ])
+    def test_memory(source,expected):
+        rows=parse_story(source,known_names=['La Thiên','Mã Thống'])
+>       assert next(r for r in rows if r.kind=='dialogue').speaker==expected
+E       AssertionError: assert 'La Thiên' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + La Thiên
+
+tests/test_rc306_memory.py:14: AssertionError
+_ test_memory[La Thi\xean \u0111\u1ee9ng d\u1eady. H\u1eafn th\u1edf d\xe0i. N\xe0ng n\xf3i: "\u0110i!"-Ch\u01b0a x\xe1c \u0111\u1ecbnh] _
+
+source = 'La Thiên đứng dậy. Hắn thở dài. Nàng nói: "Đi!"'
+expected = 'Chưa xác định'
+
+    @pytest.mark.parametrize('source,expected',[
+     ('Nghe tiếng chuông, La Thiên chuyển màn hình ra ngoài, hài lòng cười cười, lẩm bẩm: "Xong rồi."','La Thiên'),
+     ('La Thiên nuốt một ngụm nước bọt, lẩm bẩm nói: "Đi thôi."','La Thiên'),
+     ('"Chuyện tốt!" La Thiên hưng phấn nói.','La Thiên'),
+     ('La Thiên đứng dậy. Hắn nhìn Mã Thống. Hắn nói: "Đi!"','Chưa xác định'),
+     ('La Thiên đứng dậy.\n***\nHắn nói: "Đi!"','Chưa xác định'),
+     ('La Thiên đứng dậy. Hắn thở dài. Nàng nói: "Đi!"','Chưa xác định'),
+    ])
+    def test_memory(source,expected):
+        rows=parse_story(source,known_names=['La Thiên','Mã Thống'])
+>       assert next(r for r in rows if r.kind=='dialogue').speaker==expected
+E       AssertionError: assert 'La Thiên' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + La Thiên
+
+tests/test_rc306_memory.py:14: AssertionError
+____________________ test_hybrid_nested_unsorted_intervals _____________________
+
+    def test_hybrid_nested_unsorted_intervals():
+        rows=[dict(start_ms=900,end_ms=1000,text='khác',review=False),dict(start_ms=0,end_ms=10000,text='hello world',review=False)]
+        cues=[Cue(2000,3000,'hello worlx')]
+        out,matched=video_ocr.hybrid_match(rows,cues)
+>       assert matched=={0:1} and out[0].text=='hello world'
+E       assert ({} == {0: 1}
+E         
+E         Right contains 1 more item:
+E         {0: 1}
+E         Use -v to get more diff)
+
+tests/test_rc311_shared_optimization.py:46: AssertionError
+_____________________________ test_managed_cleanup _____________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0e4c84f10>
+
+    def test_managed_cleanup(monkeypatch):
+        from vnvoice import story_scene_ai
+        p=Mock();stop=Mock();monkeypatch.setattr(rt,'start',lambda **kw:p);monkeypatch.setattr(rt,'stop',stop)
+        from test_rc466_scene_ai import fixture
+        monkeypatch.setattr(story_scene_ai,'request_scene',Mock(side_effect=RuntimeError('failure')))
+        source,rows=fixture()
+>       with pytest.raises(RuntimeError):rt.managed_review(source,rows)
+E       Failed: DID NOT RAISE RuntimeError
+
+tests/test_rc466_managed_runtime.py:41: Failed
+_________________ test_mixer_pro_checks_narration_after_render _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_mixer_pro_checks_narratio0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0b188a0d0>
+
+    def test_mixer_pro_checks_narration_after_render(tmp_path, monkeypatch):
+        import vnvoice.video_mixer as mixer
+    
+        video, voice, output = [tmp_path / name for name in ('video.mp4', 'voice.wav', 'out.mp4')]
+        for path in (video, voice, output):
+            path.write_bytes(b'original')
+    
+        def fake_render(video, staged, **kwargs):
+            Path(staged).write_bytes(b'new render')
+            voice.write_bytes(b'new narration')
+    
+        monkeypatch.setattr(mixer, 'mix_video_audio', lambda *args, **kwargs: None)
+        monkeypatch.setattr(mixer, 'render_video', fake_render)
+        monkeypatch.setattr(mixer, 'probe_media_duration_ms', lambda path: 1000)
+        with pytest.raises(RuntimeError, match='Nguồn đã thay đổi'):
+>           render_mixed_video(video, output, narration=voice)
+
+tests/test_rc51_workflow_regressions.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/video_mixer.py:109: in render_mixed_video
+    verify_mixed_tracks(staged)
+src/vnvoice/video_mixer.py:54: in verify_mixed_tracks
+    raw=subprocess.run([require_executable('ffprobe'),'-v','error','-show_entries',
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = 30, check = True
+popenargs = (['/usr/bin/ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,start_time,duration', '-of', ...],)
+kwargs = {'creationflags': 0, 'stdout': -1, 'stderr': -1}
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout is given, and the process takes too long, a TimeoutExpired
+        exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/usr/bin/ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,start_time,duration', '-of', 'json', '/tmp/pytest-of-agent/pytest-0/test_mixer_pro_checks_narratio0/.video-mix-fzpsdp0r/video.mp4']' returned non-zero exit status 1.
+
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/subprocess.py:571: CalledProcessError
+_______________________________ test_gui_wiring ________________________________
+
+    def test_gui_wiring():
+        code=(Path(__file__).resolve().parents[1]/'src/vnvoice/main.py').read_text()
+>       assert 'self.enqueue(recognize_point,source,a,b' in code
+E       assert 'self.enqueue(recognize_point,source,a,b' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc551_point_asr.py:92: AssertionError
+_________________________ test_classifier_session_only _________________________
+
+    def test_classifier_session_only():
+        section=TEXT.split('self.video_classifier_variant = QComboBox()',1)[1].split('speaker_form.setColumnStretch',1)[0]
+        assert 'setCurrentIndex(0)' in section
+>       assert '_ui_settings' not in section and 'os.environ' not in section
+E       AssertionError: assert ('_ui_settings' not in '\n        s...    main()\n'
+E         
+E         '_ui_settings' is contained here:
+E           gs = self._ui_settings
+E                       saved = [settings.value('av_review/'+k, '', type=str) for k in ('model','repo','weights')]
+E                       if not valid_model_paths(saved):
+E                           from .visual_model_setup import installed_paths
+E                           saved = installed_paths(Path(__file__).resolve().parents[2])...
+E         
+E         ...Full output truncated, use '-vv' to show)
+
+tests/test_rc568_experimental_gate.py:22: AssertionError
+_______________________ test_menu_unique_and_contextual ________________________
+
+    def test_menu_unique_and_contextual():
+        block=SOURCE.split('timeline_tools = self.pro_timeline.command_bar',1)[1].split('canvas = self.pro_timeline.canvas',1)[0]
+        assert '_video_find_cue' not in block
+        assert block.count('_video_recognize_at_point')==1
+>       assert block.count('_video_scan_missing_dialogue')==1
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x562089904130>('_video_scan_missing_dialogue')
+E        +    where <built-in method count of str object at 0x562089904130> = "\n        edit_menu = QMenu(commands); edit_menu.setObjectName('videoEditMenu')\n        # Browser owns add/delete/se...o_recognize_at_point(self.video_player.position()))\n        timeline_tools.insertWidget(1, recovery_button)\n        ".count
+
+tests/test_rc574_edit_recovery.py:46: AssertionError
+_ test_prompt_rechecks_context_and_preserves_user_confirmation[True-True-False-True] _
+
+project = (PosixPath('/tmp/pytest-of-agent/pytest-0/test_prompt_rechecks_context_a0/video.mp4'), ('/tmp/pytest-of-agent/pytest-0...='140328823044496'>, video_status=<Mock id='140328096022800'>, _video_run_missing_regions=<Mock id='140328823616528'>))
+current = True, choice = True, changed = False, run = True
+recovery_dialog = (<Mock id='140328122880848'>, <Mock id='140328094981520'>)
+
+    @pytest.mark.parametrize('current,choice,changed,run',[(True,True,False,True),(True,False,False,False),(False,True,False,False),(True,True,True,False)])
+    def test_prompt_rechecks_context_and_preserves_user_confirmation(project,current,choice,changed,run,recovery_dialog):
+        p,sig,stamp,self=project
+        self._video_recovery_current=Mock(side_effect=[current,not changed]); self.video_status=Mock(); self._video_run_missing_regions=Mock()
+        dialog,factory=recovery_dialog; dialog.exec.return_value=int(choice)
+        box=Mock(); method('_video_prompt_missing_regions',QMessageBox=box,QDialog=S(Accepted=1))(self,str(p),sig,'state',[],[(1000,2000)],'dialogue')
+        assert self._video_run_missing_regions.called==run
+>       if run: assert self._video_run_missing_regions.call_args.kwargs==dict(packed=True,recovery_mode='balanced')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert {'packed': Tr...lected': True} == {'packed': Tr...': 'balanced'}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Left contains 1 more item:
+E         {'all_selected': True}
+E         Use -v to get more diff
+
+tests/test_rc574_edit_recovery.py:94: AssertionError
+____________________ test_scan_completion_routes_once[True] ____________________
+
+project = (PosixPath('/tmp/pytest-of-agent/pytest-0/test_scan_completion_routes_on1/video.mp4'), ('/tmp/pytest-of-agent/pytest-0...subtitle_completion_pending=<function _video_scan_missing_dialogue.<locals>.done.<locals>.<lambda> at 0x7fa0af5aa660>))
+recover = True
+
+    @pytest.mark.parametrize('recover',[False,True])
+    def test_scan_completion_routes_once(project,recover):
+        p,sig,stamp,self=project
+        self._video_recovery_current=Mock(return_value=True); self.video_status=Mock(); self.pro_timeline=Mock(); self._timeline_refresh=Mock(); self._video_autosave_session=Mock(); self.video_asr_resume=Mock(); self.video_asr_resume.isChecked.return_value=False; self.enqueue=Mock()
+        box=Mock(); timer=Mock(); method('_video_scan_missing_dialogue',QMessageBox=box,QTimer=timer,PROJECT_DIR=p.parent)(self,recover=recover)
+        box.warning.assert_not_called()
+        callback=self.enqueue.call_args.kwargs['success']
+        callback(dict(schema=1,sample_rate=RATE,mode='gap_scan',duration_seconds=4,speech_spans=[(RATE,2*RATE)]))
+        assert self._speech_map_stamp['spans_ms']==[(1000,2000)]
+        self._video_prompt_missing_regions.assert_not_called()
+>       assert timer.singleShot.called==recover
+E       AssertionError: assert False == True
+E        +  where False = <Mock name='mock.singleShot' id='140328112240336'>.called
+E        +    where <Mock name='mock.singleShot' id='140328112240336'> = <Mock id='140328112241040'>.singleShot
+
+tests/test_rc574_edit_recovery.py:107: AssertionError
+________________ test_independent_discovery_after_local_denial _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_independent_discovery_aft0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0af44cf50>
+
+    def test_independent_discovery_after_local_denial(tmp_path, monkeypatch):
+        from vnvoice.recall_verifier import select_pending, confirm_pending
+        from vnvoice.unified_verification import VerificationDirector
+        from test_rc123_recall_verifier import Verifier
+        pcm = make_pcm(tmp_path, 60)
+        inf = InferenceDirector(60, high_recall=True)
+        monkeypatch.setattr(RecoveryCost, 'lower_estimate', lambda *args: 10000.)
+        pending = []
+        out, report = run(Model([]), pcm, [], [(16000,32000)], 60,
+                          high_recall=True, adaptive_gaps=True, inference=inf, pending=pending)
+        chosen, _ = select_pending(pending, out, VerificationDirector(60,True), report)
+        report.update(independent_checked=0, independent_recovered=0)
+        out = confirm_pending(out, chosen, pcm, Verifier('你好'), report, inference=inf)
+        assert not out and inf.report['calls']==1
+        assert report['independent_only']==1
+>       assert report['unresolved'][0]['reason']=='independent_only_no_verified_timecode'
+E       AssertionError: assert 'inference_budget' == 'independent_...fied_timecode'
+E         
+E         - independent_only_no_verified_timecode
+E         + inference_budget
+
+tests/test_rc579_recovery_handoff.py:60: AssertionError
+_____________ test_worker_callback_rejects_changed_manual_settings _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0b0f548d0>
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_worker_callback_rejects_c0')
+
+    def test_worker_callback_rejects_changed_manual_settings(monkeypatch,tmp_path):
+        from test_rc574_edit_recovery import method
+        from unittest.mock import Mock
+        from pathlib import Path
+        from vnvoice import dialogue_recovery
+        model=Mock(); model.currentData.return_value='small'
+        lang=Mock(); lang.text.return_value='vi'
+        beam=Mock(); beam.value.return_value=5
+        resume=Mock(); resume.isChecked.return_value=True
+        verifier=Mock(); verifier.currentData.return_value='none'
+        ui=S(video_asr_model=model,video_source_lang=lang,video_asr_beam=beam,video_asr_resume=resume,
+             video_asr_gap_verifier=verifier,_recognition_content=lambda:'dialogue',enqueue=Mock(),
+             video_status=Mock(),_video_review_missing_regions=Mock())
+>       method('_video_run_missing_regions',PROJECT_DIR=tmp_path)(ui,[(1000,2000)],str(tmp_path/'clip.mp4'),None,'state',[],packed=True,recovery_mode='balanced')
+
+tests/test_rc656_recovery_workspace.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+<main method>:14211: in _video_run_missing_regions
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   AttributeError: 'types.SimpleNamespace' object has no attribute '_video_project_duration'
+
+<main method>:14210: AttributeError
+___________________ test_partial_single_keeps_grouped_decode ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_partial_single_keeps_grou0')
+
+    def test_partial_single_keeps_grouped_decode(tmp_path):
+        p=wav(tmp_path/'a.wav'); cp=tmp_path/'cache'
+        def run(model,regions):
+            with wave.open(str(p),'rb') as f:
+                return recover_residual(model,f,regions,[],'zh',{'beam_size':3,'patience':1},mode='balanced',checkpoint=cp)
+        run(Model([[row(.7,1.,'partial')]]),[(1000,1500)])
+        m=Model([[row(.6,1.1,'complete')]])
+        out=run(m,[(1000,1500),(2000,2500)])
+>       assert out[0].text=='complete' and out.deep_report['single_context_hits']==0
+E       AssertionError: assert ('partial' == 'complete'
+E         
+E         - complete
+E         + partial)
+
+tests/test_rc658_group_reuse.py:38: AssertionError
+_______________ test_automatic_collection_skips_completed_groups _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_automatic_collection_skip0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0afe12ed0>
+
+    def test_automatic_collection_skips_completed_groups(tmp_path, monkeypatch):
+        from test_rc574_edit_recovery import method
+        from types import SimpleNamespace as S
+        from unittest.mock import Mock
+        import vnvoice.speech_workspace as speech
+        import vnvoice.subtitle_completion as completion
+        import vnvoice.recovery_workspace as recovery
+        import vnvoice.subtitle_deep_review as deep
+        import vnvoice.subtitle_evidence_store as evidence
+        k=key(); pending=MixedReview(k); pending.automatic=True
+        cues=[Cue(0,1000,'first')]
+        monkeypatch.setattr(speech,'validated_speech_spans',lambda *a:((0,4000),))
+        monkeypatch.setattr(completion,'completion_status',lambda *a:{'gaps':[(1000,3000)]})
+        monkeypatch.setattr(recovery,'recovery_rows',lambda *a:[(1000,3000,'isolated')])
+        monkeypatch.setattr(evidence,'restore_evidence',lambda *a:None)
+        monkeypatch.setattr(deep,'plan_review',lambda *a:{'regions':[(0,0,1000)]})
+        ui=S(_mixed_subtitle_review=pending,_video_recovery_context=lambda:('source','identity','state',cues),_video_mixed_key=lambda *a:k,
+            _video_project_duration=lambda:4000,_video_deep_review_key=lambda *a:'scope',_video_locked_speaker_rows=lambda *a:set(),
+            _video_scan_missing_dialogue=Mock(),_video_run_missing_regions=Mock(),_video_align_existing=Mock(),_video_deep_content_review=Mock(),
+            _video_open_mixed_review=Mock(),video_status=Mock(),video_asr_resume=S(isChecked=lambda:True))
+        box=Mock(); step=method('_video_collect_mixed_next',QMessageBox=box,PROJECT_DIR=tmp_path)
+>       step(ui,pending); ui._video_run_missing_regions.assert_called_once(); ui._video_align_existing.assert_not_called()
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc668_mixed_store.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='140328122260496'>
+
+    def assert_called_once(self):
+        """assert that the mock was called only once.
+        """
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to have been called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to have been called once. Called 0 times.
+
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:918: AssertionError
+_______________________________ test_cache_epoch _______________________________
+
+    def test_cache_epoch():
+>       assert RECOVERY_EPOCHS['gap-packed-v2']=='18.0.45rc845'
+E       AssertionError: assert '18.0.48rc848' == '18.0.45rc845'
+E         
+E         - 18.0.45rc845
+E         ?       ^    ^
+E         + 18.0.48rc848
+E         ?       ^    ^
+
+tests/test_rc672_audio_quality.py:38: AssertionError
+______________________ test_director_advances_all_batches ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_director_advances_all_bat0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0db049790>
+
+    def test_director_advances_all_batches(tmp_path,monkeypatch):
+        from test_rc574_edit_recovery import method
+        from types import SimpleNamespace as S
+        from unittest.mock import Mock
+        import vnvoice.speech_workspace as speech
+        import vnvoice.subtitle_completion as completion
+        import vnvoice.recovery_workspace as recovery
+        k=key(); pending=MixedReview(k); pending.automatic=True
+        monkeypatch.setattr(speech,'validated_speech_spans',lambda *a:((0,126540),))
+        monkeypatch.setattr(completion,'completion_status',lambda *a:{'gaps':[(0,126540)]})
+        monkeypatch.setattr(recovery,'recovery_rows',lambda *a:[(0,126540,'isolated')])
+        ui=S(_mixed_subtitle_review=pending,_video_recovery_context=lambda:('source','identity','state',[]),_video_mixed_key=lambda *a:k,
+            _video_project_duration=lambda:130000,_video_run_missing_regions=Mock(),_video_stage_mixed=Mock(),video_status=Mock(),video_asr_resume=S(isChecked=lambda:True))
+        box=Mock()
+        step=method('_video_collect_mixed_next',QMessageBox=box,PROJECT_DIR=tmp_path)
+        for i in range(6):
+            step(ui,pending)
+            assert ui._video_run_missing_regions.call_args.kwargs['mixed_batch']==(pending,i)
+            pending.finish_recovery_batch(k,i,[],[],True)
+        step(ui,pending)
+>       ui._video_stage_mixed.assert_called_once_with('timing',[],[],'source','identity','state',[])
+
+tests/test_rc675_recovery_queue.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Mock id='140328846005904'>
+args = ('timing', [], [], 'source', 'identity', 'state', ...), kwargs = {}
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+>           raise AssertionError(msg)
+E           AssertionError: Expected 'mock' to be called once. Called 0 times.
+
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:950: AssertionError
+____________ test_removed_legacy_translation_runtime_and_installers ____________
+
+    def test_removed_legacy_translation_runtime_and_installers():
+        for name in ('INSTALL_TRANSLATION.bat','scripts/install_translation.py','src/vnvoice/translation_setup.py','src/vnvoice/portable_llama.py'):
+            assert not (ROOT/name).exists()
+        for name in ('src/vnvoice/main.py','src/vnvoice/autonomous.py','scripts/install.ps1','portable_build/build_portable.ps1'):
+            text=(ROOT/name).read_text()
+>           assert not any(x in text.lower() for x in ('hy_mt','hy-mt','install_translation','portable_llama'))
+E           assert not True
+E            +  where True = any(<generator object test_removed_legacy_translation_runtime_and_installers.<locals>.<genexpr> at 0x7fa0d9c96f80>)
+
+tests/test_rc67_cleanup.py:12: AssertionError
+____________________ test_recovery_dialog_when_qt_available ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0afe115d0>
+
+    def test_recovery_dialog_when_qt_available(monkeypatch):
+        monkeypatch.setenv('QT_QPA_PLATFORM','offscreen')
+        pytest.importorskip('PySide6')
+        from PySide6.QtWidgets import QApplication, QWidget
+        from vnvoice.recovery_workspace_dialog import RecoveryWorkspaceDialog
+        app = QApplication.instance() or QApplication([])
+        parent = QWidget()
+        heard = []
+        dialog = RecoveryWorkspaceDialog(parent, [(0,1000,'gap'),(2000,3000,'edge')], lambda a,b: heard.append((a,b)))
+        dialog.choose({0,1})
+>       assert dialog.selection() == ([(0,1000),(2000,3000)],'balanced')
+E       AssertionError: assert ([(0, 1000), ...000)], 'deep') == ([(0, 1000), ...], 'balanced')
+E         
+E         At index 1 diff: 'deep' != 'balanced'
+E         Use -v to get more diff
+
+tests/test_rc692_workspace_repair.py:41: AssertionError
+____________ test_render_rejects_invalid_transformed_audio[silent] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_render_rejects_invalid_tr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0db0cead0>
+fault = 'silent'
+
+    @pytest.mark.parametrize('fault', ['silent','wrong_rate','stereo','empty'])
+    def test_render_rejects_invalid_transformed_audio(tmp_path, monkeypatch, fault):
+        def synth(text,output,voice=''):
+            sf.write(output,np.full(2400,.2),24000)
+            return output
+        monkeypatch.setattr(service,'synthesize',synth)
+        def bad_fit(source,temp,index,tempo,capacity,limit,rate,*args):
+            p=temp/'bad.wav'
+            data={'silent':np.zeros(2400),'wrong_rate':np.full(2400,.2),'stereo':np.full((2400,2),.2),'empty':np.array([])}[fault]
+            sf.write(p,data,16000 if fault=='wrong_rate' else 24000)
+            return p,tempo
+        monkeypatch.setattr(dub,'fit_cached_audio',bad_fit)
+        target=tmp_path/'out.wav'; target.write_bytes(b'old output')
+>       with pytest.raises(ValueError,match='mất tiếng|không hợp lệ'):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_rc714_render_integrity.py:26: Failed
+__________ test_render_rejects_invalid_transformed_audio[wrong_rate] ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_render_rejects_invalid_tr1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0db048890>
+fault = 'wrong_rate'
+
+    @pytest.mark.parametrize('fault', ['silent','wrong_rate','stereo','empty'])
+    def test_render_rejects_invalid_transformed_audio(tmp_path, monkeypatch, fault):
+        def synth(text,output,voice=''):
+            sf.write(output,np.full(2400,.2),24000)
+            return output
+        monkeypatch.setattr(service,'synthesize',synth)
+        def bad_fit(source,temp,index,tempo,capacity,limit,rate,*args):
+            p=temp/'bad.wav'
+            data={'silent':np.zeros(2400),'wrong_rate':np.full(2400,.2),'stereo':np.full((2400,2),.2),'empty':np.array([])}[fault]
+            sf.write(p,data,16000 if fault=='wrong_rate' else 24000)
+            return p,tempo
+        monkeypatch.setattr(dub,'fit_cached_audio',bad_fit)
+        target=tmp_path/'out.wav'; target.write_bytes(b'old output')
+>       with pytest.raises(ValueError,match='mất tiếng|không hợp lệ'):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_rc714_render_integrity.py:26: Failed
+____________ test_render_rejects_invalid_transformed_audio[stereo] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_render_rejects_invalid_tr2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0ed6c0a50>
+fault = 'stereo'
+
+    @pytest.mark.parametrize('fault', ['silent','wrong_rate','stereo','empty'])
+    def test_render_rejects_invalid_transformed_audio(tmp_path, monkeypatch, fault):
+        def synth(text,output,voice=''):
+            sf.write(output,np.full(2400,.2),24000)
+            return output
+        monkeypatch.setattr(service,'synthesize',synth)
+        def bad_fit(source,temp,index,tempo,capacity,limit,rate,*args):
+            p=temp/'bad.wav'
+            data={'silent':np.zeros(2400),'wrong_rate':np.full(2400,.2),'stereo':np.full((2400,2),.2),'empty':np.array([])}[fault]
+            sf.write(p,data,16000 if fault=='wrong_rate' else 24000)
+            return p,tempo
+        monkeypatch.setattr(dub,'fit_cached_audio',bad_fit)
+        target=tmp_path/'out.wav'; target.write_bytes(b'old output')
+>       with pytest.raises(ValueError,match='mất tiếng|không hợp lệ'):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_rc714_render_integrity.py:26: Failed
+_____________ test_render_rejects_invalid_transformed_audio[empty] _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_render_rejects_invalid_tr3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0db091990>
+fault = 'empty'
+
+    @pytest.mark.parametrize('fault', ['silent','wrong_rate','stereo','empty'])
+    def test_render_rejects_invalid_transformed_audio(tmp_path, monkeypatch, fault):
+        def synth(text,output,voice=''):
+            sf.write(output,np.full(2400,.2),24000)
+            return output
+        monkeypatch.setattr(service,'synthesize',synth)
+        def bad_fit(source,temp,index,tempo,capacity,limit,rate,*args):
+            p=temp/'bad.wav'
+            data={'silent':np.zeros(2400),'wrong_rate':np.full(2400,.2),'stereo':np.full((2400,2),.2),'empty':np.array([])}[fault]
+            sf.write(p,data,16000 if fault=='wrong_rate' else 24000)
+            return p,tempo
+        monkeypatch.setattr(dub,'fit_cached_audio',bad_fit)
+        target=tmp_path/'out.wav'; target.write_bytes(b'old output')
+>       with pytest.raises(ValueError,match='mất tiếng|không hợp lệ'):
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_rc714_render_integrity.py:26: Failed
+____________ test_quoted_scene_marker_does_not_reset[\u201c-\u201d] ____________
+
+op = '“', cl = '”'
+
+    @pytest.mark.parametrize('op,cl',[('“','”'),('「','」'),('『','』'),('«','»'),('"','"')])
+    def test_quoted_scene_marker_does_not_reset(op,cl):
+        narrative=f'{op}Sáng hôm sau.{cl}'
+        rows=[SimpleNamespace(kind='dialogue',text='“Chào.”'),SimpleNamespace(kind='narration',text=narrative),SimpleNamespace(kind='dialogue',text='“Vâng.”')]
+        turns={0:Turn(0,A,B,(),(),False),2:Turn(2,None,None,(),(),False)}
+>       before,after=scene_snapshots(rows,IDX,turns=turns)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc751_narrative_understanding.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [namespace(kind='dialogue', text='“Chào.”'), namespace(kind='narration', text='“Sáng hôm sau.”'), namespace(kind='dialogue', text='“Vâng.”')]
+index = <vnvoice.story_unified.CharacterIndex object at 0x7fa0fbfc8f90>
+cancel = None, turn_ttl = 6
+turns = {0: Turn(row=0, speaker='Tần Dịch', recipient='Tiểu Hi', mentioned=(), blocked=(), question=False, conflict=False), 2: Turn(row=2, speaker=None, recipient=None, mentioned=(), blocked=(), question=False, conflict=False)}
+
+    def scene_snapshots(rows,index,cancel=None,*,turn_ttl=6,turns=None):
+        """Text-derived scene evidence, with bounded recency and hard resets.
+    
+        Active means recent *positive interaction evidence*, not proof of physical
+        presence. Mention-only is relative to evidence seen so far. No prediction
+        is promoted into this memory. Snapshots do not mutate attribution rows.
+        """
+        from .story_interaction import graph
+        if turns is None:turns=graph(rows,index,cancel)
+        from .story_scene_state import narrative_updates
+        active={}; mentions={}; departed=set(); scene=0; tick=0; result=[]
+        for i,row in enumerate(rows):
+            check_cancel(cancel,i)
+            if row.kind=='narration':
+>               for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                                 ^^^^^^^^^
+E               AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+
+src/vnvoice/story_scene_memory.py:83: AttributeError
+____________ test_quoted_scene_marker_does_not_reset[\u300c-\u300d] ____________
+
+op = '「', cl = '」'
+
+    @pytest.mark.parametrize('op,cl',[('“','”'),('「','」'),('『','』'),('«','»'),('"','"')])
+    def test_quoted_scene_marker_does_not_reset(op,cl):
+        narrative=f'{op}Sáng hôm sau.{cl}'
+        rows=[SimpleNamespace(kind='dialogue',text='“Chào.”'),SimpleNamespace(kind='narration',text=narrative),SimpleNamespace(kind='dialogue',text='“Vâng.”')]
+        turns={0:Turn(0,A,B,(),(),False),2:Turn(2,None,None,(),(),False)}
+>       before,after=scene_snapshots(rows,IDX,turns=turns)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc751_narrative_understanding.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [namespace(kind='dialogue', text='“Chào.”'), namespace(kind='narration', text='「Sáng hôm sau.」'), namespace(kind='dialogue', text='“Vâng.”')]
+index = <vnvoice.story_unified.CharacterIndex object at 0x7fa0fbfc8f90>
+cancel = None, turn_ttl = 6
+turns = {0: Turn(row=0, speaker='Tần Dịch', recipient='Tiểu Hi', mentioned=(), blocked=(), question=False, conflict=False), 2: Turn(row=2, speaker=None, recipient=None, mentioned=(), blocked=(), question=False, conflict=False)}
+
+    def scene_snapshots(rows,index,cancel=None,*,turn_ttl=6,turns=None):
+        """Text-derived scene evidence, with bounded recency and hard resets.
+    
+        Active means recent *positive interaction evidence*, not proof of physical
+        presence. Mention-only is relative to evidence seen so far. No prediction
+        is promoted into this memory. Snapshots do not mutate attribution rows.
+        """
+        from .story_interaction import graph
+        if turns is None:turns=graph(rows,index,cancel)
+        from .story_scene_state import narrative_updates
+        active={}; mentions={}; departed=set(); scene=0; tick=0; result=[]
+        for i,row in enumerate(rows):
+            check_cancel(cancel,i)
+            if row.kind=='narration':
+>               for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                                 ^^^^^^^^^
+E               AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+
+src/vnvoice/story_scene_memory.py:83: AttributeError
+____________ test_quoted_scene_marker_does_not_reset[\u300e-\u300f] ____________
+
+op = '『', cl = '』'
+
+    @pytest.mark.parametrize('op,cl',[('“','”'),('「','」'),('『','』'),('«','»'),('"','"')])
+    def test_quoted_scene_marker_does_not_reset(op,cl):
+        narrative=f'{op}Sáng hôm sau.{cl}'
+        rows=[SimpleNamespace(kind='dialogue',text='“Chào.”'),SimpleNamespace(kind='narration',text=narrative),SimpleNamespace(kind='dialogue',text='“Vâng.”')]
+        turns={0:Turn(0,A,B,(),(),False),2:Turn(2,None,None,(),(),False)}
+>       before,after=scene_snapshots(rows,IDX,turns=turns)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc751_narrative_understanding.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [namespace(kind='dialogue', text='“Chào.”'), namespace(kind='narration', text='『Sáng hôm sau.』'), namespace(kind='dialogue', text='“Vâng.”')]
+index = <vnvoice.story_unified.CharacterIndex object at 0x7fa0fbfc8f90>
+cancel = None, turn_ttl = 6
+turns = {0: Turn(row=0, speaker='Tần Dịch', recipient='Tiểu Hi', mentioned=(), blocked=(), question=False, conflict=False), 2: Turn(row=2, speaker=None, recipient=None, mentioned=(), blocked=(), question=False, conflict=False)}
+
+    def scene_snapshots(rows,index,cancel=None,*,turn_ttl=6,turns=None):
+        """Text-derived scene evidence, with bounded recency and hard resets.
+    
+        Active means recent *positive interaction evidence*, not proof of physical
+        presence. Mention-only is relative to evidence seen so far. No prediction
+        is promoted into this memory. Snapshots do not mutate attribution rows.
+        """
+        from .story_interaction import graph
+        if turns is None:turns=graph(rows,index,cancel)
+        from .story_scene_state import narrative_updates
+        active={}; mentions={}; departed=set(); scene=0; tick=0; result=[]
+        for i,row in enumerate(rows):
+            check_cancel(cancel,i)
+            if row.kind=='narration':
+>               for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                                 ^^^^^^^^^
+E               AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+
+src/vnvoice/story_scene_memory.py:83: AttributeError
+______________ test_quoted_scene_marker_does_not_reset[\xab-\xbb] ______________
+
+op = '«', cl = '»'
+
+    @pytest.mark.parametrize('op,cl',[('“','”'),('「','」'),('『','』'),('«','»'),('"','"')])
+    def test_quoted_scene_marker_does_not_reset(op,cl):
+        narrative=f'{op}Sáng hôm sau.{cl}'
+        rows=[SimpleNamespace(kind='dialogue',text='“Chào.”'),SimpleNamespace(kind='narration',text=narrative),SimpleNamespace(kind='dialogue',text='“Vâng.”')]
+        turns={0:Turn(0,A,B,(),(),False),2:Turn(2,None,None,(),(),False)}
+>       before,after=scene_snapshots(rows,IDX,turns=turns)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc751_narrative_understanding.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [namespace(kind='dialogue', text='“Chào.”'), namespace(kind='narration', text='«Sáng hôm sau.»'), namespace(kind='dialogue', text='“Vâng.”')]
+index = <vnvoice.story_unified.CharacterIndex object at 0x7fa0fbfc8f90>
+cancel = None, turn_ttl = 6
+turns = {0: Turn(row=0, speaker='Tần Dịch', recipient='Tiểu Hi', mentioned=(), blocked=(), question=False, conflict=False), 2: Turn(row=2, speaker=None, recipient=None, mentioned=(), blocked=(), question=False, conflict=False)}
+
+    def scene_snapshots(rows,index,cancel=None,*,turn_ttl=6,turns=None):
+        """Text-derived scene evidence, with bounded recency and hard resets.
+    
+        Active means recent *positive interaction evidence*, not proof of physical
+        presence. Mention-only is relative to evidence seen so far. No prediction
+        is promoted into this memory. Snapshots do not mutate attribution rows.
+        """
+        from .story_interaction import graph
+        if turns is None:turns=graph(rows,index,cancel)
+        from .story_scene_state import narrative_updates
+        active={}; mentions={}; departed=set(); scene=0; tick=0; result=[]
+        for i,row in enumerate(rows):
+            check_cancel(cancel,i)
+            if row.kind=='narration':
+>               for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                                 ^^^^^^^^^
+E               AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+
+src/vnvoice/story_scene_memory.py:83: AttributeError
+_________________ test_quoted_scene_marker_does_not_reset["-"] _________________
+
+op = '"', cl = '"'
+
+    @pytest.mark.parametrize('op,cl',[('“','”'),('「','」'),('『','』'),('«','»'),('"','"')])
+    def test_quoted_scene_marker_does_not_reset(op,cl):
+        narrative=f'{op}Sáng hôm sau.{cl}'
+        rows=[SimpleNamespace(kind='dialogue',text='“Chào.”'),SimpleNamespace(kind='narration',text=narrative),SimpleNamespace(kind='dialogue',text='“Vâng.”')]
+        turns={0:Turn(0,A,B,(),(),False),2:Turn(2,None,None,(),(),False)}
+>       before,after=scene_snapshots(rows,IDX,turns=turns)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc751_narrative_understanding.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+rows = [namespace(kind='dialogue', text='“Chào.”'), namespace(kind='narration', text='"Sáng hôm sau."'), namespace(kind='dialogue', text='“Vâng.”')]
+index = <vnvoice.story_unified.CharacterIndex object at 0x7fa0fbfc8f90>
+cancel = None, turn_ttl = 6
+turns = {0: Turn(row=0, speaker='Tần Dịch', recipient='Tiểu Hi', mentioned=(), blocked=(), question=False, conflict=False), 2: Turn(row=2, speaker=None, recipient=None, mentioned=(), blocked=(), question=False, conflict=False)}
+
+    def scene_snapshots(rows,index,cancel=None,*,turn_ttl=6,turns=None):
+        """Text-derived scene evidence, with bounded recency and hard resets.
+    
+        Active means recent *positive interaction evidence*, not proof of physical
+        presence. Mention-only is relative to evidence seen so far. No prediction
+        is promoted into this memory. Snapshots do not mutate attribution rows.
+        """
+        from .story_interaction import graph
+        if turns is None:turns=graph(rows,index,cancel)
+        from .story_scene_state import narrative_updates
+        active={}; mentions={}; departed=set(); scene=0; tick=0; result=[]
+        for i,row in enumerate(rows):
+            check_cancel(cancel,i)
+            if row.kind=='narration':
+>               for event in narrative_updates(row_narrative_evidence(row),index,row.start):
+                                                                                 ^^^^^^^^^
+E               AttributeError: 'types.SimpleNamespace' object has no attribute 'start'
+
+src/vnvoice/story_scene_memory.py:83: AttributeError
+___________ test_hidden_selected_count_is_visible_and_apply_retained ___________
+
+    def test_hidden_selected_count_is_visible_and_apply_retained():
+        table=Mock(); table.currentRow.return_value=0; table.isRowHidden.return_value=True
+        ui=S(table=table,rows=[ReviewRow(0,100,'a','b')],selected=lambda:[0],listen_button=Mock(),info=Mock(),apply=Mock(),apply_label='Áp dụng')
+>       method('refresh',summary=summary)(ui)
+
+tests/test_rc754_professional_workspace.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = namespace(table=<Mock id='140329151814416'>, rows=[ReviewRow(start_ms=0, end_ms=100, before='a', after='b', warning=''...Mock id='140329151808464'>, info=<Mock id='140329151810704'>, apply=<Mock id='140329151814928'>, apply_label='Áp dụng')
+_ = ()
+
+    def refresh(self,*_):
+        picks=self.selected()
+        count,risk,total=summary(self.rows,picks)
+        hidden=sum(self.table.isRowHidden(i) for i in picks)
+        current=self.table.currentRow()
+        self.listen_button.setEnabled(0<=current<len(self.rows) and not self.table.isRowHidden(current))
+        self.info.setText(f'Đã chọn {count}/{len(self.rows)} câu · {risk} cảnh báo trong lựa chọn · {total} câu cần nghe' + (f' · {hidden} đã chọn đang ẩn' if hidden else ''))
+>       if self.alternatives: self.info.setText(self.info.text()+f' · {len(self.selected_alternatives())} dùng câu thay thế')
+           ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'types.SimpleNamespace' object has no attribute 'alternatives'
+
+src/vnvoice/review_workspace_dialog.py:109: AttributeError
+_________________________ test_resume_after_mux_cancel _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_resume_after_mux_cancel0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0e5211750>
+
+    def test_resume_after_mux_cancel(tmp_path,monkeypatch):
+        if not shutil.which('ffmpeg'): pytest.skip('FFmpeg unavailable')
+        v=tmp_path/'v.mp4'; a=tmp_path/'a.wav'; b=tmp_path/'b.wav'
+        for args in [['-f','lavfi','-i','testsrc2=size=320x180:rate=15','-t','1','-c:v','libx264',str(v)],['-f','lavfi','-i','sine=frequency=400','-t','1',str(a)],['-f','lavfi','-i','sine=frequency=800','-t','1',str(b)]]:
+            subprocess.run(['ffmpeg','-v','error','-y',*args],check=True,timeout=20)
+        opt=c.ComposeOptions(width=640,height=360,fps=15)
+        cancel=threading.Event(); calls=[]; original=c._run
+        def run(args,*rest,**kw):
+            calls.append(args); return original(args,*rest,**kw)
+        monkeypatch.setattr(c,'_run',run)
+        def progress(p,total,stage):
+            if p>=70 and stage.startswith('Ghép audio'): cancel.set()
+        with pytest.raises(InterruptedError):
+            c.compose_long_video([v],[a,b],tmp_path/'result.mp4',opt,cancel=cancel,progress=progress)
+        assert not (tmp_path/'result.mp4').exists()
+        assert not list(tmp_path.glob('.vnvoice-compose-*'))
+        assert len(calls)==4  # 2 chapters, visual segment, attempted mux
+        calls.clear()
+        r=c.compose_long_video([v],[a,b],tmp_path/'result.mp4',opt)
+>       assert r['audio_cache_hits']==2 and r['cycle_cache_hits']==1
+E       assert (2 == 2 and 0 == 1)
+
+tests/test_rc795_media_recovery.py:41: AssertionError
+_______________ test_manual_reset_failure_blocks_dispatch[stop] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_manual_reset_failure_bloc0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa0da777f10>
+kind = 'stop'
+
+    @pytest.mark.parametrize('kind',['stop','empty'])
+    def test_manual_reset_failure_blocks_dispatch(tmp_path,monkeypatch,kind):
+        if kind=='stop':
+            assert save_stop(tmp_path,KEY,Result(),'empty')
+            monkeypatch.setattr('vnvoice.recovery_stop.clear_stop',lambda *a:False)
+        else:
+            assert record_empty(tmp_path,KEY,1000,W,Result())
+            monkeypatch.setattr('vnvoice.auto_recovery_ledger.clear_empty',lambda *a:False)
+        box=Mock();box.Yes=1;box.question.return_value=1
+        ui=S(_video_recovery_context=lambda:('source','identity','state',[]),_recognition_content=lambda:'dialogue',video_asr_model=S(currentData=lambda:'small'),video_asr_resume=S(isChecked=lambda:True),_video_completion_checkpoint_key=lambda *a:KEY,_video_pipeline_context=lambda *a:(W,'scope',KEY),_video_project_duration=lambda:1000,_video_auto_completion=Mock())
+        method('_video_start_auto_completion',PROJECT_DIR=tmp_path,QMessageBox=box)(ui)
+        box.warning.assert_called_once();ui._video_auto_completion.assert_not_called()
+>       assert 'quyền ghi' in box.warning.call_args.args[-1]
+E       assert 'quyền ghi' in "'types.SimpleNamespace' object has no attribute '_video_auto_completion_settings'"
+
+tests/test_rc817_recovery_history.py:48: AssertionError
+_ test_selective_routes_supported_disagreement[\u4f60\u5feb\u8d70-contextual_insertion_routed] _
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_selective_routes_supporte0')
+candidate = '你快走', metric = 'contextual_insertion_routed'
+
+    @pytest.mark.parametrize('candidate,metric', [('你快走','contextual_insertion_routed'),('他走','contextual_conflict_routed')])
+    def test_selective_routes_supported_disagreement(tmp_path,candidate,metric):
+        old=row(0,3,'你走',score=-1.2)
+        m=Engine([[row(.1,2.9,candidate)],[row(.1,2.9,candidate)]])
+>       out,r=audit(pcm(tmp_path),m,[old],selective=True,contextual=True,priority_spans=[(0,48000)])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc916_review_routing.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc874_recovery_decision.py:19: in audit
+    return audit_coverage(m,p,p,rows,'zh',3,{'beam_size':3},**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <test_rc874_recovery_decision.Engine object at 0x7fa0da73e790>
+original = PosixPath('/tmp/pytest-of-agent/pytest-0/test_selective_routes_supporte0/a.wav')
+filtered = PosixPath('/tmp/pytest-of-agent/pytest-0/test_selective_routes_supporte0/a.wav')
+rows = [namespace(start=0, end=3, text='你走', avg_logprob=-1.2, no_speech_prob=0.1, compression_ratio=1.0, words=[])]
+language = 'zh', duration = 3, opts = {'beam_size': 3}, cancel = None
+progress = None, bandpass = None, hints = None, pending = None, stereo = None
+checkpoint = None, contextual = True, adaptive = False, selective = True
+priority_spans = [(0, 48000)], verification = None
+
+    def audit_coverage(model, original, filtered, rows, language, duration, opts, *, cancel=None, progress=None, bandpass=None, hints=None, pending=None, stereo=None, checkpoint=None, contextual=False, adaptive=False, selective=False, priority_spans=None, verification=None):
+        import numpy as np
+        from .speech_preprocessing import conservative_gain
+        def check():
+            if cancel is not None and cancel.is_set(): raise InterruptedError('Đã hủy kiểm tra lời thoại')
+        started_audit=perf_counter()
+        memory=OrderedDict()
+        # Retain multiple exact windows across context and isolated phases,
+        # without sharing transformed views or exceeding the global byte budget.
+        raw_windows = _PCMWindowCache()
+        def read_pcm(f, start, end):
+            check()
+            key = (id(f), start, end)
+            cached = raw_windows.get(key) if adaptive else None
+            if cached is not None:
+                report['pcm_read_hits'] += 1
+                report['pcm_bytes_avoided'] += len(cached)
+                return cached
+            f.setpos(start)
+            data = f.readframes(end-start)
+            if len(data) != (end-start)*f.getnchannels()*2:
+                raise ValueError('PCM bị cắt cụt')
+            report['pcm_reads'] += 1
+            if adaptive and 0 < end-start <= 25*16000:
+                raw_windows.put(key, data)
+                report['pcm_cache_peak_bytes']=max(report['pcm_cache_peak_bytes'],raw_windows.size)
+            return data
+        def decode(f, lo, hi, gain=False, channel=None, view="mono"):
+            check()
+            # Contextual and isolated decoding use identical inference options.
+            # Reuse only the same PCM reader, exact sample range and preprocessing;
+            # never collapse raw/filtered/stereo evidence into one source.
+            start=min(round(lo*16000),f.getnframes())
+            end=min(round(hi*16000),f.getnframes())
+            key=(id(f),start,end,bool(gain),channel)
+            if adaptive and key in memory:
+                memory.move_to_end(key); report['memory_hits']+=1
+                return memory[key]
+            result=decode_uncached(f,lo,hi,gain,channel,view)
+            if adaptive:
+                memory[key]=result
+                if len(memory)>32: memory.popitem(last=False)
+            return result
+        def decode_uncached(f, lo, hi, gain=False, channel=None, view="mono"):
+            from .asr_checkpoint import load_stage, save_stage
+            if adaptive:
+                # Persist the same exact identity as the in-memory cache across
+                # contextual/isolated phases; never merge distinct PCM views.
+                role = reader_roles[id(f)]
+                stage=f"recall-exact-{round(lo*16000)}-{round(hi*16000)}-{role}-{int(bool(gain))}-{channel}"
+            else:
+                stage=f"recall-{round(lo*16000)}-{round(hi*16000)}-{view}"
+            cached=load_stage(checkpoint,stage,hi-lo)
+            if cached is not None and cached[1]==language:
+                if cacheable_context_rows(cached[0],hi-lo):
+                    check(); report["cache_hits"]+=1; return cached[0]
+                report["invalid_evidence_cache_hits"]+=1
+            check(); start=round(lo*16000); end=round(hi*16000)
+            start=min(start,f.getnframes()); end=min(end,f.getnframes())
+            if end<=start: return []
+            data=read_pcm(f,start,end)
+            pcm=np.frombuffer(data,dtype='<i2')
+            if channel is not None: pcm=pcm.reshape(-1,2)[:,channel]
+            audio=pcm.astype(np.float32)/32768
+            if gain: audio=conservative_gain(audio)
+            report["decode_calls"]+=1
+            report["decoded_seconds"]+=len(audio)/16000
+            started=perf_counter()
+            result,_=model.transcribe(audio,language=language,beam_size=max(5,opts['beam_size']),vad_filter=False,word_timestamps=True,temperature=0.,condition_on_previous_text=False, **(hints or {}))
+            out=[]
+            for s in result:
+                check()
+                if s.text.strip(): out.append(s)
+            check()  # An empty or exhausted generator can also have been cancelled.
+            report["whisper_inference_seconds"]+=perf_counter()-started
+            if cacheable_context_rows(out,hi-lo):
+                save_stage(checkpoint,stage,out,language,hi-lo)
+            else:
+                report["invalid_evidence_decodes"]+=1
+            return out
+        def valid(items, length):
+            return bool(items) and all(0<=s.start<s.end<=length+.001 and not suspicious(s) and confidence_score(s)>=-.8 and getattr(s,"no_speech_prob",1)<.45 and _norm(s.text) and valid_word_evidence(s,length) for s in items) and all(a.end<=b.start for a,b in zip(items,items[1:]))
+        # Keep only row identities, not additional ASR hypotheses, across groups.
+        contextual_content_confirmed=set()
+        contextual_review_routed=set()
+        priority=None
+        output=list(rows); report={'scanned':0,'recovered':0,'unresolved':[], 'uncertain_existing':[], 'third_pass':0, 'third_pass_recovered':0, 'empty_windows':0,'stereo_passes':0,'stereo_recovered':0,'cache_hits':0}
+        report.update(gap_timing_conflicts=0, contextual_timing_conflicts=0, contextual_content_reused=0, contextual_review_reused=0, contextual_insertion_routed=0, contextual_conflict_routed=0, timing_review_candidates=[])
+        report.update(completeness_diff_calls=0, completeness_conflict_skips=0, completeness_equal_skips=0, completeness_diff_reused=0)
+        report.update(invalid_evidence_cache_hits=0, invalid_evidence_decodes=0)
+        report.update(pcm_reads=0, pcm_read_hits=0, pcm_bytes_avoided=0, pcm_cache_peak_bytes=0)
+        report.update(contextual_calls=0, contextual_reused=0, completeness_checked=0, completeness_unverified=0, possible_omissions=[], decode_calls=0, decoded_seconds=0.0, memory_hits=0, whisper_inference_seconds=0.0, adaptive_regions=0, stereo_priority_regions=0)
+        # Audit all uncovered intervals, including those outside VAD. Never discard old rows here.
+        check()
+        targets=list(windows(rows,duration))
+        from .recognition_director import strong_row, digital_silence
+        report.update(selective=selective, deferred_confident=[], digital_silence_skipped=[], silent_existing=[])
+        if priority_spans is not None:
+            priority_spans = list(priority_spans)
+        context_groups=[]; sentence_groups=[]; by_interval={}
+        if contextual:
+            from .completeness_asr import grouped_windows, project, missing_parts, internal_speech_gap, INSERTION_POLICY
+            from .recognition_agreement import text_key
+            report["omission_policy"]=INSERTION_POLICY
+            context_groups=list(grouped_windows(targets,duration))
+            existing=sorted((s.start,s.end) for s in rows
+                            if 0<=s.start<s.end<=duration and .18<=s.end-s.start<=12)
+            # Multiple captions can share an interval. Preserve each row instead
+            # of silently comparing every target against the last caption.
+            for s in rows:
+                if 0<=s.start<s.end<=duration and .18<=s.end-s.start<=12:
+                    by_interval.setdefault((s.start,s.end), []).append(s)
+            existing=list(dict.fromkeys(existing))
+            from .speech_first import union
+            speech_evidence = union(priority_spans) if priority_spans is not None else []
+            if selective:
+                report["internal_gap_retained"] = 0
+                retained=[]
+                for lo,hi in existing:
+                    check()
+                    interval_rows = by_interval[(lo,hi)]
+                    if all(strong_row(row) for row in interval_rows):
+                        if speech_evidence and any(internal_speech_gap(row, speech_evidence, minimum=.20) for row in interval_rows):
+                            report["internal_gap_retained"] += 1
+                            retained.append((lo,hi))
+                        else:
+                            report['deferred_confident'].append({'start':lo,'end':hi})
+                    else: retained.append((lo,hi))
+                existing=retained
+            sentence_groups=list(grouped_windows(existing,duration))
+        suspicious_rows=[s for s in rows if suspicious(s) and .18<=s.end-s.start<=25 and 0<=s.start<s.end<=duration]
+        total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+        completed=0
+        def status(message):
+            if progress: progress(completed,total,message)
+        def advance(units=1):
+            nonlocal completed
+            completed+=units
+        def label(name,index,count,lo,hi):
+            return f'{name} {index+1}/{count} · {lo:.2f}–{hi:.2f}s'
+    
+        with ExitStack() as stack:
+            a=stack.enter_context(wave.open(str(original),'rb'))
+            b=stack.enter_context(wave.open(str(filtered),'rb'))
+            c=stack.enter_context(wave.open(str(bandpass),'rb')) if bandpass is not None else None
+            st=stack.enter_context(wave.open(str(stereo),'rb')) if stereo else None
+            reader_roles = {id(f):role for role,f in (('original',a),('filtered',b),('bandpass',c),('stereo',st)) if f is not None}
+            if st is not None and (st.getnchannels(),st.getsampwidth(),st.getframerate(),st.getnframes())!=(2,2,16000,a.getnframes()): raise ValueError('Stereo PCM không hợp lệ')
+            for f in (a,b) if c is None else (a,b,c):
+                if (f.getframerate(),f.getnchannels(),f.getsampwidth())!=(16000,1,2): raise ValueError('PCM không hợp lệ')
+            if a.getnframes()!=b.getnframes() or (c is not None and c.getnframes()!=a.getnframes()): raise ValueError('Sai số mẫu PCM')
+            if selective:
+                retained=[]
+                for lo,hi in targets:
+                    check()
+                    if all(digital_silence(f,lo,hi,cancel=cancel) for f in (a,b,c,st) if f is not None):
+                        report['digital_silence_skipped'].append({'start':lo,'end':hi})
+                    else: retained.append((lo,hi))
+                targets=retained
+                # Existing cues can also be hallucinations in exact-zero PCM.
+                # Check the cue core, not its expanded context; keep the original
+                # row for review and do not accept contextual insertions here.
+                silent_intervals=set()
+                candidates=set(by_interval) | {(s.start,s.end) for s in suspicious_rows}
+                for lo,hi in sorted(candidates):
+                    check()
+                    if all(digital_silence(f,lo,hi,cancel=cancel) for f in (a,b,c,st) if f is not None):
+                        silent_intervals.add((lo,hi))
+                if silent_intervals:
+                    for row in rows:
+                        if (row.start,row.end) in silent_intervals:
+                            issue={'start':row.start,'end':row.end,'original':row.text,'reason':'exact_zero_pcm'}
+                            report['silent_existing'].append(issue)
+                            report['uncertain_existing'].append(dict(issue,filtered='',bandpass=''))
+                    report['deferred_confident']=[r for r in report['deferred_confident'] if (r['start'],r['end']) not in silent_intervals]
+                    suspicious_rows=[s for s in suspicious_rows if (s.start,s.end) not in silent_intervals]
+                    if contextual:
+                        remaining=[(lo,hi) for _,_,members in sentence_groups for lo,hi in members if (lo,hi) not in silent_intervals]
+                        sentence_groups=list(grouped_windows(remaining,duration))
+                context_groups=list(grouped_windows(targets,duration)) if contextual else []
+                total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+            if priority_spans is not None:
+                from .verification_priority import VerificationPriority
+                priority=VerificationPriority(priority_spans)
+                targets=priority.ordered(targets)
+                context_groups=priority.ordered(context_groups)
+                sentence_groups=priority.ordered(sentence_groups)
+                report['verification_priority']={'policy':'vad-supported-first; no extra omissions skipped','targets':len(targets),'vad_supported_targets':sum(priority.key(t)[0]<0 for t in targets),'context_groups':len(context_groups),'sentence_groups':len(sentence_groups)}
+            if verification is not None and selective:
+                # Budget only extra contextual passes; never suppress isolated gap audit.
+                context_groups, deferred = verification.select('whisper_context', context_groups, lambda g:(g[0],g[1]))
+                report['deferred_context_groups']=[{'start':g[0],'end':g[1]} for g in deferred]
+                total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+            if selective and progress:
+                progress(0,total,f"Đối chứng chọn lọc · hoãn {len(report['deferred_confident'])} câu tin cậy cao · bỏ qua {len(report['digital_silence_skipped'])} vùng PCM 0")
+            grouped={}
+            if contextual:
+                # Use context on either side of every gap; never skip isolated fallback
+                # on empty, conflicting or boundary-crossing hypotheses.
+                for group_index,(gl,gh,members) in enumerate(context_groups):
+                    check()
+                    message=label("Đối chứng ngữ cảnh · nhóm",group_index,len(context_groups),gl,gh)
+                    if len(members)<2 and gh-gl<=members[0][1]-members[0][0]+.001: advance(2); continue
+                    gl=round(gl*16000)/16000; gh=min(a.getnframes()/16000,round(gh*16000)/16000)
+                    if gh<=gl: advance(2); continue
+                    status(message+' · 1/2 Gốc')
+                    first=decode(a,gl,gh,True,view="context-original")
+                    advance()
+                    status(message+' · 2/2 Giảm nhiễu')
+                    second=decode(b,gl,gh,view="context-filtered")
+                    advance()
+                    report['contextual_calls']+=2
+                    for ml,mh in members:
+                        l=round(ml*16000)/16000; h=min(a.getnframes()/16000,round(mh*16000)/16000)
+                        px=project(first,gl,l,h); py=project(second,gl,l,h)
+                        if px and py: grouped[(l,h)]=(px,py)
+            for i,(lo,hi) in enumerate(targets):
+                check(); lo=round(lo*16000)/16000; hi=min(a.getnframes()/16000,round(hi*16000)/16000)
+                if hi<=lo: advance(); continue
+                status(label("Kiểm tra khoảng trống",i,len(targets),lo,hi))
+                report['scanned']+=1
+                # Cache evidence signatures only for this gap. Keep references so
+                # identity cannot be reused while the cache is alive.
+                signatures = {}
+                def signature(items):
+                    k = id(items)
+                    if k not in signatures:
+                        signatures[k] = (items, rows_key(items) or None if valid(items, hi-lo) else None)
+                    return signatures[k][1]
+                def agrees(first, second):
+                    left = signature(first)
+                    if left is None or left != signature(second): return False
+                    if not _timing_agreement(first,second):
+                        report['gap_timing_conflicts']+=1
+                        return False
+                    return True
+                pair=grouped.get((lo,hi))
+                if pair and agrees(*pair):
+                    x,y=pair; report['contextual_reused']+=1
+                else:
+                    x=decode(a,lo,hi,True,view="original"); y=decode(b,lo,hi,view="filtered")
+                chosen = x if agrees(x,y) else None
+                z = []; extra=[]; channel_order=[]
+                order=(['bandpass'] if c is not None else [])+(['channel0','channel1'] if st is not None else [])
+                profile_stereo_priority=False
+                mono_samples=None
+                if adaptive and chosen is None and st is not None:
+                    from .acoustic_director import rank_views
+                    def samples(f, channels):
+                        start=round(lo*16000); end=round(hi*16000)
+                        v=np.frombuffer(read_pcm(f,start,end),dtype='<i2').astype(np.float32)/32768
+                        return v.reshape(-1,channels) if channels>1 else v
+                    mono_samples=samples(a,1)
+                    order, profile=rank_views(mono_samples,samples(st,2),bandpass=c is not None)
+                    profile_stereo_priority=profile['stereo_priority']
+                    report['adaptive_regions']+=1
+                    report['stereo_priority_regions']+=int(profile['stereo_priority'])
+                if adaptive and chosen is None and order:
+                    from .background_intelligence import profile, rank_remaining
+                    if mono_samples is None:
+                        mono_samples=np.frombuffer(read_pcm(a,round(lo*16000),round(hi*16000)),dtype='<i2').astype(np.float32)/32768
+                    evidence=profile(mono_samples)
+                    counts=report.setdefault('background_profiles',{})
+                    kind=evidence['kind']; counts[kind]=counts.get(kind,0)+1
+                    if not (st is not None and profile_stereo_priority):
+                        order=rank_remaining(order,evidence)
+                for view in order:
+                    if chosen is not None: break
+                    if view=='bandpass':
+                        z=decode(c,lo,hi,True,view=view)
+                        report['third_pass']+=1
+                        chosen=next((old for old in (x,y,*extra) if agrees(old,z)),None)
+                        if chosen is not None: report['third_pass_recovered']+=len(chosen)
+                    else:
+                        ch=int(view[-1])
+                        v=decode(st,lo,hi,True,channel=ch,view=view)
+                        report['stereo_passes']+=1
+                        chosen=next((old for old in (x,y,z,*extra) if agrees(old,v)),None)
+                        extra.append(v); channel_order.append(ch)
+                        if chosen is not None: report['stereo_recovered']+=len(chosen)
+                if chosen is not None:
+                    for s in chosen:
+                        words=[_shift(w,start=w.start+lo,end=min(hi,w.end+lo)) for w in (getattr(s,'words',None) or []) if 0<=w.start<w.end<=hi-lo]
+                        output.append(_shift(s,start=s.start+lo,end=min(hi,s.end+lo),words=words))
+                        report['recovered']+=1
+                elif x or y or z or any(extra):
+                    if pending is not None:
+                        candidates=[]
+                        for view in (x,y,z,*extra):
+                            if valid(view,hi-lo):
+                                candidates.append([_shift(t,start=t.start+lo,end=min(hi,t.end+lo),words=[_shift(w,start=w.start+lo,end=w.end+lo) for w in (getattr(t,'words',None) or []) if 0<=w.start<w.end<=hi-lo]) for t in view])
+                        pending.append((lo,hi,candidates))
+                    report['unresolved'].append({'start':lo,'end':hi,'original':' '.join(s.text for s in x),'filtered':' '.join(s.text for s in y),'bandpass':' '.join(s.text for s in z),'stereo':[' '.join(s.text for s in v) for v in extra], 'stereo_channels':channel_order})
+                else:
+                    report['empty_windows']+=1
+                    if pending is not None:
+                        pending.append((lo,hi,[]))
+                        report['unresolved'].append({'start':lo,'end':hi,'original':'','filtered':'','bandpass':'','reason':'whisper_empty'})
+                advance()
+            if contextual:
+                # Audit existing sentences in bounded contextual windows, including
+                # high-confidence rows. Report insertion candidates, never rewrite text.
+                for group_index,(gl,gh,members) in enumerate(sentence_groups):
+                    message=label("Kiểm tra nội dung trong câu · nhóm",group_index,len(sentence_groups),gl,gh)
+                    check(); gl=round(gl*16000)/16000; gh=min(a.getnframes()/16000,round(gh*16000)/16000)
+                    if gh<=gl: advance(2); continue
+                    status(message+' · 1/2 Gốc')
+                    first=decode(a,gl,gh,True,view="context-original")
+                    advance()
+                    status(message+' · 2/2 Giảm nhiễu')
+                    second=decode(b,gl,gh,view="context-filtered")
+                    advance()
+                    report['contextual_calls']+=2
+                    for lo,hi in members:
+                        check(); count=len(by_interval[(lo,hi)])
+                        report['completeness_checked']+=count
+                        px=project(first,gl,lo,hi); py=project(second,gl,lo,hi)
+                        if not px or not py or not valid(px,hi-lo) or not valid(py,hi-lo):
+                            report["completeness_unverified"]+=count
+                            continue
+                        tx=joined_text(px); ty=joined_text(py)
+                        norm_x,norm_y=_norm(tx),_norm(ty)
+                        if norm_x!=norm_y or not rows_agree(px,py):
+                            # Conflicting views cannot establish an insertion, regardless
+                            # of the edit script. Skip all quadratic diffs in this group.
+                            report['completeness_unverified']+=count
+                            report['completeness_conflict_skips']+=count
+                            continue
+                        if not _timing_agreement(px,py):
+                            report['contextual_timing_conflicts']+=count
+                            report['completeness_unverified']+=count
+                            continue
+                        differences={}
+                        lexical_candidate=text_key(tx)
+                        for old in by_interval[(lo,hi)]:
+                            check()
+                            norm_old=text_key(old.text)
+                            if lexical_candidate==norm_old:
+                                report['completeness_equal_skips']+=1
+                                # Classify content and timing independently, then
+                                # reuse reliable contextual views in selective mode.
+                                decisions=[compare_existing(old,v,lo) for v in (px,py)]
+                                if all(d in ('agreement','timing_conflict') for d in decisions):
+                                    if selective: contextual_content_confirmed.add(id(old))
+                                    if 'timing_conflict' in decisions:
+                                        report['timing_review_candidates'].append(timing_review(old,'context_agrees_text_not_timing',px,lo))
+                                else:
+                                    report['completeness_unverified']+=1
+                                continue
+                            if norm_old in differences:
+                                report['completeness_diff_reused']+=1
+                                missing=list(differences[norm_old])
+                            else:
+                                report['completeness_diff_calls']+=1
+                                missing=missing_parts(old.text,tx)
+                                if len(differences)<32: differences[norm_old]=tuple(missing)
+                            if not missing: report['completeness_unverified']+=1
+                            if missing:
+                                from .omission_evidence import POLICY, verify_insertion
+                                report['native_insertion_policy']=POLICY
+                                evidence,status=verify_insertion(old,px,py,lo,speech_evidence)
+                                report['possible_omissions'].append(dict(start=lo,end=hi,original=old.text,candidate=tx,missing=missing,reason='contextual_insertion_agreement',native_anchor_status=status,native_anchors=evidence or []))
+                                key='native_insertion_confirmed' if evidence else 'native_insertion_review_only'
+                                report[key]=report.get(key,0)+1
+                            # In selective mode, reuse two agreeing contextual views
+                            # only with substantial VAD support and valid intervals.
+                            # Insertion candidates still require CTC; other conflicts
+                            # remain explicit human-review issues. Never replace text.
+                            if (selective and priority is not None and priority.key((lo,hi))[1]<=-.5
+                                    and valid_timing_rows([old]) and valid_timing_rows(px) and valid_timing_rows(py)
+                                    and id(old) not in contextual_review_routed):
+                                if missing and language=='zh':
+                                    contextual_review_routed.add(id(old))
+                                    report['contextual_insertion_routed']+=1
+                                elif not missing:
+                                    contextual_review_routed.add(id(old))
+                                    report['contextual_conflict_routed']+=1
+                                    report['uncertain_existing'].append(dict(start=lo,end=hi,original=old.text,candidate=tx,reason='contextual_content_conflict'))
+            for i,s in enumerate(suspicious_rows):
+                check()
+>               status(label("Kiểm tra câu nghi vấn",i,len(suspicious_rows),s.start,s.end))
+E               TypeError: 'str' object is not callable
+
+src/vnvoice/coverage_asr.py:425: TypeError
+________________________ test_keep_fallback[True-None] _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_True_None_0')
+selective = True, spans = None
+
+    @pytest.mark.parametrize('selective,spans', [(True,None),(True,[(0,1600)]),(False,[(0,48000)])])
+    def test_keep_fallback(tmp_path,selective,spans):
+        old=row(0,3,'你走',score=-1.2)
+        m=Engine([[row(.1,2.9,'你快走')],[row(.1,2.9,'你快走')],[row(0,3,'你走')]])
+>       out,r=audit(pcm(tmp_path),m,[old],selective=selective,contextual=True,priority_spans=spans)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc916_review_routing.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc874_recovery_decision.py:19: in audit
+    return audit_coverage(m,p,p,rows,'zh',3,{'beam_size':3},**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <test_rc874_recovery_decision.Engine object at 0x7fa0daf37850>
+original = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_True_None_0/a.wav')
+filtered = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_True_None_0/a.wav')
+rows = [namespace(start=0, end=3, text='你走', avg_logprob=-1.2, no_speech_prob=0.1, compression_ratio=1.0, words=[])]
+language = 'zh', duration = 3, opts = {'beam_size': 3}, cancel = None
+progress = None, bandpass = None, hints = None, pending = None, stereo = None
+checkpoint = None, contextual = True, adaptive = False, selective = True
+priority_spans = None, verification = None
+
+    def audit_coverage(model, original, filtered, rows, language, duration, opts, *, cancel=None, progress=None, bandpass=None, hints=None, pending=None, stereo=None, checkpoint=None, contextual=False, adaptive=False, selective=False, priority_spans=None, verification=None):
+        import numpy as np
+        from .speech_preprocessing import conservative_gain
+        def check():
+            if cancel is not None and cancel.is_set(): raise InterruptedError('Đã hủy kiểm tra lời thoại')
+        started_audit=perf_counter()
+        memory=OrderedDict()
+        # Retain multiple exact windows across context and isolated phases,
+        # without sharing transformed views or exceeding the global byte budget.
+        raw_windows = _PCMWindowCache()
+        def read_pcm(f, start, end):
+            check()
+            key = (id(f), start, end)
+            cached = raw_windows.get(key) if adaptive else None
+            if cached is not None:
+                report['pcm_read_hits'] += 1
+                report['pcm_bytes_avoided'] += len(cached)
+                return cached
+            f.setpos(start)
+            data = f.readframes(end-start)
+            if len(data) != (end-start)*f.getnchannels()*2:
+                raise ValueError('PCM bị cắt cụt')
+            report['pcm_reads'] += 1
+            if adaptive and 0 < end-start <= 25*16000:
+                raw_windows.put(key, data)
+                report['pcm_cache_peak_bytes']=max(report['pcm_cache_peak_bytes'],raw_windows.size)
+            return data
+        def decode(f, lo, hi, gain=False, channel=None, view="mono"):
+            check()
+            # Contextual and isolated decoding use identical inference options.
+            # Reuse only the same PCM reader, exact sample range and preprocessing;
+            # never collapse raw/filtered/stereo evidence into one source.
+            start=min(round(lo*16000),f.getnframes())
+            end=min(round(hi*16000),f.getnframes())
+            key=(id(f),start,end,bool(gain),channel)
+            if adaptive and key in memory:
+                memory.move_to_end(key); report['memory_hits']+=1
+                return memory[key]
+            result=decode_uncached(f,lo,hi,gain,channel,view)
+            if adaptive:
+                memory[key]=result
+                if len(memory)>32: memory.popitem(last=False)
+            return result
+        def decode_uncached(f, lo, hi, gain=False, channel=None, view="mono"):
+            from .asr_checkpoint import load_stage, save_stage
+            if adaptive:
+                # Persist the same exact identity as the in-memory cache across
+                # contextual/isolated phases; never merge distinct PCM views.
+                role = reader_roles[id(f)]
+                stage=f"recall-exact-{round(lo*16000)}-{round(hi*16000)}-{role}-{int(bool(gain))}-{channel}"
+            else:
+                stage=f"recall-{round(lo*16000)}-{round(hi*16000)}-{view}"
+            cached=load_stage(checkpoint,stage,hi-lo)
+            if cached is not None and cached[1]==language:
+                if cacheable_context_rows(cached[0],hi-lo):
+                    check(); report["cache_hits"]+=1; return cached[0]
+                report["invalid_evidence_cache_hits"]+=1
+            check(); start=round(lo*16000); end=round(hi*16000)
+            start=min(start,f.getnframes()); end=min(end,f.getnframes())
+            if end<=start: return []
+            data=read_pcm(f,start,end)
+            pcm=np.frombuffer(data,dtype='<i2')
+            if channel is not None: pcm=pcm.reshape(-1,2)[:,channel]
+            audio=pcm.astype(np.float32)/32768
+            if gain: audio=conservative_gain(audio)
+            report["decode_calls"]+=1
+            report["decoded_seconds"]+=len(audio)/16000
+            started=perf_counter()
+            result,_=model.transcribe(audio,language=language,beam_size=max(5,opts['beam_size']),vad_filter=False,word_timestamps=True,temperature=0.,condition_on_previous_text=False, **(hints or {}))
+            out=[]
+            for s in result:
+                check()
+                if s.text.strip(): out.append(s)
+            check()  # An empty or exhausted generator can also have been cancelled.
+            report["whisper_inference_seconds"]+=perf_counter()-started
+            if cacheable_context_rows(out,hi-lo):
+                save_stage(checkpoint,stage,out,language,hi-lo)
+            else:
+                report["invalid_evidence_decodes"]+=1
+            return out
+        def valid(items, length):
+            return bool(items) and all(0<=s.start<s.end<=length+.001 and not suspicious(s) and confidence_score(s)>=-.8 and getattr(s,"no_speech_prob",1)<.45 and _norm(s.text) and valid_word_evidence(s,length) for s in items) and all(a.end<=b.start for a,b in zip(items,items[1:]))
+        # Keep only row identities, not additional ASR hypotheses, across groups.
+        contextual_content_confirmed=set()
+        contextual_review_routed=set()
+        priority=None
+        output=list(rows); report={'scanned':0,'recovered':0,'unresolved':[], 'uncertain_existing':[], 'third_pass':0, 'third_pass_recovered':0, 'empty_windows':0,'stereo_passes':0,'stereo_recovered':0,'cache_hits':0}
+        report.update(gap_timing_conflicts=0, contextual_timing_conflicts=0, contextual_content_reused=0, contextual_review_reused=0, contextual_insertion_routed=0, contextual_conflict_routed=0, timing_review_candidates=[])
+        report.update(completeness_diff_calls=0, completeness_conflict_skips=0, completeness_equal_skips=0, completeness_diff_reused=0)
+        report.update(invalid_evidence_cache_hits=0, invalid_evidence_decodes=0)
+        report.update(pcm_reads=0, pcm_read_hits=0, pcm_bytes_avoided=0, pcm_cache_peak_bytes=0)
+        report.update(contextual_calls=0, contextual_reused=0, completeness_checked=0, completeness_unverified=0, possible_omissions=[], decode_calls=0, decoded_seconds=0.0, memory_hits=0, whisper_inference_seconds=0.0, adaptive_regions=0, stereo_priority_regions=0)
+        # Audit all uncovered intervals, including those outside VAD. Never discard old rows here.
+        check()
+        targets=list(windows(rows,duration))
+        from .recognition_director import strong_row, digital_silence
+        report.update(selective=selective, deferred_confident=[], digital_silence_skipped=[], silent_existing=[])
+        if priority_spans is not None:
+            priority_spans = list(priority_spans)
+        context_groups=[]; sentence_groups=[]; by_interval={}
+        if contextual:
+            from .completeness_asr import grouped_windows, project, missing_parts, internal_speech_gap, INSERTION_POLICY
+            from .recognition_agreement import text_key
+            report["omission_policy"]=INSERTION_POLICY
+            context_groups=list(grouped_windows(targets,duration))
+            existing=sorted((s.start,s.end) for s in rows
+                            if 0<=s.start<s.end<=duration and .18<=s.end-s.start<=12)
+            # Multiple captions can share an interval. Preserve each row instead
+            # of silently comparing every target against the last caption.
+            for s in rows:
+                if 0<=s.start<s.end<=duration and .18<=s.end-s.start<=12:
+                    by_interval.setdefault((s.start,s.end), []).append(s)
+            existing=list(dict.fromkeys(existing))
+            from .speech_first import union
+            speech_evidence = union(priority_spans) if priority_spans is not None else []
+            if selective:
+                report["internal_gap_retained"] = 0
+                retained=[]
+                for lo,hi in existing:
+                    check()
+                    interval_rows = by_interval[(lo,hi)]
+                    if all(strong_row(row) for row in interval_rows):
+                        if speech_evidence and any(internal_speech_gap(row, speech_evidence, minimum=.20) for row in interval_rows):
+                            report["internal_gap_retained"] += 1
+                            retained.append((lo,hi))
+                        else:
+                            report['deferred_confident'].append({'start':lo,'end':hi})
+                    else: retained.append((lo,hi))
+                existing=retained
+            sentence_groups=list(grouped_windows(existing,duration))
+        suspicious_rows=[s for s in rows if suspicious(s) and .18<=s.end-s.start<=25 and 0<=s.start<s.end<=duration]
+        total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+        completed=0
+        def status(message):
+            if progress: progress(completed,total,message)
+        def advance(units=1):
+            nonlocal completed
+            completed+=units
+        def label(name,index,count,lo,hi):
+            return f'{name} {index+1}/{count} · {lo:.2f}–{hi:.2f}s'
+    
+        with ExitStack() as stack:
+            a=stack.enter_context(wave.open(str(original),'rb'))
+            b=stack.enter_context(wave.open(str(filtered),'rb'))
+            c=stack.enter_context(wave.open(str(bandpass),'rb')) if bandpass is not None else None
+            st=stack.enter_context(wave.open(str(stereo),'rb')) if stereo else None
+            reader_roles = {id(f):role for role,f in (('original',a),('filtered',b),('bandpass',c),('stereo',st)) if f is not None}
+            if st is not None and (st.getnchannels(),st.getsampwidth(),st.getframerate(),st.getnframes())!=(2,2,16000,a.getnframes()): raise ValueError('Stereo PCM không hợp lệ')
+            for f in (a,b) if c is None else (a,b,c):
+                if (f.getframerate(),f.getnchannels(),f.getsampwidth())!=(16000,1,2): raise ValueError('PCM không hợp lệ')
+            if a.getnframes()!=b.getnframes() or (c is not None and c.getnframes()!=a.getnframes()): raise ValueError('Sai số mẫu PCM')
+            if selective:
+                retained=[]
+                for lo,hi in targets:
+                    check()
+                    if all(digital_silence(f,lo,hi,cancel=cancel) for f in (a,b,c,st) if f is not None):
+                        report['digital_silence_skipped'].append({'start':lo,'end':hi})
+                    else: retained.append((lo,hi))
+                targets=retained
+                # Existing cues can also be hallucinations in exact-zero PCM.
+                # Check the cue core, not its expanded context; keep the original
+                # row for review and do not accept contextual insertions here.
+                silent_intervals=set()
+                candidates=set(by_interval) | {(s.start,s.end) for s in suspicious_rows}
+                for lo,hi in sorted(candidates):
+                    check()
+                    if all(digital_silence(f,lo,hi,cancel=cancel) for f in (a,b,c,st) if f is not None):
+                        silent_intervals.add((lo,hi))
+                if silent_intervals:
+                    for row in rows:
+                        if (row.start,row.end) in silent_intervals:
+                            issue={'start':row.start,'end':row.end,'original':row.text,'reason':'exact_zero_pcm'}
+                            report['silent_existing'].append(issue)
+                            report['uncertain_existing'].append(dict(issue,filtered='',bandpass=''))
+                    report['deferred_confident']=[r for r in report['deferred_confident'] if (r['start'],r['end']) not in silent_intervals]
+                    suspicious_rows=[s for s in suspicious_rows if (s.start,s.end) not in silent_intervals]
+                    if contextual:
+                        remaining=[(lo,hi) for _,_,members in sentence_groups for lo,hi in members if (lo,hi) not in silent_intervals]
+                        sentence_groups=list(grouped_windows(remaining,duration))
+                context_groups=list(grouped_windows(targets,duration)) if contextual else []
+                total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+            if priority_spans is not None:
+                from .verification_priority import VerificationPriority
+                priority=VerificationPriority(priority_spans)
+                targets=priority.ordered(targets)
+                context_groups=priority.ordered(context_groups)
+                sentence_groups=priority.ordered(sentence_groups)
+                report['verification_priority']={'policy':'vad-supported-first; no extra omissions skipped','targets':len(targets),'vad_supported_targets':sum(priority.key(t)[0]<0 for t in targets),'context_groups':len(context_groups),'sentence_groups':len(sentence_groups)}
+            if verification is not None and selective:
+                # Budget only extra contextual passes; never suppress isolated gap audit.
+                context_groups, deferred = verification.select('whisper_context', context_groups, lambda g:(g[0],g[1]))
+                report['deferred_context_groups']=[{'start':g[0],'end':g[1]} for g in deferred]
+                total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+            if selective and progress:
+                progress(0,total,f"Đối chứng chọn lọc · hoãn {len(report['deferred_confident'])} câu tin cậy cao · bỏ qua {len(report['digital_silence_skipped'])} vùng PCM 0")
+            grouped={}
+            if contextual:
+                # Use context on either side of every gap; never skip isolated fallback
+                # on empty, conflicting or boundary-crossing hypotheses.
+                for group_index,(gl,gh,members) in enumerate(context_groups):
+                    check()
+                    message=label("Đối chứng ngữ cảnh · nhóm",group_index,len(context_groups),gl,gh)
+                    if len(members)<2 and gh-gl<=members[0][1]-members[0][0]+.001: advance(2); continue
+                    gl=round(gl*16000)/16000; gh=min(a.getnframes()/16000,round(gh*16000)/16000)
+                    if gh<=gl: advance(2); continue
+                    status(message+' · 1/2 Gốc')
+                    first=decode(a,gl,gh,True,view="context-original")
+                    advance()
+                    status(message+' · 2/2 Giảm nhiễu')
+                    second=decode(b,gl,gh,view="context-filtered")
+                    advance()
+                    report['contextual_calls']+=2
+                    for ml,mh in members:
+                        l=round(ml*16000)/16000; h=min(a.getnframes()/16000,round(mh*16000)/16000)
+                        px=project(first,gl,l,h); py=project(second,gl,l,h)
+                        if px and py: grouped[(l,h)]=(px,py)
+            for i,(lo,hi) in enumerate(targets):
+                check(); lo=round(lo*16000)/16000; hi=min(a.getnframes()/16000,round(hi*16000)/16000)
+                if hi<=lo: advance(); continue
+                status(label("Kiểm tra khoảng trống",i,len(targets),lo,hi))
+                report['scanned']+=1
+                # Cache evidence signatures only for this gap. Keep references so
+                # identity cannot be reused while the cache is alive.
+                signatures = {}
+                def signature(items):
+                    k = id(items)
+                    if k not in signatures:
+                        signatures[k] = (items, rows_key(items) or None if valid(items, hi-lo) else None)
+                    return signatures[k][1]
+                def agrees(first, second):
+                    left = signature(first)
+                    if left is None or left != signature(second): return False
+                    if not _timing_agreement(first,second):
+                        report['gap_timing_conflicts']+=1
+                        return False
+                    return True
+                pair=grouped.get((lo,hi))
+                if pair and agrees(*pair):
+                    x,y=pair; report['contextual_reused']+=1
+                else:
+                    x=decode(a,lo,hi,True,view="original"); y=decode(b,lo,hi,view="filtered")
+                chosen = x if agrees(x,y) else None
+                z = []; extra=[]; channel_order=[]
+                order=(['bandpass'] if c is not None else [])+(['channel0','channel1'] if st is not None else [])
+                profile_stereo_priority=False
+                mono_samples=None
+                if adaptive and chosen is None and st is not None:
+                    from .acoustic_director import rank_views
+                    def samples(f, channels):
+                        start=round(lo*16000); end=round(hi*16000)
+                        v=np.frombuffer(read_pcm(f,start,end),dtype='<i2').astype(np.float32)/32768
+                        return v.reshape(-1,channels) if channels>1 else v
+                    mono_samples=samples(a,1)
+                    order, profile=rank_views(mono_samples,samples(st,2),bandpass=c is not None)
+                    profile_stereo_priority=profile['stereo_priority']
+                    report['adaptive_regions']+=1
+                    report['stereo_priority_regions']+=int(profile['stereo_priority'])
+                if adaptive and chosen is None and order:
+                    from .background_intelligence import profile, rank_remaining
+                    if mono_samples is None:
+                        mono_samples=np.frombuffer(read_pcm(a,round(lo*16000),round(hi*16000)),dtype='<i2').astype(np.float32)/32768
+                    evidence=profile(mono_samples)
+                    counts=report.setdefault('background_profiles',{})
+                    kind=evidence['kind']; counts[kind]=counts.get(kind,0)+1
+                    if not (st is not None and profile_stereo_priority):
+                        order=rank_remaining(order,evidence)
+                for view in order:
+                    if chosen is not None: break
+                    if view=='bandpass':
+                        z=decode(c,lo,hi,True,view=view)
+                        report['third_pass']+=1
+                        chosen=next((old for old in (x,y,*extra) if agrees(old,z)),None)
+                        if chosen is not None: report['third_pass_recovered']+=len(chosen)
+                    else:
+                        ch=int(view[-1])
+                        v=decode(st,lo,hi,True,channel=ch,view=view)
+                        report['stereo_passes']+=1
+                        chosen=next((old for old in (x,y,z,*extra) if agrees(old,v)),None)
+                        extra.append(v); channel_order.append(ch)
+                        if chosen is not None: report['stereo_recovered']+=len(chosen)
+                if chosen is not None:
+                    for s in chosen:
+                        words=[_shift(w,start=w.start+lo,end=min(hi,w.end+lo)) for w in (getattr(s,'words',None) or []) if 0<=w.start<w.end<=hi-lo]
+                        output.append(_shift(s,start=s.start+lo,end=min(hi,s.end+lo),words=words))
+                        report['recovered']+=1
+                elif x or y or z or any(extra):
+                    if pending is not None:
+                        candidates=[]
+                        for view in (x,y,z,*extra):
+                            if valid(view,hi-lo):
+                                candidates.append([_shift(t,start=t.start+lo,end=min(hi,t.end+lo),words=[_shift(w,start=w.start+lo,end=w.end+lo) for w in (getattr(t,'words',None) or []) if 0<=w.start<w.end<=hi-lo]) for t in view])
+                        pending.append((lo,hi,candidates))
+                    report['unresolved'].append({'start':lo,'end':hi,'original':' '.join(s.text for s in x),'filtered':' '.join(s.text for s in y),'bandpass':' '.join(s.text for s in z),'stereo':[' '.join(s.text for s in v) for v in extra], 'stereo_channels':channel_order})
+                else:
+                    report['empty_windows']+=1
+                    if pending is not None:
+                        pending.append((lo,hi,[]))
+                        report['unresolved'].append({'start':lo,'end':hi,'original':'','filtered':'','bandpass':'','reason':'whisper_empty'})
+                advance()
+            if contextual:
+                # Audit existing sentences in bounded contextual windows, including
+                # high-confidence rows. Report insertion candidates, never rewrite text.
+                for group_index,(gl,gh,members) in enumerate(sentence_groups):
+                    message=label("Kiểm tra nội dung trong câu · nhóm",group_index,len(sentence_groups),gl,gh)
+                    check(); gl=round(gl*16000)/16000; gh=min(a.getnframes()/16000,round(gh*16000)/16000)
+                    if gh<=gl: advance(2); continue
+                    status(message+' · 1/2 Gốc')
+                    first=decode(a,gl,gh,True,view="context-original")
+                    advance()
+                    status(message+' · 2/2 Giảm nhiễu')
+                    second=decode(b,gl,gh,view="context-filtered")
+                    advance()
+                    report['contextual_calls']+=2
+                    for lo,hi in members:
+                        check(); count=len(by_interval[(lo,hi)])
+                        report['completeness_checked']+=count
+                        px=project(first,gl,lo,hi); py=project(second,gl,lo,hi)
+                        if not px or not py or not valid(px,hi-lo) or not valid(py,hi-lo):
+                            report["completeness_unverified"]+=count
+                            continue
+                        tx=joined_text(px); ty=joined_text(py)
+                        norm_x,norm_y=_norm(tx),_norm(ty)
+                        if norm_x!=norm_y or not rows_agree(px,py):
+                            # Conflicting views cannot establish an insertion, regardless
+                            # of the edit script. Skip all quadratic diffs in this group.
+                            report['completeness_unverified']+=count
+                            report['completeness_conflict_skips']+=count
+                            continue
+                        if not _timing_agreement(px,py):
+                            report['contextual_timing_conflicts']+=count
+                            report['completeness_unverified']+=count
+                            continue
+                        differences={}
+                        lexical_candidate=text_key(tx)
+                        for old in by_interval[(lo,hi)]:
+                            check()
+                            norm_old=text_key(old.text)
+                            if lexical_candidate==norm_old:
+                                report['completeness_equal_skips']+=1
+                                # Classify content and timing independently, then
+                                # reuse reliable contextual views in selective mode.
+                                decisions=[compare_existing(old,v,lo) for v in (px,py)]
+                                if all(d in ('agreement','timing_conflict') for d in decisions):
+                                    if selective: contextual_content_confirmed.add(id(old))
+                                    if 'timing_conflict' in decisions:
+                                        report['timing_review_candidates'].append(timing_review(old,'context_agrees_text_not_timing',px,lo))
+                                else:
+                                    report['completeness_unverified']+=1
+                                continue
+                            if norm_old in differences:
+                                report['completeness_diff_reused']+=1
+                                missing=list(differences[norm_old])
+                            else:
+                                report['completeness_diff_calls']+=1
+                                missing=missing_parts(old.text,tx)
+                                if len(differences)<32: differences[norm_old]=tuple(missing)
+                            if not missing: report['completeness_unverified']+=1
+                            if missing:
+                                from .omission_evidence import POLICY, verify_insertion
+                                report['native_insertion_policy']=POLICY
+                                evidence,status=verify_insertion(old,px,py,lo,speech_evidence)
+                                report['possible_omissions'].append(dict(start=lo,end=hi,original=old.text,candidate=tx,missing=missing,reason='contextual_insertion_agreement',native_anchor_status=status,native_anchors=evidence or []))
+                                key='native_insertion_confirmed' if evidence else 'native_insertion_review_only'
+                                report[key]=report.get(key,0)+1
+                            # In selective mode, reuse two agreeing contextual views
+                            # only with substantial VAD support and valid intervals.
+                            # Insertion candidates still require CTC; other conflicts
+                            # remain explicit human-review issues. Never replace text.
+                            if (selective and priority is not None and priority.key((lo,hi))[1]<=-.5
+                                    and valid_timing_rows([old]) and valid_timing_rows(px) and valid_timing_rows(py)
+                                    and id(old) not in contextual_review_routed):
+                                if missing and language=='zh':
+                                    contextual_review_routed.add(id(old))
+                                    report['contextual_insertion_routed']+=1
+                                elif not missing:
+                                    contextual_review_routed.add(id(old))
+                                    report['contextual_conflict_routed']+=1
+                                    report['uncertain_existing'].append(dict(start=lo,end=hi,original=old.text,candidate=tx,reason='contextual_content_conflict'))
+            for i,s in enumerate(suspicious_rows):
+                check()
+>               status(label("Kiểm tra câu nghi vấn",i,len(suspicious_rows),s.start,s.end))
+E               TypeError: 'str' object is not callable
+
+src/vnvoice/coverage_asr.py:425: TypeError
+_______________________ test_keep_fallback[True-spans1] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_True_spans10')
+selective = True, spans = [(0, 1600)]
+
+    @pytest.mark.parametrize('selective,spans', [(True,None),(True,[(0,1600)]),(False,[(0,48000)])])
+    def test_keep_fallback(tmp_path,selective,spans):
+        old=row(0,3,'你走',score=-1.2)
+        m=Engine([[row(.1,2.9,'你快走')],[row(.1,2.9,'你快走')],[row(0,3,'你走')]])
+>       out,r=audit(pcm(tmp_path),m,[old],selective=selective,contextual=True,priority_spans=spans)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc916_review_routing.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc874_recovery_decision.py:19: in audit
+    return audit_coverage(m,p,p,rows,'zh',3,{'beam_size':3},**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <test_rc874_recovery_decision.Engine object at 0x7fa0b1a66b90>
+original = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_True_spans10/a.wav')
+filtered = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_True_spans10/a.wav')
+rows = [namespace(start=0, end=3, text='你走', avg_logprob=-1.2, no_speech_prob=0.1, compression_ratio=1.0, words=[])]
+language = 'zh', duration = 3, opts = {'beam_size': 3}, cancel = None
+progress = None, bandpass = None, hints = None, pending = None, stereo = None
+checkpoint = None, contextual = True, adaptive = False, selective = True
+priority_spans = [(0, 1600)], verification = None
+
+    def audit_coverage(model, original, filtered, rows, language, duration, opts, *, cancel=None, progress=None, bandpass=None, hints=None, pending=None, stereo=None, checkpoint=None, contextual=False, adaptive=False, selective=False, priority_spans=None, verification=None):
+        import numpy as np
+        from .speech_preprocessing import conservative_gain
+        def check():
+            if cancel is not None and cancel.is_set(): raise InterruptedError('Đã hủy kiểm tra lời thoại')
+        started_audit=perf_counter()
+        memory=OrderedDict()
+        # Retain multiple exact windows across context and isolated phases,
+        # without sharing transformed views or exceeding the global byte budget.
+        raw_windows = _PCMWindowCache()
+        def read_pcm(f, start, end):
+            check()
+            key = (id(f), start, end)
+            cached = raw_windows.get(key) if adaptive else None
+            if cached is not None:
+                report['pcm_read_hits'] += 1
+                report['pcm_bytes_avoided'] += len(cached)
+                return cached
+            f.setpos(start)
+            data = f.readframes(end-start)
+            if len(data) != (end-start)*f.getnchannels()*2:
+                raise ValueError('PCM bị cắt cụt')
+            report['pcm_reads'] += 1
+            if adaptive and 0 < end-start <= 25*16000:
+                raw_windows.put(key, data)
+                report['pcm_cache_peak_bytes']=max(report['pcm_cache_peak_bytes'],raw_windows.size)
+            return data
+        def decode(f, lo, hi, gain=False, channel=None, view="mono"):
+            check()
+            # Contextual and isolated decoding use identical inference options.
+            # Reuse only the same PCM reader, exact sample range and preprocessing;
+            # never collapse raw/filtered/stereo evidence into one source.
+            start=min(round(lo*16000),f.getnframes())
+            end=min(round(hi*16000),f.getnframes())
+            key=(id(f),start,end,bool(gain),channel)
+            if adaptive and key in memory:
+                memory.move_to_end(key); report['memory_hits']+=1
+                return memory[key]
+            result=decode_uncached(f,lo,hi,gain,channel,view)
+            if adaptive:
+                memory[key]=result
+                if len(memory)>32: memory.popitem(last=False)
+            return result
+        def decode_uncached(f, lo, hi, gain=False, channel=None, view="mono"):
+            from .asr_checkpoint import load_stage, save_stage
+            if adaptive:
+                # Persist the same exact identity as the in-memory cache across
+                # contextual/isolated phases; never merge distinct PCM views.
+                role = reader_roles[id(f)]
+                stage=f"recall-exact-{round(lo*16000)}-{round(hi*16000)}-{role}-{int(bool(gain))}-{channel}"
+            else:
+                stage=f"recall-{round(lo*16000)}-{round(hi*16000)}-{view}"
+            cached=load_stage(checkpoint,stage,hi-lo)
+            if cached is not None and cached[1]==language:
+                if cacheable_context_rows(cached[0],hi-lo):
+                    check(); report["cache_hits"]+=1; return cached[0]
+                report["invalid_evidence_cache_hits"]+=1
+            check(); start=round(lo*16000); end=round(hi*16000)
+            start=min(start,f.getnframes()); end=min(end,f.getnframes())
+            if end<=start: return []
+            data=read_pcm(f,start,end)
+            pcm=np.frombuffer(data,dtype='<i2')
+            if channel is not None: pcm=pcm.reshape(-1,2)[:,channel]
+            audio=pcm.astype(np.float32)/32768
+            if gain: audio=conservative_gain(audio)
+            report["decode_calls"]+=1
+            report["decoded_seconds"]+=len(audio)/16000
+            started=perf_counter()
+            result,_=model.transcribe(audio,language=language,beam_size=max(5,opts['beam_size']),vad_filter=False,word_timestamps=True,temperature=0.,condition_on_previous_text=False, **(hints or {}))
+            out=[]
+            for s in result:
+                check()
+                if s.text.strip(): out.append(s)
+            check()  # An empty or exhausted generator can also have been cancelled.
+            report["whisper_inference_seconds"]+=perf_counter()-started
+            if cacheable_context_rows(out,hi-lo):
+                save_stage(checkpoint,stage,out,language,hi-lo)
+            else:
+                report["invalid_evidence_decodes"]+=1
+            return out
+        def valid(items, length):
+            return bool(items) and all(0<=s.start<s.end<=length+.001 and not suspicious(s) and confidence_score(s)>=-.8 and getattr(s,"no_speech_prob",1)<.45 and _norm(s.text) and valid_word_evidence(s,length) for s in items) and all(a.end<=b.start for a,b in zip(items,items[1:]))
+        # Keep only row identities, not additional ASR hypotheses, across groups.
+        contextual_content_confirmed=set()
+        contextual_review_routed=set()
+        priority=None
+        output=list(rows); report={'scanned':0,'recovered':0,'unresolved':[], 'uncertain_existing':[], 'third_pass':0, 'third_pass_recovered':0, 'empty_windows':0,'stereo_passes':0,'stereo_recovered':0,'cache_hits':0}
+        report.update(gap_timing_conflicts=0, contextual_timing_conflicts=0, contextual_content_reused=0, contextual_review_reused=0, contextual_insertion_routed=0, contextual_conflict_routed=0, timing_review_candidates=[])
+        report.update(completeness_diff_calls=0, completeness_conflict_skips=0, completeness_equal_skips=0, completeness_diff_reused=0)
+        report.update(invalid_evidence_cache_hits=0, invalid_evidence_decodes=0)
+        report.update(pcm_reads=0, pcm_read_hits=0, pcm_bytes_avoided=0, pcm_cache_peak_bytes=0)
+        report.update(contextual_calls=0, contextual_reused=0, completeness_checked=0, completeness_unverified=0, possible_omissions=[], decode_calls=0, decoded_seconds=0.0, memory_hits=0, whisper_inference_seconds=0.0, adaptive_regions=0, stereo_priority_regions=0)
+        # Audit all uncovered intervals, including those outside VAD. Never discard old rows here.
+        check()
+        targets=list(windows(rows,duration))
+        from .recognition_director import strong_row, digital_silence
+        report.update(selective=selective, deferred_confident=[], digital_silence_skipped=[], silent_existing=[])
+        if priority_spans is not None:
+            priority_spans = list(priority_spans)
+        context_groups=[]; sentence_groups=[]; by_interval={}
+        if contextual:
+            from .completeness_asr import grouped_windows, project, missing_parts, internal_speech_gap, INSERTION_POLICY
+            from .recognition_agreement import text_key
+            report["omission_policy"]=INSERTION_POLICY
+            context_groups=list(grouped_windows(targets,duration))
+            existing=sorted((s.start,s.end) for s in rows
+                            if 0<=s.start<s.end<=duration and .18<=s.end-s.start<=12)
+            # Multiple captions can share an interval. Preserve each row instead
+            # of silently comparing every target against the last caption.
+            for s in rows:
+                if 0<=s.start<s.end<=duration and .18<=s.end-s.start<=12:
+                    by_interval.setdefault((s.start,s.end), []).append(s)
+            existing=list(dict.fromkeys(existing))
+            from .speech_first import union
+            speech_evidence = union(priority_spans) if priority_spans is not None else []
+            if selective:
+                report["internal_gap_retained"] = 0
+                retained=[]
+                for lo,hi in existing:
+                    check()
+                    interval_rows = by_interval[(lo,hi)]
+                    if all(strong_row(row) for row in interval_rows):
+                        if speech_evidence and any(internal_speech_gap(row, speech_evidence, minimum=.20) for row in interval_rows):
+                            report["internal_gap_retained"] += 1
+                            retained.append((lo,hi))
+                        else:
+                            report['deferred_confident'].append({'start':lo,'end':hi})
+                    else: retained.append((lo,hi))
+                existing=retained
+            sentence_groups=list(grouped_windows(existing,duration))
+        suspicious_rows=[s for s in rows if suspicious(s) and .18<=s.end-s.start<=25 and 0<=s.start<s.end<=duration]
+        total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+        completed=0
+        def status(message):
+            if progress: progress(completed,total,message)
+        def advance(units=1):
+            nonlocal completed
+            completed+=units
+        def label(name,index,count,lo,hi):
+            return f'{name} {index+1}/{count} · {lo:.2f}–{hi:.2f}s'
+    
+        with ExitStack() as stack:
+            a=stack.enter_context(wave.open(str(original),'rb'))
+            b=stack.enter_context(wave.open(str(filtered),'rb'))
+            c=stack.enter_context(wave.open(str(bandpass),'rb')) if bandpass is not None else None
+            st=stack.enter_context(wave.open(str(stereo),'rb')) if stereo else None
+            reader_roles = {id(f):role for role,f in (('original',a),('filtered',b),('bandpass',c),('stereo',st)) if f is not None}
+            if st is not None and (st.getnchannels(),st.getsampwidth(),st.getframerate(),st.getnframes())!=(2,2,16000,a.getnframes()): raise ValueError('Stereo PCM không hợp lệ')
+            for f in (a,b) if c is None else (a,b,c):
+                if (f.getframerate(),f.getnchannels(),f.getsampwidth())!=(16000,1,2): raise ValueError('PCM không hợp lệ')
+            if a.getnframes()!=b.getnframes() or (c is not None and c.getnframes()!=a.getnframes()): raise ValueError('Sai số mẫu PCM')
+            if selective:
+                retained=[]
+                for lo,hi in targets:
+                    check()
+                    if all(digital_silence(f,lo,hi,cancel=cancel) for f in (a,b,c,st) if f is not None):
+                        report['digital_silence_skipped'].append({'start':lo,'end':hi})
+                    else: retained.append((lo,hi))
+                targets=retained
+                # Existing cues can also be hallucinations in exact-zero PCM.
+                # Check the cue core, not its expanded context; keep the original
+                # row for review and do not accept contextual insertions here.
+                silent_intervals=set()
+                candidates=set(by_interval) | {(s.start,s.end) for s in suspicious_rows}
+                for lo,hi in sorted(candidates):
+                    check()
+                    if all(digital_silence(f,lo,hi,cancel=cancel) for f in (a,b,c,st) if f is not None):
+                        silent_intervals.add((lo,hi))
+                if silent_intervals:
+                    for row in rows:
+                        if (row.start,row.end) in silent_intervals:
+                            issue={'start':row.start,'end':row.end,'original':row.text,'reason':'exact_zero_pcm'}
+                            report['silent_existing'].append(issue)
+                            report['uncertain_existing'].append(dict(issue,filtered='',bandpass=''))
+                    report['deferred_confident']=[r for r in report['deferred_confident'] if (r['start'],r['end']) not in silent_intervals]
+                    suspicious_rows=[s for s in suspicious_rows if (s.start,s.end) not in silent_intervals]
+                    if contextual:
+                        remaining=[(lo,hi) for _,_,members in sentence_groups for lo,hi in members if (lo,hi) not in silent_intervals]
+                        sentence_groups=list(grouped_windows(remaining,duration))
+                context_groups=list(grouped_windows(targets,duration)) if contextual else []
+                total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+            if priority_spans is not None:
+                from .verification_priority import VerificationPriority
+                priority=VerificationPriority(priority_spans)
+                targets=priority.ordered(targets)
+                context_groups=priority.ordered(context_groups)
+                sentence_groups=priority.ordered(sentence_groups)
+                report['verification_priority']={'policy':'vad-supported-first; no extra omissions skipped','targets':len(targets),'vad_supported_targets':sum(priority.key(t)[0]<0 for t in targets),'context_groups':len(context_groups),'sentence_groups':len(sentence_groups)}
+            if verification is not None and selective:
+                # Budget only extra contextual passes; never suppress isolated gap audit.
+                context_groups, deferred = verification.select('whisper_context', context_groups, lambda g:(g[0],g[1]))
+                report['deferred_context_groups']=[{'start':g[0],'end':g[1]} for g in deferred]
+                total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+            if selective and progress:
+                progress(0,total,f"Đối chứng chọn lọc · hoãn {len(report['deferred_confident'])} câu tin cậy cao · bỏ qua {len(report['digital_silence_skipped'])} vùng PCM 0")
+            grouped={}
+            if contextual:
+                # Use context on either side of every gap; never skip isolated fallback
+                # on empty, conflicting or boundary-crossing hypotheses.
+                for group_index,(gl,gh,members) in enumerate(context_groups):
+                    check()
+                    message=label("Đối chứng ngữ cảnh · nhóm",group_index,len(context_groups),gl,gh)
+                    if len(members)<2 and gh-gl<=members[0][1]-members[0][0]+.001: advance(2); continue
+                    gl=round(gl*16000)/16000; gh=min(a.getnframes()/16000,round(gh*16000)/16000)
+                    if gh<=gl: advance(2); continue
+                    status(message+' · 1/2 Gốc')
+                    first=decode(a,gl,gh,True,view="context-original")
+                    advance()
+                    status(message+' · 2/2 Giảm nhiễu')
+                    second=decode(b,gl,gh,view="context-filtered")
+                    advance()
+                    report['contextual_calls']+=2
+                    for ml,mh in members:
+                        l=round(ml*16000)/16000; h=min(a.getnframes()/16000,round(mh*16000)/16000)
+                        px=project(first,gl,l,h); py=project(second,gl,l,h)
+                        if px and py: grouped[(l,h)]=(px,py)
+            for i,(lo,hi) in enumerate(targets):
+                check(); lo=round(lo*16000)/16000; hi=min(a.getnframes()/16000,round(hi*16000)/16000)
+                if hi<=lo: advance(); continue
+                status(label("Kiểm tra khoảng trống",i,len(targets),lo,hi))
+                report['scanned']+=1
+                # Cache evidence signatures only for this gap. Keep references so
+                # identity cannot be reused while the cache is alive.
+                signatures = {}
+                def signature(items):
+                    k = id(items)
+                    if k not in signatures:
+                        signatures[k] = (items, rows_key(items) or None if valid(items, hi-lo) else None)
+                    return signatures[k][1]
+                def agrees(first, second):
+                    left = signature(first)
+                    if left is None or left != signature(second): return False
+                    if not _timing_agreement(first,second):
+                        report['gap_timing_conflicts']+=1
+                        return False
+                    return True
+                pair=grouped.get((lo,hi))
+                if pair and agrees(*pair):
+                    x,y=pair; report['contextual_reused']+=1
+                else:
+                    x=decode(a,lo,hi,True,view="original"); y=decode(b,lo,hi,view="filtered")
+                chosen = x if agrees(x,y) else None
+                z = []; extra=[]; channel_order=[]
+                order=(['bandpass'] if c is not None else [])+(['channel0','channel1'] if st is not None else [])
+                profile_stereo_priority=False
+                mono_samples=None
+                if adaptive and chosen is None and st is not None:
+                    from .acoustic_director import rank_views
+                    def samples(f, channels):
+                        start=round(lo*16000); end=round(hi*16000)
+                        v=np.frombuffer(read_pcm(f,start,end),dtype='<i2').astype(np.float32)/32768
+                        return v.reshape(-1,channels) if channels>1 else v
+                    mono_samples=samples(a,1)
+                    order, profile=rank_views(mono_samples,samples(st,2),bandpass=c is not None)
+                    profile_stereo_priority=profile['stereo_priority']
+                    report['adaptive_regions']+=1
+                    report['stereo_priority_regions']+=int(profile['stereo_priority'])
+                if adaptive and chosen is None and order:
+                    from .background_intelligence import profile, rank_remaining
+                    if mono_samples is None:
+                        mono_samples=np.frombuffer(read_pcm(a,round(lo*16000),round(hi*16000)),dtype='<i2').astype(np.float32)/32768
+                    evidence=profile(mono_samples)
+                    counts=report.setdefault('background_profiles',{})
+                    kind=evidence['kind']; counts[kind]=counts.get(kind,0)+1
+                    if not (st is not None and profile_stereo_priority):
+                        order=rank_remaining(order,evidence)
+                for view in order:
+                    if chosen is not None: break
+                    if view=='bandpass':
+                        z=decode(c,lo,hi,True,view=view)
+                        report['third_pass']+=1
+                        chosen=next((old for old in (x,y,*extra) if agrees(old,z)),None)
+                        if chosen is not None: report['third_pass_recovered']+=len(chosen)
+                    else:
+                        ch=int(view[-1])
+                        v=decode(st,lo,hi,True,channel=ch,view=view)
+                        report['stereo_passes']+=1
+                        chosen=next((old for old in (x,y,z,*extra) if agrees(old,v)),None)
+                        extra.append(v); channel_order.append(ch)
+                        if chosen is not None: report['stereo_recovered']+=len(chosen)
+                if chosen is not None:
+                    for s in chosen:
+                        words=[_shift(w,start=w.start+lo,end=min(hi,w.end+lo)) for w in (getattr(s,'words',None) or []) if 0<=w.start<w.end<=hi-lo]
+                        output.append(_shift(s,start=s.start+lo,end=min(hi,s.end+lo),words=words))
+                        report['recovered']+=1
+                elif x or y or z or any(extra):
+                    if pending is not None:
+                        candidates=[]
+                        for view in (x,y,z,*extra):
+                            if valid(view,hi-lo):
+                                candidates.append([_shift(t,start=t.start+lo,end=min(hi,t.end+lo),words=[_shift(w,start=w.start+lo,end=w.end+lo) for w in (getattr(t,'words',None) or []) if 0<=w.start<w.end<=hi-lo]) for t in view])
+                        pending.append((lo,hi,candidates))
+                    report['unresolved'].append({'start':lo,'end':hi,'original':' '.join(s.text for s in x),'filtered':' '.join(s.text for s in y),'bandpass':' '.join(s.text for s in z),'stereo':[' '.join(s.text for s in v) for v in extra], 'stereo_channels':channel_order})
+                else:
+                    report['empty_windows']+=1
+                    if pending is not None:
+                        pending.append((lo,hi,[]))
+                        report['unresolved'].append({'start':lo,'end':hi,'original':'','filtered':'','bandpass':'','reason':'whisper_empty'})
+                advance()
+            if contextual:
+                # Audit existing sentences in bounded contextual windows, including
+                # high-confidence rows. Report insertion candidates, never rewrite text.
+                for group_index,(gl,gh,members) in enumerate(sentence_groups):
+                    message=label("Kiểm tra nội dung trong câu · nhóm",group_index,len(sentence_groups),gl,gh)
+                    check(); gl=round(gl*16000)/16000; gh=min(a.getnframes()/16000,round(gh*16000)/16000)
+                    if gh<=gl: advance(2); continue
+                    status(message+' · 1/2 Gốc')
+                    first=decode(a,gl,gh,True,view="context-original")
+                    advance()
+                    status(message+' · 2/2 Giảm nhiễu')
+                    second=decode(b,gl,gh,view="context-filtered")
+                    advance()
+                    report['contextual_calls']+=2
+                    for lo,hi in members:
+                        check(); count=len(by_interval[(lo,hi)])
+                        report['completeness_checked']+=count
+                        px=project(first,gl,lo,hi); py=project(second,gl,lo,hi)
+                        if not px or not py or not valid(px,hi-lo) or not valid(py,hi-lo):
+                            report["completeness_unverified"]+=count
+                            continue
+                        tx=joined_text(px); ty=joined_text(py)
+                        norm_x,norm_y=_norm(tx),_norm(ty)
+                        if norm_x!=norm_y or not rows_agree(px,py):
+                            # Conflicting views cannot establish an insertion, regardless
+                            # of the edit script. Skip all quadratic diffs in this group.
+                            report['completeness_unverified']+=count
+                            report['completeness_conflict_skips']+=count
+                            continue
+                        if not _timing_agreement(px,py):
+                            report['contextual_timing_conflicts']+=count
+                            report['completeness_unverified']+=count
+                            continue
+                        differences={}
+                        lexical_candidate=text_key(tx)
+                        for old in by_interval[(lo,hi)]:
+                            check()
+                            norm_old=text_key(old.text)
+                            if lexical_candidate==norm_old:
+                                report['completeness_equal_skips']+=1
+                                # Classify content and timing independently, then
+                                # reuse reliable contextual views in selective mode.
+                                decisions=[compare_existing(old,v,lo) for v in (px,py)]
+                                if all(d in ('agreement','timing_conflict') for d in decisions):
+                                    if selective: contextual_content_confirmed.add(id(old))
+                                    if 'timing_conflict' in decisions:
+                                        report['timing_review_candidates'].append(timing_review(old,'context_agrees_text_not_timing',px,lo))
+                                else:
+                                    report['completeness_unverified']+=1
+                                continue
+                            if norm_old in differences:
+                                report['completeness_diff_reused']+=1
+                                missing=list(differences[norm_old])
+                            else:
+                                report['completeness_diff_calls']+=1
+                                missing=missing_parts(old.text,tx)
+                                if len(differences)<32: differences[norm_old]=tuple(missing)
+                            if not missing: report['completeness_unverified']+=1
+                            if missing:
+                                from .omission_evidence import POLICY, verify_insertion
+                                report['native_insertion_policy']=POLICY
+                                evidence,status=verify_insertion(old,px,py,lo,speech_evidence)
+                                report['possible_omissions'].append(dict(start=lo,end=hi,original=old.text,candidate=tx,missing=missing,reason='contextual_insertion_agreement',native_anchor_status=status,native_anchors=evidence or []))
+                                key='native_insertion_confirmed' if evidence else 'native_insertion_review_only'
+                                report[key]=report.get(key,0)+1
+                            # In selective mode, reuse two agreeing contextual views
+                            # only with substantial VAD support and valid intervals.
+                            # Insertion candidates still require CTC; other conflicts
+                            # remain explicit human-review issues. Never replace text.
+                            if (selective and priority is not None and priority.key((lo,hi))[1]<=-.5
+                                    and valid_timing_rows([old]) and valid_timing_rows(px) and valid_timing_rows(py)
+                                    and id(old) not in contextual_review_routed):
+                                if missing and language=='zh':
+                                    contextual_review_routed.add(id(old))
+                                    report['contextual_insertion_routed']+=1
+                                elif not missing:
+                                    contextual_review_routed.add(id(old))
+                                    report['contextual_conflict_routed']+=1
+                                    report['uncertain_existing'].append(dict(start=lo,end=hi,original=old.text,candidate=tx,reason='contextual_content_conflict'))
+            for i,s in enumerate(suspicious_rows):
+                check()
+>               status(label("Kiểm tra câu nghi vấn",i,len(suspicious_rows),s.start,s.end))
+E               TypeError: 'str' object is not callable
+
+src/vnvoice/coverage_asr.py:425: TypeError
+_______________________ test_keep_fallback[False-spans2] _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_False_spans0')
+selective = False, spans = [(0, 48000)]
+
+    @pytest.mark.parametrize('selective,spans', [(True,None),(True,[(0,1600)]),(False,[(0,48000)])])
+    def test_keep_fallback(tmp_path,selective,spans):
+        old=row(0,3,'你走',score=-1.2)
+        m=Engine([[row(.1,2.9,'你快走')],[row(.1,2.9,'你快走')],[row(0,3,'你走')]])
+>       out,r=audit(pcm(tmp_path),m,[old],selective=selective,contextual=True,priority_spans=spans)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc916_review_routing.py:20: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc874_recovery_decision.py:19: in audit
+    return audit_coverage(m,p,p,rows,'zh',3,{'beam_size':3},**kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+model = <test_rc874_recovery_decision.Engine object at 0x7fa0da7aec50>
+original = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_False_spans0/a.wav')
+filtered = PosixPath('/tmp/pytest-of-agent/pytest-0/test_keep_fallback_False_spans0/a.wav')
+rows = [namespace(start=0, end=3, text='你走', avg_logprob=-1.2, no_speech_prob=0.1, compression_ratio=1.0, words=[])]
+language = 'zh', duration = 3, opts = {'beam_size': 3}, cancel = None
+progress = None, bandpass = None, hints = None, pending = None, stereo = None
+checkpoint = None, contextual = True, adaptive = False, selective = False
+priority_spans = [(0, 48000)], verification = None
+
+    def audit_coverage(model, original, filtered, rows, language, duration, opts, *, cancel=None, progress=None, bandpass=None, hints=None, pending=None, stereo=None, checkpoint=None, contextual=False, adaptive=False, selective=False, priority_spans=None, verification=None):
+        import numpy as np
+        from .speech_preprocessing import conservative_gain
+        def check():
+            if cancel is not None and cancel.is_set(): raise InterruptedError('Đã hủy kiểm tra lời thoại')
+        started_audit=perf_counter()
+        memory=OrderedDict()
+        # Retain multiple exact windows across context and isolated phases,
+        # without sharing transformed views or exceeding the global byte budget.
+        raw_windows = _PCMWindowCache()
+        def read_pcm(f, start, end):
+            check()
+            key = (id(f), start, end)
+            cached = raw_windows.get(key) if adaptive else None
+            if cached is not None:
+                report['pcm_read_hits'] += 1
+                report['pcm_bytes_avoided'] += len(cached)
+                return cached
+            f.setpos(start)
+            data = f.readframes(end-start)
+            if len(data) != (end-start)*f.getnchannels()*2:
+                raise ValueError('PCM bị cắt cụt')
+            report['pcm_reads'] += 1
+            if adaptive and 0 < end-start <= 25*16000:
+                raw_windows.put(key, data)
+                report['pcm_cache_peak_bytes']=max(report['pcm_cache_peak_bytes'],raw_windows.size)
+            return data
+        def decode(f, lo, hi, gain=False, channel=None, view="mono"):
+            check()
+            # Contextual and isolated decoding use identical inference options.
+            # Reuse only the same PCM reader, exact sample range and preprocessing;
+            # never collapse raw/filtered/stereo evidence into one source.
+            start=min(round(lo*16000),f.getnframes())
+            end=min(round(hi*16000),f.getnframes())
+            key=(id(f),start,end,bool(gain),channel)
+            if adaptive and key in memory:
+                memory.move_to_end(key); report['memory_hits']+=1
+                return memory[key]
+            result=decode_uncached(f,lo,hi,gain,channel,view)
+            if adaptive:
+                memory[key]=result
+                if len(memory)>32: memory.popitem(last=False)
+            return result
+        def decode_uncached(f, lo, hi, gain=False, channel=None, view="mono"):
+            from .asr_checkpoint import load_stage, save_stage
+            if adaptive:
+                # Persist the same exact identity as the in-memory cache across
+                # contextual/isolated phases; never merge distinct PCM views.
+                role = reader_roles[id(f)]
+                stage=f"recall-exact-{round(lo*16000)}-{round(hi*16000)}-{role}-{int(bool(gain))}-{channel}"
+            else:
+                stage=f"recall-{round(lo*16000)}-{round(hi*16000)}-{view}"
+            cached=load_stage(checkpoint,stage,hi-lo)
+            if cached is not None and cached[1]==language:
+                if cacheable_context_rows(cached[0],hi-lo):
+                    check(); report["cache_hits"]+=1; return cached[0]
+                report["invalid_evidence_cache_hits"]+=1
+            check(); start=round(lo*16000); end=round(hi*16000)
+            start=min(start,f.getnframes()); end=min(end,f.getnframes())
+            if end<=start: return []
+            data=read_pcm(f,start,end)
+            pcm=np.frombuffer(data,dtype='<i2')
+            if channel is not None: pcm=pcm.reshape(-1,2)[:,channel]
+            audio=pcm.astype(np.float32)/32768
+            if gain: audio=conservative_gain(audio)
+            report["decode_calls"]+=1
+            report["decoded_seconds"]+=len(audio)/16000
+            started=perf_counter()
+            result,_=model.transcribe(audio,language=language,beam_size=max(5,opts['beam_size']),vad_filter=False,word_timestamps=True,temperature=0.,condition_on_previous_text=False, **(hints or {}))
+            out=[]
+            for s in result:
+                check()
+                if s.text.strip(): out.append(s)
+            check()  # An empty or exhausted generator can also have been cancelled.
+            report["whisper_inference_seconds"]+=perf_counter()-started
+            if cacheable_context_rows(out,hi-lo):
+                save_stage(checkpoint,stage,out,language,hi-lo)
+            else:
+                report["invalid_evidence_decodes"]+=1
+            return out
+        def valid(items, length):
+            return bool(items) and all(0<=s.start<s.end<=length+.001 and not suspicious(s) and confidence_score(s)>=-.8 and getattr(s,"no_speech_prob",1)<.45 and _norm(s.text) and valid_word_evidence(s,length) for s in items) and all(a.end<=b.start for a,b in zip(items,items[1:]))
+        # Keep only row identities, not additional ASR hypotheses, across groups.
+        contextual_content_confirmed=set()
+        contextual_review_routed=set()
+        priority=None
+        output=list(rows); report={'scanned':0,'recovered':0,'unresolved':[], 'uncertain_existing':[], 'third_pass':0, 'third_pass_recovered':0, 'empty_windows':0,'stereo_passes':0,'stereo_recovered':0,'cache_hits':0}
+        report.update(gap_timing_conflicts=0, contextual_timing_conflicts=0, contextual_content_reused=0, contextual_review_reused=0, contextual_insertion_routed=0, contextual_conflict_routed=0, timing_review_candidates=[])
+        report.update(completeness_diff_calls=0, completeness_conflict_skips=0, completeness_equal_skips=0, completeness_diff_reused=0)
+        report.update(invalid_evidence_cache_hits=0, invalid_evidence_decodes=0)
+        report.update(pcm_reads=0, pcm_read_hits=0, pcm_bytes_avoided=0, pcm_cache_peak_bytes=0)
+        report.update(contextual_calls=0, contextual_reused=0, completeness_checked=0, completeness_unverified=0, possible_omissions=[], decode_calls=0, decoded_seconds=0.0, memory_hits=0, whisper_inference_seconds=0.0, adaptive_regions=0, stereo_priority_regions=0)
+        # Audit all uncovered intervals, including those outside VAD. Never discard old rows here.
+        check()
+        targets=list(windows(rows,duration))
+        from .recognition_director import strong_row, digital_silence
+        report.update(selective=selective, deferred_confident=[], digital_silence_skipped=[], silent_existing=[])
+        if priority_spans is not None:
+            priority_spans = list(priority_spans)
+        context_groups=[]; sentence_groups=[]; by_interval={}
+        if contextual:
+            from .completeness_asr import grouped_windows, project, missing_parts, internal_speech_gap, INSERTION_POLICY
+            from .recognition_agreement import text_key
+            report["omission_policy"]=INSERTION_POLICY
+            context_groups=list(grouped_windows(targets,duration))
+            existing=sorted((s.start,s.end) for s in rows
+                            if 0<=s.start<s.end<=duration and .18<=s.end-s.start<=12)
+            # Multiple captions can share an interval. Preserve each row instead
+            # of silently comparing every target against the last caption.
+            for s in rows:
+                if 0<=s.start<s.end<=duration and .18<=s.end-s.start<=12:
+                    by_interval.setdefault((s.start,s.end), []).append(s)
+            existing=list(dict.fromkeys(existing))
+            from .speech_first import union
+            speech_evidence = union(priority_spans) if priority_spans is not None else []
+            if selective:
+                report["internal_gap_retained"] = 0
+                retained=[]
+                for lo,hi in existing:
+                    check()
+                    interval_rows = by_interval[(lo,hi)]
+                    if all(strong_row(row) for row in interval_rows):
+                        if speech_evidence and any(internal_speech_gap(row, speech_evidence, minimum=.20) for row in interval_rows):
+                            report["internal_gap_retained"] += 1
+                            retained.append((lo,hi))
+                        else:
+                            report['deferred_confident'].append({'start':lo,'end':hi})
+                    else: retained.append((lo,hi))
+                existing=retained
+            sentence_groups=list(grouped_windows(existing,duration))
+        suspicious_rows=[s for s in rows if suspicious(s) and .18<=s.end-s.start<=25 and 0<=s.start<s.end<=duration]
+        total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+        completed=0
+        def status(message):
+            if progress: progress(completed,total,message)
+        def advance(units=1):
+            nonlocal completed
+            completed+=units
+        def label(name,index,count,lo,hi):
+            return f'{name} {index+1}/{count} · {lo:.2f}–{hi:.2f}s'
+    
+        with ExitStack() as stack:
+            a=stack.enter_context(wave.open(str(original),'rb'))
+            b=stack.enter_context(wave.open(str(filtered),'rb'))
+            c=stack.enter_context(wave.open(str(bandpass),'rb')) if bandpass is not None else None
+            st=stack.enter_context(wave.open(str(stereo),'rb')) if stereo else None
+            reader_roles = {id(f):role for role,f in (('original',a),('filtered',b),('bandpass',c),('stereo',st)) if f is not None}
+            if st is not None and (st.getnchannels(),st.getsampwidth(),st.getframerate(),st.getnframes())!=(2,2,16000,a.getnframes()): raise ValueError('Stereo PCM không hợp lệ')
+            for f in (a,b) if c is None else (a,b,c):
+                if (f.getframerate(),f.getnchannels(),f.getsampwidth())!=(16000,1,2): raise ValueError('PCM không hợp lệ')
+            if a.getnframes()!=b.getnframes() or (c is not None and c.getnframes()!=a.getnframes()): raise ValueError('Sai số mẫu PCM')
+            if selective:
+                retained=[]
+                for lo,hi in targets:
+                    check()
+                    if all(digital_silence(f,lo,hi,cancel=cancel) for f in (a,b,c,st) if f is not None):
+                        report['digital_silence_skipped'].append({'start':lo,'end':hi})
+                    else: retained.append((lo,hi))
+                targets=retained
+                # Existing cues can also be hallucinations in exact-zero PCM.
+                # Check the cue core, not its expanded context; keep the original
+                # row for review and do not accept contextual insertions here.
+                silent_intervals=set()
+                candidates=set(by_interval) | {(s.start,s.end) for s in suspicious_rows}
+                for lo,hi in sorted(candidates):
+                    check()
+                    if all(digital_silence(f,lo,hi,cancel=cancel) for f in (a,b,c,st) if f is not None):
+                        silent_intervals.add((lo,hi))
+                if silent_intervals:
+                    for row in rows:
+                        if (row.start,row.end) in silent_intervals:
+                            issue={'start':row.start,'end':row.end,'original':row.text,'reason':'exact_zero_pcm'}
+                            report['silent_existing'].append(issue)
+                            report['uncertain_existing'].append(dict(issue,filtered='',bandpass=''))
+                    report['deferred_confident']=[r for r in report['deferred_confident'] if (r['start'],r['end']) not in silent_intervals]
+                    suspicious_rows=[s for s in suspicious_rows if (s.start,s.end) not in silent_intervals]
+                    if contextual:
+                        remaining=[(lo,hi) for _,_,members in sentence_groups for lo,hi in members if (lo,hi) not in silent_intervals]
+                        sentence_groups=list(grouped_windows(remaining,duration))
+                context_groups=list(grouped_windows(targets,duration)) if contextual else []
+                total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+            if priority_spans is not None:
+                from .verification_priority import VerificationPriority
+                priority=VerificationPriority(priority_spans)
+                targets=priority.ordered(targets)
+                context_groups=priority.ordered(context_groups)
+                sentence_groups=priority.ordered(sentence_groups)
+                report['verification_priority']={'policy':'vad-supported-first; no extra omissions skipped','targets':len(targets),'vad_supported_targets':sum(priority.key(t)[0]<0 for t in targets),'context_groups':len(context_groups),'sentence_groups':len(sentence_groups)}
+            if verification is not None and selective:
+                # Budget only extra contextual passes; never suppress isolated gap audit.
+                context_groups, deferred = verification.select('whisper_context', context_groups, lambda g:(g[0],g[1]))
+                report['deferred_context_groups']=[{'start':g[0],'end':g[1]} for g in deferred]
+                total=max(1,2*len(context_groups)+len(targets)+2*len(sentence_groups)+len(suspicious_rows))
+            if selective and progress:
+                progress(0,total,f"Đối chứng chọn lọc · hoãn {len(report['deferred_confident'])} câu tin cậy cao · bỏ qua {len(report['digital_silence_skipped'])} vùng PCM 0")
+            grouped={}
+            if contextual:
+                # Use context on either side of every gap; never skip isolated fallback
+                # on empty, conflicting or boundary-crossing hypotheses.
+                for group_index,(gl,gh,members) in enumerate(context_groups):
+                    check()
+                    message=label("Đối chứng ngữ cảnh · nhóm",group_index,len(context_groups),gl,gh)
+                    if len(members)<2 and gh-gl<=members[0][1]-members[0][0]+.001: advance(2); continue
+                    gl=round(gl*16000)/16000; gh=min(a.getnframes()/16000,round(gh*16000)/16000)
+                    if gh<=gl: advance(2); continue
+                    status(message+' · 1/2 Gốc')
+                    first=decode(a,gl,gh,True,view="context-original")
+                    advance()
+                    status(message+' · 2/2 Giảm nhiễu')
+                    second=decode(b,gl,gh,view="context-filtered")
+                    advance()
+                    report['contextual_calls']+=2
+                    for ml,mh in members:
+                        l=round(ml*16000)/16000; h=min(a.getnframes()/16000,round(mh*16000)/16000)
+                        px=project(first,gl,l,h); py=project(second,gl,l,h)
+                        if px and py: grouped[(l,h)]=(px,py)
+            for i,(lo,hi) in enumerate(targets):
+                check(); lo=round(lo*16000)/16000; hi=min(a.getnframes()/16000,round(hi*16000)/16000)
+                if hi<=lo: advance(); continue
+                status(label("Kiểm tra khoảng trống",i,len(targets),lo,hi))
+                report['scanned']+=1
+                # Cache evidence signatures only for this gap. Keep references so
+                # identity cannot be reused while the cache is alive.
+                signatures = {}
+                def signature(items):
+                    k = id(items)
+                    if k not in signatures:
+                        signatures[k] = (items, rows_key(items) or None if valid(items, hi-lo) else None)
+                    return signatures[k][1]
+                def agrees(first, second):
+                    left = signature(first)
+                    if left is None or left != signature(second): return False
+                    if not _timing_agreement(first,second):
+                        report['gap_timing_conflicts']+=1
+                        return False
+                    return True
+                pair=grouped.get((lo,hi))
+                if pair and agrees(*pair):
+                    x,y=pair; report['contextual_reused']+=1
+                else:
+                    x=decode(a,lo,hi,True,view="original"); y=decode(b,lo,hi,view="filtered")
+                chosen = x if agrees(x,y) else None
+                z = []; extra=[]; channel_order=[]
+                order=(['bandpass'] if c is not None else [])+(['channel0','channel1'] if st is not None else [])
+                profile_stereo_priority=False
+                mono_samples=None
+                if adaptive and chosen is None and st is not None:
+                    from .acoustic_director import rank_views
+                    def samples(f, channels):
+                        start=round(lo*16000); end=round(hi*16000)
+                        v=np.frombuffer(read_pcm(f,start,end),dtype='<i2').astype(np.float32)/32768
+                        return v.reshape(-1,channels) if channels>1 else v
+                    mono_samples=samples(a,1)
+                    order, profile=rank_views(mono_samples,samples(st,2),bandpass=c is not None)
+                    profile_stereo_priority=profile['stereo_priority']
+                    report['adaptive_regions']+=1
+                    report['stereo_priority_regions']+=int(profile['stereo_priority'])
+                if adaptive and chosen is None and order:
+                    from .background_intelligence import profile, rank_remaining
+                    if mono_samples is None:
+                        mono_samples=np.frombuffer(read_pcm(a,round(lo*16000),round(hi*16000)),dtype='<i2').astype(np.float32)/32768
+                    evidence=profile(mono_samples)
+                    counts=report.setdefault('background_profiles',{})
+                    kind=evidence['kind']; counts[kind]=counts.get(kind,0)+1
+                    if not (st is not None and profile_stereo_priority):
+                        order=rank_remaining(order,evidence)
+                for view in order:
+                    if chosen is not None: break
+                    if view=='bandpass':
+                        z=decode(c,lo,hi,True,view=view)
+                        report['third_pass']+=1
+                        chosen=next((old for old in (x,y,*extra) if agrees(old,z)),None)
+                        if chosen is not None: report['third_pass_recovered']+=len(chosen)
+                    else:
+                        ch=int(view[-1])
+                        v=decode(st,lo,hi,True,channel=ch,view=view)
+                        report['stereo_passes']+=1
+                        chosen=next((old for old in (x,y,z,*extra) if agrees(old,v)),None)
+                        extra.append(v); channel_order.append(ch)
+                        if chosen is not None: report['stereo_recovered']+=len(chosen)
+                if chosen is not None:
+                    for s in chosen:
+                        words=[_shift(w,start=w.start+lo,end=min(hi,w.end+lo)) for w in (getattr(s,'words',None) or []) if 0<=w.start<w.end<=hi-lo]
+                        output.append(_shift(s,start=s.start+lo,end=min(hi,s.end+lo),words=words))
+                        report['recovered']+=1
+                elif x or y or z or any(extra):
+                    if pending is not None:
+                        candidates=[]
+                        for view in (x,y,z,*extra):
+                            if valid(view,hi-lo):
+                                candidates.append([_shift(t,start=t.start+lo,end=min(hi,t.end+lo),words=[_shift(w,start=w.start+lo,end=w.end+lo) for w in (getattr(t,'words',None) or []) if 0<=w.start<w.end<=hi-lo]) for t in view])
+                        pending.append((lo,hi,candidates))
+                    report['unresolved'].append({'start':lo,'end':hi,'original':' '.join(s.text for s in x),'filtered':' '.join(s.text for s in y),'bandpass':' '.join(s.text for s in z),'stereo':[' '.join(s.text for s in v) for v in extra], 'stereo_channels':channel_order})
+                else:
+                    report['empty_windows']+=1
+                    if pending is not None:
+                        pending.append((lo,hi,[]))
+                        report['unresolved'].append({'start':lo,'end':hi,'original':'','filtered':'','bandpass':'','reason':'whisper_empty'})
+                advance()
+            if contextual:
+                # Audit existing sentences in bounded contextual windows, including
+                # high-confidence rows. Report insertion candidates, never rewrite text.
+                for group_index,(gl,gh,members) in enumerate(sentence_groups):
+                    message=label("Kiểm tra nội dung trong câu · nhóm",group_index,len(sentence_groups),gl,gh)
+                    check(); gl=round(gl*16000)/16000; gh=min(a.getnframes()/16000,round(gh*16000)/16000)
+                    if gh<=gl: advance(2); continue
+                    status(message+' · 1/2 Gốc')
+                    first=decode(a,gl,gh,True,view="context-original")
+                    advance()
+                    status(message+' · 2/2 Giảm nhiễu')
+                    second=decode(b,gl,gh,view="context-filtered")
+                    advance()
+                    report['contextual_calls']+=2
+                    for lo,hi in members:
+                        check(); count=len(by_interval[(lo,hi)])
+                        report['completeness_checked']+=count
+                        px=project(first,gl,lo,hi); py=project(second,gl,lo,hi)
+                        if not px or not py or not valid(px,hi-lo) or not valid(py,hi-lo):
+                            report["completeness_unverified"]+=count
+                            continue
+                        tx=joined_text(px); ty=joined_text(py)
+                        norm_x,norm_y=_norm(tx),_norm(ty)
+                        if norm_x!=norm_y or not rows_agree(px,py):
+                            # Conflicting views cannot establish an insertion, regardless
+                            # of the edit script. Skip all quadratic diffs in this group.
+                            report['completeness_unverified']+=count
+                            report['completeness_conflict_skips']+=count
+                            continue
+                        if not _timing_agreement(px,py):
+                            report['contextual_timing_conflicts']+=count
+                            report['completeness_unverified']+=count
+                            continue
+                        differences={}
+                        lexical_candidate=text_key(tx)
+                        for old in by_interval[(lo,hi)]:
+                            check()
+                            norm_old=text_key(old.text)
+                            if lexical_candidate==norm_old:
+                                report['completeness_equal_skips']+=1
+                                # Classify content and timing independently, then
+                                # reuse reliable contextual views in selective mode.
+                                decisions=[compare_existing(old,v,lo) for v in (px,py)]
+                                if all(d in ('agreement','timing_conflict') for d in decisions):
+                                    if selective: contextual_content_confirmed.add(id(old))
+                                    if 'timing_conflict' in decisions:
+                                        report['timing_review_candidates'].append(timing_review(old,'context_agrees_text_not_timing',px,lo))
+                                else:
+                                    report['completeness_unverified']+=1
+                                continue
+                            if norm_old in differences:
+                                report['completeness_diff_reused']+=1
+                                missing=list(differences[norm_old])
+                            else:
+                                report['completeness_diff_calls']+=1
+                                missing=missing_parts(old.text,tx)
+                                if len(differences)<32: differences[norm_old]=tuple(missing)
+                            if not missing: report['completeness_unverified']+=1
+                            if missing:
+                                from .omission_evidence import POLICY, verify_insertion
+                                report['native_insertion_policy']=POLICY
+                                evidence,status=verify_insertion(old,px,py,lo,speech_evidence)
+                                report['possible_omissions'].append(dict(start=lo,end=hi,original=old.text,candidate=tx,missing=missing,reason='contextual_insertion_agreement',native_anchor_status=status,native_anchors=evidence or []))
+                                key='native_insertion_confirmed' if evidence else 'native_insertion_review_only'
+                                report[key]=report.get(key,0)+1
+                            # In selective mode, reuse two agreeing contextual views
+                            # only with substantial VAD support and valid intervals.
+                            # Insertion candidates still require CTC; other conflicts
+                            # remain explicit human-review issues. Never replace text.
+                            if (selective and priority is not None and priority.key((lo,hi))[1]<=-.5
+                                    and valid_timing_rows([old]) and valid_timing_rows(px) and valid_timing_rows(py)
+                                    and id(old) not in contextual_review_routed):
+                                if missing and language=='zh':
+                                    contextual_review_routed.add(id(old))
+                                    report['contextual_insertion_routed']+=1
+                                elif not missing:
+                                    contextual_review_routed.add(id(old))
+                                    report['contextual_conflict_routed']+=1
+                                    report['uncertain_existing'].append(dict(start=lo,end=hi,original=old.text,candidate=tx,reason='contextual_content_conflict'))
+            for i,s in enumerate(suspicious_rows):
+                check()
+>               status(label("Kiểm tra câu nghi vấn",i,len(suspicious_rows),s.start,s.end))
+E               TypeError: 'str' object is not callable
+
+src/vnvoice/coverage_asr.py:425: TypeError
+_________________ test_word_timestamps_override_segment_bounds _________________
+
+    def test_word_timestamps_override_segment_bounds():
+        word = SimpleNamespace(start=0.2,end=0.8)
+        seg = SimpleNamespace(start=0,end=2,text='Hello',words=[word])
+>       assert clean_transcription_segments([seg])[0].start_ms == 200
+E       AssertionError: assert 0 == 200
+E        +  where 0 = Cue(start_ms=0, end_ms=2000, text='Hello', x=960, y=970, karaoke=False, speaker='').start_ms
+
+tests/test_video_51.py:20: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_asr_stage_resume.py::test_resume_actual_entry_point - asser...
+FAILED tests/test_compact_graphite_rc34.py::test_compact_workflow_source_contract
+FAILED tests/test_quality_center_next.py::test_translation_consistency - Asse...
+FAILED tests/test_rc105_audio_below_editor.py::test_explicit_layout_order - V...
+FAILED tests/test_rc178_evidence_process.py::test_lock_wait_cancel_and_timeout
+FAILED tests/test_rc198_simplification.py::test_single_flight - _queue.Empty
+FAILED tests/test_rc215_base_reuse.py::test_changed_checkpoint_preserves_existing_output
+FAILED tests/test_rc222_exact_word_index.py::test_randomized_exact_match_equivalence
+FAILED tests/test_rc300_semantic.py::test_loopback_http - PermissionError: [E...
+FAILED tests/test_rc301_batch.py::test_probe_local - PermissionError: [Errno ...
+FAILED tests/test_rc303_ai_availability.py::test_real_refused_connection - Pe...
+FAILED tests/test_rc304_subject.py::test_story_focus - AssertionError: assert...
+FAILED tests/test_rc304_subject.py::test_ai_controls_opt_in_and_manual_service_guarded
+FAILED tests/test_rc306_memory.py::test_memory[La Thi\xean \u0111\u1ee9ng d\u1eady. H\u1eafn nh\xecn M\xe3 Th\u1ed1ng. H\u1eafn n\xf3i: "\u0110i!"-Ch\u01b0a x\xe1c \u0111\u1ecbnh]
+FAILED tests/test_rc306_memory.py::test_memory[La Thi\xean \u0111\u1ee9ng d\u1eady. H\u1eafn th\u1edf d\xe0i. N\xe0ng n\xf3i: "\u0110i!"-Ch\u01b0a x\xe1c \u0111\u1ecbnh]
+FAILED tests/test_rc311_shared_optimization.py::test_hybrid_nested_unsorted_intervals
+FAILED tests/test_rc466_managed_runtime.py::test_managed_cleanup - Failed: DI...
+FAILED tests/test_rc51_workflow_regressions.py::test_mixer_pro_checks_narration_after_render
+FAILED tests/test_rc551_point_asr.py::test_gui_wiring - assert 'self.enqueue(...
+FAILED tests/test_rc568_experimental_gate.py::test_classifier_session_only - ...
+FAILED tests/test_rc574_edit_recovery.py::test_menu_unique_and_contextual - a...
+FAILED tests/test_rc574_edit_recovery.py::test_prompt_rechecks_context_and_preserves_user_confirmation[True-True-False-True]
+FAILED tests/test_rc574_edit_recovery.py::test_scan_completion_routes_once[True]
+FAILED tests/test_rc579_recovery_handoff.py::test_independent_discovery_after_local_denial
+FAILED tests/test_rc656_recovery_workspace.py::test_worker_callback_rejects_changed_manual_settings
+FAILED tests/test_rc658_group_reuse.py::test_partial_single_keeps_grouped_decode
+FAILED tests/test_rc668_mixed_store.py::test_automatic_collection_skips_completed_groups
+FAILED tests/test_rc672_audio_quality.py::test_cache_epoch - AssertionError: ...
+FAILED tests/test_rc675_recovery_queue.py::test_director_advances_all_batches
+FAILED tests/test_rc67_cleanup.py::test_removed_legacy_translation_runtime_and_installers
+FAILED tests/test_rc692_workspace_repair.py::test_recovery_dialog_when_qt_available
+FAILED tests/test_rc714_render_integrity.py::test_render_rejects_invalid_transformed_audio[silent]
+FAILED tests/test_rc714_render_integrity.py::test_render_rejects_invalid_transformed_audio[wrong_rate]
+FAILED tests/test_rc714_render_integrity.py::test_render_rejects_invalid_transformed_audio[stereo]
+FAILED tests/test_rc714_render_integrity.py::test_render_rejects_invalid_transformed_audio[empty]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset[\u201c-\u201d]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset[\u300c-\u300d]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset[\u300e-\u300f]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset[\xab-\xbb]
+FAILED tests/test_rc751_narrative_understanding.py::test_quoted_scene_marker_does_not_reset["-"]
+FAILED tests/test_rc754_professional_workspace.py::test_hidden_selected_count_is_visible_and_apply_retained
+FAILED tests/test_rc795_media_recovery.py::test_resume_after_mux_cancel - ass...
+FAILED tests/test_rc817_recovery_history.py::test_manual_reset_failure_blocks_dispatch[stop]
+FAILED tests/test_rc916_review_routing.py::test_selective_routes_supported_disagreement[\u4f60\u5feb\u8d70-contextual_insertion_routed]
+FAILED tests/test_rc916_review_routing.py::test_keep_fallback[True-None] - Ty...
+FAILED tests/test_rc916_review_routing.py::test_keep_fallback[True-spans1] - ...
+FAILED tests/test_rc916_review_routing.py::test_keep_fallback[False-spans2]
+FAILED tests/test_video_51.py::test_word_timestamps_override_segment_bounds
+48 failed, 9544 passed, 2 skipped, 33 subtests passed in 523.91s (0:08:43)

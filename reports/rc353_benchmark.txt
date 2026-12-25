@@ -1,0 +1,4 @@
+Synthetic dense transition overlap, 3000 duplicate A intervals and 1 B interval, median 7 runs
+RC352 equivalent reference: 109.94805 ms
+RC353: 2.538284 ms
+Both returned True.

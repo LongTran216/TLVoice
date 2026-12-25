@@ -1,0 +1,2 @@
+# Recommended install uses uv sync to keep the VieNeu CPU/ONNX dependency set consistent.
+# Fallback: pip install -e .

@@ -1,0 +1,5 @@
+# RC362 – Ultra-short Speech Recovery
+
+Fix a mismatch: VAD gaps from 100 ms were visible in the dashboard but the 200 ms recognition window limit discarded isolated short gaps. Bulk deep review now plans and accepts windows down to 100 ms, including residual windows. Single short gap selection routes through the packed/deep workflow; ordinary point recognition retains its old minimum. Short scan windows use up to 300 ms real PCM context on either side and clip VAD evidence to the uncovered interval. All results remain subject to manual review and existing overlap protection. The independent Paraformer/SenseVoice path retains its 200 ms minimum; shorter unresolved regions require Whisper or manual review. Contextual VAD can identify timing drift as a candidate; no guarantee of speech. No dependency changes. Version-specific checkpoints may need rebuilding.
+
+90 selected tests passed (5 new). Model and VAD are simulated, no real recall or speed measurement, no full suite or Windows GUI/portable qualification. Source version verification passed. Older UI threshold assertion updated to the new intended 100 ms behavior.

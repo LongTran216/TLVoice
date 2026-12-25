@@ -1,0 +1,32 @@
+...........................F.......F.....F.........F.                    [100%]
+=================================== FAILURES ===================================
+___________________ test_partial_single_keeps_grouped_decode ___________________
+tests/test_rc658_group_reuse.py:38: in test_partial_single_keeps_grouped_decode
+    assert out[0].text=='complete' and out.deep_report['single_context_hits']==0
+E   AssertionError: assert ('partial' == 'complete'
+E     
+E     - complete
+E     + partial)
+_______________ test_automatic_collection_skips_completed_groups _______________
+tests/test_rc668_mixed_store.py:82: in test_automatic_collection_skips_completed_groups
+    step(ui,pending); ui._video_run_missing_regions.assert_called_once(); ui._video_align_existing.assert_not_called()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:918: in assert_called_once
+    raise AssertionError(msg)
+E   AssertionError: Expected 'mock' to have been called once. Called 0 times.
+______________________ test_director_advances_all_batches ______________________
+tests/test_rc675_recovery_queue.py:62: in test_director_advances_all_batches
+    ui._video_stage_mixed.assert_called_once_with('timing',[],[],'source','identity','state',[])
+/home/agent/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/unittest/mock.py:950: in assert_called_once_with
+    raise AssertionError(msg)
+E   AssertionError: Expected 'mock' to be called once. Called 0 times.
+_______________ test_manual_reset_failure_blocks_dispatch[stop] ________________
+tests/test_rc817_recovery_history.py:48: in test_manual_reset_failure_blocks_dispatch
+    assert 'quyền ghi' in box.warning.call_args.args[-1]
+E   assert 'quyền ghi' in "'types.SimpleNamespace' object has no attribute '_video_auto_completion_settings'"
+=========================== short test summary info ============================
+FAILED tests/test_rc658_group_reuse.py::test_partial_single_keeps_grouped_decode
+FAILED tests/test_rc668_mixed_store.py::test_automatic_collection_skips_completed_groups
+FAILED tests/test_rc675_recovery_queue.py::test_director_advances_all_batches
+FAILED tests/test_rc817_recovery_history.py::test_manual_reset_failure_blocks_dispatch[stop]
+4 failed, 49 passed in 4.08s

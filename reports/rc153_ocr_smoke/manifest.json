@@ -1,0 +1,1 @@
+{"repeats":2,"defaults":{"method":"ocr","ocr_language":"eng","ocr_profile":"fast","roi":[0.05,0.7,0.9,0.28]},"clips":[{"id":"synthetic","source":"clip.mp4","reference":"reference.srt"}]}

@@ -1,0 +1,5 @@
+Focused run: 35 passed in 0.71s.
+Broader dubbing/TTS run: 130 passed in 7.42s (overlaps focused run).
+Full regression: timed out, incomplete; no overall pass claim.
+Windows GUI and actual model inference not tested.
+PCM benchmark: synthetic 180 s mono 24 kHz PCM16, 9 repetitions per implementation, median old 0.009753977 s, new 0.001487624 s; both returned 4320000 frames. Warm local filesystem, not an inference benchmark.

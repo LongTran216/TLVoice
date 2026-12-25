@@ -1,0 +1,22 @@
+{
+  "source": "FDown.vn_douyin_downloader_6382(1).mp4",
+  "duration_seconds": 311.868625,
+  "pcm_bytes": 9979796,
+  "all_pcm_equal": true,
+  "runs_seconds": [
+    [
+      0.6891961679993983,
+      0.09091604999957781
+    ],
+    [
+      0.705106589000934,
+      0.06338429099923815
+    ],
+    [
+      0.7753199779999704,
+      0.07128420900153287
+    ]
+  ],
+  "median_legacy_seconds": 0.705106589000934,
+  "median_shared_seconds": 0.07128420900153287
+}

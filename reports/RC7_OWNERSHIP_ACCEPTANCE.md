@@ -1,0 +1,4 @@
+# RC7 development update — 18.0.5rc4
+Implemented atomic task claim, PID/create-time recovery guard, owner heartbeat in TaskRunner, ownership cleanup, cancellation check after verification, and offline manually paired cue acceptance metrics. No new dependencies. Legacy direct state transitions are retained; ownership protection applies to TaskRunner/TaskSupervisor claims, not all GUI jobs. Heartbeat is diagnostic, not a lease; a live hung process is not automatically reclaimed.
+Regression run started before final edits: 540 passed, 1 skipped (Linux Python 3.13). Final targeted suite: 10 passed; compileall passed. No Windows GUI/model/portable acceptance. No model binaries included. This is not a completed RC7 release.
+All open rows in REQUIREMENTS_MATRIX remain open, including PTS OCR, adaptive ROI, true alignment, labeled speaker calibration, realtime mixer, responsive inspector, modular UI, lockfile, project automation and Windows/portable QA.

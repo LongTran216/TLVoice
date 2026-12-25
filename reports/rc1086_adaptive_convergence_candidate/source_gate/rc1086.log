@@ -1,0 +1,22 @@
+test_consensus (test_rc1086_multi_evidence.EvidenceTests.test_consensus) ... ok
+test_distinct_options (test_rc1086_multi_evidence.EvidenceTests.test_distinct_options) ... ok
+test_full_scan (test_rc1086_multi_evidence.EvidenceTests.test_full_scan) ... ok
+test_language_preserved (test_rc1086_multi_evidence.EvidenceTests.test_language_preserved) ... ok
+test_priority_exact_snapshot (test_rc1086_multi_evidence.EvidenceTests.test_priority_exact_snapshot) ... ok
+test_reserved_budget_and_protection (test_rc1086_multi_evidence.EvidenceTests.test_reserved_budget_and_protection) ... ok
+test_weak_word (test_rc1086_multi_evidence.EvidenceTests.test_weak_word) ... ok
+test_agreed_correction_two_calls (test_rc1086_multi_evidence.WorkerTests.test_agreed_correction_two_calls) ... ok
+test_confirmation_cache_distinct_and_reusable (test_rc1086_multi_evidence.WorkerTests.test_confirmation_cache_distinct_and_reusable) ... ok
+test_confirmation_uses_core_after_supported_context (test_rc1086_multi_evidence.WorkerTests.test_confirmation_uses_core_after_supported_context) ... ok
+test_conflict_not_published (test_rc1086_multi_evidence.WorkerTests.test_conflict_not_published) ... ok
+test_empty_retry (test_rc1086_multi_evidence.WorkerTests.test_empty_retry) ... ok
+test_han_segmentation_does_not_trigger_confirmation (test_rc1086_multi_evidence.WorkerTests.test_han_segmentation_does_not_trigger_confirmation) ... ok
+test_primary_route_moderately_weak_word (test_rc1086_multi_evidence.WorkerTests.test_primary_route_moderately_weak_word) ... ok
+test_raw_agreement_only_one_call (test_rc1086_multi_evidence.WorkerTests.test_raw_agreement_only_one_call) ... ok
+test_zero_pcm (test_rc1086_multi_evidence.WorkerTests.test_zero_pcm) ... ok
+test_zero_token_inside_nonzero_cue (test_rc1086_multi_evidence.WorkerTests.test_zero_token_inside_nonzero_cue) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.170s
+
+OK

@@ -1,0 +1,17 @@
+test_alignment_before_historical_budget (test_rc1086_adaptive_convergence.ConvergenceTests.test_alignment_before_historical_budget) ... ok
+test_confirmation_silent_token_veto (test_rc1086_adaptive_convergence.ConvergenceTests.test_confirmation_silent_token_veto) ... ok
+test_diagnostics_expose_only_numeric_outcomes (test_rc1086_adaptive_convergence.ConvergenceTests.test_diagnostics_expose_only_numeric_outcomes) ... ok
+test_empty_no_gain_handoff (test_rc1086_adaptive_convergence.ConvergenceTests.test_empty_no_gain_handoff) ... ok
+test_independent_gain_measured_not_full_window (test_rc1086_adaptive_convergence.ConvergenceTests.test_independent_gain_measured_not_full_window) ... ok
+test_independent_rejects_token_before_engine (test_rc1086_adaptive_convergence.ConvergenceTests.test_independent_rejects_token_before_engine) ... ok
+test_independent_zero_retained (test_rc1086_adaptive_convergence.ConvergenceTests.test_independent_zero_retained) ... ok
+test_invalid_native_words_not_downgraded (test_rc1086_adaptive_convergence.ConvergenceTests.test_invalid_native_words_not_downgraded) ... ok
+test_live_pending_not_suppressed_by_historical_empty (test_rc1086_adaptive_convergence.ConvergenceTests.test_live_pending_not_suppressed_by_historical_empty) ... ok
+test_pcm_token_preflight_saves_confirmation (test_rc1086_adaptive_convergence.ConvergenceTests.test_pcm_token_preflight_saves_confirmation) ... ok
+test_quiet_token_preserved (test_rc1086_adaptive_convergence.ConvergenceTests.test_quiet_token_preserved) ... ok
+test_unclassified_gap_still_recoverable (test_rc1086_adaptive_convergence.ConvergenceTests.test_unclassified_gap_still_recoverable) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.045s
+
+OK

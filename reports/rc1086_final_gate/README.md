@@ -1,0 +1,1 @@
+RC1086 source candidate. Changes: script-cohort density triage, reject invalid full speech maps for acoustic scoring, block translated subtitles in automatic content review as well as selected review. Selected tests passed; expanded suite timed out. No real ASR or Windows certification. RC1087 not started. No claim of complete R01–R15.

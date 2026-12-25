@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "gates": {
+    "version": true,
+    "no_wrong_proposal": true,
+    "agreed_correction": true,
+    "fewer_scripted_edits": true,
+    "bounded_calls": true,
+    "unchanged_timecodes": true
+  },
+  "baseline": {
+    "cer": 0.07142857142857142,
+    "wer": 0.08333333333333333,
+    "calls": 3,
+    "samples": 39984
+  },
+  "candidate": {
+    "cer": 0.0,
+    "wer": 0.0,
+    "calls": 5,
+    "samples": 72608
+  }
+}
+

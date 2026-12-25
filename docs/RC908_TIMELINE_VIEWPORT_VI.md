@@ -1,0 +1,2 @@
+# RC908 – Timeline thích ứng
+Sau khi kiểm tra nguồn, rê chuột trên Timeline: Ctrl + cuộn để zoom, cuộn để dịch ngang khi đã zoom. Menu Preview > Timeline có Phóng to, Thu nhỏ, Vừa toàn bộ nguồn, Theo vị trí phát (mặc định tắt). Nguồn hoặc cấu hình thay đổi sẽ đặt lại khung nhìn. Timeline vẫn chỉ là nguồn, không phải timeline biên tập MP4. Không thêm giải mã hay model. Chưa kiểm thử trực quan Windows/Qt; không thay đổi engine AI, waveform dài hoặc tự ẩn transport.

@@ -1,0 +1,90 @@
+{
+  "groups": {
+    "legacy_recovery": {
+      "tests": 15,
+      "passed": true
+    },
+    "architecture_refactor": {
+      "tests": 19,
+      "passed": true
+    },
+    "region_attempts": {
+      "tests": 15,
+      "passed": true
+    },
+    "decision": {
+      "tests": 15,
+      "passed": true
+    },
+    "gap_cache_regression": {
+      "tests": 7,
+      "passed": true
+    },
+    "mixed_handoff": {
+      "tests": 18,
+      "passed": true
+    },
+    "rc1086": {
+      "tests": 16,
+      "passed": true
+    },
+    "recent": {
+      "tests": 90,
+      "passed": true
+    },
+    "acoustic_recovery": {
+      "tests": 19,
+      "passed": true
+    },
+    "core": {
+      "tests": 66,
+      "passed": true
+    },
+    "outcome": {
+      "tests": 22,
+      "passed": true
+    },
+    "real_media_fixture": {
+      "tests": 6,
+      "passed": true
+    },
+    "unified_convergence": {
+      "tests": 27,
+      "passed": true
+    },
+    "session_integrity": {
+      "tests": 10,
+      "passed": true
+    },
+    "recognition_orchestrator": {
+      "tests": 28,
+      "passed": true
+    },
+    "other_unittest_regression": {
+      "tests": 16,
+      "passed": true
+    },
+    "convergence": {
+      "tests": 23,
+      "passed": true
+    },
+    "timing_scope": {
+      "tests": 12,
+      "passed": true
+    },
+    "quality_controller": {
+      "tests": 24,
+      "passed": true
+    },
+    "recovery_controller": {
+      "tests": 21,
+      "passed": true
+    }
+  },
+  "total": 469,
+  "syntax_files": 1975,
+  "syntax_errors": [],
+  "controlled_benchmark_passed": true,
+  "release_certified": false,
+  "scope": "Reconstructed from completed logs after source gate timeout; source fingerprint final check not completed."
+}

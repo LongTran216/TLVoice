@@ -1,0 +1,4 @@
+# RC890 – Kiểm chứng riêng từng vùng phục hồi PCM gốc
+Trong chế độ Deep, nhóm ngữ cảnh có thể gồm nhiều khoảng còn thiếu. RC889 chỉ bỏ qua nhóm nếu toàn bộ khoảng im lặng tuyệt đối, nên một khoảng có tín hiệu có thể cho phép chèn kết quả ASR vào khoảng khác toàn số 0. RC890 kiểm tra từng khoảng còn thiếu trước khi đọc cache hoặc suy luận PCM gốc. Giữ nguyên ngữ cảnh giải mã, ngân sách, và kết quả chính đã chấp nhận. Khoảng im lặng vẫn xuất hiện trong thống kê còn thiếu, không được tuyên bố đã giải quyết. Một mẫu PCM khác 0 vẫn đủ để giữ khoảng đủ điều kiện (không phải bằng chứng có lời nói).
+
+Kiểm thử tổng hợp với PCM 16kHz và ASR giả lập: nhóm trộn vùng im lặng/có tín hiệu, phát lại cache không ngân sách, tín hiệu một mẫu. 333 kiểm thử chọn lọc đạt. Chưa benchmark model thực, chưa nghiệm thu Windows/Qt; chưa triển khai bộ tự chuyển chiến lược tổng quát hoặc cải tiến phân vai.

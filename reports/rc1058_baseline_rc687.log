@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________________________ test_command_groups ______________________________
+
+    def test_command_groups():
+        for group in ("recognize, ai_review","self.asr_refresh_models, self.asr_install_models","*speaker_buttons","unified_btn, review_methods","key_save, key_delete","discover, quota_button, usage_button","translate, check_engine","web_export, web_open, web_import","production_button, sample_button, export_button"):
+>           assert "_CompactCommandBar("+group+")" in TEXT
+E           assert (('_CompactCommandBar(' + '*speaker_buttons') + ')') in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc687_command_extension.py:6: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc687_command_extension.py::test_command_groups - assert (('_CompactCommandBar(' + '*speaker_buttons') + ')') in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+1 failed in 0.07s

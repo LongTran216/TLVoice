@@ -1,0 +1,11 @@
+# RC40 — Native Music Engine (thử nghiệm)
+Windows x64, CPU-only. Không cài package Python mới. Không thay đổi .venv. ACE-Step Python cũ vẫn giữ trên đĩa nhưng không được dùng cho AI Music mới.
+
+1. Giải nén đè RC39, giữ .venv, models, tools, data. Chạy INSTALL_MUSIC.bat (Internet, khoảng 2,6 GB; cần thêm không gian cho file tạm). Chạy lại nếu tải lỗi. Các file model kiểm tra SHA256 công bố trên HF; binary lấy từ link Windows chính thức, hash cục bộ phát hiện thay đổi, không phải chữ ký nhà phát hành. Không tải CUDA/Vulkan. Nếu lỗi DLL Visual C++ hãy cài Microsoft VC++ Redistributable x64 chính thức. Không tắt SSL.
+2. VERIFY_MUSIC.bat kiểm tra hash và CLI --help, không chứng minh inference.
+3. Đóng ứng dụng nặng. BENCHMARK_MUSIC_NATIVE.bat --duration 15; sau đó --duration 30; thử --duration 15 --song. Có --caption, --lyrics và --language. Seed 42; BPM 90, C major, 4/4; 8 steps; VAE tile 256, overlap 32; không LM. Tùy chọn UI nằm Studio Âm thanh > AI Music. Nhập lời nếu muốn, để trống dùng câu thử gốc. Nhạc không lời dùng [Instrumental].
+4. CLI lưu reports/acestep_native_*/benchmark.json, worker.log, request.json và WAV. UI lưu vào PROJECT_DIR/reports; Thư viện nhạc > Làm mới để thấy audio UI tạo. Mở WAV trong trình phát. Chỉ trạng thái generated_needs_listening mới chứng minh đã sinh file đúng tiêu chí; cần nghe và đánh giá lời/nhạc. Báo cáo RAM RSS lấy mẫu, không phải peak chính xác; elapsed gồm tải model và synth, không tách riêng. Giới hạn 6 GiB RAM khả dụng, dừng dưới 512 MiB, timeout 2 giờ; không bảo đảm tránh OOM. Không có cờ thread limit được xác nhận cho CLI nên không ép 4 threads.
+5. Portable: có thể sao chép thư mục tools/acestep-native đầy đủ vào bản portable; chưa nghiệm thu đóng gói tự động. Không thêm vào INSTALL_ALL mặc định. Không cần mạng khi đã có engine/model.
+
+Nguồn: https://github.com/ServeurpersoCom/acestep.cpp/blob/master/docs/ARCHITECTURE.md ; https://www.serveurperso.com/temp/acestep.cpp-win64/build/Release/ ; https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF .
+Chưa chạy binary Windows thật hoặc GGUF inference; thử subprocess bằng WAV tổng hợp chỉ kiểm tra tích hợp, không đánh giá chất lượng nhạc. Binary nguồn upstream chưa khóa revision; checksum model khóa nội dung, nếu upstream thay đổi sẽ báo lỗi thay vì chấp nhận.

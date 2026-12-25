@@ -1,0 +1,4 @@
+RC678 – Subtitle Evidence Acceptance Director
+Added conservative review warnings for recovered speech proposals: very short multi-character cues, clearly mismatched dominant scripts, repeated words/phrases and no letters. These are hints, not language classification or proof of hallucination. Existing review selection excludes warnings in safe mode; manual select-all remains available. No new ASR passes or model dependencies.
+ASS audit (provided video subtitles, source language assumed zh): 415 cues; 2 flagged; 00:17.75–00:18.03 Korean script and short; 22:45.83–22:45.91 short Chinese cue. Audit is offline, no inference or ground truth. The ASS audit is not automatically applied to existing cues in the application.
+Tests: 20 passed (selected regression). Windows GUI, ASR accuracy, word alignment, cross-pass consensus and full project tests not verified. No automatic deletion, no claim of accuracy improvement.

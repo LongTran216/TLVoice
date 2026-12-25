@@ -1,0 +1,5 @@
+# RC975 – Kiểm chứng nhóm giọng bị trộn
+
+Kế thừa RC974. Trong cơ chế tách nhóm thử nghiệm, kiểm tra toàn bộ khoảng PCM, chất lượng tín hiệu và dấu vân tay trước khi gọi extractor. Nếu bất kỳ mẫu nào không đạt, không tiêu tốn ngân sách suy luận. Khi cosine nằm giữa ngưỡng giữa nhóm 0.45 và trong nhóm 0.88, dừng sớm vì không thể xây dựng phân hoạch thỏa cả hai điều kiện. Giữ nguyên kiểm tra complete-link cuối cùng, giới hạn 32 lượt, và yêu cầu mỗi nhóm con ít nhất hai mẫu. Ngưỡng chưa được hiệu chuẩn trên dữ liệu thật. Không bật mặc định: vẫn yêu cầu VNVOICE_EXPERIMENTAL_SPEAKER_SPLIT=1 và chế độ số người nói tự động.
+
+Kiểm thử giả lập: nhóm 4 mẫu có mẫu cuối trùng hoặc im lặng: 3 lượt extractor trước đây, 0 lượt mới. Cặp mâu thuẫn ở hai mẫu đầu: 4 lượt trước đây, 2 lượt mới. Ngân sách 4 lượt được giữ cho nhóm hợp lệ phía sau. 21 kiểm thử trực tiếp; 271 hồi quy đạt, 2 bỏ qua (các nhóm có trùng). Chưa đo DER, ONNX thật, Windows/DPI, RAM/CPU toàn hệ thống hoặc toàn bộ suite. Không thêm model.

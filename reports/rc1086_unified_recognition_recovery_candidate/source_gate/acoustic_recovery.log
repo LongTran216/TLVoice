@@ -1,0 +1,24 @@
+test_aggregate_rejected (test_rc1080_acoustic_recovery.Recovery.test_aggregate_rejected) ... ok
+test_cancel_before_decode (test_rc1080_acoustic_recovery.Recovery.test_cancel_before_decode) ... ok
+test_classic_mixed_window_rejects_silent_row (test_rc1080_acoustic_recovery.Recovery.test_classic_mixed_window_rejects_silent_row) ... ok
+test_fractional_cells (test_rc1080_acoustic_recovery.Recovery.test_fractional_cells) ... ok
+test_inband_no_filter (test_rc1080_acoustic_recovery.Recovery.test_inband_no_filter) ... ok
+test_independent_zero_candidate (test_rc1080_acoustic_recovery.Recovery.test_independent_zero_candidate) ... ok
+test_independent_zero_window (test_rc1080_acoustic_recovery.Recovery.test_independent_zero_window) ... ok
+test_low_freq_filter_rejected (test_rc1080_acoustic_recovery.Recovery.test_low_freq_filter_rejected) ... ok
+test_low_level_not_erased (test_rc1080_acoustic_recovery.Recovery.test_low_level_not_erased) ... ok
+test_mixed_noise_filter_retained (test_rc1080_acoustic_recovery.Recovery.test_mixed_noise_filter_retained) ... ok
+test_mixed_window_rejects_silent_row (test_rc1080_acoustic_recovery.Recovery.test_mixed_window_rejects_silent_row) ... ok
+test_new_empty_not_persisted (test_rc1080_acoustic_recovery.Recovery.test_new_empty_not_persisted) ... ok
+test_normal_confirmation_two_beams (test_rc1080_acoustic_recovery.Recovery.test_normal_confirmation_two_beams) ... ok
+test_outcome_conflict (test_rc1080_acoustic_recovery.Recovery.test_outcome_conflict) ... ok
+test_report (test_rc1080_acoustic_recovery.Recovery.test_report) ... ok
+test_signal_exact (test_rc1080_acoustic_recovery.Recovery.test_signal_exact) ... ok
+test_weak_persistent_checkpoint_retried (test_rc1080_acoustic_recovery.Recovery.test_weak_persistent_checkpoint_retried) ... ok
+test_weak_score_not_persisted (test_rc1080_acoustic_recovery.Recovery.test_weak_score_not_persisted) ... ok
+test_whole_zero_no_asr (test_rc1080_acoustic_recovery.Recovery.test_whole_zero_no_asr) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.055s
+
+OK

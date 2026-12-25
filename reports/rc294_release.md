@@ -1,0 +1,6 @@
+# RC294 – Deep Performance & Production Hardening (engineering preview)
+- ASR checkpoint model manifest now uses one stat per candidate file and includes device, inode and ctime alongside size and mtime. Cancellation checked during enumeration. Metadata is not a cryptographic content guarantee. Existing checkpoint keys change, so initial recognition may recompute.
+- Sherpa embedding cache adds a task-local 32-entry LRU for exact waveform/model keys. Cached vectors are immutable internally and copied on return; model validation remains mandatory. Close clears the LRU. Repeated waveform hits avoid disk JSON reads and checksum verification, not the initial inference. No speaker classification algorithm changes.
+- Portable naming and package version updated to RC294; Windows build not executed.
+- 144 targeted tests passed, including two new tests and selected RC290–293, PCM, ASR, OCR, speaker and Portable regressions. No new dependencies.
+- Remaining: full regression suite, actual Windows GUI/DPI/model benchmarks and Portable build; main.py workspace refactor, TTS inference acceleration, unified evidence, speaker accuracy and adaptive OCR. No measured end-to-end speedup. Protected dubbing source unchanged from RC293.

@@ -1,0 +1,5 @@
+# RC360 – Persistent Speech Recovery
+
+Deep pass checkpoints use existing PCM/model/options/version identity. Independent pass has a separate Sherpa engine/model/language identity. Exact residual ranges are required; changed boundaries are reprocessed. Completed empty outcomes do not assert absence of speech. Invalid or corrupt caches are recomputed; unfinished/cancelled decodes are not committed. Disable ASR checkpoint to retry completed empty outcomes. Checkpoints remain version-specific. Independent proposals remain provisional and require manual approval; no new forced alignment. Cache eviction recognizes new stages. Existing independent limit 32 calls/120 seconds per invocation applies only to fresh decodes. UI reports fresh and reused windows for both stages.
+
+87 selected tests passed, including 40-window continuation (32+8+0 calls), empty/unknown outcomes, cache corruption, model change, and existing recognition regressions. Mock models only, no measured real-model recall or speed. No full pytest, Windows/Qt or portable verification. No dependency changes.

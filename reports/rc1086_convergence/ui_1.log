@@ -1,0 +1,8 @@
+WARNING:root:Qt: Using Qt multimedia with FFmpeg version 9.0.2 LGPL version 2.1 or later
+[W][16:01:26.847352] pw.conf      | [          conf.c: 1182 try_load_conf()] can't load config client.conf: No such file or directory
+[E][16:01:26.847370] pw.conf      | [          conf.c: 1215 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+socket(): Operation not permitted
+socket(): Operation not permitted
+WARNING:root:Qt: PulseAudioService: pa_context_connect() failed
+WARNING:root:Qt: This plugin does not support propagateSizeHints()
+{"scale": "1", "checks": [{"requested": [1480, 840], "actual": [1480, 840], "states": 11}, {"requested": [1050, 700], "actual": [1050, 700], "states": 11}, {"requested": [900, 600], "actual": [900, 600], "states": 11}, {"requested": [760, 540], "actual": [760, 540], "states": 11}], "selection": 299, "status": "PASS"}

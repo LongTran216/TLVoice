@@ -1,0 +1,74 @@
+"""RC1076 source-candidate gate. Full Windows/pytest/model certification is separate."""
+from pathlib import Path
+import argparse, ast, json, os, platform, re, subprocess, sys, time, tomllib
+from production_acceptance import source_fingerprint
+from audit_rc1075_architecture import inventory
+from benchmark_rc1076_architecture import compare
+ROOT=Path(__file__).resolve().parents[1]
+GROUPS={
+    'architecture_refactor':['test_rc1076_architecture'],
+    'outcome':['test_rc1075_outcome'],
+    'recent':['test_rc1067_dual_upgrade','test_rc1068_dual_evidence','test_rc1069_exchange_preflight','test_rc1070_target_context','test_rc1071_postposed_boundary'],
+    'core':['test_rc1003_review','test_rc1004_session','test_rc1005_context','test_rc1006_integrity','test_rc1007_runtime','test_rc1008_gap'],
+}
+def write(p,data):p.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--baseline',type=Path,help='Extracted untouched RC1075/VNVoice root')
+    a=parser.parse_args();folder=a.output.resolve();folder.mkdir(parents=True,exist_ok=False)
+    start=source_fingerprint(ROOT)
+    report=dict(schema=1,source_sha256=start,platform=platform.platform(),python=sys.version,
+                scope='Source candidate checks, mocked providers and static syntax. Full Windows/DPI/model/portable acceptance NOT performed.',
+                groups={},release_certified=False)
+    errors=[];count=0
+    for base in ['src','scripts','tests']:
+        for f in (ROOT/base).rglob('*.py'):
+            count+=1
+            try:ast.parse(f.read_text(encoding='utf-8-sig'),filename=str(f))
+            except (SyntaxError,UnicodeError) as e:errors.append([str(f.relative_to(ROOT)),str(e)])
+    report['syntax']=dict(files=count,errors=errors,passed=not errors)
+    env=dict(os.environ,PYTHONPATH=os.pathsep.join([str(ROOT/'src'),str(ROOT/'tests')]),
+             PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1')
+    for name,modules in GROUPS.items():
+        t=time.monotonic()
+        try:
+            p=subprocess.run([sys.executable,'-m','unittest','-v',*modules],cwd=ROOT,env=env,capture_output=True,text=True,encoding='utf-8',errors='replace',timeout=180)
+            log=p.stdout+'\n'+p.stderr
+            matches=re.findall(r'^Ran (\d+) tests? in ',log,re.M)
+            # No silent skip, expected failures, empty collection or failed process.
+            passed=p.returncode==0 and len(matches)==1 and int(matches[0])>0 and bool(re.search(r'^OK\s*$',log,re.M)) and not re.search(r'^OK \(',log,re.M)
+            result=dict(exit_code=p.returncode,tests=int(matches[0]) if len(matches)==1 else 0,passed=passed)
+        except subprocess.TimeoutExpired as e:
+            log=str(e);result=dict(passed=False,tests=0,error='timeout')
+        (folder/(name+'.log')).write_text(log,encoding='utf-8')
+        result['seconds']=round(time.monotonic()-t,3);report['groups'][name]=result
+        print(name,result,flush=True)
+    architecture=inventory(ROOT);write(folder/'architecture.json',architecture)
+    report['architecture']=dict(modules=architecture['modules'],edges=architecture['edge_count'],cycles=len(architecture['cyclic_groups']),passed=True)
+    if a.baseline:
+        try:
+            benchmark=compare(a.baseline.resolve(),ROOT);write(folder/'benchmark.json',benchmark)
+            report['benchmark']=dict(passed=benchmark['passed'],gates=benchmark['gates'],baseline=benchmark['baseline_version'])
+            if benchmark['baseline_version']!='18.0.257rc1075':report['benchmark']['passed']=False
+        except (OSError,ValueError,subprocess.SubprocessError) as e:report['benchmark']=dict(passed=False,error=str(e))
+    else:report['benchmark']=dict(passed=None,status='not_run; baseline not provided')
+    report['version']=tomllib.loads((ROOT/'pyproject.toml').read_text(encoding='utf-8'))['project']['version']
+    from ast import literal_eval
+    decl=ast.parse((ROOT/'src/vnvoice/__init__.py').read_text(encoding='utf-8')).body[0]
+    report['version_consistent']=literal_eval(decl.value)==report['version']=='18.0.258rc1076'
+    report['source_unchanged']=source_fingerprint(ROOT)==start
+    report['focused_tests_passed']=sum(g['tests'] for g in report['groups'].values() if g['passed'])
+    passed=(report['syntax']['passed'] and report['version_consistent'] and report['source_unchanged']
+            and all(g['passed'] for g in report['groups'].values()) and report['benchmark']['passed'] is True)
+    report['source_gate_passed']=passed
+    report['full_regression']='not_run'
+    report['windows_dpi']='not_run'
+    report['real_model_quality']='not_run'
+    report['portable_offline']='not_run'
+    write(folder/'acceptance.json',report)
+    print('Source candidate gate:', 'PASS' if passed else 'FAIL', '(not production certified)')
+    return 0 if passed else 1
+
+if __name__=='__main__':sys.exit(main())

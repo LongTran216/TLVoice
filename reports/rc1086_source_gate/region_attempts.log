@@ -1,0 +1,21 @@
+
+test_cancel_never_returns_evidence (test_rc1084_region_attempts.RegionAttemptTests.test_cancel_never_returns_evidence) ... ok
+test_deep_retry_cannot_certify_balanced (test_rc1084_region_attempts.RegionAttemptTests.test_deep_retry_cannot_certify_balanced) ... ok
+test_deferred_context_not_confirmed_by_overlap (test_rc1084_region_attempts.RegionAttemptTests.test_deferred_context_not_confirmed_by_overlap) ... ok
+test_fixture_partial_progress_and_exact_pcm_zero (test_rc1084_region_attempts.RegionAttemptTests.test_fixture_partial_progress_and_exact_pcm_zero) ... ok
+test_foreign_observation_fails_closed (test_rc1084_region_attempts.RegionAttemptTests.test_foreign_observation_fails_closed) ... ok
+test_invalid_native_rows_no_partial_proof (test_rc1084_region_attempts.RegionAttemptTests.test_invalid_native_rows_no_partial_proof) ... ok
+test_malformed_and_foreign_proof (test_rc1084_region_attempts.RegionAttemptTests.test_malformed_and_foreign_proof) ... ok
+test_mixed_corrupt_checkpoint_rejected (test_rc1084_region_attempts.RegionAttemptTests.test_mixed_corrupt_checkpoint_rejected) ... ok
+test_mixed_partial_checkpoint_and_publish (test_rc1084_region_attempts.RegionAttemptTests.test_mixed_partial_checkpoint_and_publish) ... ok
+test_no_exclusions_full_scan_single_pass (test_rc1084_region_attempts.RegionAttemptTests.test_no_exclusions_full_scan_single_pass) ... ok
+test_pcm_zero_conflict_fails_closed (test_rc1084_region_attempts.RegionAttemptTests.test_pcm_zero_conflict_fails_closed) ... ok
+test_rejected_proposal_blocks_whole_target (test_rc1084_region_attempts.RegionAttemptTests.test_rejected_proposal_blocks_whole_target) ... ok
+test_residual_routes_exact_positions (test_rc1084_region_attempts.RegionAttemptTests.test_residual_routes_exact_positions) ... ok
+test_resume_only_unattempted_geometry (test_rc1084_region_attempts.RegionAttemptTests.test_resume_only_unattempted_geometry) ... ok
+test_valid_complete_legacy (test_rc1084_region_attempts.RegionAttemptTests.test_valid_complete_legacy) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.124s
+
+OK

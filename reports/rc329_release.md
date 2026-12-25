@@ -1,0 +1,4 @@
+# RC329 – Voice Retry Integrity (candidate)
+Base RC328. The transcript retry path previously committed a candidate after CER improvement without rechecking the original voice reference or model profile. The pipeline now checks identity before/after retry synthesis and immediately before accepting a replacement, with an additional cancellation check. Old chunks and output remain intact when the guard rejects a replacement. Normal dubbing engine and recognition code unchanged. No dependency changes.
+
+Tests: 119 passed in expanded RC311–329 selection; 31 passed in a separate overlapping TTS/recognition selection. Three new test cases. Mock inference only; no native VieNeu speed claim. Full-suite, Windows GUI/DPI, portable, actual model benchmarks, OCR/Sherpa quality and narrative accuracy remain open. This is a focused candidate, not completion of Native Voice & Studio Performance.

@@ -1,0 +1,14 @@
+VNVoice Studio 11.5 - Windows installer
+
+1. Extract VNVoice_Studio_11.5_Integration_Preview_Source.zip.
+2. Copy INSTALL_VNVOICE_11_5.ps1 and INSTALL_VNVOICE_11_5.bat into the VNVoice folder (where pyproject.toml is located).
+3. Double click INSTALL_VNVOICE_11_5.bat, or run from PowerShell:
+   .\INSTALL_VNVOICE_11_5.ps1
+4. After installation, run START_VNVOICE_11_5.bat.
+
+Optional:
+   .\INSTALL_VNVOICE_11_5.ps1 -WithDiarization
+   .\INSTALL_VNVOICE_11_5.ps1 -WithOCR
+   .\INSTALL_VNVOICE_11_5.ps1 -SkipTests
+
+Internet is required for first installation and model downloads. FFmpeg must be installed separately if missing.

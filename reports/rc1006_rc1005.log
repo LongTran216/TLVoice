@@ -1,0 +1,20 @@
+test_nonfinite (__main__.AV.test_nonfinite) ... ok
+test_peak (__main__.AV.test_peak) ... ok
+test_phone (__main__.AV.test_phone) ... ok
+test_rebind (__main__.AV.test_rebind) ... ok
+test_stable (__main__.AV.test_stable) ... ok
+test_switch (__main__.AV.test_switch) ... ok
+test_clear (__main__.Story.test_clear) ... ok
+test_correct (__main__.Story.test_correct) ... ok
+test_sqlite (__main__.Story.test_sqlite) ... ok
+test_stop (__main__.Story.test_stop) ... ok
+test_two_anchors (__main__.Story.test_two_anchors) ... ok
+test_gap (__main__.Translation.test_gap) ... ok
+test_payload (__main__.Translation.test_payload) ... ok
+test_prior (__main__.Translation.test_prior) ... ok
+test_web (__main__.Translation.test_web) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.161s
+
+OK

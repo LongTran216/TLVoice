@@ -1,0 +1,2 @@
+Command: python -m pytest -q tests/test_rc674_tts_empty_recovery.py tests/test_rc674_recovery_schedule.py tests/test_rc656_recovery_workspace.py tests/test_rc668_mixed_store.py
+24 passed in 1.23s

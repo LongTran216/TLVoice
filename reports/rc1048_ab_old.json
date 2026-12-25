@@ -1,0 +1,17 @@
+{
+  "version": "18.0.229rc1047",
+  "fixture": "actual callback bodies, mocked widgets, real temporary files",
+  "accepted": {
+    "none": true,
+    "source": true,
+    "same_path": true,
+    "time": true,
+    "mode": true,
+    "region": true,
+    "schedule": true,
+    "new_request": true
+  },
+  "valid_callbacks_accepted": 1,
+  "stale_callbacks_accepted": 7,
+  "stale_cases": 7
+}

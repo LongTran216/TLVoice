@@ -1,0 +1,3 @@
+# RC470 — Kiểm chứng văn bản phụ đề thử nghiệm
+
+Chạy `REVIEW_SUBTITLE_AI.bat "D:\video\phude.srt" --language zh --budget 4` sau khi cài AI. Kết quả `.ai-review.json` nằm cạnh SRT, không ghi đè file có sẵn. Các đề xuất cần nghe lại; không tự thay chữ, không đổi timecode. Chọn `--language vi` cho tiếng Việt; mặc định auto. `--batch-size 6` mặc định; ngân sách 0 chỉ chạy audit. Chỉ chọn dòng có dấu hiệu văn bản từ audit hiện có. Không khởi động model nếu không có ứng viên. Báo số dòng chưa xử lý, lỗi dịch vụ và câu quá dài. Không phát hiện lời nói bị mất từ văn bản đơn thuần. Chưa tích hợp GUI, checkpoint phụ đề, ASR vùng thiếu hay benchmark model thật/Windows. Không cần model mới.

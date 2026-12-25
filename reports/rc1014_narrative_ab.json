@@ -1,0 +1,196 @@
+{
+  "rc1013": {
+    "vocative": {
+      "expected": [
+        "Lâm Phong",
+        "Chưa xác định",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "match": false,
+      "unsafe_inherited": 2,
+      "source_unchanged": true
+    },
+    "alias_vocative": {
+      "expected": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "match": false,
+      "unsafe_inherited": 1,
+      "source_unchanged": true
+    },
+    "reply": {
+      "expected": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "match": false,
+      "unsafe_inherited": 1,
+      "source_unchanged": true
+    },
+    "question": {
+      "expected": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "match": false,
+      "unsafe_inherited": 1,
+      "source_unchanged": true
+    },
+    "mention_control": {
+      "expected": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    },
+    "continuation_control": {
+      "expected": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    },
+    "manual_correction": {
+      "expected": [
+        "Tô Vân",
+        "Chưa xác định",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Tô Vân",
+        "Tô Vân",
+        "Tô Vân"
+      ],
+      "match": false,
+      "unsafe_inherited": 2,
+      "source_unchanged": true
+    }
+  },
+  "rc1014": {
+    "vocative": {
+      "expected": [
+        "Lâm Phong",
+        "Chưa xác định",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Chưa xác định",
+        "Chưa xác định"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    },
+    "alias_vocative": {
+      "expected": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    },
+    "reply": {
+      "expected": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    },
+    "question": {
+      "expected": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Chưa xác định"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    },
+    "mention_control": {
+      "expected": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    },
+    "continuation_control": {
+      "expected": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "actual": [
+        "Lâm Phong",
+        "Lâm Phong"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    },
+    "manual_correction": {
+      "expected": [
+        "Tô Vân",
+        "Chưa xác định",
+        "Chưa xác định"
+      ],
+      "actual": [
+        "Tô Vân",
+        "Chưa xác định",
+        "Chưa xác định"
+      ],
+      "match": true,
+      "unsafe_inherited": 0,
+      "source_unchanged": true
+    }
+  }
+}

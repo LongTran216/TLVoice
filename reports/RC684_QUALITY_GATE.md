@@ -1,0 +1,3 @@
+# RC684 — Quality Gate
+Integrates a conservative technical gate into subtitle completion and its export action. Missing VAD, word evidence, timing, unresolved review, or structural/content warnings prevent technical-ready status. Export remains explicitly overridable; other export paths are unchanged. No new ASR calls or models. No claim of lexical accuracy. Existing dashboard recommendation is fallback when no actionable gate issue exists.
+Tests: 25 passed (RC680–684 selected tests), Python environment, no Windows GUI/model benchmark. Full suite not run. Per-region inference checkpoint and independent Balanced/Deep arbitration remain pending.

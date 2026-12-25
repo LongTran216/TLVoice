@@ -1,0 +1,16 @@
+[
+  "tests/test_asr_gap_recovery.py",
+  "tests/test_asr_stage_resume.py",
+  "tests/test_rc1031_recognition_orchestrator.py",
+  "tests/test_rc108_speech_production.py",
+  "tests/test_rc240_dialogue_recovery.py",
+  "tests/test_rc327_recognition.py",
+  "tests/test_rc328_budget.py",
+  "tests/test_rc77_runtime.py",
+  "tests/test_rc858_recovery_integrity.py",
+  "tests/test_rc859_recovery_overlap.py",
+  "tests/test_rc860_gap_residual.py",
+  "tests/test_rc863_internal_timing.py",
+  "tests/test_rc872_shared_gap_budget.py",
+  "tests/test_rc94_speech_first.py"
+]

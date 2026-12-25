@@ -1,0 +1,3 @@
+# Completion update 18.0.6rc13
+Base: 18.0.6rc12. No dependency changes. Optional TTS retry uses existing offline Whisper reviewer, one retry per flagged chunk, checks signal if enabled and uses same model for comparison. CER is a heuristic, not proof of correct pronunciation. Glossary syntax source=target, one per line, maximum 200 entries, 12 matching entries per cue; prompt guidance, not guaranteed exact output. Portable build copies llama_cpp and discovers local FFmpeg; HY-MT model lookup respects portable root. No Windows build or actual model inference performed.
+Targeted tests: 32 passed on Linux. Full regression not run. No claim of Stable or complete backlog closure.

@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "scope": "Generated PCM + scripted ASR; exact recovery geometry and invocation counts; not real ASR quality.",
+  "baseline_version": "18.0.260rc1078",
+  "candidate_version": "18.0.261rc1079",
+  "baseline": {
+    "version": "18.0.260rc1078",
+    "cases": {
+      "mixed": {
+        "calls": 2,
+        "input_samples": 128000,
+        "seconds": 0.04686134600001424,
+        "rows": [
+          [
+            0,
+            64000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": 0,
+        "digital_silence_skipped": 0
+      },
+      "disjoint": {
+        "calls": 8,
+        "input_samples": 128000,
+        "seconds": 0.0006780429999935222,
+        "rows": [
+          [
+            0,
+            16000,
+            "xin chào"
+          ],
+          [
+            32000,
+            48000,
+            "xin chào"
+          ],
+          [
+            64000,
+            80000,
+            "xin chào"
+          ],
+          [
+            96000,
+            112000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": 0,
+        "digital_silence_skipped": 0
+      },
+      "tail": {
+        "calls": 2,
+        "input_samples": 480000,
+        "seconds": 0.0013039380000066103,
+        "rows": [
+          [
+            0,
+            240000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": 0,
+        "digital_silence_skipped": 0
+      },
+      "quiet": {
+        "calls": 2,
+        "input_samples": 32000,
+        "seconds": 0.00017016699999317098,
+        "rows": [
+          [
+            0,
+            16000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": 0,
+        "digital_silence_skipped": 0
+      }
+    },
+    "outcome": {
+      "outcome_schema": "vnvoice.recognition-outcome.v1",
+      "outcome": "needs_review",
+      "outcome_label": "Cần duyệt",
+      "reason_codes": [],
+      "cue_count": 1,
+      "published": null
+    },
+    "quality": null
+  },
+  "candidate": {
+    "version": "18.0.261rc1079",
+    "cases": {
+      "mixed": {
+        "calls": 2,
+        "input_samples": 128000,
+        "seconds": 0.042212729999988596,
+        "rows": [
+          [
+            0,
+            64000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": 0,
+        "digital_silence_skipped": 0
+      },
+      "disjoint": {
+        "calls": 4,
+        "input_samples": 64000,
+        "seconds": 0.0005011069999909523,
+        "rows": [
+          [
+            32000,
+            48000,
+            "xin chào"
+          ],
+          [
+            96000,
+            112000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": 2,
+        "digital_silence_skipped": 2
+      },
+      "tail": {
+        "calls": 4,
+        "input_samples": 483200,
+        "seconds": 0.001376738000004707,
+        "rows": [
+          [
+            0,
+            238400,
+            "xin chào"
+          ],
+          [
+            238400,
+            241600,
+            "xin chào"
+          ]
+        ],
+        "unresolved": 0,
+        "digital_silence_skipped": 0
+      },
+      "quiet": {
+        "calls": 2,
+        "input_samples": 32000,
+        "seconds": 0.00019778800000835872,
+        "rows": [
+          [
+            0,
+            16000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": 0,
+        "digital_silence_skipped": 0
+      }
+    },
+    "outcome": {
+      "outcome_schema": "vnvoice.recognition-outcome.v1",
+      "outcome": "paused",
+      "outcome_label": "Tạm dừng · có thể chạy tiếp",
+      "reason_codes": [
+        "short_speech_residual",
+        "verification_pending"
+      ],
+      "cue_count": 1,
+      "published": null,
+      "next_actions": [
+        "listen_short_regions",
+        "continue_verified_checkpoint"
+      ]
+    },
+    "quality": {
+      "schema": 1,
+      "map_state": "available",
+      "uncovered": {
+        "count": 0,
+        "samples": 0,
+        "regions_samples": [],
+        "truncated": false
+      },
+      "short_residual": {
+        "count": 1,
+        "samples": 1600,
+        "regions_samples": [
+          [
+            16000,
+            17600
+          ]
+        ],
+        "truncated": false
+      },
+      "reason_codes": [
+        "short_speech_residual",
+        "verification_pending"
+      ],
+      "next_actions": [
+        "listen_short_regions",
+        "continue_verified_checkpoint"
+      ],
+      "scope": "VAD and timing geometry only; no reference transcript or verified word accuracy."
+    }
+  },
+  "gates": {
+    "baseline_correct": true,
+    "two_zero_islands_not_decoded": true,
+    "nonzero_rows_preserved": true,
+    "false_positive_not_inserted": true,
+    "unresolved_not_hidden": true,
+    "quiet_input_parity": true,
+    "tail_covered": true,
+    "no_overlapping_tail": true,
+    "short_region_reported": true,
+    "budget_status_preserved": true
+  },
+  "passed": true
+}

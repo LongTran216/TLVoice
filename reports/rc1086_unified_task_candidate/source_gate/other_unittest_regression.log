@@ -1,0 +1,21 @@
+test_high_pitch (test_speaker_casting.SpeakerCastingTests.test_high_pitch) ... ok
+test_low_pitch (test_speaker_casting.SpeakerCastingTests.test_low_pitch) ... ok
+test_middle_pitch_unknown (test_speaker_casting.SpeakerCastingTests.test_middle_pitch_unknown) ... ok
+test_persistence (test_speaker_casting.SpeakerCastingTests.test_persistence) ... ok
+test_short_sample_unknown (test_speaker_casting.SpeakerCastingTests.test_short_sample_unknown) ... ok
+test_silence_unknown (test_speaker_casting.SpeakerCastingTests.test_silence_unknown) ... ok
+test_voice_tag (test_speaker_casting.SpeakerCastingTests.test_voice_tag) ... ok
+test_retired_engine_rejected (test_speaker_supervisor.SpeakerSupervisorTests.test_retired_engine_rejected) ... ok
+test_sherpa_interpreter (test_speaker_supervisor.SpeakerSupervisorTests.test_sherpa_interpreter) ... ok
+test_cancel (test_balanced_removal_12331.BalancedTests.test_cancel) ... ok
+test_fps (test_balanced_removal_12331.BalancedTests.test_fps) ... ok
+test_invalid_fps (test_balanced_removal_12331.BalancedTests.test_invalid_fps) ... ok
+test_validation_rejects_no_video (test_balanced_removal_12331.BalancedTests.test_validation_rejects_no_video) ... ok
+test_default (test_162_appearance.AppearanceTests.test_default) ... ok
+test_overlay (test_162_appearance.AppearanceTests.test_overlay) ... ok
+test_persistence (test_162_appearance.AppearanceTests.test_persistence) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.069s
+
+OK

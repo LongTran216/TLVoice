@@ -1,0 +1,96 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "core",
+      "files": [
+        "tests/test_rc1060_quality_acceptance.py",
+        "tests/test_acceptance_metrics.py",
+        "tests/test_rc235_acceptance.py",
+        "tests/test_rc7_integrated_acceptance.py",
+        "tests/test_rc7_next_acceptance.py",
+        "tests/test_rc1050_integrated_acceptance.py"
+      ],
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 8.616,
+      "junit_counts": {
+        "tests": 84,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "core.xml",
+      "execution_evidence": {
+        "report": "core.execution.json",
+        "planned_files": 6,
+        "collected_files": 6,
+        "passed_files": 6,
+        "missing_files": [],
+        "collected_tests": 84,
+        "passed_tests": 84,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "acceptance",
+      "files": [
+        "tests/test_rc1040_production_evidence.py",
+        "tests/test_rc1012_precision_acceptance.py",
+        "tests/test_rc153_acceptance_suite.py",
+        "tests/test_rc170_recognition_acceptance.py",
+        "tests/test_rc177_production_acceptance.py",
+        "tests/test_rc439_acceptance_evidence.py"
+      ],
+      "status": "passed",
+      "log": "acceptance.log",
+      "exit_code": 0,
+      "seconds": 6.456,
+      "junit_counts": {
+        "tests": 57,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "acceptance.xml",
+      "execution_evidence": {
+        "report": "acceptance.execution.json",
+        "planned_files": 6,
+        "collected_files": 6,
+        "passed_files": 6,
+        "missing_files": [],
+        "collected_tests": 57,
+        "passed_tests": 57,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 2,
+    "states": {
+      "passed": 2
+    },
+    "shards_with_evidence": 2,
+    "planned_files": 12,
+    "collected_files": 12,
+    "passed_files": 12,
+    "reported_counts": {
+      "tests": 141,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 141,
+    "all_shards_passed": true
+  }
+}

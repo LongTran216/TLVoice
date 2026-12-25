@@ -1,0 +1,5 @@
+# RC931 – Recognition Pipeline Consolidation: PCM padding evidence
+
+Kế thừa RC930. Dùng chung PaddingEvidence trong bước kiểm tra khả thi, lập lịch và thực thi đối chứng PCM gốc. Chỉ ghi nhớ độ dài phần đệm bằng 0 tuyệt đối theo khoảng mẫu và hướng quét; không lưu PCM hoặc kết quả quyết định ngân sách. Mỗi lần vẫn tính lại ngân sách và vùng mục tiêu. Cache LRU 512 mục, chỉ tồn tại trong một lượt xử lý trên cùng stream PCM đọc; không dùng chung giữa file hoặc phiên. Không cache lần đọc thiếu mẫu; kiểm tra hủy cả khi cache hit. Hai chỉ số raw_padding_evidence_hits và raw_padding_evidence_reads ghi nhận truy vấn trúng cache và lượt đọc cạnh thực tế.
+
+Kiểm thử tổng hợp bốn lần đánh giá ngữ cảnh với ngân sách 1.3, 1.4, 1.2, 1.3 giây: 8 lượt đọc cạnh không cache so với 2 lượt đọc có cache, 6 hit, kết quả giống nhau. Kiểm tra thêm giới hạn dung lượng và cách ly stream khác. Hồi quy chọn lọc RC870–RC931 và RC99: 394 đạt. Không thay đổi model, ngân sách hay tiêu chí nhận dạng. Chưa đo thời gian ASR thực, chưa nghiệm thu Windows/DPI/toàn suite; chưa hợp nhất các bộ lập lịch khác. Cache giả định PCM nguồn bất biến trong phiên xử lý.

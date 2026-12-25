@@ -1,0 +1,5 @@
+........................................................................ [ 63%]
+.........................................                                [100%]
+113 passed in 3.39s
+
+Full pytest interrupted at ~12%, no failure visible before timeout. Earlier expanded run: 112 passed, 1 failed (historical schema assertion). Corrected assertion and reran selected suite.

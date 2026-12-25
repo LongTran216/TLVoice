@@ -1,0 +1,345 @@
+{
+  "note": "Actual offline runs on the original source, alternating independent baseline and candidate processes. Reference labels informed development and are not a held-out accuracy estimate. No Qwen inference. All changes are unconfirmed suggestions.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "descriptor_anchors": 14,
+  "change_counts": {
+    "provisional": 12,
+    "named": 1
+  },
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2596,
+      "unknown": 1673,
+      "named": 923,
+      "provisional": 0,
+      "seconds": [
+        3.799566680998396,
+        3.8785677770028997
+      ],
+      "median_seconds": 3.839067229000648,
+      "reference": {
+        "26": {
+          "matched": 17,
+          "unknown": 9,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 55,
+          "unknown": 34,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2596,
+      "unknown": 1660,
+      "named": 924,
+      "provisional": 12,
+      "seconds": [
+        4.042642985001294,
+        4.2517240660017706
+      ],
+      "median_seconds": 4.147183525501532,
+      "reference": {
+        "26": {
+          "matched": 17,
+          "unknown": 9,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 56,
+          "unknown": 30,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 13,
+  "reassigned": 0,
+  "withdrawn": 0,
+  "changes": [
+    {
+      "row": 196,
+      "start": 25843,
+      "end": 25875,
+      "text": "\"Ngươi đừng chạy lung tung nữa!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Cô gái [chưa rõ tên @735300d79888:25876]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 196,
+        "label": "Cô gái [chưa rõ tên @735300d79888:25876]",
+        "anchor": 25876,
+        "direction": "after",
+        "evidence_row": 197,
+        "quote": "Cô gái lo lắng nhắc nhở"
+      },
+      "paths": []
+    },
+    {
+      "row": 224,
+      "start": 28448,
+      "end": 28499,
+      "text": "\"Ngươi hỗn đản, ta mới không có hôn ngươi đâu, hừ!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Cô gái áo trắng [chưa rõ tên @735300d79888:28397]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 224,
+        "label": "Cô gái áo trắng [chưa rõ tên @735300d79888:28397]",
+        "anchor": 28397,
+        "direction": "before",
+        "evidence_row": 223,
+        "quote": "Cô gái áo trắng giậm mạnh chân phải, tức giận nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 228,
+      "start": 28734,
+      "end": 28837,
+      "text": "\"Ngươi bảo ta tránh ra là tránh ra sao, đây đâu phải nhà của ngươi, ta nghiêng không tránh ra đâu, hừ!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Cô gái áo trắng [chưa rõ tên @735300d79888:28663]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 228,
+        "label": "Cô gái áo trắng [chưa rõ tên @735300d79888:28663]",
+        "anchor": 28663,
+        "direction": "before",
+        "evidence_row": 227,
+        "quote": "Cô gái áo trắng hừ hừ nhìn chằm chằm La Thiên, hai tay chống nạnh nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 274,
+      "start": 33514,
+      "end": 33595,
+      "text": "\"Thằng phế vật chết tiệt, lại dám bắt nạt muội muội Tuyết Nhi của ta, muốn chết!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "method": "context-source-descriptor-name",
+      "change": "named",
+      "witness": {
+        "row": 274,
+        "label": "Thiếu niên tuấn lãng [chưa rõ tên @735300d79888:33393]",
+        "anchor": 33393,
+        "direction": "before",
+        "evidence_row": 273,
+        "quote": "Chỉ thấy một thiếu niên tuấn lãng đang giận dữ trùng thiên chạy vội tới, trường kiếm trong tay hóa ra mấy đóa kiếm hoa, phẫn nộ quát"
+      },
+      "paths": [
+        {
+          "name": "La Lâm",
+          "edges": [
+            {
+              "left": "thiếu niên tuấn lãng",
+              "right": "La Lâm",
+              "start": 34266,
+              "end": 34300,
+              "row": 279,
+              "kind": "name",
+              "quote": "Thiếu niên tuấn lãng tên là La Lâm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "row": 302,
+      "start": 37861,
+      "end": 37919,
+      "text": "\"Hắn cũng là người, xin ngươi hãy tôn trọng hắn một chút.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Cô gái [chưa rõ tên @735300d79888:37826]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 302,
+        "label": "Cô gái [chưa rõ tên @735300d79888:37826]",
+        "anchor": 37826,
+        "direction": "before",
+        "evidence_row": 301,
+        "quote": "Cô gái trừng mắt nhìn La Lâm, nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 312,
+      "start": 39716,
+      "end": 39740,
+      "text": "\"Hắn chính là La Thiên?\"",
+      "previous": "Chưa xác định",
+      "speaker": "Cô gái [chưa rõ tên @735300d79888:39676]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 312,
+        "label": "Cô gái [chưa rõ tên @735300d79888:39676]",
+        "anchor": 39676,
+        "direction": "before",
+        "evidence_row": 311,
+        "quote": "Cô gái liếc nhìn La Thiên, lẩm bẩm nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 330,
+      "start": 40784,
+      "end": 40852,
+      "text": "\"Chỉ cần ngươi đồng ý từ nay về sau không được tìm hắn gây rắc rối.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Cô gái [chưa rõ tên @735300d79888:40763]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 330,
+        "label": "Cô gái [chưa rõ tên @735300d79888:40763]",
+        "anchor": 40763,
+        "direction": "before",
+        "evidence_row": 329,
+        "quote": "Cô gái gật đầu, nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 1202,
+      "start": 126864,
+      "end": 127109,
+      "text": "\"Đệ tử không biết, bất quá La Thiên cho cảm giác của ta là vô cùng cường đại, khí tức trên người hắn trong nháy mắt tăng lớn gấp đôi, hơn nữa quyền pháp thi triển ra là ta chưa từng thấy bao giờ, bộ quyền pháp đó tuyệt đối là nhất phẩm trở lên.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Thiếu niên [chưa rõ tên @735300d79888:126831]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 1202,
+        "label": "Thiếu niên [chưa rõ tên @735300d79888:126831]",
+        "anchor": 126831,
+        "direction": "before",
+        "evidence_row": 1201,
+        "quote": "Thiếu niên trầm tư một lát, nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 1210,
+      "start": 127396,
+      "end": 127416,
+      "text": "\"Cảm ơn tộc trưởng.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Thiếu niên [chưa rõ tên @735300d79888:127348]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 1210,
+        "label": "Thiếu niên [chưa rõ tên @735300d79888:127348]",
+        "anchor": 127348,
+        "direction": "before",
+        "evidence_row": 1209,
+        "quote": "Thiếu niên mi tâm vui vẻ, lập tức ôm quyền nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 4110,
+      "start": 440767,
+      "end": 440908,
+      "text": "\"Người kia nói, điều kiện đêm qua đưa ra cho ngươi vẫn có hiệu lực, chỉ cần ngươi giao ra thứ hắn muốn, hắn tự nhiên sẽ buông tha cô bé kia.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Nam tử đưa tin [chưa rõ tên @735300d79888:440743]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 4110,
+        "label": "Nam tử đưa tin [chưa rõ tên @735300d79888:440743]",
+        "anchor": 440743,
+        "direction": "before",
+        "evidence_row": 4109,
+        "quote": "Cũng đúng lúc này, nam tử đưa tin lại nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 4118,
+      "start": 441094,
+      "end": 441181,
+      "text": "\"Đại gia, ta chỉ là kẻ đưa tin thôi, ta căn bản không biết hắn nói đồ vật là cái gì a.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Nam tử [chưa rõ tên @735300d79888:441048]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 4118,
+        "label": "Nam tử [chưa rõ tên @735300d79888:441048]",
+        "anchor": 441048,
+        "direction": "before",
+        "evidence_row": 4117,
+        "quote": "Nam tử bị dọa toàn thân run rẩy, run rẩy nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 5066,
+      "start": 532589,
+      "end": 532839,
+      "text": "\"Hắn đột nhiên té xỉu, thân thể nóng lên, tâm thần chỉ thấy sát ý cực kỳ đậm đặc, loại sát ý, khí tức thô bạo đó ta chưa từng thấy qua, tựa như một Ma quân nhập sát đạo vậy. Tiểu thư, người vẫn nên cách hắn xa một chút thì tốt, hơn nữa... hơn nữa...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Cô gái áo đen [chưa rõ tên @735300d79888:532570]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 5066,
+        "label": "Cô gái áo đen [chưa rõ tên @735300d79888:532570]",
+        "anchor": 532570,
+        "direction": "before",
+        "evidence_row": 5065,
+        "quote": "Cô gái áo đen nói"
+      },
+      "paths": []
+    },
+    {
+      "row": 5070,
+      "start": 533413,
+      "end": 533477,
+      "text": "\"Hơn nữa hắn không xứng với người, người cùng Thiếu Điện Chủ...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Cô gái áo đen [chưa rõ tên @735300d79888:533394]",
+      "method": "context-anonymous-direct",
+      "change": "provisional",
+      "witness": {
+        "row": 5070,
+        "label": "Cô gái áo đen [chưa rõ tên @735300d79888:533394]",
+        "anchor": 533394,
+        "direction": "before",
+        "evidence_row": 5069,
+        "quote": "Cô gái áo đen nói"
+      },
+      "paths": []
+    }
+  ],
+  "ai_integration": {
+    "note": "Empty fake provider, integration only, no Qwen inference.",
+    "completed_targets": 2596,
+    "groups": 272,
+    "calls": 544,
+    "anonymous_hint_targets": 12,
+    "identity_authorization_targets": 41,
+    "provisional_targets_with_authorization": 6,
+    "provisional_targets_with_hints": 12
+  }
+}

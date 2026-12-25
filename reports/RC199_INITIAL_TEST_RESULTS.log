@@ -1,0 +1,143 @@
+......................................s................................. [  3%]
+........................................................................ [  6%]
+........................................................................ [ 10%]
+........................................................................ [ 13%]
+....................................................................F... [ 16%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 27%]
+........................................................................ [ 30%]
+........................................................................ [ 33%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+.....................................F.................................. [ 50%]
+........................................................................ [ 54%]
+.............................................ss......................... [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+.....................s.................................................. [ 81%]
+...............................................F........................ [ 84%]
+........................................................................ [ 88%]
+.s...................................................................... [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 98%]
+........................F..............                                  [100%]
+=================================== FAILURES ===================================
+______________________ test_resume_skips_completed_chunks ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-77/test_resume_skips_completed_ch0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f6dc165d010>
+
+    def test_resume_skips_completed_chunks(tmp_path, monkeypatch):
+        import vnvoice.pipeline as pipeline
+        import vnvoice.service as service
+        import vnvoice.audio_tools as audio_tools
+        monkeypatch.setattr(pipeline,'PROJECT_DIR',tmp_path/'projects')
+        monkeypatch.setattr(audio_tools,'ffmpeg_available',lambda:False)
+        monkeypatch.setattr('vnvoice.db.add_job',lambda *a,**kw:None)
+        calls=[]
+        class FakeEngine:
+            def synthesize(self,text,path,voice=None,reference_audio=None):
+                calls.append(text)
+                with wave.open(path,'wb') as w:
+                    w.setnchannels(1);w.setsampwidth(2);w.setframerate(8000)
+                    w.writeframes(b'\0\0'*800)
+        monkeypatch.setattr(service,'engine',FakeEngine())
+        text='Câu văn dùng để kiểm thử khôi phục. '*70
+        out=tmp_path/'result.wav'
+>       assert pipeline.synthesize_long(text,str(out),chunk_size=600)==str(out)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_pipeline_v3.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/pipeline.py:223: in synthesize_long
+    before_merge()
+src/vnvoice/tts_memory.py:34: in before_merge
+    return resources.reclaim_idle_tts()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def reclaim_idle_tts():
+        """Best effort, nonblocking: do not interrupt another model operation."""
+        if getattr(_local, 'depth', 0):
+            return False  # RLock is reentrant; an active scope is not idle.
+        if not MODEL_LOCK.acquire(blocking=False):
+            return False
+        try:
+            cache = sys.modules.get(__package__ + ".region_model_cache")
+            if cache is not None: cache.reclaim(force=_profile == "eco")
+            if not should_release_idle_tts(memory_snapshot(), _profile):
+                return False
+            service = sys.modules.get(__package__ + '.service')
+            engine = getattr(service, 'engine', None)
+>           if engine is None or not engine.ready:
+                                     ^^^^^^^^^^^^
+E           AttributeError: 'FakeEngine' object has no attribute 'ready'
+
+src/vnvoice/resource_runtime.py:244: AttributeError
+__________________ test_portable_build_name_matches_verifier ___________________
+
+    def test_portable_build_name_matches_verifier():
+        builder=(ROOT/'portable_build/build_portable.ps1').read_text(encoding='utf-8-sig')
+        verifier=(ROOT/'portable_build/verify_portable.py').read_text(encoding='utf-8')
+        from vnvoice import __version__
+        name = 'VNVoice_Studio_18_RC' + __version__.split('rc')[-1]
+>       assert name + '.exe' in builder and name + '.exe' in verifier
+E       assert (('VNVoice_Studio_18_RC198' + '.exe') in 'param(\n [string]$FFmpegBin = "",\n [string]$Whisper = "small",\n [string]$VieNeuRepo = "",\n [switch]$SkipModelDownl...andidate.zip\') -Force }\nWrite-Host \'CANDIDATE ONLY. Test ALL AI functions without Internet before distribution.\'\n')
+
+tests/test_rc177_production_acceptance.py:45: AssertionError
+___________________________ test_version_consistency ___________________________
+
+    def test_version_consistency():
+        import tomllib
+        from vnvoice import __version__
+>       assert tomllib.loads((ROOT/'pyproject.toml').read_text(encoding="utf-8"))['project']['version']==__version__
+E       AssertionError: assert '18.0.6rc199' == '18.0.6rc198'
+E         
+E         - 18.0.6rc198
+E         ?           ^
+E         + 18.0.6rc199
+E         ?           ^
+
+tests/test_release_170.py:15: AssertionError
+_____________________________ test_workspace_patch _____________________________
+
+    def test_workspace_patch():
+        source = (ROOT / 'src/vnvoice/main.py').read_text(encoding='utf-8')
+        ast.parse(source)
+        assert 'inspector_scroll=QScrollArea()' not in source
+        for marker in ('_subtitle_remove_analyze', '_subtitle_coords_changed',
+                       "Không thể ghi đè lên video nguồn", "_remove_source_size=None",
+                       'math.isfinite(duration)', 'root.addWidget(main, 1)'):
+            assert marker in source, marker
+>       assert tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding="utf-8"))["project"]["version"] == __version__
+E       AssertionError: assert '18.0.6rc199' == '18.0.6rc198'
+E         
+E         - 18.0.6rc198
+E         ?           ^
+E         + 18.0.6rc199
+E         ?           ^
+
+tests/test_workspace_12322_static.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pipeline_v3.py::test_resume_skips_completed_chunks - AttributeError: 'FakeEngine' object has no attribute 'ready'
+FAILED tests/test_rc177_production_acceptance.py::test_portable_build_name_matches_verifier - assert (('VNVoice_Studio_18_RC198' + '.exe') in 'param(\n [string]$FFmpegBin = "",\n [string]$Whisper = "small",\n [string]$VieNeuRepo = "",\n [switch]$SkipModelDownl...andidate.zip\') -Force }\nWrite-Host \'CANDIDATE ONLY. Test ALL AI functions without Internet before distribution.\'\n')
+FAILED tests/test_release_170.py::test_version_consistency - AssertionError: assert '18.0.6rc199' == '18.0.6rc198'
+  
+  - 18.0.6rc198
+  ?           ^
+  + 18.0.6rc199
+  ?           ^
+FAILED tests/test_workspace_12322_static.py::test_workspace_patch - AssertionError: assert '18.0.6rc199' == '18.0.6rc198'
+  
+  - 18.0.6rc198
+  ?           ^
+  + 18.0.6rc199
+  ?           ^
+4 failed, 2118 passed, 6 skipped in 115.11s (0:01:55)

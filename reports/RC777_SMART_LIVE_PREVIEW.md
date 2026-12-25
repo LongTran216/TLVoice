@@ -1,0 +1,2 @@
+# RC777 – Smart Live Preview
+On-demand still composition from existing Qt decoded frame. Shared normalized crop/contain geometry, interactive fit selection, optional portrait caption guides using existing ASS bounds. No FFmpeg or extra player for layout preview. Blur approximation only; pixel rounding, non-square pixels, rotation and actual caption rendering may differ. No continuous playback, tracking, drag crop or Windows Qt validation. Existing 20s encoded preview remains authoritative. Targeted tests and compile checks only.

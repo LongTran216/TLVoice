@@ -1,0 +1,3 @@
+CODEC BENCH 279305 239034 {'codec': 'hevc', 'windows': [{'crf': 22, 'baseline_ssim': 0.9981, 'candidate_ssim': 0.998574, 'sample_savings': 0.2098975345653049, 'sample_seconds': 2.0, 'codec': 'hevc', 'clip': 0, 'start': 0.0}], 'reason': 'all_samples_passed'}
+.
+1 passed, 6 deselected in 5.77s

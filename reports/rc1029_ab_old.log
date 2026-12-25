@@ -1,0 +1,742 @@
+FFFFFFFFFFFFFFFFFFF.F.....F                                              [100%]
+=================================== FAILURES ===================================
+_______________________ test_retry_each_entry[pipeline] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_pipeline0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0ae0c2b0>
+name = 'pipeline'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:20: in <lambda>
+    if name == 'pipeline': return lambda: pipeline._write_json(p,PAYLOAD), p
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/pipeline.py:17: in _write_json
+    os.replace(tmp, path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_pipeline0/data.tmp')
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_pipeline0/data.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+_________________________ test_retry_each_entry[book] __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_book_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0ae0c8a0>
+name = 'book'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:21: in <lambda>
+    if name == 'book': return lambda: book_jobs._write_manifest(p,PAYLOAD), p
+                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/book_jobs.py:62: in _write_manifest
+    os.replace(temp, path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_book_0/data.tmp')
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_book_0/data.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+________________________ test_retry_each_entry[studio] _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_studio_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0afc2d50>
+name = 'studio'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:22: in <lambda>
+    if name == 'studio': return lambda: studio_sessions._write_json(p,PAYLOAD), p
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/studio_sessions.py:51: in _write_json
+    os.replace(tmp, path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_studio_0/data.json.tmp')
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_studio_0/data.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+______________________ test_retry_each_entry[preferences] ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_preferen0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0ad379b0>
+name = 'preferences'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:23: in <lambda>
+    if name == 'preferences': return lambda: preferences.save_preferences({'theme':'dark'},p), p
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/preferences.py:60: in save_preferences
+    os.replace(temp, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_preferen0/data.json.z7almpt_.tmp')
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_preferen0/data.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+________________________ test_retry_each_entry[casting] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_casting_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0afa8270>
+name = 'casting'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:26: in <lambda>
+    return lambda: speaker_casting.save_casting(v,root,[],{},locks={}),p
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/speaker_casting.py:204: in save_casting
+    temporary.replace(path)
+/usr/lib/python3.13/pathlib/_local.py:782: in replace
+    os.replace(self, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_casting_0/speaker_casting/3c2b2978e60b0100f208.tmp')
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_casting_0/speaker_casting/3c2b2978e60b0100f208.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+________________________ test_retry_each_entry[preset] _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_preset_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0acad350>
+name = 'preset'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:27: in <lambda>
+    if name == 'preset': return lambda: typography_preset.save_preset(p,{'schema':1,'style':S,'layout':P}),p
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/typography_preset.py:54: in save_preset
+    os.replace(name, path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '/tmp/pytest-of-root/pytest-34/test_retry_each_entry_preset_0/.caption-2osw9d4n.tmp'
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_preset_0/data.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+________________________ test_retry_each_entry[library] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_library_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0acad850>
+name = 'library'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:30: in <lambda>
+    return lambda: lib._write(ident,'Mẫu',{'schema':1,'style':S,'layout':P}),root/(ident+'.json')
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/typography_library.py:56: in _write
+    os.replace(tmp, path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '/tmp/pytest-of-root/pytest-34/test_retry_each_entry_library_0/.preset-oijy3urg.tmp'
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_library_0/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+________________________ test_retry_each_entry[history] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_history_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0acb1f40>
+name = 'history'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:33: in <lambda>
+    return lambda: h.record('Nhận dạng',PLAN,TELEMETRY,3),p
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/resource_forecast.py:112: in record
+    os.replace(name, self.path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '/tmp/pytest-of-root/pytest-34/test_retry_each_entry_history_0/.resource-ms64y0nq.tmp'
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_history_0/data.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+______________________ test_retry_each_entry[calibration] ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_calibrat0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0acb24e0>
+name = 'calibration'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:37: in <lambda>
+    return lambda: tts_calibration.save_threads(2,{'cpu':'test'}),p
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/tts_calibration.py:51: in save_threads
+    os.replace(staged, path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_calibrat0/.tts-calibration-gw0ozepl/settings.json')
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_calibrat0/data.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+________________________ test_retry_each_entry[quality] ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_quality_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0af86430>
+name = 'quality'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+>       result=run()
+               ^^^^^
+
+tests/test_rc1029_unified_storage.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1029_unified_storage.py:38: in <lambda>
+    if name == 'quality': return lambda: quality_center.record(root,'test',None),None
+                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/quality_center.py:31: in record
+    os.replace(tmp,root/name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '/tmp/pytest-of-root/pytest-34/test_retry_each_entry_quality_0/tmph5zrwa60.tmp'
+dst = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_quality_0/20261215T012318775318_8a609277f7fd4c9b8e427d2a3bf0f60f.json')
+
+    def replace(src,dst):
+        calls.append((Path(src),Path(dst)))
+        if len(calls)<3:
+>           exc=PermissionError('sharing'); exc.winerror=32; raise exc
+                                                             ^^^^^^^^^
+E           PermissionError: sharing
+
+tests/test_rc1029_unified_storage.py:50: PermissionError
+________________________ test_retry_each_entry[visual] _________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_visual_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0af87150>
+name = 'visual'
+
+    @pytest.mark.parametrize('name',NAMES)
+    def test_retry_each_entry(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append((Path(src),Path(dst)))
+            if len(calls)<3:
+                exc=PermissionError('sharing'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace)
+        monkeypatch.setattr(time,'sleep',lambda _:None)
+        result=run()
+>       assert len(calls)==3 and len(set(calls))==1
+E       AssertionError: assert (1 == 3)
+E        +  where 1 = len([(PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_visual_0/tmpf_5yfh8p'), PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_visual_0/data.json'))])
+
+tests/test_rc1029_unified_storage.py:55: AssertionError
+_______________ test_other_writer_temp_preserved[pipeline-.tmp] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0adcb930>
+name = 'pipeline', suffix = '.tmp'
+
+    @pytest.mark.parametrize('name,suffix',[('pipeline','.tmp'),('book','.tmp'),('studio','.json.tmp'),('casting','.tmp')])
+    def test_other_writer_temp_preserved(tmp_path,monkeypatch,name,suffix):
+        run,p=entry(name,tmp_path,monkeypatch)
+        other=p.with_suffix(suffix); other.write_bytes(b'other writer')
+        run()
+>       assert other.read_bytes()==b'other writer'
+               ^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1029_unified_storage.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv0/data.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv0/data.tmp'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+_________________ test_other_writer_temp_preserved[book-.tmp] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0acd59d0>
+name = 'book', suffix = '.tmp'
+
+    @pytest.mark.parametrize('name,suffix',[('pipeline','.tmp'),('book','.tmp'),('studio','.json.tmp'),('casting','.tmp')])
+    def test_other_writer_temp_preserved(tmp_path,monkeypatch,name,suffix):
+        run,p=entry(name,tmp_path,monkeypatch)
+        other=p.with_suffix(suffix); other.write_bytes(b'other writer')
+        run()
+>       assert other.read_bytes()==b'other writer'
+               ^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1029_unified_storage.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv1/data.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv1/data.tmp'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+______________ test_other_writer_temp_preserved[studio-.json.tmp] ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0acd4e90>
+name = 'studio', suffix = '.json.tmp'
+
+    @pytest.mark.parametrize('name,suffix',[('pipeline','.tmp'),('book','.tmp'),('studio','.json.tmp'),('casting','.tmp')])
+    def test_other_writer_temp_preserved(tmp_path,monkeypatch,name,suffix):
+        run,p=entry(name,tmp_path,monkeypatch)
+        other=p.with_suffix(suffix); other.write_bytes(b'other writer')
+        run()
+>       assert other.read_bytes()==b'other writer'
+               ^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1029_unified_storage.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv2/data.json.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv2/data.json.tmp'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+________________ test_other_writer_temp_preserved[casting-.tmp] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0acf0100>
+name = 'casting', suffix = '.tmp'
+
+    @pytest.mark.parametrize('name,suffix',[('pipeline','.tmp'),('book','.tmp'),('studio','.json.tmp'),('casting','.tmp')])
+    def test_other_writer_temp_preserved(tmp_path,monkeypatch,name,suffix):
+        run,p=entry(name,tmp_path,monkeypatch)
+        other=p.with_suffix(suffix); other.write_bytes(b'other writer')
+        run()
+>       assert other.read_bytes()==b'other writer'
+               ^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1029_unified_storage.py:67: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv3/speaker_casting/87f69b1f04d3b04e2342.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv3/speaker_casting/87f69b1f04d3b04e2342.tmp'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+___________________ test_history_failure_does_not_update_ram ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_history_failure_does_not_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0acf0470>
+
+    def test_history_failure_does_not_update_ram(tmp_path,monkeypatch):
+        h=resource_forecast.ResourceHistory(tmp_path/'history.json')
+        h.record('Nhận dạng',PLAN,TELEMETRY,3)
+        before=json.dumps(h.data); disk=h.path.read_bytes()
+        def fail(*a): raise OSError('disk error')
+        with monkeypatch.context() as m:
+            m.setattr(os,'replace',fail)
+            with pytest.raises(OSError): h.record('Nhận dạng',PLAN,TELEMETRY,4)
+>       assert json.dumps(h.data)==before and h.path.read_bytes()==disk
+E       assert ('{"[\\"Nh\\u1...drop": 500}]}' == '{"[\\"Nh\\u1...drop": 500}]}'
+E         
+E         Skipping 81 identical leading characters in diff, use -v to show
+E         - rop": 500}]}
+E         + rop": 500}, {"seconds": 4, "ram_drop": 500}]})
+
+tests/test_rc1029_unified_storage.py:79: AssertionError
+_________________ test_failed_publish_preserves_old[pipeline] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0afa2ad0>
+name = 'pipeline'
+
+    @pytest.mark.parametrize('name', ['pipeline','book','studio','preferences','casting','preset','library','history','calibration','visual'])
+    def test_failed_publish_preserves_old(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        p.write_bytes(b'old')
+        def fail(*a): raise OSError('disk error')
+        monkeypatch.setattr(os,'replace',fail)
+        if name=='visual': assert run() is False
+        else:
+            with pytest.raises(OSError): run()
+        assert p.read_bytes()==b'old'
+>       assert not list(tmp_path.rglob('*.tmp'))
+E       AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_0/data.tmp')]
+E        +  where [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_0/data.tmp')] = list(<map object at 0x7f0c0ac476d0>)
+E        +    where <map object at 0x7f0c0ac476d0> = rglob('*.tmp')
+E        +      where rglob = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_0').rglob
+
+tests/test_rc1029_unified_storage.py:96: AssertionError
+___________________ test_failed_publish_preserves_old[book] ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0ac7fec0>
+name = 'book'
+
+    @pytest.mark.parametrize('name', ['pipeline','book','studio','preferences','casting','preset','library','history','calibration','visual'])
+    def test_failed_publish_preserves_old(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        p.write_bytes(b'old')
+        def fail(*a): raise OSError('disk error')
+        monkeypatch.setattr(os,'replace',fail)
+        if name=='visual': assert run() is False
+        else:
+            with pytest.raises(OSError): run()
+        assert p.read_bytes()==b'old'
+>       assert not list(tmp_path.rglob('*.tmp'))
+E       AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_1/data.tmp')]
+E        +  where [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_1/data.tmp')] = list(<map object at 0x7f0c0ac46c50>)
+E        +    where <map object at 0x7f0c0ac46c50> = rglob('*.tmp')
+E        +      where rglob = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_1').rglob
+
+tests/test_rc1029_unified_storage.py:96: AssertionError
+__________________ test_failed_publish_preserves_old[studio] ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0ac93e50>
+name = 'studio'
+
+    @pytest.mark.parametrize('name', ['pipeline','book','studio','preferences','casting','preset','library','history','calibration','visual'])
+    def test_failed_publish_preserves_old(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        p.write_bytes(b'old')
+        def fail(*a): raise OSError('disk error')
+        monkeypatch.setattr(os,'replace',fail)
+        if name=='visual': assert run() is False
+        else:
+            with pytest.raises(OSError): run()
+        assert p.read_bytes()==b'old'
+>       assert not list(tmp_path.rglob('*.tmp'))
+E       AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_2/data.json.tmp')]
+E        +  where [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_2/data.json.tmp')] = list(<map object at 0x7f0c0ac44a90>)
+E        +    where <map object at 0x7f0c0ac44a90> = rglob('*.tmp')
+E        +      where rglob = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_2').rglob
+
+tests/test_rc1029_unified_storage.py:96: AssertionError
+__________________ test_failed_publish_preserves_old[casting] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0ad1d320>
+name = 'casting'
+
+    @pytest.mark.parametrize('name', ['pipeline','book','studio','preferences','casting','preset','library','history','calibration','visual'])
+    def test_failed_publish_preserves_old(tmp_path,monkeypatch,name):
+        run,p=entry(name,tmp_path,monkeypatch)
+        p.write_bytes(b'old')
+        def fail(*a): raise OSError('disk error')
+        monkeypatch.setattr(os,'replace',fail)
+        if name=='visual': assert run() is False
+        else:
+            with pytest.raises(OSError): run()
+        assert p.read_bytes()==b'old'
+>       assert not list(tmp_path.rglob('*.tmp'))
+E       AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_4/speaker_casting/85643c47783e4bf101d9.tmp')]
+E        +  where [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_4/speaker_casting/85643c47783e4bf101d9.tmp')] = list(<map object at 0x7f0c0ac45d80>)
+E        +    where <map object at 0x7f0c0ac45d80> = rglob('*.tmp')
+E        +      where rglob = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_4').rglob
+
+tests/test_rc1029_unified_storage.py:96: AssertionError
+____________________________ test_web_export_atomic ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-34/test_web_export_atomic0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0c0ad1d630>
+
+    def test_web_export_atomic(tmp_path,monkeypatch):
+        from vnvoice.video_tools import Cue
+        bundle=smart_translation.export_bundle([Cue(0,1000,'你好')],'zh','vi','film','')
+        target=tmp_path/'web.json'
+>       assert smart_translation.write_export_bundle(target,bundle)==target
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'vnvoice.smart_translation' has no attribute 'write_export_bundle'
+
+tests/test_rc1029_unified_storage.py:103: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[pipeline] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[book] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[studio] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[preferences] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[casting] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[preset] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[library] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[history] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[calibration] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[quality] - PermissionError: sharing
+FAILED tests/test_rc1029_unified_storage.py::test_retry_each_entry[visual] - AssertionError: assert (1 == 3)
+ +  where 1 = len([(PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_visual_0/tmpf_5yfh8p'), PosixPath('/tmp/pytest-of-root/pytest-34/test_retry_each_entry_visual_0/data.json'))])
+FAILED tests/test_rc1029_unified_storage.py::test_other_writer_temp_preserved[pipeline-.tmp] - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv0/data.tmp'
+FAILED tests/test_rc1029_unified_storage.py::test_other_writer_temp_preserved[book-.tmp] - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv1/data.tmp'
+FAILED tests/test_rc1029_unified_storage.py::test_other_writer_temp_preserved[studio-.json.tmp] - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv2/data.json.tmp'
+FAILED tests/test_rc1029_unified_storage.py::test_other_writer_temp_preserved[casting-.tmp] - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-34/test_other_writer_temp_preserv3/speaker_casting/87f69b1f04d3b04e2342.tmp'
+FAILED tests/test_rc1029_unified_storage.py::test_history_failure_does_not_update_ram - assert ('{"[\\"Nh\\u1...drop": 500}]}' == '{"[\\"Nh\\u1...drop": 500}]}'
+  
+  Skipping 81 identical leading characters in diff, use -v to show
+  - rop": 500}]}
+  + rop": 500}, {"seconds": 4, "ram_drop": 500}]})
+FAILED tests/test_rc1029_unified_storage.py::test_failed_publish_preserves_old[pipeline] - AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_0/data.tmp')]
+ +  where [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_0/data.tmp')] = list(<map object at 0x7f0c0ac476d0>)
+ +    where <map object at 0x7f0c0ac476d0> = rglob('*.tmp')
+ +      where rglob = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_0').rglob
+FAILED tests/test_rc1029_unified_storage.py::test_failed_publish_preserves_old[book] - AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_1/data.tmp')]
+ +  where [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_1/data.tmp')] = list(<map object at 0x7f0c0ac46c50>)
+ +    where <map object at 0x7f0c0ac46c50> = rglob('*.tmp')
+ +      where rglob = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_1').rglob
+FAILED tests/test_rc1029_unified_storage.py::test_failed_publish_preserves_old[studio] - AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_2/data.json.tmp')]
+ +  where [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_2/data.json.tmp')] = list(<map object at 0x7f0c0ac44a90>)
+ +    where <map object at 0x7f0c0ac44a90> = rglob('*.tmp')
+ +      where rglob = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_2').rglob
+FAILED tests/test_rc1029_unified_storage.py::test_failed_publish_preserves_old[casting] - AssertionError: assert not [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_4/speaker_casting/85643c47783e4bf101d9.tmp')]
+ +  where [PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_4/speaker_casting/85643c47783e4bf101d9.tmp')] = list(<map object at 0x7f0c0ac45d80>)
+ +    where <map object at 0x7f0c0ac45d80> = rglob('*.tmp')
+ +      where rglob = PosixPath('/tmp/pytest-of-root/pytest-34/test_failed_publish_preserves_4').rglob
+FAILED tests/test_rc1029_unified_storage.py::test_web_export_atomic - AttributeError: module 'vnvoice.smart_translation' has no attribute 'write_export_bundle'
+21 failed, 6 passed in 0.48s

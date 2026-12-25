@@ -1,0 +1,554 @@
+{
+  "schema": 1,
+  "model": {
+    "model.bin": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+    "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+    "config.json": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8",
+    "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+  },
+  "manifest_sha256": "70736a3fddcf8094aed49913a4ec28fe04a4ecf9088ddb32f1e4d3a213d82a27",
+  "cases": [
+    {
+      "lang": "vi",
+      "index": 0,
+      "source_sha256": "33318a8f837de6c2953248729f658292c31520b57aa36ee0fe55c234d55c4b54",
+      "audio_sha256": "95985f017718f3a9f10dec87231fb4e2d348a10ca3b7415eb787eb6ae55e998c",
+      "reference": "Văn hóa và bộ lạc cổ xưa đã bắt đầu giữ những con vật này để dễ lấy sữa, tóc, thịt, và da.",
+      "seconds": 11.34,
+      "mode": "clean",
+      "route": "raw",
+      "preprocess_seconds": 0.5527000559998214,
+      "raw": {
+        "hyp": "Văn hóa, và bộ lạc cố xưa đã bắt đầu giữ những câu bật này, để dễ lấy sửa, tốt, thật và dễ.",
+        "elapsed": 0.5582696820001729,
+        "ce": 9,
+        "cn": 64,
+        "we": 7,
+        "wn": 23,
+        "segments": [
+          {
+            "start": 1.620000000000001,
+            "end": 10.02,
+            "text": " Văn hóa, và bộ lạc cố xưa đã bắt đầu giữ những câu bật này, để dễ lấy sửa, tốt, thật và dễ."
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Văn hóa, và bộ lạc cố xưa đã bắt đầu giữ những câu bật này, để dễ lấy sửa, tốt, thật và dễ.",
+        "elapsed": 0.5582696820001729,
+        "ce": 9,
+        "cn": 64,
+        "we": 7,
+        "wn": 23,
+        "segments": [
+          {
+            "start": 1.620000000000001,
+            "end": 10.02,
+            "text": " Văn hóa, và bộ lạc cố xưa đã bắt đầu giữ những câu bật này, để dễ lấy sửa, tốt, thật và dễ."
+          }
+        ],
+        "reused": true
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 0,
+      "source_sha256": "33318a8f837de6c2953248729f658292c31520b57aa36ee0fe55c234d55c4b54",
+      "audio_sha256": "b424ab4949a0ade37f21e03947ef5eb22ac287ee123bc3d385179d5dfc69e5c9",
+      "reference": "Văn hóa và bộ lạc cổ xưa đã bắt đầu giữ những con vật này để dễ lấy sữa, tóc, thịt, và da.",
+      "seconds": 11.34,
+      "mode": "noise",
+      "route": "two_flank_background",
+      "preprocess_seconds": 0.019332477000034487,
+      "raw": {
+        "hyp": "Bây giờ, mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ b",
+        "elapsed": 2.047213830999908,
+        "ce": 539,
+        "cn": 64,
+        "we": 185,
+        "wn": 23,
+        "segments": [
+          {
+            "start": 0.0,
+            "end": 11.32,
+            "text": " Bây giờ, mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ không có thể bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ bây giờ mình sẽ b"
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ",
+        "elapsed": 2.234770000000026,
+        "ce": 329,
+        "cn": 64,
+        "we": 112,
+        "wn": 23,
+        "segments": [
+          {
+            "start": 1.259999999999999,
+            "end": 11.32,
+            "text": " Bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ, bây giờ"
+          }
+        ]
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 1,
+      "source_sha256": "3211626fb751053176762108ee6825501ddd4400aff42ce9633f83c71b07d1de",
+      "audio_sha256": "1a4ee09aae3fbfacd996a1c89a6e61117ce310e88dab95bc5cbc1dea08f68d4c",
+      "reference": "Đối với Springboks, trận này đã giúp đội tuyển kết thúc chuỗi thua 5 trận liền.",
+      "seconds": 7.26,
+      "mode": "clean",
+      "route": "raw",
+      "preprocess_seconds": 0.001342406000048868,
+      "raw": {
+        "hyp": "Đời ơi, spring bốc, tăng này đã giúp đổi tiếng các tốt chú thua năm cạnh liền.",
+        "elapsed": 0.4193227079999815,
+        "ce": 29,
+        "cn": 62,
+        "we": 12,
+        "wn": 16,
+        "segments": [
+          {
+            "start": 1.6600000000000001,
+            "end": 6.48,
+            "text": " Đời ơi, spring bốc, tăng này đã giúp đổi tiếng các tốt chú thua năm cạnh liền."
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Đời ơi, spring bốc, tăng này đã giúp đổi tiếng các tốt chú thua năm cạnh liền.",
+        "elapsed": 0.4193227079999815,
+        "ce": 29,
+        "cn": 62,
+        "we": 12,
+        "wn": 16,
+        "segments": [
+          {
+            "start": 1.6600000000000001,
+            "end": 6.48,
+            "text": " Đời ơi, spring bốc, tăng này đã giúp đổi tiếng các tốt chú thua năm cạnh liền."
+          }
+        ],
+        "reused": true
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 1,
+      "source_sha256": "3211626fb751053176762108ee6825501ddd4400aff42ce9633f83c71b07d1de",
+      "audio_sha256": "66765174d9879ce97beb0eef46ed14126040b9602e7c43251a4c720475e69935",
+      "reference": "Đối với Springboks, trận này đã giúp đội tuyển kết thúc chuỗi thua 5 trận liền.",
+      "seconds": 7.26,
+      "mode": "noise",
+      "route": "two_flank_background",
+      "preprocess_seconds": 0.01559727800008659,
+      "raw": {
+        "hyp": "Nó nơi sẽ trình bụt, tâm nơi mẹn được gặp nhìn được bụt bụt bụt bụt là mẹn tâm lạy.",
+        "elapsed": 0.5135811750001267,
+        "ce": 54,
+        "cn": 62,
+        "we": 20,
+        "wn": 16,
+        "segments": [
+          {
+            "start": 1.6600000000000006,
+            "end": 3.58,
+            "text": " Nó nơi sẽ trình bụt,"
+          },
+          {
+            "start": 3.7,
+            "end": 6.46,
+            "text": " tâm nơi mẹn được gặp nhìn được bụt bụt bụt bụt là mẹn tâm lạy."
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Lời ơi, bình bộ, tầm nơi là tựa kiếm thật của 4 lần tầm lên.",
+        "elapsed": 0.43184304399983375,
+        "ce": 47,
+        "cn": 62,
+        "we": 16,
+        "wn": 16,
+        "segments": [
+          {
+            "start": 1.52,
+            "end": 6.38,
+            "text": " Lời ơi, bình bộ, tầm nơi là tựa kiếm thật của 4 lần tầm lên."
+          }
+        ]
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 2,
+      "source_sha256": "43febdf828f97a7efc3a45180a99d76747d3c45bf9143fbf8bf62d7c0adedc26",
+      "audio_sha256": "6d4f26c278ab6b3dd21f6efe63c58b9366bfce3ddf189472c2de8eb5cdedc7f3",
+      "reference": "Nó cũng tấn công mọi thứ trong nước; ngay cả khủng long khổng lồ như T. rex cũng không phải là đối thủ với nó.",
+      "seconds": 10.02,
+      "mode": "clean",
+      "route": "raw",
+      "preprocess_seconds": 0.0014555870000094728,
+      "raw": {
+        "hyp": "Nó cũng tâm cầu ngoài thứ trong nước, ngay cả khổn lòng khổn lòng như tiết, cũng không phải là nó thậu với nó.",
+        "elapsed": 0.5638270249999096,
+        "ce": 21,
+        "cn": 83,
+        "we": 11,
+        "wn": 25,
+        "segments": [
+          {
+            "start": 1.2200000000000013,
+            "end": 9.04,
+            "text": " Nó cũng tâm cầu ngoài thứ trong nước, ngay cả khổn lòng khổn lòng như tiết, cũng không phải là nó thậu với nó."
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Nó cũng tâm cầu ngoài thứ trong nước, ngay cả khổn lòng khổn lòng như tiết, cũng không phải là nó thậu với nó.",
+        "elapsed": 0.5638270249999096,
+        "ce": 21,
+        "cn": 83,
+        "we": 11,
+        "wn": 25,
+        "segments": [
+          {
+            "start": 1.2200000000000013,
+            "end": 9.04,
+            "text": " Nó cũng tâm cầu ngoài thứ trong nước, ngay cả khổn lòng khổn lòng như tiết, cũng không phải là nó thậu với nó."
+          }
+        ],
+        "reused": true
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 2,
+      "source_sha256": "43febdf828f97a7efc3a45180a99d76747d3c45bf9143fbf8bf62d7c0adedc26",
+      "audio_sha256": "f0dd5eea5977f7271bbabfa25c1c30fbf88a50be72dd663c39537b2eddd4e300",
+      "reference": "Nó cũng tấn công mọi thứ trong nước; ngay cả khủng long khổng lồ như T. rex cũng không phải là đối thủ với nó.",
+      "seconds": 10.02,
+      "mode": "noise",
+      "route": "two_flank_background",
+      "preprocess_seconds": 0.01827032500000314,
+      "raw": {
+        "hyp": "Nó có một tâm cơm mọi dưới tâm lưu Này gặp một lòng cơm lòng đi dưới Con con bán là hơi con bán là hơi con bán lòng",
+        "elapsed": 0.5177498830000786,
+        "ce": 69,
+        "cn": 83,
+        "we": 26,
+        "wn": 25,
+        "segments": [
+          {
+            "start": 1.2800000000000005,
+            "end": 4.32,
+            "text": " Nó có một tâm cơm mọi dưới tâm lưu"
+          },
+          {
+            "start": 4.32,
+            "end": 6.64,
+            "text": " Này gặp một lòng cơm lòng đi dưới"
+          },
+          {
+            "start": 6.64,
+            "end": 8.86,
+            "text": " Con con bán là hơi con bán là hơi con bán lòng"
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Nó cũng rất cơm mọi thứ trong nước, ai đạc cũng lòng khẩn lòng như thế, cũng không phải là rất khẩn mấy nọ.",
+        "elapsed": 0.44200978300000315,
+        "ce": 32,
+        "cn": 83,
+        "we": 14,
+        "wn": 25,
+        "segments": [
+          {
+            "start": 1.2599999999999996,
+            "end": 8.8,
+            "text": " Nó cũng rất cơm mọi thứ trong nước, ai đạc cũng lòng khẩn lòng như thế, cũng không phải là rất khẩn mấy nọ."
+          }
+        ]
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 3,
+      "source_sha256": "cca46c77040d86068a55feef4ef95b21289afba255b4a8db8b00d878545cf33f",
+      "audio_sha256": "b282cd195959ec7eceded37c7a58f4398200cda2967cf649efbb2504bb16da89",
+      "reference": "Số người có mặt quá lớn nên việc mọi người tới được nơi tổ chức lễ tang tại Quảng trường Thánh Peter là không thể.",
+      "seconds": 11.16,
+      "mode": "clean",
+      "route": "raw",
+      "preprocess_seconds": 0.0012953650000326888,
+      "raw": {
+        "hyp": "Sống người có mặt quá lớn nâng việc mọi người tới được nơi tổ chất lấy tay tại quán trường khánh biệt là không thể.",
+        "elapsed": 0.47231484000008095,
+        "ce": 18,
+        "cn": 89,
+        "we": 8,
+        "wn": 25,
+        "segments": [
+          {
+            "start": 1.9799999999999986,
+            "end": 7.66,
+            "text": " Sống người có mặt quá lớn nâng việc mọi người tới được nơi tổ chất lấy tay"
+          },
+          {
+            "start": 7.66,
+            "end": 9.96,
+            "text": " tại quán trường khánh biệt là không thể."
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Sống người có mặt quá lớn nâng việc mọi người tới được nơi tổ chất lấy tay tại quán trường khánh biệt là không thể.",
+        "elapsed": 0.47231484000008095,
+        "ce": 18,
+        "cn": 89,
+        "we": 8,
+        "wn": 25,
+        "segments": [
+          {
+            "start": 1.9799999999999986,
+            "end": 7.66,
+            "text": " Sống người có mặt quá lớn nâng việc mọi người tới được nơi tổ chất lấy tay"
+          },
+          {
+            "start": 7.66,
+            "end": 9.96,
+            "text": " tại quán trường khánh biệt là không thể."
+          }
+        ],
+        "reused": true
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 3,
+      "source_sha256": "cca46c77040d86068a55feef4ef95b21289afba255b4a8db8b00d878545cf33f",
+      "audio_sha256": "6aa4bc32b4c157938f030deb82ace9d4d453adf064080c0a0176cb0d8a120ecd",
+      "reference": "Số người có mặt quá lớn nên việc mọi người tới được nơi tổ chức lễ tang tại Quảng trường Thánh Peter là không thể.",
+      "seconds": 11.16,
+      "mode": "noise",
+      "route": "two_flank_background",
+      "preprocess_seconds": 0.018190022999988287,
+      "raw": {
+        "hyp": "Chóng đôi có mặt, quan lớm nơi bị phóng, tối được nơi tối trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại tr",
+        "elapsed": 2.240545572000201,
+        "ce": 401,
+        "cn": 89,
+        "we": 141,
+        "wn": 25,
+        "segments": [
+          {
+            "start": 2.1399999999999997,
+            "end": 11.14,
+            "text": " Chóng đôi có mặt, quan lớm nơi bị phóng, tối được nơi tối trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại trở lại tr"
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Trong người có mặt, quá lớn mà người được mọi người tới được là tổ chất của ai thành tại ngoan trình như vì tơi là",
+        "elapsed": 0.37743455800000447,
+        "ce": 48,
+        "cn": 89,
+        "we": 16,
+        "wn": 25,
+        "segments": [
+          {
+            "start": 2.1200000000000006,
+            "end": 9.42,
+            "text": " Trong người có mặt, quá lớn mà người được mọi người tới được là tổ chất của ai thành tại ngoan trình như vì tơi là"
+          }
+        ]
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 4,
+      "source_sha256": "37e2cb772dbdc7c4cc70aece3e508a3c56ff2cf7519f8e28d2b7e310d77fdeda",
+      "audio_sha256": "78f6296e6acb81d7007e33f9ee225cecc990093cd29e998ee6043f6e91b0b3de",
+      "reference": "Châu Âu là lục địa tương đối nhỏ nhưng có nhiều quốc gia độc lập. Thông thường, việc đi qua nhiều quốc gia đồng nghĩa với việc phải xin thị thực và xét hộ chiếu nhiều lần.",
+      "seconds": 14.88,
+      "mode": "clean",
+      "route": "raw",
+      "preprocess_seconds": 0.0012803820000044652,
+      "raw": {
+        "hyp": "Chào là lục đẹt tương nói nhỏ, nhưng có nhiều quốc gia độc lập. Thông thường, việc đi qua nhiều quốc gia nồng nghếm với việc phải sinh thị thức mà sẽ hỏ chứ như lần.",
+        "elapsed": 0.48560984499999904,
+        "ce": 25,
+        "cn": 132,
+        "we": 13,
+        "wn": 37,
+        "segments": [
+          {
+            "start": 1.2999999999999996,
+            "end": 5.44,
+            "text": " Chào là lục đẹt tương nói nhỏ, nhưng có nhiều quốc gia độc lập."
+          },
+          {
+            "start": 6.28,
+            "end": 13.46,
+            "text": " Thông thường, việc đi qua nhiều quốc gia nồng nghếm với việc phải sinh thị thức mà sẽ hỏ chứ như lần."
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Chào là lục đẹt tương nói nhỏ, nhưng có nhiều quốc gia độc lập. Thông thường, việc đi qua nhiều quốc gia nồng nghếm với việc phải sinh thị thức mà sẽ hỏ chứ như lần.",
+        "elapsed": 0.48560984499999904,
+        "ce": 25,
+        "cn": 132,
+        "we": 13,
+        "wn": 37,
+        "segments": [
+          {
+            "start": 1.2999999999999996,
+            "end": 5.44,
+            "text": " Chào là lục đẹt tương nói nhỏ, nhưng có nhiều quốc gia độc lập."
+          },
+          {
+            "start": 6.28,
+            "end": 13.46,
+            "text": " Thông thường, việc đi qua nhiều quốc gia nồng nghếm với việc phải sinh thị thức mà sẽ hỏ chứ như lần."
+          }
+        ],
+        "reused": true
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 4,
+      "source_sha256": "37e2cb772dbdc7c4cc70aece3e508a3c56ff2cf7519f8e28d2b7e310d77fdeda",
+      "audio_sha256": "fd8665edc843de52517fec4b2e581e6b11d51f0b7ecc2ef13330d764706f5525",
+      "reference": "Châu Âu là lục địa tương đối nhỏ nhưng có nhiều quốc gia độc lập. Thông thường, việc đi qua nhiều quốc gia đồng nghĩa với việc phải xin thị thực và xét hộ chiếu nhiều lần.",
+      "seconds": 14.88,
+      "mode": "noise",
+      "route": "two_flank_background",
+      "preprocess_seconds": 0.018435481000096843,
+      "raw": {
+        "hyp": "Đó là một người tên bà nhỏ Nhưng con như vật nhanh bà Không thử Để vui như vật nhanh bà Nó như vật nhanh bà Nó như vật nhanh bà Để vui như vật nhanh bà",
+        "elapsed": 0.5159024500001124,
+        "ce": 100,
+        "cn": 132,
+        "we": 35,
+        "wn": 37,
+        "segments": [
+          {
+            "start": 1.0399999999999998,
+            "end": 3.22,
+            "text": " Đó là một người tên bà nhỏ"
+          },
+          {
+            "start": 3.8,
+            "end": 5.98,
+            "text": " Nhưng con như vật nhanh bà"
+          },
+          {
+            "start": 5.98,
+            "end": 6.86,
+            "text": " Không thử"
+          },
+          {
+            "start": 6.86,
+            "end": 9.82,
+            "text": " Để vui như vật nhanh bà"
+          },
+          {
+            "start": 9.82,
+            "end": 10.26,
+            "text": " Nó như vật nhanh bà"
+          },
+          {
+            "start": 10.26,
+            "end": 10.6,
+            "text": " Nó như vật nhanh bà"
+          },
+          {
+            "start": 10.6,
+            "end": 14.84,
+            "text": " Để vui như vật nhanh bà"
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Đó là lúc niềm tinh gái nhỏ, nhưng có nhiều vất ngàn ở lại. Không thử, được người ngoài để vất ngàn, nó có nhiều trái xin tình cần ngon xe. Anh tinh người ngoài.",
+        "elapsed": 0.48638932600010776,
+        "ce": 91,
+        "cn": 132,
+        "we": 31,
+        "wn": 37,
+        "segments": [
+          {
+            "start": 1.1200000000000003,
+            "end": 5.6,
+            "text": " Đó là lúc niềm tinh gái nhỏ, nhưng có nhiều vất ngàn ở lại."
+          },
+          {
+            "start": 6.18,
+            "end": 11.94,
+            "text": " Không thử, được người ngoài để vất ngàn, nó có nhiều trái xin tình cần ngon xe."
+          },
+          {
+            "start": 12.62,
+            "end": 13.38,
+            "text": " Anh tinh người ngoài."
+          }
+        ]
+      }
+    },
+    {
+      "lang": "vi",
+      "index": 5,
+      "source_sha256": "8ac66d54510d2481167b649134d4674708e9fc2b6aa3890287a98f5fa83db313",
+      "audio_sha256": "2b20e88a664aed02bdc2e7465b07ea730bf9f12ed595fca8a026d25024b0fc5f",
+      "reference": "Mọi danh từ, kế bên từ Sie dành cho bạn, luôn bắt đầu bằng một chữ viết hoa, ngay cả khi ở giữa câu.",
+      "seconds": 10.02,
+      "mode": "clean",
+      "route": "raw",
+      "preprocess_seconds": 0.001221803000134969,
+      "raw": {
+        "hyp": "Mỗi dân tầy, cơ gần tầy xí, dân chơ bản, luôn mất đau bằng mọt chữ biết qua, ngày cơ thầy. A giữa cao.",
+        "elapsed": 0.4508528680000836,
+        "ce": 32,
+        "cn": 73,
+        "we": 20,
+        "wn": 24,
+        "segments": [
+          {
+            "start": 0.6399999999999999,
+            "end": 8.2,
+            "text": " Mỗi dân tầy, cơ gần tầy xí, dân chơ bản, luôn mất đau bằng mọt chữ biết qua, ngày cơ thầy."
+          },
+          {
+            "start": 8.66,
+            "end": 9.36,
+            "text": " A giữa cao."
+          }
+        ]
+      },
+      "adaptive": {
+        "hyp": "Mỗi dân tầy, cơ gần tầy xí, dân chơ bản, luôn mất đau bằng mọt chữ biết qua, ngày cơ thầy. A giữa cao.",
+        "elapsed": 0.4508528680000836,
+        "ce": 32,
+        "cn": 73,
+        "we": 20,
+        "wn": 24,
+        "segments": [
+          {
+            "start": 0.6399999999999999,
+            "end": 8.2,
+            "text": " Mỗi dân tầy, cơ gần tầy xí, dân chơ bản, luôn mất đau bằng mọt chữ biết qua, ngày cơ thầy."
+          },
+          {
+            "start": 8.66,
+            "end": 9.36,
+            "text": " A giữa cao."
+          }
+        ],
+        "reused": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "characters": 637185,
+  "segments": 5949,
+  "simulated_api": true,
+  "runs": [
+    {
+      "run": 1,
+      "seconds": 0.136,
+      "eligible": 2199,
+      "calls": 30,
+      "submitted": 276,
+      "accepted": 0,
+      "changed": 0,
+      "failed": false,
+      "rejected": 276,
+      "cached_calls": 0,
+      "completed_groups": 30,
+      "remaining_groups": 206,
+      "total_groups": 236,
+      "planned_groups": 236
+    },
+    {
+      "run": 2,
+      "seconds": 0.141,
+      "eligible": 2199,
+      "calls": 30,
+      "submitted": 565,
+      "accepted": 0,
+      "changed": 0,
+      "failed": false,
+      "rejected": 565,
+      "cached_calls": 30,
+      "completed_groups": 60,
+      "remaining_groups": 176,
+      "total_groups": 236,
+      "planned_groups": 236
+    },
+    {
+      "run": 3,
+      "seconds": 0.211,
+      "eligible": 2199,
+      "calls": 30,
+      "submitted": 854,
+      "accepted": 0,
+      "changed": 0,
+      "failed": false,
+      "rejected": 854,
+      "cached_calls": 60,
+      "completed_groups": 90,
+      "remaining_groups": 146,
+      "total_groups": 236,
+      "planned_groups": 236
+    }
+  ]
+}

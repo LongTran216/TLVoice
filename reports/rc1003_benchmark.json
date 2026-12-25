@@ -1,0 +1,43 @@
+{
+  "system": "Linux",
+  "python": "3.12.16",
+  "median_runs": 3,
+  "results": [
+    {
+      "task": "profile selection",
+      "cues": 500,
+      "rc1002_ms": 12.5163,
+      "rc1003_ms": 0.2022
+    },
+    {
+      "task": "200 group delta calculations",
+      "cues": 500,
+      "rc1002_ms": 15.9203,
+      "rc1003_ms": 0.3207
+    },
+    {
+      "task": "profile selection",
+      "cues": 2000,
+      "rc1002_ms": 223.0784,
+      "rc1003_ms": 0.6807
+    },
+    {
+      "task": "200 group delta calculations",
+      "cues": 2000,
+      "rc1002_ms": 48.5297,
+      "rc1003_ms": 0.4079
+    },
+    {
+      "task": "profile selection",
+      "cues": 5000,
+      "rc1002_ms": 1296.6678,
+      "rc1003_ms": 1.4775
+    },
+    {
+      "task": "200 group delta calculations",
+      "cues": 5000,
+      "rc1002_ms": 107.9101,
+      "rc1003_ms": 0.7353
+    }
+  ]
+}

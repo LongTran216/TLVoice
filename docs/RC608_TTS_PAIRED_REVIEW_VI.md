@@ -1,0 +1,3 @@
+# RC608 – Đối chứng nội dung TTS
+
+Đóng VNVoice, chạy `BENCHMARK_TTS_PRECISION.bat --output D:\TTS_RC608 --threads 4 --repeats 3 --verify-asr`. Thư mục phải chưa tồn tại. Cần bộ model FP32, INT8 và Whisper Medium, Turbo hoặc Small đã cài; yêu cầu VNNI như RC607. Hai worker TTS kết thúc trước khi Whisper được nạp. Báo cáo comparison.json thêm asr_review với CER từng cặp, CER trung bình, số cặp INT8 sai khác nhiều hơn FP32 và số lượt ASR. Nếu kiểm chứng lỗi, báo cáo timing đã lưu vẫn còn. CER chỉ là tín hiệu tham khảo, không thay thế nghe thử. Không tự động bật INT8; không thay đổi engine sản xuất. 182 kiểm thử chọn lọc đạt; chưa chạy model thật, GUI Windows hoặc hồi quy toàn hệ thống.

@@ -1,0 +1,2 @@
+# RC183 validation
+66 selected tests passed in 8.11s, including four new regression tests. Exact cross-stage PCM/text reuse verified using a simulated CTC engine and real WAV fixture; no PCM reread on cache hit. Malformed scalar result rejected; protected karaoke cue unchanged. Existing checkpoint identity is still computed separately for each stage to protect against source/model change. No full-suite, actual model inference, Windows Qt, or portable runtime acceptance claimed. No end-to-end speed measurement. Existing feature defaults unchanged.

@@ -1,0 +1,25 @@
+
+test_budget_and_cache (test_rc1076_architecture.SharedSession.test_budget_and_cache) ... ok
+test_checkpoint_write_error_disables_cache (test_rc1076_architecture.SharedSession.test_checkpoint_write_error_disables_cache) ... ok
+test_context_rejected_does_not_consume_budget (test_rc1076_architecture.SharedSession.test_context_rejected_does_not_consume_budget) ... ok
+test_invalid_reply_not_cached (test_rc1076_architecture.SharedSession.test_invalid_reply_not_cached) ... ok
+test_permanent_identity_error (test_rc1076_architecture.SharedSession.test_permanent_identity_error) ... ok
+test_prepare_not_run_without_targets (test_rc1076_architecture.SharedSession.test_prepare_not_run_without_targets) ... ok
+test_service_latch (test_rc1076_architecture.SharedSession.test_service_latch) ... ok
+test_callback_stale_rejected (test_rc1076_architecture.Workspace.test_callback_stale_rejected) ... ok
+test_callback_success_and_failure (test_rc1076_architecture.Workspace.test_callback_success_and_failure) ... ok
+test_counts_are_disjoint (test_rc1076_architecture.Workspace.test_counts_are_disjoint) ... ok
+test_enqueue_exception_unlocks (test_rc1076_architecture.Workspace.test_enqueue_exception_unlocks) ... ok
+test_late_previous_failure_does_not_unlock_new (test_rc1076_architecture.Workspace.test_late_previous_failure_does_not_unlock_new) ... ok
+test_old_ui_contracts (test_rc1076_architecture.Workspace.test_old_ui_contracts) ... ok
+test_partition (test_rc1076_architecture.Workspace.test_partition) ... ok
+test_publish_atomic_reject_bad_source (test_rc1076_architecture.Workspace.test_publish_atomic_reject_bad_source) ... ok
+test_restore_validates_before_edit (test_rc1076_architecture.Workspace.test_restore_validates_before_edit) ... ok
+test_static_routes (test_rc1076_architecture.Workspace.test_static_routes) ... ok
+test_ticket_revision (test_rc1076_architecture.Workspace.test_ticket_revision) ... ok
+test_wrong_context_and_double_begin (test_rc1076_architecture.Workspace.test_wrong_context_and_double_begin) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.208s
+
+OK

@@ -1,0 +1,2 @@
+# RC263 – Startup Scope Recovery
+Fixes NameError in MainWindow._video_ai_tab: panel_open is local to _video_tab. Read the stored boolean directly from QSettings, preserve environment default and safe-start override, handle invalid settings. No model or algorithm changes. 56 selected tests passed, including 9 new regression cases executing the actual checkbox initialization statements with a fake settings object. Python compileall passed. PySide6 unavailable: full Qt startup and Windows acceptance not executed. Full suite not run.

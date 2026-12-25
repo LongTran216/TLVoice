@@ -1,0 +1,9 @@
+[
+  "tests/test_rc1013_identity_guard.py",
+  "tests/test_rc1033_precision_speaker.py",
+  "tests/test_rc1043_contextual_speaker.py",
+  "tests/test_rc192_embedding_cache.py",
+  "tests/test_rc223_contextual_speaker.py",
+  "tests/test_rc250_identity_verification.py",
+  "tests/test_rc478_rival_identity.py"
+]

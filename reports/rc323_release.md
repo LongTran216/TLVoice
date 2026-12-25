@@ -1,0 +1,4 @@
+# RC323 – Shared Audio & Music Integrity (source candidate)
+Baseline RC322. Shared audio staging rejects hardlink aliases of source. Shared FFmpeg runner inspects bounded full stderr for incomplete-source markers even on exit zero. Music signal inspection reuses absolute magnitude array per 65536-frame block; mathematical metrics unchanged. No dependency or model additions. Native TTS, ASR, Sherpa, dubbing, UI and story inference unchanged.
+
+Verification: 133 selected tests passed (6.71 s), including 3 new cases: hardlink protection, real truncated AAC/M4A with preservation of existing destination, and stereo float WAV signal metrics. 806 Python files parsed with AST. No end-to-end performance benchmark or native model inference performed. Full regression, Windows GUI/DPI, portable deployment and prior roadmap items pending. This is a limited source candidate, not completion of the proposed Deep System Performance scope.

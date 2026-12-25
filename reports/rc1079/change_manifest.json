@@ -1,0 +1,42 @@
+{
+  "baseline_version": "18.0.260rc1078",
+  "candidate_version": "18.0.261rc1079",
+  "added": [
+    "BENCHMARK_RC1079.bat",
+    "VERIFY_RC1079.bat",
+    "VERIFY_RC1079_FULL.bat",
+    "docs/RC1079_ADAPTIVE_RECOGNITION_QUALITY_VI.md",
+    "reports/rc1079/acceptance.json",
+    "reports/rc1079/architecture.json",
+    "reports/rc1079/architecture_refactor.log",
+    "reports/rc1079/benchmark.json",
+    "reports/rc1079/core.log",
+    "reports/rc1079/gap_cache_regression.log",
+    "reports/rc1079/outcome.log",
+    "reports/rc1079/quality_controller.log",
+    "reports/rc1079/recent.log",
+    "reports/rc1079/recognition_orchestrator.log",
+    "reports/rc1079/recovery_controller.log",
+    "scripts/benchmark_rc1079_quality.py",
+    "scripts/verify_rc1079.py",
+    "src/vnvoice/recognition_quality_controller.py",
+    "tests/test_rc1079_quality_controller.py"
+  ],
+  "removed": [],
+  "modified": [
+    "CHANGELOG.md",
+    "README.md",
+    "pyproject.toml",
+    "src/vnvoice/__init__.py",
+    "src/vnvoice/asr_recovery.py",
+    "src/vnvoice/main.py",
+    "src/vnvoice/recognition_outcome.py",
+    "src/vnvoice/recognition_recovery_state.py",
+    "src/vnvoice/recognition_workspace.py",
+    "src/vnvoice/subtitle_ai.py",
+    "tests/test_asr_stage_resume.py",
+    "tests/test_rc108_speech_production.py",
+    "tests/test_rc77_runtime.py",
+    "tests/test_rc94_speech_first.py"
+  ]
+}

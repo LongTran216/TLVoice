@@ -1,0 +1,1 @@
+RC4: window opacity bypasses global stylesheet; panel preview debounced 120 ms and flushed on release. Settings save behavior unchanged. Windows GUI not tested.

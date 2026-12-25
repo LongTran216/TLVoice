@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "version": "18.0.264rc1082",
+  "frozen": false,
+  "engine": "sherpa",
+  "model": "small",
+  "status": "failed",
+  "speech_sha256": "6621c404c38beaf188e706df2a3f915a2e7a97e3a36551031ac403303652077c",
+  "error": "ModuleNotFoundError: No module named 'soundfile'",
+  "seconds": 0.0039065759999630245
+}

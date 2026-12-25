@@ -1,0 +1,51 @@
+{
+  "synthetic_wav_20s": {
+    "separate": {
+      "seconds_per_call": [
+        0.12213,
+        0.116192
+      ],
+      "total_seconds": 0.238322,
+      "cache_hits": 0,
+      "recovered": false,
+      "decode_requests": 2
+    },
+    "shared": {
+      "seconds_per_call": [
+        0.123482,
+        0.00397
+      ],
+      "total_seconds": 0.127452,
+      "cache_hits": 1,
+      "recovered": false,
+      "decode_requests": 1
+    },
+    "pcm_byte_equal": true,
+    "note": "One cold-cache pair per mode; filesystem warm-up and media type affect timing. Decode requests are not FFmpeg subprocess counts for recovered AAC. No inference or RAM measurement."
+  },
+  "synthetic_mp4_180s": {
+    "separate": {
+      "seconds_per_call": [
+        0.273389,
+        0.274484
+      ],
+      "total_seconds": 0.547873,
+      "cache_hits": 0,
+      "recovered": false,
+      "decode_requests": 2
+    },
+    "shared": {
+      "seconds_per_call": [
+        0.229352,
+        0.00875
+      ],
+      "total_seconds": 0.238102,
+      "cache_hits": 1,
+      "recovered": false,
+      "decode_requests": 1
+    },
+    "pcm_byte_equal": true,
+    "note": "One cold-cache pair per mode; filesystem warm-up and media type affect timing. Decode requests are not FFmpeg subprocess counts for recovered AAC. No inference or RAM measurement."
+  },
+  "environment": "Linux Python 3.13.5, FFmpeg executable available; no full models or Qt"
+}

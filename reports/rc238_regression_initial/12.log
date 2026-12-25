@@ -1,0 +1,79 @@
+........ss.............................................................. [ 22%]
+........................................................................ [ 44%]
+........................................................................ [ 66%]
+.......................................................................F [ 88%]
+...................F................                                     [100%]
+=================================== FAILURES ===================================
+_____________________________ test_emotion_render ______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-107/test_emotion_render0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7efcf0d8b930>
+
+    def test_emotion_render(tmp_path,monkeypatch):
+        import vnvoice.service, vnvoice.chinese_asr, vnvoice.emotional_dubbing
+        from vnvoice.subtitle_dubbing import render_subtitle_dubbing
+        calls=[]
+        def synth(text,out,voice=''):
+            calls.append(voice);sf.write(out,np.sin(np.arange(12000)*.1)*.1,24000)
+        monkeypatch.setattr(vnvoice.service,'synthesize',synth)
+        monkeypatch.setattr(vnvoice.chinese_asr,'resolve_gap_verifier',lambda *a:('sensevoice',{'path':'fake'},''))
+        monkeypatch.setattr(vnvoice.chinese_asr,'create_recognizer',lambda *a:Recognizer())
+        monkeypatch.setattr(vnvoice.emotional_dubbing,'load_bank',lambda p:{'A':{'angry':'A angry'}})
+        wav=tmp_path/'source.wav';sf.write(wav,np.sin(np.arange(16000)*.1)*.1,16000)
+>       report=render_subtitle_dubbing([Cue(0,1000,'Xin chào')],'',voice='A',target_duration_ms=1000,alignment_mode='safe',prosody_source=str(wav),emotion_bank='bank.json',review_only=True,verify_fit=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc63_emotional_dubbing.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/subtitle_dubbing.py:630: in render_subtitle_dubbing
+    voice_row = get_voice(selected) if selected else None
+                ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'A angry'
+
+    def get_voice(name: str):
+        with connect() as db:
+>           row = db.execute("SELECT * FROM voices WHERE name=?", (name,)).fetchone()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such table: voices
+
+src/vnvoice/db.py:67: OperationalError
+______________________________ test_reuse_render _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-107/test_reuse_render0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7efcf02fa000>
+
+    def test_reuse_render(tmp_path,monkeypatch):
+        import numpy as np, soundfile as sf
+        import vnvoice.service, vnvoice.chinese_asr, vnvoice.emotional_dubbing
+        from vnvoice.subtitle_dubbing import render_subtitle_dubbing
+        p=tmp_path/'source.wav';sf.write(p,np.sin(np.arange(16000)*.1)*.1,16000)
+        c=[Cue(0,1000,'Xin chào',speaker='A')];r=seal({'rows':[dict(row=1,start_ms=0,end_ms=1000,text='Xin chào',speaker='A',emotion='neutral')]},p,c,'zh');edit_label(r,0,'sad');calls=[]
+        def synth(text,out,voice=''):
+            calls.append(voice);sf.write(out,np.sin(np.arange(12000)*.1)*.1,24000)
+        def forbidden(*a):raise AssertionError('Should not load SenseVoice')
+        monkeypatch.setattr(vnvoice.service,'synthesize',synth);monkeypatch.setattr(vnvoice.chinese_asr,'resolve_gap_verifier',forbidden);monkeypatch.setattr(vnvoice.emotional_dubbing,'load_bank',lambda p:{'A':{'sad':'A sad'}})
+>       result=render_subtitle_dubbing(c,'',voice='A',target_duration_ms=1000,alignment_mode='safe',prosody_source=str(p),emotion_bank='bank.json',emotion_language='zh',emotion_report=r,review_only=True,verify_fit=True)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc65_emotion_review.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/subtitle_dubbing.py:630: in render_subtitle_dubbing
+    voice_row = get_voice(selected) if selected else None
+                ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'A sad'
+
+    def get_voice(name: str):
+        with connect() as db:
+>           row = db.execute("SELECT * FROM voices WHERE name=?", (name,)).fetchone()
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           sqlite3.OperationalError: no such table: voices
+
+src/vnvoice/db.py:67: OperationalError
+=========================== short test summary info ============================
+FAILED tests/test_rc63_emotional_dubbing.py::test_emotion_render - sqlite3.OperationalError: no such table: voices
+FAILED tests/test_rc65_emotion_review.py::test_reuse_render - sqlite3.OperationalError: no such table: voices
+2 failed, 320 passed, 2 skipped in 4.56s

@@ -1,0 +1,31 @@
+{
+  "samples": 7,
+  "source": "synthetic 3s 320x180 MP4",
+  "old_probe_median_ms": 135.43006500003685,
+  "new_probe_median_ms": 66.21850100009397,
+  "video_packet_hash_equal": true,
+  "output": {
+    "duration": 3.0,
+    "width": 320,
+    "height": 180,
+    "video_streams": 1,
+    "audio_streams": 1,
+    "subtitle_streams": 0,
+    "output_bytes": 138262,
+    "video_timing": {
+      "start_time": "0.000000",
+      "avg_frame_rate": "25/1",
+      "r_frame_rate": "25/1",
+      "nb_frames": "75",
+      "sample_aspect_ratio": "1:1",
+      "tags": {},
+      "side_data_list": null
+    },
+    "audio_timing": [
+      {
+        "start_time": "0.000000",
+        "duration": "3.000000"
+      }
+    ]
+  }
+}

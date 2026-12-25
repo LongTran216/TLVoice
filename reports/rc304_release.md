@@ -1,0 +1,7 @@
+# RC304 — Offline Subject & Audiobook Integrity
+- Local AI controls removed from the story tab; underlying experimental code retained, not invoked by offline analysis.
+- Hide whitespace-only rows from all-view while retaining original spans; summary uses visible nonblank count. Existing audiobook to_turns skips whitespace only; narrator fallback preserves spoken content.
+- Discover repeated multiword names from narration subject positions; bounded paragraph subject tags and reaction context can propose previously unknown speakers. Does not override existing labels or conflicts; no propagation from inferred speakers. Heuristic, not calibrated or general semantic understanding.
+- Actual Bất Bại Thăng Cấp 1 input: 637185 chars, 5953 stored segments, 1152 whitespace-only, 4801 nonblank. Dialogue/inner thought proposed: 292/2662 (previous 82/2662), unknown 2370; 193 system, 91 effects. No manual accuracy benchmark. Exact source reconstruction and non-whitespace audiobook input equality verified. Parser single run 0.266 s, not GUI/TTS benchmark.
+- 101 targeted tests passed. One previous test adjusted to reflect nonblank view count; original source integrity still tested. 5 new tests. No dependency changes.
+- Pending: comprehensive character/scene memory, speaker accuracy calibration, multiline same-style quote recovery, 500 manually reviewed labels, full regression, real Windows GUI and TTS, portable build. No claim of production readiness. Source story not included.

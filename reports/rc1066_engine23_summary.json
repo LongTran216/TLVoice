@@ -1,0 +1,70 @@
+{
+  "note": "Actual offline runs on the original source, alternating independent baseline and candidate processes. Reference labels informed development and are not a held-out accuracy estimate. No Qwen inference. All changes are unconfirmed suggestions.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "unopposed_witnesses": 409,
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2660,
+      "unknown": 1860,
+      "named_or_provisional": 800,
+      "seconds": [
+        3.7239463400001114,
+        3.653721051001412,
+        3.804769545000454
+      ],
+      "median_seconds": 3.7239463400001114,
+      "reference": {
+        "26": {
+          "matched": 11,
+          "unknown": 14,
+          "wrong": 1,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 54,
+          "unknown": 35,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2660,
+      "unknown": 1767,
+      "named_or_provisional": 893,
+      "seconds": [
+        4.275395211001523,
+        4.03925903399977,
+        4.233242574000542
+      ],
+      "median_seconds": 4.233242574000542,
+      "reference": {
+        "26": {
+          "matched": 17,
+          "unknown": 9,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 55,
+          "unknown": 34,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 93,
+  "reassigned": 1,
+  "withdrawn": 0,
+  "tests": {
+    "targeted_passed": 557,
+    "new_tests": 26,
+    "environment": "Linux",
+    "real_qwen": false,
+    "windows_gui": false
+  }
+}

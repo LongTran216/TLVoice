@@ -1,0 +1,10 @@
+# RC465 — Narrative Foundation (partial milestone)
+
+- Relational evidence can now revise five explicitly allowlisted weak automatic attribution methods, within the existing isolated provider/fusion pipeline. Confirmed, imported, direct rule and conflict rows remain protected. No new runtime dependency or model.
+- Reproduced the RC464 gaze/question/imperative-answer/questioner reaction case: RC464 assigns both turns to La Thiên; RC465 assigns the answer to Mã Thống. This is a constructed regression example, not an independent corpus accuracy score.
+- 647 selected RC4xx tests passed in 4.96 seconds (7 new), 1010 Python files parsed with AST.
+- Four corpus comparison against stored RC464 output: identical 17,606 rows, offsets, kinds, speakers and methods; source reconstruction exact across 2,179,689 characters. Counts including special content: 71/275/569/947 (1862). Bất Bại Thăng Cấp 1: 663/2660 character suggestions (24.92% coverage). No real-corpus gain demonstrated.
+- One development run: 0.618/1.194/1.956/1.546 seconds = 5.314 seconds; not a controlled multi-run benchmark. RAM not measured.
+- scripts/audit_story_continuity.py exports unknown turns immediately after a named suggestion, with source hash, offsets, original context and null expected speaker. Latest Phân vai(2).zip produced 116 candidates using the current pipeline, not a labeled dataset. Earlier 118 count from older output is not directly comparable.
+- Existing optional loopback semantic review was inspected; it is restricted to unknown turns, scoped evidence and a small call budget. No actual local LLM inference or quality benchmark performed. Do not enable a new model by default.
+- Outstanding: global hypothesis solver, shared event/identity state across all stages, independent gold labels and accuracy evaluation, full audit/pruning, local LLM model testing, repeated CPU/RAM benchmarks, Windows 11 UI/DPI/media/full regression. This ZIP is a source development snapshot, not an accepted complete RC465 release or bundled offline runtime.

@@ -1,0 +1,17 @@
+.......................................s................................ [  0%]
+............F
+=================================== FAILURES ===================================
+________________________ test_section_controls_can_grow ________________________
+
+    def test_section_controls_can_grow():
+        for name in ('player_toggle','source_toggle','video_speaker_toggle'):
+            assert f'{name}.setFixedHeight' not in CODE
+        assert 'options_toggle.setFixedHeight' not in CODE
+>       assert 'max(29, fm.height()+8)' in CODE
+E       assert 'max(29, fm.height()+8)' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_audio_dock_rc20.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audio_dock_rc20.py::test_section_controls_can_grow - assert 'max(29, fm.height()+8)' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 83 passed, 2 skipped in 27.73s

@@ -1,0 +1,19 @@
+# RC142 – Adaptive Acoustic Intelligence
+Base RC141, 18.0.6rc142. No new external dependencies.
+
+## Implemented
+- Adaptive mode with Speech-First/recall enabled: characterize each PCM chunk by short-frame RMS percentiles, contrast and clipping. Raise beam by 2 (maximum 6) for quiet/clipped/steady-energy chunks; retain configured base beam elsewhere. Quiet chunks use existing bounded gain (up to 3x, only when its existing guard allows it). Original PCM and existing recall views remain available. These are acoustic heuristics, not calibrated speech probabilities or a music/noise classifier. No beam reduction on amplitude evidence alone.
+- Preserve every valid original VAD detection; supplement quiet uncovered regions using lower VAD threshold and bounded gain. Up to three 4-second extra VAD calls per overlapping 60-second window. Gaps outside the rescue budget still go through existing recall audit. Do not skip nonzero audio based on amplitude alone. Deep/manual paths unchanged.
+- VAD-supported gaps are prioritized in the adaptive coverage audit, with chronological tie-breaking; contextual/isolated/independent dependencies retained. This is a regional priority policy, not a global all-engine scheduler. No additional candidates are discarded. RC140 exact-view reuse remains intact.
+- Region-edit Whisper model lease: one model in process, only retained if memory telemetry indicates >=5 GiB available after load; key includes model file metadata, factory and CPU threads. Invalidate on changes/pressure; release before other coordinated AI operations, on decode error and after 90 seconds idle (daemon timer under model lock). Not a cross-process model cache. No GPU use or automatic model downloads.
+- Compact recognition workspace: live policy preview, source advisory button (async ffprobe metadata), adaptive mode label, actual chunk beam in progress, VAD/beam summary on completion. Source advisory distinguishes supported embedded text streams, audio and video, but cannot detect hard subtitles in pixels; does not auto-launch a destructive action. Existing controls and paths preserved. No full GUI replacement.
+- Primary and recall checkpoint identities updated; primary chunk checkpoint path no longer eagerly loads Whisper when all chunks cached. Acoustic report differentiates cached chunks and primary checkpoint reuse; counts are for work done in the current run, not historical counts. Existing RC141 safeguards retained.
+
+## Validation
+238 selected regression tests passed in Linux (see RC142_TEST_RESULTS.txt). 497 source/test Python files compiled successfully. Real FFmpeg-generated synthetic WAV verified source metadata through actual FFprobe; all AI inference tests use mocks or synthetic signal features. No actual Whisper/Sherpa weights, Windows Qt visual validation, portable build, real-world CER/timecode/RAM/throughput comparison or full suite run. No measured speedup or accuracy claim.
+
+## Remaining
+- True global unified verification budget/queue across Whisper, independent ASR, CTC and all later passes (only regional priority now implemented). Existing stage budgets and deep coverage retained.
+- Full redesign according to original RC141 mockup and automatic hard-subtitle detection/routing. Current UI improves existing workspace; hard-subtitle OCR and Hybrid remain explicit paths.
+- Calibrated speech/noise/music separation, overlap speech recovery, adaptive processing on paths other than adaptive Speech-First, and selective generation of expensive whole-source filter copies. Existing bandpass/stereo selection retained, not a new separation engine.
+- RC143 two-sided forced alignment, RC144 deeper OCR/ASR fusion, RC145 real acceptance metrics; all other outstanding RC140 and prior backlog remains unless specifically addressed above. RC141 confidence deferral still risks omissions in high-confidence rows; use deep verification for completeness-critical material.

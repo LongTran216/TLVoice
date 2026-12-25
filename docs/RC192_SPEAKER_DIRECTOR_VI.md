@@ -1,0 +1,7 @@
+# RC192 – Intelligent Speaker Director
+
+Cache embedding cho riêng bước tinh chỉnh tự động Sherpa. Khóa gồm SHA-256 model, phiên bản sherpa-onnx, sample rate, số luồng, provider CPU, dtype, shape và SHA-256 mẫu audio thực tế. Không dùng nhãn người nói làm khóa. Model phụ chỉ nạp khi cache miss; model đối chứng vẫn chỉ được dùng cho cặp đủ điều kiện. Không đổi ngưỡng .88, vùng mẫu, kiểm tra chồng thoại, thuật toán phân cụm hoặc phân loại nam/nữ.
+
+Cache nằm tại speaker_cache/refinement, ghi JSON nguyên tử, checksum, kiểm tra vector hữu hạn, tối đa 4096 chiều. Prune best effort 16 MiB/512 mục sau lượt xử lý có ghi; không phải giới hạn cứng khi chạy đồng thời. VNVOICE_DISABLE_SPEAKER_CACHE=1 tắt cache. Không có single-flight xuyên tiến trình, có thể suy luận trùng khi miss đồng thời. Không cache kết quả lỗi. Model thay đổi metadata trong phiên sẽ từ chối kết quả. Không thay thế kiểm tra model external data; dùng model ONNX độc lập đã cài.
+
+129 passed, 1 skipped (hồi quy chọn lọc, Linux). 6 test RC192 dùng extractor mô phỏng, so sánh vector và kết quả refine; chưa benchmark Sherpa thật, DER, classifier nam/nữ hay Windows. Không đảm bảo giảm RAM đỉnh toàn tác vụ: diarization chính vẫn chạy và model hash phát sinh I/O. Không chạy toàn suite. Tồn đọng RC191 và các bản trước vẫn còn, xem CHANGELOG và báo cáo từng phiên bản. RC193 ưu tiên đồng bộ lồng tiếng, chất lượng và tốc độ; tiếp tục theo dõi worker Portable, điều phối RAM, ASR/OCR và proxy.

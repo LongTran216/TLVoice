@@ -1,0 +1,146 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "core",
+      "files": [
+        "tests/test_rc1063_speaker_resolution.py",
+        "tests/test_rc251_turn_context.py",
+        "tests/test_rc759_turn_priority.py",
+        "tests/test_rc253_unified_speaker.py",
+        "tests/test_rc381_speaker_overlap.py",
+        "tests/test_rc1043_contextual_speaker.py",
+        "tests/test_rc250_identity_verification.py",
+        "tests/test_rc478_rival_identity.py"
+      ],
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 3.327,
+      "junit_counts": {
+        "tests": 74,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "core.xml",
+      "execution_evidence": {
+        "report": "core.execution.json",
+        "planned_files": 8,
+        "collected_files": 8,
+        "passed_files": 8,
+        "missing_files": [],
+        "collected_tests": 74,
+        "passed_tests": 74,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "speaker1",
+      "files": [
+        "tests/test_rc243_speaker_accuracy.py",
+        "tests/test_rc248_contextual_speaker.py",
+        "tests/test_rc249_speaker_boundary.py",
+        "tests/test_rc252_cluster_correction.py",
+        "tests/test_rc254_independent_voice.py",
+        "tests/test_rc255_sample_quality.py",
+        "tests/test_rc259_direct_sample.py",
+        "tests/test_rc372_speaker_identity.py",
+        "tests/test_rc597_locked_speaker_binding.py",
+        "tests/test_rc762_adaptive_speaker_evidence.py",
+        "tests/test_rc763_intelligent_speaker_profile.py",
+        "tests/test_rc764_adaptive_speaker_recovery.py"
+      ],
+      "status": "passed",
+      "log": "speaker1.log",
+      "exit_code": 0,
+      "seconds": 3.982,
+      "junit_counts": {
+        "tests": 73,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "speaker1.xml",
+      "execution_evidence": {
+        "report": "speaker1.execution.json",
+        "planned_files": 12,
+        "collected_files": 12,
+        "passed_files": 12,
+        "missing_files": [],
+        "collected_tests": 73,
+        "passed_tests": 73,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "speaker2",
+      "files": [
+        "tests/test_rc972_speaker_inference_pruning.py",
+        "tests/test_rc973_speaker_evidence_integrity.py",
+        "tests/test_rc975_mixed_speaker_preflight.py",
+        "tests/test_rc978_casting_pcm_identity.py",
+        "tests/test_rc980_identity_review_integrity.py",
+        "tests/test_rc981_speaker_correction.py",
+        "tests/test_rc998_speaker_handoff.py",
+        "tests/test_rc1013_identity_guard.py",
+        "tests/test_rc1025_persistent_character.py",
+        "tests/test_rc1033_precision_speaker.py",
+        "tests/test_rc1053_cross_scene_speaker.py",
+        "tests/test_rc1059_cpu_performance.py"
+      ],
+      "status": "passed",
+      "log": "speaker2.log",
+      "exit_code": 0,
+      "seconds": 4.89,
+      "junit_counts": {
+        "tests": 104,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "speaker2.xml",
+      "execution_evidence": {
+        "report": "speaker2.execution.json",
+        "planned_files": 12,
+        "collected_files": 12,
+        "passed_files": 12,
+        "missing_files": [],
+        "collected_tests": 104,
+        "passed_tests": 104,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 3,
+    "states": {
+      "passed": 3
+    },
+    "shards_with_evidence": 3,
+    "planned_files": 32,
+    "collected_files": 32,
+    "passed_files": 32,
+    "reported_counts": {
+      "tests": 251,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 251,
+    "all_shards_passed": true
+  }
+}

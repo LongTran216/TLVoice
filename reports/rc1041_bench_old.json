@@ -1,0 +1,61 @@
+{
+  "version": "18.0.222rc1040",
+  "scope": "synthetic PCM, simulated ASR, real recovery scheduler",
+  "repeated": {
+    "call_cap": 8,
+    "calls": [
+      3,
+      4,
+      3,
+      4,
+      3,
+      4
+    ],
+    "decoded_seconds": 6.0,
+    "recovered_rows": [
+      [
+        1.05,
+        1.95,
+        "xin chào"
+      ],
+      [
+        3.05,
+        3.95,
+        "xin chào"
+      ],
+      [
+        5.05,
+        5.95,
+        "xin chào"
+      ]
+    ],
+    "unresolved": 0,
+    "exact_input_hits": 0,
+    "coverage_delta": null
+  },
+  "mixed_budget": {
+    "call_cap": 4,
+    "calls": [
+      3,
+      4,
+      3,
+      4
+    ],
+    "decoded_seconds": 4.0,
+    "recovered_rows": [
+      [
+        1.05,
+        1.95,
+        "xin chào"
+      ],
+      [
+        3.05,
+        3.95,
+        "xin chào"
+      ]
+    ],
+    "unresolved": 1,
+    "exact_input_hits": 0,
+    "coverage_delta": null
+  }
+}

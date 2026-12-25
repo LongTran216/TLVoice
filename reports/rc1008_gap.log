@@ -1,0 +1,7 @@
+.......
+----------------------------------------------------------------------
+Ran 7 tests in 0.096s
+
+OK
+cold {'calls': 16, 'audio_seconds': 12.0, 'budget_denied': 0, 'accepted': 8, 'pass_hits': 0, 'saved_audio_seconds': 0.0, 'distinct_beam_adjustments': 0, 'cache_only_probes': 0}
+warm {'calls': 0, 'audio_seconds': 0.0, 'budget_denied': 0, 'accepted': 8, 'pass_hits': 16, 'saved_audio_seconds': 12.0, 'distinct_beam_adjustments': 0, 'cache_only_probes': 0}

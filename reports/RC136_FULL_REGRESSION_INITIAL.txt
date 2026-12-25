@@ -1,0 +1,25 @@
+......................................s................................. [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+................................................F
+=================================== FAILURES ===================================
+________________________ test_off_review_allows_overlap ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-22/test_off_review_allows_overlap0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f9c15a29a20>
+
+    def test_off_review_allows_overlap(tmp_path,monkeypatch):
+        import vnvoice.service
+        monkeypatch.setattr(vnvoice.service,'synthesize',lambda text,out,voice='':sf.write(out,np.full(36000,.2),24000))
+        r=render_subtitle_dubbing([Cue(0,1000,'a'),Cue(1000,2000,'b')],str(tmp_path/'out.wav'),target_duration_ms=3000,alignment_mode='off',review_only=True)
+>       assert all(row['status']=='fit' for row in r['rows'])
+E       assert False
+E        +  where False = all(<generator object test_off_review_allows_overlap.<locals>.<genexpr> at 0x7f9c15a03920>)
+
+tests/test_pause_recovery_rc25.py:31: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_pause_recovery_rc25.py::test_off_review_allows_overlap - assert False
+ +  where False = all(<generator object test_off_review_allows_overlap.<locals>.<genexpr> at 0x7f9c15a03920>)
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 335 passed, 2 skipped in 21.25s

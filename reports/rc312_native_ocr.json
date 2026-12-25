@@ -1,0 +1,90 @@
+{
+  "rc311": {
+    "median_seconds": 0.7989212960000032,
+    "times": [
+      1.1324789120000105,
+      0.7989212960000032,
+      0.7587196110000036
+    ],
+    "result": {
+      "rows": [
+        {
+          "start_ms": 2000,
+          "end_ms": 4000,
+          "text": "HELLO WORLD",
+          "confidence": 0.9635599100000001,
+          "count": 24,
+          "review": false
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 7000,
+          "text": "SECOND LINE",
+          "confidence": 0.96212311,
+          "count": 12,
+          "review": false
+        }
+      ],
+      "fps": 12,
+      "roi": [
+        0,
+        0,
+        640,
+        160
+      ],
+      "calls": 62,
+      "samples": 96,
+      "checkpoint": null,
+      "duration": 8.0,
+      "dynamic_scan": {
+        "light_reused": 0,
+        "grid_fps": 12
+      }
+    }
+  },
+  "rc312": {
+    "median_seconds": 0.5054396829999632,
+    "times": [
+      0.5054396829999632,
+      0.4755067469999972,
+      0.5101326260000292
+    ],
+    "result": {
+      "rows": [
+        {
+          "start_ms": 2000,
+          "end_ms": 4000,
+          "text": "HELLO WORLD",
+          "confidence": 0.9635599100000001,
+          "count": 24,
+          "review": false
+        },
+        {
+          "start_ms": 6000,
+          "end_ms": 7000,
+          "text": "SECOND LINE",
+          "confidence": 0.96212311,
+          "count": 12,
+          "review": false
+        }
+      ],
+      "fps": 12,
+      "roi": [
+        0,
+        0,
+        640,
+        160
+      ],
+      "calls": 2,
+      "samples": 96,
+      "checkpoint": null,
+      "duration": 8.0,
+      "dynamic_scan": {
+        "light_reused": 0,
+        "grid_fps": 12
+      }
+    }
+  },
+  "fixture": "8s generated FFV1, 96 frames, uniform backgrounds and two English subtitle cues",
+  "initial_attempt": "Tesseract timeout before single-image file-input fix"
+}

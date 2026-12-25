@@ -1,0 +1,9 @@
+........................................................................ [ 21%]
+........................................................................ [ 42%]
+........................................................................ [ 63%]
+........................................................................ [ 84%]
+....................................................                     [100%]
+340 passed, 1 skipped in 24.84s
+Real supplied video: ffprobe duration 656.774966 s; FFmpeg comparison at 5 s, region (100,430,800,80): PNG bytes 656422 and 631147, different. This is a smoke test, not visual quality certification.
+Baseline: 330 passed, 8 failed, 1 skipped. Historical contradictory static layout tests updated (five files); no tests deleted. Two new static checks added. Navigation index bound fixed; OCR Pro removed from desktop UI only; legacy backend and OCR dependencies retained. Windows subprocess flags added to preview/probe paths.
+Release blocked: missing AI models/dependencies, no Windows GUI/portable validation, no Sherpa integration or full RAM management. Do not label Final.

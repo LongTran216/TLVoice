@@ -1,0 +1,3 @@
+PYTHONPATH=src:. pytest -q tests/test_rc521* tests/test_rc522* tests/test_rc523*
+13 passed in 1.57s
+compileall passed

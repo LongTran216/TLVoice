@@ -1,0 +1,33 @@
+{
+  "route": "selected",
+  "repeated_clips": 20,
+  "source_seconds": 240.0,
+  "targets": 60,
+  "targets_with_proposal": 52,
+  "exact_targets": 36,
+  "wer": 0.18333333333333332,
+  "cer": 0.18571428571428572,
+  "remaining_intervals": 88,
+  "remaining_ms": 87400,
+  "seconds": 12.084217437000007,
+  "rss_peak_mib": 255.59375,
+  "budget": {
+    "calls": 57,
+    "audio_seconds": 499.97999999999996,
+    "call_limit": 384,
+    "audio_limit": 1440
+  },
+  "model_inference": {
+    "actual_calls": 30,
+    "actual_audio_seconds": 283.36,
+    "exact_replays": 27,
+    "avoided_audio_seconds": 216.6200000000001,
+    "peak_payload_bytes": 16124,
+    "entries": 17,
+    "logical_budget_unchanged": true
+  },
+  "proposals": 52,
+  "cpu_threads": 4,
+  "model": "tiny int8",
+  "quality": "proposal only, repeated fixture, no applied changes"
+}

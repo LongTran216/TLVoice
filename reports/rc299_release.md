@@ -1,0 +1,5 @@
+# RC299 – Intelligent Scene & Evidence Director
+
+Implemented bounded addressed-question reply markers (pronoun + đáp/trả lời/đáp lời), requiring a named recipient and a subsequent explicit turn by the questioner. Block inference across paragraph breaks on either side and scene separators. No propagation from inferred turns. Reject registered-name/alias conflicts. Qualitative evidence explanations in speaker and review tooltips; no calibrated probability. All indirect roles remain suggested. No new dependencies. Version and portable naming synchronized.
+
+99 selected tests passed, including seven new cases. AST validation of 763 Python files; six protected modules identical to RC298. Earlier user screenshot regressions retained. GUI tooltip integration statically checked only. No full scene graph, semantic profiles, gender-aware pronoun resolution, or expanded cross-chapter memory. No corpus-level accuracy, actual Windows GUI, full suite, real-model or portable build validation. All outstanding RC290–298 items remain open.

@@ -1,0 +1,101 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "recent1",
+      "files": [
+        "tests/test_rc1042_adaptive_multi_engine.py",
+        "tests/test_rc1043_contextual_speaker.py",
+        "tests/test_rc1044_narrative_reasoning.py",
+        "tests/test_rc1045_semantic_translation.py",
+        "tests/test_rc1046_intelligent_voice.py",
+        "tests/test_rc1047_motion_background.py",
+        "tests/test_rc1048_workspace_redesign.py",
+        "tests/test_rc1049_runtime_optimization.py",
+        "tests/test_rc1050_integrated_acceptance.py"
+      ],
+      "status": "passed",
+      "log": "recent1.log",
+      "exit_code": 0,
+      "seconds": 13.433,
+      "junit_counts": {
+        "tests": 196,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent1.xml",
+      "execution_evidence": {
+        "report": "recent1.execution.json",
+        "planned_files": 9,
+        "collected_files": 9,
+        "passed_files": 9,
+        "missing_files": [],
+        "collected_tests": 196,
+        "passed_tests": 196,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent2",
+      "files": [
+        "tests/test_rc1053_cross_scene_speaker.py",
+        "tests/test_rc1054_deep_narrative.py",
+        "tests/test_rc1055_hymt_translation.py",
+        "tests/test_rc1056_natural_voice_director.py",
+        "tests/test_rc1057_temporal_reconstruction.py",
+        "tests/test_rc1058_smart_workspace.py",
+        "tests/test_rc1059_cpu_performance.py",
+        "tests/test_rc1060_quality_acceptance.py"
+      ],
+      "status": "passed",
+      "log": "recent2.log",
+      "exit_code": 0,
+      "seconds": 7.8,
+      "junit_counts": {
+        "tests": 161,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent2.xml",
+      "execution_evidence": {
+        "report": "recent2.execution.json",
+        "planned_files": 8,
+        "collected_files": 8,
+        "passed_files": 8,
+        "missing_files": [],
+        "collected_tests": 161,
+        "passed_tests": 161,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 2,
+    "states": {
+      "passed": 2
+    },
+    "shards_with_evidence": 2,
+    "planned_files": 17,
+    "collected_files": 17,
+    "passed_files": 17,
+    "reported_counts": {
+      "tests": 357,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 357,
+    "all_shards_passed": true
+  }
+}

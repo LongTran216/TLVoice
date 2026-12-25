@@ -1,0 +1,102 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "core",
+      "files": [
+        "tests/test_rc1061_recognition_director.py",
+        "tests/test_rc727_adaptive_recognition.py",
+        "tests/test_rc371_grouped_retry.py",
+        "tests/test_rc237_advanced_recognition.py",
+        "tests/test_rc1010_recovery_director.py",
+        "tests/test_rc872_shared_gap_budget.py"
+      ],
+      "status": "passed",
+      "log": "core.log",
+      "exit_code": 0,
+      "seconds": 3.78,
+      "junit_counts": {
+        "tests": 60,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "core.xml",
+      "execution_evidence": {
+        "report": "core.execution.json",
+        "planned_files": 6,
+        "collected_files": 6,
+        "passed_files": 6,
+        "missing_files": [],
+        "collected_tests": 60,
+        "passed_tests": 60,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recognition",
+      "files": [
+        "tests/test_adaptive_asr_141.py",
+        "tests/test_asr_gap_recovery.py",
+        "tests/test_asr_resume_next.py",
+        "tests/test_rc141_recognition_director.py",
+        "tests/test_rc150_inference_director.py",
+        "tests/test_rc825_inference_director.py",
+        "tests/test_rc826_unified_inference.py",
+        "tests/test_rc859_recovery_overlap.py",
+        "tests/test_rc1031_recognition_orchestrator.py",
+        "tests/test_rc1041_autonomous_recognition.py",
+        "tests/test_rc1051_recognition_geometry.py",
+        "tests/test_rc1052_adaptive_acoustic_recovery.py"
+      ],
+      "status": "passed",
+      "log": "recognition.log",
+      "exit_code": 0,
+      "seconds": 5.039,
+      "junit_counts": {
+        "tests": 111,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recognition.xml",
+      "execution_evidence": {
+        "report": "recognition.execution.json",
+        "planned_files": 12,
+        "collected_files": 12,
+        "passed_files": 12,
+        "missing_files": [],
+        "collected_tests": 111,
+        "passed_tests": 111,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 2,
+    "states": {
+      "passed": 2
+    },
+    "shards_with_evidence": 2,
+    "planned_files": 18,
+    "collected_files": 18,
+    "passed_files": 18,
+    "reported_counts": {
+      "tests": 171,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 171,
+    "all_shards_passed": true
+  }
+}

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="14" time="0.324" timestamp="2026-12-15T02:42:02.557776+00:00" hostname="c0d6cd63b473"><testcase classname="tests.test_rc1035_offline_language" name="test_warm_hash_skips_unchanged_artifacts" time="0.028"><failure message="AssertionError: assert ('b9ba4b115e6f...a65f2bcff6b91' == 'b9ba4b115e6f...a65f2bcff6b91'&#10;  &#10;  Skipping 53 identical leading characters in diff, use -v to show&#10;    5f2bcff6b91 and 6 == 3)&#10; +  where 6 = len(['Qwen3.5-4B-Q4_K_M.gguf', 'llama-server.exe', 'runtime.dll', 'Qwen3.5-4B-Q4_K_M.gguf', 'llama-server.exe', 'runtime.dll'])">artifacts = PosixPath('/tmp/pytest-of-root/pytest-72/test_warm_hash_skips_unchanged0/app')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f650e10d6e0&gt;
+
+    def test_warm_hash_skips_unchanged_artifacts(artifacts, monkeypatch):
+        calls = []
+        original = raw.digest
+        def count(path, cancel):
+            calls.append(path.name)
+            return original(path, cancel)
+        monkeypatch.setattr(raw, 'digest', count)
+        monkeypatch.setattr(memo, 'change_token', lambda p: p.stat().st_ctime_ns)
+        a = rt.CheckpointIdentity(artifacts)
+        b = rt.CheckpointIdentity(artifacts)
+&gt;       assert a.key == b.key and len(calls) == 3
+E       AssertionError: assert ('b9ba4b115e6f...a65f2bcff6b91' == 'b9ba4b115e6f...a65f2bcff6b91'
+E         
+E         Skipping 53 identical leading characters in diff, use -v to show
+E           5f2bcff6b91 and 6 == 3)
+E        +  where 6 = len(['Qwen3.5-4B-Q4_K_M.gguf', 'llama-server.exe', 'runtime.dll', 'Qwen3.5-4B-Q4_K_M.gguf', 'llama-server.exe', 'runtime.dll'])
+
+tests/test_rc1035_offline_language.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1035_offline_language" name="test_unavailable_change_token_rehashes" time="0.002" /><testcase classname="tests.test_rc1035_offline_language" name="test_change_token_detects_restored_metadata" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;">artifacts = PosixPath('/tmp/pytest-of-root/pytest-72/test_change_token_detects_rest0/app')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f650e01c170&gt;
+
+    def test_change_token_detects_restored_metadata(artifacts, monkeypatch):
+        from vnvoice import cache_eviction
+        model = rt.model_path(artifacts)
+        stamps = {p: cache_eviction.fingerprint(p) for p in (model, rt.executable(artifacts), rt.executable(artifacts).parent / 'runtime.dll')}
+        token = [1]
+        monkeypatch.setattr(cache_eviction, 'fingerprint', lambda p: stamps[p])
+        monkeypatch.setattr(memo, 'change_token', lambda p: token[0] if p == model else 1)
+        old = rt.CheckpointIdentity(artifacts)
+        model.write_bytes(b'other')
+        token[0] += 1
+&gt;       with pytest.raises(RuntimeError): old.check()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;
+
+tests/test_rc1035_offline_language.py:68: Failed</failure></testcase><testcase classname="tests.test_rc1035_offline_language" name="test_cancel_on_warm_identity" time="0.002" /><testcase classname="tests.test_rc1035_offline_language" name="test_style_edit_reuses_local_translation_and_preserves_new_metadata" time="0.006"><failure message="AssertionError: assert 2 == 1&#10; +  where 2 = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}], [{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}]], starts=2, identity='model-a', valid=True).starts">local = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}], [{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}]], starts=2, identity='model-a', valid=True)
+
+    def test_style_edit_reuses_local_translation_and_preserves_new_metadata(local):
+        source = [Cue(0, 1000, '你好', speaker='A')]
+        first = lt.local_translate_cues(source, 'zh', 'vi', reuse_completed=True)
+        styled = [replace(source[0], x=100, y=200, karaoke=True)]
+        second = lt.local_translate_cues(styled, 'zh', 'vi', reuse_completed=True)
+        assert second == [replace(styled[0], text=first[0].text)]
+&gt;       assert len(local.calls) == local.starts == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}], [{'id': 0, 'text': '你好', 'speaker': 'A', 'duration_ms': 1000}]], starts=2, identity='model-a', valid=True).starts
+
+tests/test_rc1035_offline_language.py:108: AssertionError</failure></testcase><testcase classname="tests.test_rc1035_offline_language" name="test_changed_language_input_requires_inference[text-\u518d\u89c1]" time="0.003" /><testcase classname="tests.test_rc1035_offline_language" name="test_changed_language_input_requires_inference[speaker-B]" time="0.003" /><testcase classname="tests.test_rc1035_offline_language" name="test_changed_language_input_requires_inference[start_ms-10]" time="0.003" /><testcase classname="tests.test_rc1035_offline_language" name="test_changed_language_input_requires_inference[end_ms-1100]" time="0.003" /><testcase classname="tests.test_rc1035_offline_language" name="test_web_exchange_still_checks_presentation_digest" time="0.000" /><testcase classname="tests.test_rc1035_offline_language" name="test_completed_read_does_not_extend_ttl" time="0.003"><failure message="AssertionError: assert (1797302522854055632 == 1796784122853836573)&#10; +  where 1797302522854055632 = os.stat_result(st_mode=33152, st_ino=695575, st_dev=27, st_nlink=1, st_uid=0, st_gid=0, st_size=151, st_atime=1797302522, st_mtime=1797302522, st_ctime=1797302522).st_mtime_ns&#10; +    where os.stat_result(st_mode=33152, st_ino=695575, st_dev=27, st_nlink=1, st_uid=0, st_gid=0, st_size=151, st_atime=1797302522, st_mtime=1797302522, st_ctime=1797302522) = stat()&#10; +      where stat = PosixPath('/tmp/pytest-of-root/pytest-72/test_completed_read_does_not_e0/VNVoice/local_translation_checkpoints/b8295231fed2c0c65d69d83589c1e3af32087662bc69f19b4ea3af3372907525.json').stat">local = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': '', 'duration_ms': 1000}]], starts=1, identity='model-a', valid=True)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-72/test_completed_read_does_not_e0')
+
+    def test_completed_read_does_not_extend_ttl(local, tmp_path):
+        source = [Cue(0,1000,'你好')]
+        lt.local_translate_cues(source,'zh','vi',reuse_completed=True)
+        path = next(tmp_path.rglob('local_translation_checkpoints/*.json'))
+        six_days_ago = time.time_ns() - 6*86400*10**9
+        os.utime(path, ns=(six_days_ago,six_days_ago))
+        stamp = path.stat().st_mtime_ns
+        lt.local_translate_cues(source,'zh','vi',reuse_completed=True)
+&gt;       assert path.stat().st_mtime_ns == stamp and len(local.calls)==1
+E       AssertionError: assert (1797302522854055632 == 1796784122853836573)
+E        +  where 1797302522854055632 = os.stat_result(st_mode=33152, st_ino=695575, st_dev=27, st_nlink=1, st_uid=0, st_gid=0, st_size=151, st_atime=1797302522, st_mtime=1797302522, st_ctime=1797302522).st_mtime_ns
+E        +    where os.stat_result(st_mode=33152, st_ino=695575, st_dev=27, st_nlink=1, st_uid=0, st_gid=0, st_size=151, st_atime=1797302522, st_mtime=1797302522, st_ctime=1797302522) = stat()
+E        +      where stat = PosixPath('/tmp/pytest-of-root/pytest-72/test_completed_read_does_not_e0/VNVoice/local_translation_checkpoints/b8295231fed2c0c65d69d83589c1e3af32087662bc69f19b4ea3af3372907525.json').stat
+
+tests/test_rc1035_offline_language.py:135: AssertionError</failure></testcase><testcase classname="tests.test_rc1035_offline_language" name="test_model_change_from_final_progress_never_marks_completed" time="0.002"><failure message="assert not True">local = namespace(calls=[[{'id': 0, 'text': '你好', 'speaker': '', 'duration_ms': 1000}]], starts=1, identity='model-a', valid=False)
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-72/test_model_change_from_final_p0')
+
+    def test_model_change_from_final_progress_never_marks_completed(local,tmp_path):
+        seen = 0
+        def progress(done,total,msg):
+            nonlocal seen
+            if done == total:
+                seen += 1
+                if seen == 2: local.valid = False
+        with pytest.raises(RuntimeError,match='model changed'):
+            lt.local_translate_cues([Cue(0,1000,'你好')],'zh','vi',progress=progress,reuse_completed=True)
+        checkpoint = json.loads(next(tmp_path.rglob('local_translation_checkpoints/*.json')).read_text())
+&gt;       assert not checkpoint['completed']
+E       assert not True
+
+tests/test_rc1035_offline_language.py:148: AssertionError</failure></testcase><testcase classname="tests.test_rc1035_offline_language" name="test_local_input_snapshot_isolated_from_progress_edits" time="0.002"><failure message="AssertionError: assert ('Dịch 再见' == 'Dịch 你好'&#10;  &#10;  - Dịch 你好&#10;  + Dịch 再见)">local = namespace(calls=[[{'id': 0, 'text': '再见', 'speaker': 'B', 'duration_ms': 1000}]], starts=1, identity='model-a', valid=True)
+
+    def test_local_input_snapshot_isolated_from_progress_edits(local):
+        source = [Cue(0,1000,'你好',speaker='A')]
+        def progress(done,total,msg):
+            if done == 0:
+                source[0].text = '再见'
+                source[0].speaker = 'B'
+        result = lt.local_translate_cues(source,'zh','vi',progress=progress)
+&gt;       assert result[0].text == 'Dịch 你好' and result[0].speaker == 'A'
+E       AssertionError: assert ('Dịch 再见' == 'Dịch 你好'
+E         
+E         - Dịch 你好
+E         + Dịch 再见)
+
+tests/test_rc1035_offline_language.py:158: AssertionError</failure></testcase><testcase classname="tests.test_rc1035_offline_language" name="test_initial_progress_cancellation_skips_model_hash" time="0.001"><failure message="Failed: cancelled before model identity">local = namespace(calls=[], starts=0, identity='model-a', valid=True)
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f650e151fd0&gt;
+
+    def test_initial_progress_cancellation_skips_model_hash(local, monkeypatch):
+        event = Event()
+        def prepare(*args): pytest.fail('cancelled before model identity')
+        monkeypatch.setattr(rt,'prepare_checkpoint',prepare)
+        with pytest.raises(InterruptedError):
+&gt;           lt.local_translate_cues([Cue(0,1000,'你好')],'zh','vi',cancel=event,progress=lambda *a:event.set())
+
+tests/test_rc1035_offline_language.py:167: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/local_translation.py:47: in local_translate_cues
+    identity=runtime.prepare_checkpoint(options)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = ({'cancel': &lt;threading.Event at 0x7f650e10fe10: set&gt;, 'checkpoint': True},)
+
+&gt;   def prepare(*args): pytest.fail('cancelled before model identity')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: cancelled before model identity
+
+tests/test_rc1035_offline_language.py:164: Failed</failure></testcase></testsuite></testsuites>

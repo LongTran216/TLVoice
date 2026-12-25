@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="12" time="0.350" timestamp="2026-12-15T02:56:29.224981+00:00" hostname="c0d6cd63b473"><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_exact_fit_no_cumulative_rounding[2]" time="0.032"><failure message="assert False&#10; +  where False = all(&lt;generator object test_exact_fit_no_cumulative_rounding.&lt;locals&gt;.&lt;genexpr&gt; at 0x7f317af19d80&gt;)">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_exact_fit_no_cumulative_r0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f317af16650&gt;, n = 2
+
+    @pytest.mark.parametrize('n',[2,12,24])
+    def test_exact_fit_no_cumulative_rounding(tmp_path,monkeypatch,n):
+        # Repeated fractional-ms clips: 12.5 ms exact, 13 ms on old clock.
+        values=setup_clips(monkeypatch,[300]*n)
+        cues=[Cue(i, i+1, str(i)) for i in range(n)]
+        duration=n*300//24
+        expected=[(i*300,(i+1)*300) for i in range(n)]
+        r=review(tmp_path,cues,duration)
+&gt;       assert all(row['status']!='review' for row in r['rows'])
+E       assert False
+E        +  where False = all(&lt;generator object test_exact_fit_no_cumulative_rounding.&lt;locals&gt;.&lt;genexpr&gt; at 0x7f317af19d80&gt;)
+
+tests/test_rc1036_natural_speech_clock.py:45: AssertionError</failure></testcase><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_exact_fit_no_cumulative_rounding[12]" time="0.019"><failure message="assert False&#10; +  where False = all(&lt;generator object test_exact_fit_no_cumulative_rounding.&lt;locals&gt;.&lt;genexpr&gt; at 0x7f317b092c20&gt;)">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_exact_fit_no_cumulative_r1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f317af16c40&gt;, n = 12
+
+    @pytest.mark.parametrize('n',[2,12,24])
+    def test_exact_fit_no_cumulative_rounding(tmp_path,monkeypatch,n):
+        # Repeated fractional-ms clips: 12.5 ms exact, 13 ms on old clock.
+        values=setup_clips(monkeypatch,[300]*n)
+        cues=[Cue(i, i+1, str(i)) for i in range(n)]
+        duration=n*300//24
+        expected=[(i*300,(i+1)*300) for i in range(n)]
+        r=review(tmp_path,cues,duration)
+&gt;       assert all(row['status']!='review' for row in r['rows'])
+E       assert False
+E        +  where False = all(&lt;generator object test_exact_fit_no_cumulative_rounding.&lt;locals&gt;.&lt;genexpr&gt; at 0x7f317b092c20&gt;)
+
+tests/test_rc1036_natural_speech_clock.py:45: AssertionError</failure></testcase><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_exact_fit_no_cumulative_rounding[24]" time="0.035"><failure message="assert False&#10; +  where False = all(&lt;generator object test_exact_fit_no_cumulative_rounding.&lt;locals&gt;.&lt;genexpr&gt; at 0x7f317b092a80&gt;)">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_exact_fit_no_cumulative_r2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f317a95db50&gt;, n = 24
+
+    @pytest.mark.parametrize('n',[2,12,24])
+    def test_exact_fit_no_cumulative_rounding(tmp_path,monkeypatch,n):
+        # Repeated fractional-ms clips: 12.5 ms exact, 13 ms on old clock.
+        values=setup_clips(monkeypatch,[300]*n)
+        cues=[Cue(i, i+1, str(i)) for i in range(n)]
+        duration=n*300//24
+        expected=[(i*300,(i+1)*300) for i in range(n)]
+        r=review(tmp_path,cues,duration)
+&gt;       assert all(row['status']!='review' for row in r['rows'])
+E       assert False
+E        +  where False = all(&lt;generator object test_exact_fit_no_cumulative_rounding.&lt;locals&gt;.&lt;genexpr&gt; at 0x7f317b092a80&gt;)
+
+tests/test_rc1036_natural_speech_clock.py:45: AssertionError</failure></testcase><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_exact_clock_keeps_real_gap" time="0.013"><failure message="assert [(0, 301), (3..., (960, 1260)] == [(0, 301), (3..., (960, 1260)]&#10;  &#10;  At index 1 diff: (312, 623) != (301, 612)&#10;  &#10;  Full diff:&#10;    [&#10;        (&#10;            0,&#10;            301,&#10;        ),&#10;        (&#10;  -         301,&#10;  ?          -&#10;  +         312,&#10;  ?           +&#10;  -         612,&#10;  ?          -&#10;  +         623,&#10;  ?           +&#10;        ),&#10;        (&#10;            960,&#10;            1260,&#10;        ),&#10;    ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_exact_clock_keeps_real_ga0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f317a9f56a0&gt;
+
+    def test_exact_clock_keeps_real_gap(tmp_path,monkeypatch):
+        setup_clips(monkeypatch,[301,311,300])
+        cues=[Cue(0,1,'0'),Cue(1,2,'1'),Cue(40,41,'2')]
+        p,r=render(tmp_path,cues,60)
+&gt;       assert spans(r)==[(0,301),(301,612),(960,1260)]
+E       assert [(0, 301), (3..., (960, 1260)] == [(0, 301), (3..., (960, 1260)]
+E         
+E         At index 1 diff: (312, 623) != (301, 612)
+E         
+E         Full diff:
+E           [
+E               (
+E                   0,
+E                   301,
+E               ),
+E               (
+E         -         301,
+E         ?          -
+E         +         312,
+E         ?           +
+E         -         612,
+E         ?          -
+E         +         623,
+E         ?           +
+E               ),
+E               (
+E                   960,
+E                   1260,
+E               ),
+E           ]
+
+tests/test_rc1036_natural_speech_clock.py:58: AssertionError</failure></testcase><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_true_overflow_one_frame_fails_closed" time="0.008" /><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_final_review_callback_cancel" time="0.002"><failure message="Failed: DID NOT RAISE &lt;class 'InterruptedError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_final_review_callback_can0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f317a966b50&gt;
+
+    def test_final_review_callback_cancel(tmp_path,monkeypatch):
+        setup_clips(monkeypatch,[300])
+        event=Event()
+        def progress(done,total,message):
+            if done==total: event.set()
+&gt;       with pytest.raises(InterruptedError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'InterruptedError'&gt;
+
+tests/test_rc1036_natural_speech_clock.py:79: Failed</failure></testcase><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_reference_unchanged_hash_only_once" time="0.001"><failure message="AssertionError: assert 2 == 1&#10; +  where 2 = len([PosixPath('/tmp/pytest-of-root/pytest-86/test_reference_unchanged_hash_0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-86/test_reference_unchanged_hash_0/voice.wav')])">fingerprints = (PosixPath('/tmp/pytest-of-root/pytest-86/test_reference_unchanged_hash_0/voice.wav'), [PosixPath('/tmp/pytest-of-root...ce_unchanged_hash_0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-86/test_reference_unchanged_hash_0/voice.wav')])
+
+    def test_reference_unchanged_hash_only_once(fingerprints):
+        p,calls=fingerprints
+        assert c.reference_fingerprint(p)==c.reference_fingerprint(p)
+&gt;       assert len(calls)==1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len([PosixPath('/tmp/pytest-of-root/pytest-86/test_reference_unchanged_hash_0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-86/test_reference_unchanged_hash_0/voice.wav')])
+
+tests/test_rc1036_natural_speech_clock.py:98: AssertionError</failure></testcase><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_reference_change_invalidates" time="0.001" /><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_reference_without_token_hashes_again" time="0.001" /><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_reference_change_token_even_if_signature_unchanged" time="0.001" /><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_cancel_on_warm_reference" time="0.002"><failure message="AssertionError: assert 2 == 1&#10; +  where 2 = len([PosixPath('/tmp/pytest-of-root/pytest-86/test_cancel_on_warm_reference0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-86/test_cancel_on_warm_reference0/voice.wav')])">fingerprints = (PosixPath('/tmp/pytest-of-root/pytest-86/test_cancel_on_warm_reference0/voice.wav'), [PosixPath('/tmp/pytest-of-root/...l_on_warm_reference0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-86/test_cancel_on_warm_reference0/voice.wav')])
+
+    def test_cancel_on_warm_reference(fingerprints):
+        p,calls=fingerprints
+        c.reference_fingerprint(p); event=Event(); event.set()
+        with pytest.raises(InterruptedError): c.reference_fingerprint(p,event)
+&gt;       assert len(calls)==1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len([PosixPath('/tmp/pytest-of-root/pytest-86/test_cancel_on_warm_reference0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-86/test_cancel_on_warm_reference0/voice.wav')])
+
+tests/test_rc1036_natural_speech_clock.py:129: AssertionError</failure></testcase><testcase classname="tests.test_rc1036_natural_speech_clock" name="test_token_changed_during_hash" time="0.001"><failure message="Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;">fingerprints = (PosixPath('/tmp/pytest-of-root/pytest-86/test_token_changed_during_hash0/voice.wav'), [PosixPath('/tmp/pytest-of-root/pytest-86/test_token_changed_during_hash0/voice.wav')])
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f317af187a0&gt;
+
+    def test_token_changed_during_hash(fingerprints,monkeypatch):
+        p,calls=fingerprints; token=[1]
+        monkeypatch.setattr(memo,'change_token',lambda p:token[0])
+        old=c.digest_file
+        def mutate(*args):
+            result=old(*args); token[0]+=1; return result
+        monkeypatch.setattr(c,'digest_file',mutate)
+&gt;       with pytest.raises(RuntimeError,match='Mẫu giọng'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;
+
+tests/test_rc1036_natural_speech_clock.py:139: Failed</failure></testcase></testsuite></testsuites>

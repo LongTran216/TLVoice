@@ -1,0 +1,59 @@
+......................................................F................. [ 20%]
+........................................................................ [ 40%]
+........................................................................ [ 61%]
+........................................................................ [ 81%]
+................................................................         [100%]
+=================================== FAILURES ===================================
+___________________________ test_download_then_reuse ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-55/test_download_then_reuse0')
+
+    def test_download_then_reuse(tmp_path):
+        with patch.object(m,'resolve_tesseract',return_value='dummy'), patch.object(m,'verify_model') as verify, patch('vnvoice.secure_http.urlopen',return_value=io.BytesIO(b'x'*2048)) as fetch:
+>           result=m.prepare_ocr('eng','best',root=tmp_path)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_ocr_setup.py:21: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+language = 'eng', profile = 'best'
+
+    def prepare_ocr(language='chi_sim+eng', profile='fast', *, root=ROOT, offline=False, progress=None, cancel=None):
+        from .secure_http import urlopen
+        codes=language_codes(language)
+        folder=data_dir(profile,root)
+        offline=offline or os.environ.get('VNVOICE_INSTALL_OFFLINE')=='1' or os.environ.get('UV_OFFLINE','').lower() in ('1','true')
+        def check():
+            if cancel is not None and cancel.is_set(): raise InterruptedError('OCR setup cancelled')
+        def update(n,stage):
+            if progress: progress(n,len(codes)+1,stage)
+            else: print(stage,flush=True)
+        check()
+        try: exe=resolve_tesseract(root=root,required_languages=())
+        except RuntimeError:
+            if offline or os.name!='nt': raise
+            winget=shutil.which('winget')
+            if not winget: raise RuntimeError('Không tìm thấy winget. Cài Tesseract thủ công hoặc đặt engine vào engines/tesseract.')
+            update(0,'Installing Tesseract with winget (Windows may request elevation)')
+            # User initiated setup; package manager verifies installer integrity.
+            subprocess.run([winget,'install','--id','UB-Mannheim.TesseractOCR','--exact','--accept-package-agreements','--accept-source-agreements'],check=True,timeout=900,creationflags=FLAGS)
+            exe=resolve_tesseract(root=root,required_languages=())
+        update(1,'Tesseract ready: '+exe)
+        for i,c in enumerate(codes,1):
+            check(); target=folder/(c+'.traineddata')
+            if target.is_file():
+                try: verify_model(exe,folder,c)
+                except RuntimeError:
+                    if offline: raise
+                else:
+                    update(i+1,'Reusing '+c); continue
+>           if offline: raise RuntimeError('Offline: missing model '+str(target))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           RuntimeError: Offline: missing model /tmp/pytest-of-root/pytest-55/test_download_then_reuse0/models/tesseract/best/eng.traineddata
+
+src/vnvoice/ocr_setup.py:79: RuntimeError
+----------------------------- Captured stdout call -----------------------------
+Tesseract ready: dummy
+=========================== short test summary info ============================
+FAILED tests/test_ocr_setup.py::test_download_then_reuse - RuntimeError: Offline: missing model /tmp/pytest-of-root/pytest-55/test_download_then_reuse0/models/tesseract/best/eng.traineddata
+1 failed, 351 passed in 20.13s

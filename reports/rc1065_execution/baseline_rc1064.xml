@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="6" skipped="0" tests="25" time="0.377" timestamp="2026-12-15T13:08:45.592240+00:00" hostname="ec45fa594f3f"><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_no_unused_context" time="0.003"><failure message="AssertionError: context not sent to HY-MT">rig = {'answer': 'Xin chào', 'calls': [], 'fail': None, 'invalid': False, ...}
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f59eab829e0&gt;
+
+    def test_no_unused_context(rig,monkeypatch):
+        def forbidden(*a,**kw):raise AssertionError('context not sent to HY-MT')
+        monkeypatch.setattr(st,'ContextHistory',forbidden)
+        monkeypatch.setattr(st,'context_rows',forbidden)
+        monkeypatch.setattr(st,'trim_context',forbidden)
+        src=make_cues(['你好','再见'])
+&gt;       assert mt.translate_cues(src,'zh','vi')==[replace(c,text='Xin chào') for c in src]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1065_adaptive_offline_translation.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/hymt_translation.py:112: in translate_cues
+    return translate(cues,source,target,'',ALIAS,'film','',1,progress,cancel,generate,
+src/vnvoice/smart_translation.py:201: in translate
+    request(list(range(i,j)));i=j
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/smart_translation.py:181: in request
+    children = request_one(pending.pop())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/smart_translation.py:146: in request_one
+    history_index = ContextHistory(cues)
+                    ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = ((Cue(start_ms=0, end_ms=1000, text='你好', x=100, y=200, karaoke=False, speaker='A'), Cue(start_ms=1000, end_ms=2000, text='再见', x=101, y=200, karaoke=True, speaker='A')),)
+kw = {}
+
+&gt;   def forbidden(*a,**kw):raise AssertionError('context not sent to HY-MT')
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: context not sent to HY-MT
+
+tests/test_rc1065_adaptive_offline_translation.py:40: AssertionError</failure></testcase><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_long_actual_prompt_not_rejected_by_unused_context" time="0.001"><failure message="RuntimeError: Nội dung vượt ngân sách ước tính của model; chọn model hoặc hạn mức phù hợp.">rig = {'answer': 'Xin chào', 'calls': [], 'fail': None, 'invalid': False, ...}
+
+    def test_long_actual_prompt_not_rejected_by_unused_context(rig):
+        # 2500 CJK characters fit the actual heuristic budget, but the old
+        # system/context overhead exceeds the planner's ceiling.
+        src=make_cues(['你好'*1250])
+&gt;       assert mt.translate_cues(src,'zh','vi')[0].text=='Xin chào'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1065_adaptive_offline_translation.py:53: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/hymt_translation.py:112: in translate_cues
+    return translate(cues,source,target,'',ALIAS,'film','',1,progress,cancel,generate,
+src/vnvoice/smart_translation.py:201: in translate
+    request(list(range(i,j)));i=j
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/smart_translation.py:181: in request
+    children = request_one(pending.pop())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+ids = [0]
+
+    def request_one(ids):
+        nonlocal history_index
+        check()
+        ids=[i for i in ids if i not in done]
+        if not ids:return
+        if history_index is None:
+            history_index = ContextHistory(cues)
+        blocks = history_index.blocks
+        context = context_rows(cues, ids, done, history_index=history_index)
+        mixed = len({blocks[i] for i in ids}) &gt; 1 or any('context_block' in r for rows in context.values() for r in rows)
+        content={'lines':[{'id':i,'text':cues[i].text,'speaker':cues[i].speaker,'duration_ms':cues[i].end_ms-cues[i].start_ms, **line_context(blocks,i,ids[j-1] if j else None), **({'context_block':blocks[i]} if mixed else {}), **(speech_hint(cues[i],target) if dubbing else {})} for j,i in enumerate(ids)], **context}
+        if trim_context(content, cues, ids, system, ib):
+            if strategy=='full' or len(ids)==1:
+&gt;               raise RuntimeError('Nội dung vượt ngân sách ước tính của model; chọn model hoặc hạn mức phù hợp.')
+E               RuntimeError: Nội dung vượt ngân sách ước tính của model; chọn model hoặc hạn mức phù hợp.
+
+src/vnvoice/smart_translation.py:153: RuntimeError</failure></testcase><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_actual_prompt_over_budget" time="0.001" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_exact_opt_in_preserves_metadata" time="0.003"><failure message="AssertionError: assert (4 == 2)&#10; +  where 4 = len(['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n再见', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'])">rig = {'answer': 'Xin chào', 'calls': ['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好',...文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n再见', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'], 'fail': None, 'invalid': False, ...}
+
+    def test_exact_opt_in_preserves_metadata(rig):
+        src=make_cues(['你好','你好','再见','你好'])
+        result=mt.translate_cues(src,'zh','vi',reuse_completed=True)
+        assert result==[replace(c,text='Xin chào') for c in src]
+&gt;       assert len(rig['calls'])==2 and rig['starts']==1
+E       AssertionError: assert (4 == 2)
+E        +  where 4 = len(['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n再见', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'])
+
+tests/test_rc1065_adaptive_offline_translation.py:67: AssertionError</failure></testcase><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_no_opt_in_no_reuse" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_uncertain_speaker_no_reuse[]" time="0.001" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_uncertain_speaker_no_reuse[Nam]" time="0.001" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_uncertain_speaker_no_reuse[N\u1eef]" time="0.001" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_uncertain_speaker_no_reuse[unknown]" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_uncertain_speaker_no_reuse[Ch\u01b0a x\xe1c \u0111\u1ecbnh]" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_scope_and_exact_bytes[change0]" time="0.001" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_scope_and_exact_bytes[change1]" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_scope_and_exact_bytes[change2]" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_scope_and_exact_bytes[change3]" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_warned_result_not_reused[\u4f60\u597d-\u4f60\u597d]" time="0.001" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_warned_result_not_reused[\u4f60\u597d-\u4f60\u597d Xin ch\xe0o]" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_warned_result_not_reused[\u6e29\u5ea6-5-Nhi\u1ec7t \u0111\u1ed9 5]" time="0.003" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_warned_result_not_reused[\u6bd4\u4f8b5%-T\u1ef7 l\u1ec7 5]" time="0.003" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_warned_result_not_reused[\u73b0\u572812:30-B\xe2y gi\u1edd 1230]" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_partial_resume_reuses_previous_exact_row" time="0.002"><failure message="AssertionError: assert (2 == 1)&#10; +  where 2 = len(['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n再见', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'])">rig = {'answer': 'Xin chào', 'calls': ['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n再见', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'], 'fail': None, 'invalid': False, ...}
+
+    def test_partial_resume_reuses_previous_exact_row(rig):
+        src=make_cues(['你好','再见','你好'])
+        rig['fail']=2
+        with pytest.raises(OSError):mt.translate_cues(src,'zh','vi',reuse_completed=True)
+        rig['calls'].clear();rig['fail']=None
+        assert len(mt.translate_cues(src,'zh','vi',reuse_completed=True))==3
+&gt;       assert len(rig['calls'])==1 and rig['calls'][0].endswith('再见')
+E       AssertionError: assert (2 == 1)
+E        +  where 2 = len(['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n再见', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'])
+
+tests/test_rc1065_adaptive_offline_translation.py:101: AssertionError</failure></testcase><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_prior_conflicting_observations_block_reuse" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_cancel_during_reuse_keeps_partial" time="0.001"><failure message="AssertionError: assert 2 == 1&#10; +  where 2 = len(['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'])">rig = {'answer': 'Xin chào', 'calls': ['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'], 'fail': None, 'invalid': False, ...}
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-66/test_cancel_during_reuse_keeps0')
+
+    def test_cancel_during_reuse_keeps_partial(rig,tmp_path):
+        event=Event()
+        def progress(done,total,msg):
+            if done==2:event.set()
+        with pytest.raises(InterruptedError):mt.translate_cues(make_cues(['你好']*3),'zh','vi',reuse_completed=True,progress=progress,cancel=event)
+&gt;       assert len(rig['calls'])==1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = len(['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'])
+
+tests/test_rc1065_adaptive_offline_translation.py:121: AssertionError</failure></testcase><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_model_change_before_reuse_rejected" time="0.002" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_bounded_memory" time="0.082" /><testcase classname="tests.test_rc1065_adaptive_offline_translation" name="test_model_identity_separates_sessions" time="0.006"><failure message="AssertionError: assert (6 == 2)&#10; +  where 6 = len(['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外...越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'])">rig = {'answer': 'Xin chào', 'calls': ['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好',...文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'], 'fail': None, 'invalid': False, ...}
+
+    def test_model_identity_separates_sessions(rig):
+        src=make_cues(['你好']*3)
+        for key in ('model-a','model-b'):
+            rig['key']=key
+            mt.translate_cues(src,'zh','vi',reuse_completed=True)
+&gt;       assert len(rig['calls'])==2 and rig['starts']==2
+E       AssertionError: assert (6 == 2)
+E        +  where 6 = len(['将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外...越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好', '将以下文本翻译为越南语，注意只需要输出翻译后的结果，不要额外解释：\n\n你好'])
+
+tests/test_rc1065_adaptive_offline_translation.py:147: AssertionError</failure></testcase></testsuite></testsuites>

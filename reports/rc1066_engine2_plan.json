@@ -1,0 +1,45 @@
+{
+  "note": "Nhãn tham khảo do trợ lý đọc, không phải nghiệm thu độc lập. Plan-only không chạy model. Nhãn không được đưa vào prompt.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "parse_seconds": 3.543,
+  "reference_count": 26,
+  "baseline": {
+    "correct": 11,
+    "unknown": 14,
+    "wrong_or_other": 1
+  },
+  "legacy_plan": {
+    "full_groups": 254,
+    "full_targets": 2379,
+    "selected_groups": 7,
+    "selected_targets": 67,
+    "reference_planned": 22,
+    "nominal_max_calls": 14
+  },
+  "engine2_plan": {
+    "full_groups": 276,
+    "full_targets": 2660,
+    "selected_groups": 7,
+    "selected_targets": 76,
+    "reference_planned": 26,
+    "nominal_max_calls": 14
+  },
+  "plan_only": true,
+  "context": 8192,
+  "results": {},
+  "integration_abstention_provider": {
+    "eligible": 2660,
+    "planned_targets": 2660,
+    "calls": 552,
+    "completed_groups": 276,
+    "completed_targets": 2660,
+    "remaining_groups": 0,
+    "verified_agreements": 0,
+    "unknown_before": 1860,
+    "unknown_after": 1860,
+    "failed": false,
+    "seconds": 0.74,
+    "source_preserved": true
+  },
+  "tests": 512
+}

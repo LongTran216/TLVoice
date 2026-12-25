@@ -1,0 +1,49 @@
+CPU torch OK
+Core imports OK
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import vieneu
+ModuleNotFoundError: No module named 'vieneu'
+TTS Command '['/opt/pyvenv/bin/python', '-c', 'import vieneu']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import faster_whisper, stable_whisper
+ModuleNotFoundError: No module named 'faster_whisper'
+ASR Command '['/opt/pyvenv/bin/python', '-c', 'import faster_whisper, stable_whisper']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from vnvoice.speaker_diarization import verify_engine; verify_engine("sherpa_onnx")
+                                                           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/tmp/rc1022/VNVoice/src/vnvoice/speaker_diarization.py", line 75, in verify_engine
+    raise RuntimeError(f'{engine} đã được tìm thấy nhưng không import được.\n{tail}')
+RuntimeError: sherpa_onnx đã được tìm thấy nhưng không import được.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sherpa_onnx
+ModuleNotFoundError: No module named 'sherpa_onnx'
+Sherpa Command '['/opt/pyvenv/bin/python', '-c', 'from vnvoice.speaker_diarization import verify_engine; verify_engine("sherpa_onnx")']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from PySide6.QtWidgets import QApplication; from vnvoice.pro_timeline import ProTimeline; app=QApplication([]); w=ProTimeline(); w.resize(800,200); w.show(); app.processEvents(); assert not w.grab().isNull()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'PySide6'
+Qt timeline Command '['/opt/pyvenv/bin/python', '-c', 'from PySide6.QtWidgets import QApplication; from vnvoice.pro_timeline import ProTimeline; app=QApplication([]); w=ProTimeline(); w.resize(800,200); w.show(); app.processEvents(); assert not w.grab().isNull()']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/rc1022/VNVoice/scripts/verify_gui_startup.py", line 153, in <module>
+    raise SystemExit(run())
+                     ~~~^^
+  File "/tmp/rc1022/VNVoice/scripts/verify_gui_startup.py", line 23, in run
+    from PySide6.QtCore import QSettings, QTimer
+ModuleNotFoundError: No module named 'PySide6'
+Qt MainWindow normal Command '['/opt/pyvenv/bin/python', '/tmp/rc1022/VNVoice/scripts/verify_gui_startup.py']' returned non-zero exit status 1.
+Traceback (most recent call last):
+  File "/tmp/rc1022/VNVoice/scripts/verify_gui_startup.py", line 153, in <module>
+    raise SystemExit(run())
+                     ~~~^^
+  File "/tmp/rc1022/VNVoice/scripts/verify_gui_startup.py", line 23, in run
+    from PySide6.QtCore import QSettings, QTimer
+ModuleNotFoundError: No module named 'PySide6'
+Qt MainWindow safe Command '['/opt/pyvenv/bin/python', '/tmp/rc1022/VNVoice/scripts/verify_gui_startup.py']' returned non-zero exit status 1.
+Sherpa model directory: /tmp/rc1022/VNVoice/models/sherpa_onnx ; missing: ['segmentation.onnx', 'embedding.onnx']
+Run INSTALL_MODELS.bat --model sherpa before diarization.
+Failed: ['TTS', 'ASR', 'Sherpa', 'Qt timeline', 'Qt MainWindow normal', 'Qt MainWindow safe'] ; model inference not tested

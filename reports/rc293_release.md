@@ -1,0 +1,9 @@
+# RC293 – Professional Workspace Integrity (engineering preview)
+- Timeline memory and disk cache identify actual file (device/inode/size/mtime) rather than caller timestamp alone. Memory entries are isolated from caller list mutation. Unavailable files bypass cache. Source replacement preserving size/mtime invalidates thumbnail and waveform entries. Disk cache namespace keys change naturally; old entries age out under existing quota.
+- Voice sync planning checks identical reference paths once per scan; mutation/removal still independently revalidated. Synthetic 100 registrations of the same path: 100 status checks become one in planning, not total scan time.
+- Mixer reuses validated duration for identical source signatures in one task; audio filter/mix policy unchanged.
+- Audiobook model profile includes device/inode/ctime to identify replacements; old shared content keys invalidate intentionally. Does not accelerate inference itself.
+- Two historical preview mock fixtures now create actual source files so the original cache-reuse assertions still test the intended behavior under stronger source validation. No assertions weakened.
+- 103 targeted tests passed in 7.48s, including six new RC293 tests, RC289–292 and real FFmpeg preview/audio cases. See rc293_test_results.txt. Python compile and archive integrity checked. No new dependency.
+- Protected dubbing modules, main.py, engine.py, subtitle_ai.py and typography source unchanged from RC292. Original RC282 archive not available for independent comparison.
+- Remaining: full suite, Windows 11 GUI/DPI and actual model benchmark, Portable build; main.py workspace refactor, UI responsiveness measurement, unified evidence, speaker accuracy, adaptive OCR, actual TTS inference and broad duplicate processing audit. Not a completed production release.

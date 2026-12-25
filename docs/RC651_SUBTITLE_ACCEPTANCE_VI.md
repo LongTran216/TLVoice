@@ -1,0 +1,6 @@
+# RC651 – Intelligent Subtitle Acceptance Director
+- Sổ bằng chứng trong RAM theo nguồn/cấu hình và dấu vân tay từng câu: nội dung, timecode, vai, karaoke, biên ngữ cảnh âm thanh. Giữ bằng chứng cho câu không đổi khi chèn/xóa/sửa câu khác. Câu có biên ngữ cảnh đổi hoặc trùng dấu vân tay không được tái sử dụng. Không tự xác nhận đề xuất đã áp dụng; câu mới/sửa cần đối chứng lại.
+- Kiểm chứng ưu tiên và kiểm chứng toàn bộ/chọn vùng dùng chung sổ bằng chứng; từ chối kết quả khi nguồn, bảng hoặc cấu hình đổi. Không đổi model hay định dạng checkpoint.
+- Báo cáo tổng hợp số vùng thiếu, đối chứng trùng chữ, nghi thiếu từ, khác nội dung, thiếu bằng chứng, chưa tới lượt, timecode/cấu trúc và câu bảo vệ. Đề xuất bước tiếp theo. Không coi cảnh báo cấu trúc là kết quả căn chỉnh âm học.
+- Dùng chỉ mục khoảng cho việc loại trừ vùng đã thử. Không tăng ngân sách tự động RC649. Không tự phân loại nhạc/tiếng ồn là không có lời; chưa tự nghiệm thu hoặc xuất cuối.
+- 97 kiểm thử hồi quy chọn lọc đạt, gồm 5 test mới; kiểm tra cú pháp. Chưa chạy GUI/DPI Windows, model thật, benchmark video, toàn bộ test. Sổ trong RAM chưa lưu qua lần khởi động, chưa theo dõi thay đổi trọng số model cùng tên. ZIP mã nguồn, không kèm model.

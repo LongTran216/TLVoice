@@ -1,0 +1,33 @@
+{
+  "version": "18.0.213rc1031",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "groups": {
+    "recognition": {
+      "files": 95,
+      "passed": 548
+    },
+    "extra": {
+      "files": 19,
+      "passed": 111
+    },
+    "direct": {
+      "files": 8,
+      "passed": 136
+    }
+  },
+  "distinct_tests": 795,
+  "distinct_test_files": 122,
+  "new_tests": 26,
+  "ab_old_passed": 3,
+  "ab_old_failed": 23,
+  "ab_new_passed": 26,
+  "ab_new_failed": 0,
+  "syntax_files": 459,
+  "unfinished_group": {
+    "files": 74,
+    "status": "timeout; not counted"
+  },
+  "real_asr_models": false,
+  "windows_qt": false
+}

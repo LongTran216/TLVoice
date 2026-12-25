@@ -1,0 +1,4 @@
+# RC480 – Resumable Speaker Context Workspace (experimental)
+- Adds AI kiểm chứng vai in the speaker section, with 3 budgets, queued worker progress/cancel, read-only suggestions, and jump to cue. Rejects stale source/table/lock state. Does not assign voices or edit subtitles.
+- SQLite checkpoint is bounded by the existing 2048-group policy; keys include model/runtime hashes, target records, prompt and source namespace. Invalid batches are not cached. Valid empty responses are cached. Cache failure is nonfatal. Cached groups do not spend inference budget. CLI --fresh disables checkpoint.
+- Linux unit regression only; no PySide6 installed. GUI, model inference, real audio accuracy and RAM not tested. No new model/dependency. Acoustic verification and automatic assignment not changed; contextual flags remain listening aids. Cancel is cooperative between requests.

@@ -1,0 +1,225 @@
+{
+  "note": "Actual media decoded to mono PCM. ASS geometry and scripted contextual responses only; no real VAD or ASR inference, no WER claim. ASS synchronization with video is not independently verified.",
+  "baseline": {
+    "duration_seconds": 356.4263125,
+    "pcm_sha256": "e8961903f4203a88bbe5675f39121d3b1bbed3a1ba5cf98802c52ca6229bbfc0",
+    "reference_rows": 60,
+    "masked_short_rows": 5,
+    "matched_replay_rows": 0,
+    "added": 0,
+    "preserved_existing_rows": 55,
+    "inference_calls": 10,
+    "decoded_seconds": 10.48,
+    "unresolved": 5,
+    "workflow_seconds": 0.02580632699994112,
+    "short_context": {},
+    "per_core_ms": [
+      [
+        10750.0,
+        11260.0
+      ],
+      [
+        114330.0,
+        114760.0
+      ],
+      [
+        134010.0,
+        134410.0
+      ],
+      [
+        246200.0,
+        246550.0
+      ],
+      [
+        282620.0,
+        283170.0
+      ]
+    ],
+    "call_shapes": [
+      {
+        "samples": 5600,
+        "beam": 3
+      },
+      {
+        "samples": 24800,
+        "beam": 6
+      },
+      {
+        "samples": 6400,
+        "beam": 3
+      },
+      {
+        "samples": 25600,
+        "beam": 6
+      },
+      {
+        "samples": 6880,
+        "beam": 3
+      },
+      {
+        "samples": 26080,
+        "beam": 6
+      },
+      {
+        "samples": 8160,
+        "beam": 3
+      },
+      {
+        "samples": 27360,
+        "beam": 6
+      },
+      {
+        "samples": 8800,
+        "beam": 3
+      },
+      {
+        "samples": 28000,
+        "beam": 6
+      }
+    ],
+    "coverage_delta": {
+      "before_samples": 35840,
+      "after_samples": 35840,
+      "net_covered_samples": 0,
+      "before_regions": 5,
+      "after_regions": 5,
+      "sample_rate": 16000,
+      "scope": "VAD coverage only; not verified transcript completeness"
+    }
+  },
+  "candidate": {
+    "duration_seconds": 356.4263125,
+    "pcm_sha256": "e8961903f4203a88bbe5675f39121d3b1bbed3a1ba5cf98802c52ca6229bbfc0",
+    "reference_rows": 60,
+    "masked_short_rows": 5,
+    "matched_replay_rows": 5,
+    "added": 5,
+    "preserved_existing_rows": 55,
+    "inference_calls": 10,
+    "decoded_seconds": 16.48,
+    "unresolved": 0,
+    "workflow_seconds": 0.009794495000051029,
+    "short_context": {
+      "short_context_cores": 5,
+      "short_context_windows": 5,
+      "short_context_checked": 5,
+      "short_context_recovered": 5,
+      "short_context_deferred": 0,
+      "short_context_residual_vad": [
+        {
+          "start": 10.75,
+          "end": 10.801
+        },
+        {
+          "start": 11.209,
+          "end": 11.26
+        },
+        {
+          "start": 114.33,
+          "end": 114.373
+        },
+        {
+          "start": 114.717,
+          "end": 114.76
+        },
+        {
+          "start": 134.01,
+          "end": 134.05
+        },
+        {
+          "start": 134.37,
+          "end": 134.41
+        },
+        {
+          "start": 246.2,
+          "end": 246.235
+        },
+        {
+          "start": 246.515,
+          "end": 246.55
+        },
+        {
+          "start": 282.62,
+          "end": 282.675
+        },
+        {
+          "start": 283.115,
+          "end": 283.17
+        }
+      ]
+    },
+    "per_core_ms": [
+      [
+        10750.0,
+        11260.0
+      ],
+      [
+        114330.0,
+        114760.0
+      ],
+      [
+        134010.0,
+        134410.0
+      ],
+      [
+        246200.0,
+        246550.0
+      ],
+      [
+        282620.0,
+        283170.0
+      ]
+    ],
+    "call_shapes": [
+      {
+        "samples": 27360,
+        "beam": 3
+      },
+      {
+        "samples": 27360,
+        "beam": 6
+      },
+      {
+        "samples": 26080,
+        "beam": 3
+      },
+      {
+        "samples": 26080,
+        "beam": 6
+      },
+      {
+        "samples": 25600,
+        "beam": 3
+      },
+      {
+        "samples": 25600,
+        "beam": 6
+      },
+      {
+        "samples": 24800,
+        "beam": 3
+      },
+      {
+        "samples": 24800,
+        "beam": 6
+      },
+      {
+        "samples": 28000,
+        "beam": 3
+      },
+      {
+        "samples": 28000,
+        "beam": 6
+      }
+    ],
+    "coverage_delta": {
+      "before_samples": 35840,
+      "after_samples": 7168,
+      "net_covered_samples": 28672,
+      "before_regions": 5,
+      "after_regions": 10,
+      "sample_rate": 16000,
+      "scope": "VAD coverage only; not verified transcript completeness"
+    }
+  }
+}

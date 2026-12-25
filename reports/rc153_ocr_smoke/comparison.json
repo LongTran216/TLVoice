@@ -1,0 +1,55 @@
+{
+  "quality_gate": "passed",
+  "clips": [
+    {
+      "id": "synthetic",
+      "repeats": 2,
+      "base_median_seconds": 0.30339842950002094,
+      "candidate_median_seconds": 0.33159120950017495,
+      "speedup": 0.9149772997823118,
+      "base_median_rtf": 0.07584960737500523,
+      "candidate_median_rtf": 0.08289780237504374
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "synthetic",
+      "repeat": 1,
+      "base": "18.0.6rc152",
+      "candidate": "18.0.6rc153",
+      "checks": {
+        "cer_not_worse": true,
+        "missed_time_not_worse": true,
+        "extra_time_not_worse": true,
+        "onset_p95_not_worse": true,
+        "offset_p95_not_worse": true,
+        "boundary_match_not_lower": true
+      },
+      "quality_gate": "passed",
+      "rtf_delta": 0.006792709250021289,
+      "ram_peak_delta_mib": -1.2421875,
+      "speedup": 0.9138868836149283,
+      "scope": "Single clip; sampled memory, strict matched boundary subset; primary Whisper weights matched; verify same hardware, auxiliary models and FFmpeg/Tesseract manually. Not release-wide acceptance."
+    },
+    {
+      "id": "synthetic",
+      "repeat": 2,
+      "base": "18.0.6rc152",
+      "candidate": "18.0.6rc153",
+      "checks": {
+        "cer_not_worse": true,
+        "missed_time_not_worse": true,
+        "extra_time_not_worse": true,
+        "onset_p95_not_worse": true,
+        "offset_p95_not_worse": true,
+        "boundary_match_not_lower": true
+      },
+      "quality_gate": "passed",
+      "rtf_delta": 0.007303680750055719,
+      "ram_peak_delta_mib": -0.79296875,
+      "speedup": 0.9159669333832304,
+      "scope": "Single clip; sampled memory, strict matched boundary subset; primary Whisper weights matched; verify same hardware, auxiliary models and FFmpeg/Tesseract manually. Not release-wide acceptance."
+    }
+  ],
+  "scope": "Strict per-run quality checks; median speed per clip. No automatic release approval. Auxiliary model identity and background conditions require review."
+}

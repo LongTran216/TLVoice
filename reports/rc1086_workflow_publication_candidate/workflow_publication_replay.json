@@ -1,0 +1,49 @@
+{
+  "scope": "mocked GUI callback outcomes, not model/Qt benchmark",
+  "baseline": {
+    "translation_stale": {
+      "state": "completed",
+      "progress": 100
+    },
+    "dubbing_stale": {
+      "state": "completed",
+      "progress": 100
+    },
+    "translation_export_failure": {
+      "state": "completed",
+      "progress": 100
+    },
+    "session_review": {
+      "state": "completed",
+      "progress": 100
+    },
+    "render_missing_output": {
+      "state": "completed",
+      "progress": 100
+    }
+  },
+  "candidate": {
+    "translation_stale": {
+      "state": "incomplete",
+      "progress": 0
+    },
+    "dubbing_stale": {
+      "state": "incomplete",
+      "progress": 0
+    },
+    "translation_export_failure": {
+      "state": "incomplete",
+      "progress": 99
+    },
+    "session_review": {
+      "state": "needs_review",
+      "progress": 99
+    },
+    "render_missing_output": {
+      "state": "failed",
+      "progress": 0
+    }
+  },
+  "baseline_false_completed": 5,
+  "candidate_false_completed": 0
+}

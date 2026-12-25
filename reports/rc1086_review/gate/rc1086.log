@@ -1,0 +1,30 @@
+test_consensus (test_rc1086_multi_evidence.EvidenceTests.test_consensus) ... ok
+test_distinct_options (test_rc1086_multi_evidence.EvidenceTests.test_distinct_options) ... ok
+test_full_scan (test_rc1086_multi_evidence.EvidenceTests.test_full_scan) ... ok
+test_language_preserved (test_rc1086_multi_evidence.EvidenceTests.test_language_preserved) ... ok
+test_priority_exact_snapshot (test_rc1086_multi_evidence.EvidenceTests.test_priority_exact_snapshot) ... ok
+test_reserved_budget_and_protection (test_rc1086_multi_evidence.EvidenceTests.test_reserved_budget_and_protection) ... ok
+test_weak_word (test_rc1086_multi_evidence.EvidenceTests.test_weak_word) ... ok
+test_agreed_correction_two_calls (test_rc1086_multi_evidence.WorkerTests.test_agreed_correction_two_calls) ... ok
+test_confirmation_cache_distinct_and_reusable (test_rc1086_multi_evidence.WorkerTests.test_confirmation_cache_distinct_and_reusable) ... ok
+test_confirmation_uses_core_after_supported_context (test_rc1086_multi_evidence.WorkerTests.test_confirmation_uses_core_after_supported_context) ... ok
+test_conflict_not_published (test_rc1086_multi_evidence.WorkerTests.test_conflict_not_published) ... ok
+test_empty_retry (test_rc1086_multi_evidence.WorkerTests.test_empty_retry) ... ok
+test_han_segmentation_does_not_trigger_confirmation (test_rc1086_multi_evidence.WorkerTests.test_han_segmentation_does_not_trigger_confirmation) ... ok
+test_primary_route_moderately_weak_word (test_rc1086_multi_evidence.WorkerTests.test_primary_route_moderately_weak_word) ... ok
+test_raw_agreement_only_one_call (test_rc1086_multi_evidence.WorkerTests.test_raw_agreement_only_one_call) ... ok
+test_zero_pcm (test_rc1086_multi_evidence.WorkerTests.test_zero_pcm) ... ok
+test_zero_token_inside_nonzero_cue (test_rc1086_multi_evidence.WorkerTests.test_zero_token_inside_nonzero_cue) ... ok
+test_listen_only_excludes_protected (test_rc1086_review_boundaries.ReviewBoundaries.test_listen_only_excludes_protected) ... ok
+test_no_false_complete (test_rc1086_review_boundaries.ReviewBoundaries.test_no_false_complete) ... ok
+test_only_zero_padding_can_support_a_proposal (test_rc1086_review_boundaries.ReviewBoundaries.test_only_zero_padding_can_support_a_proposal) ... ok
+test_repeat_resets_decision_counters (test_rc1086_review_boundaries.ReviewBoundaries.test_repeat_resets_decision_counters) ... ok
+test_retry_only_for_same_source_and_original (test_rc1086_review_boundaries.ReviewBoundaries.test_retry_only_for_same_source_and_original) ... ok
+test_strong_average_hides_one_weak_word (test_rc1086_review_boundaries.ReviewBoundaries.test_strong_average_hides_one_weak_word) ... ok
+test_weak_word_blocks_even_agreement (test_rc1086_review_boundaries.ReviewBoundaries.test_weak_word_blocks_even_agreement) ... ok
+test_word_collision_never_supplies_new_text (test_rc1086_review_boundaries.ReviewBoundaries.test_word_collision_never_supplies_new_text) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.883s
+
+OK

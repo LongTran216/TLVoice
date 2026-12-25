@@ -1,0 +1,8 @@
+# RC807 – Foreground Resource Intelligence
+
+Based on RC806. No new dependency/model. Three targeted changes:
+- Process-local foreground admission counter covers GUI/API parent jobs and delegated worker scopes, including non-model jobs. Background CPU budget (new proxy/timeline jobs) reduces from up to two threads to one while foreground work is admitted, returns to normal on exit/error. Does not change already running FFmpeg or coordinate background jobs in another process.
+- GUI resource planning attempts safe idle lease reclamation on measured available RAM below 2 GiB even without history. Only if reclamation succeeds, re-sample resource plan and forecast before applying the task ceiling. No live model eviction. Unknown memory does not trigger this policy.
+- Completed workspace cleanup refreshes hardlink counts before unlinking each file; counts marker bytes only when its final link is removed. Estimated logical freed bytes, not measured physical blocks.
+
+Validation: Linux Python 3.13.5, FFmpeg available. Focused suite 47 passed in 1.94s; expanded overlapping suite 86 passed in 16.51s (6 new tests included). Tests exercise background thread visibility, exception/cancellation cleanup, critical RAM without history, unknown memory, hardlink accounting, previous resource/lease/viewport/cache/mux regressions. No actual model inference, Windows 11 Python 3.11 Qt/DPI, long video benchmark or entire suite completed. Thread-budget change is a measured policy assertion, not a measured playback or throughput improvement. Broader RC806 ASR/Preview redesign remains pending. Source archive only.

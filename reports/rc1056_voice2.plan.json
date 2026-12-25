@@ -1,0 +1,16 @@
+[
+  "tests/test_rc188_dubbing_worker.py",
+  "tests/test_rc193_dubbing_sync.py",
+  "tests/test_rc238_voice_dubbing.py",
+  "tests/test_rc288_dubbing_rollback.py",
+  "tests/test_rc373_tts_performance.py",
+  "tests/test_rc382_tts_signal_guard.py",
+  "tests/test_rc509_tts_cpu_budget.py",
+  "tests/test_rc598_tts_reference_reuse.py",
+  "tests/test_rc603_tts_calibration.py",
+  "tests/test_rc604_tts_calibration_persistence.py",
+  "tests/test_rc605_tts_reload_admission.py",
+  "tests/test_rc609_narration_quality.py",
+  "tests/test_rc613_incremental_tts.py",
+  "tests/test_rc615_dubbing_speed_reuse.py"
+]

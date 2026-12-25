@@ -1,0 +1,566 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "runs": {
+    "E": {
+      "seconds_median": 2.908515836999868,
+      "seconds": [
+        3.4020567819998178,
+        2.8986542980001104,
+        2.908515836999868
+      ],
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1837
+    },
+    "F": {
+      "seconds_median": 3.0580451199998606,
+      "seconds": [
+        2.779595744999824,
+        3.0580451199998606,
+        3.224849288999849
+      ],
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1808
+    }
+  },
+  "new_suggestions": 29,
+  "previous_labels_changed": 0,
+  "confirmed_labels_changed": 0,
+  "source_preserved": true,
+  "accuracy_measured": false,
+  "changes": [
+    {
+      "row": 772,
+      "start": 81703,
+      "end": 81796,
+      "text": "\"Thiếu gia, chính huynh giữ lại đi, dù sao ta cũng không đột phá được, cho ta cũng phí thôi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Phùng Lôi",
+      "anchors": [
+        {
+          "actor": "Phùng Lôi",
+          "start": 81656,
+          "end": 81702,
+          "rule": "semantic-frame-before",
+          "objects": [],
+          "source": "Phùng Lôi kinh ngạc, không chút do dự từ chối:"
+        }
+      ]
+    },
+    {
+      "row": 888,
+      "start": 93930,
+      "end": 93991,
+      "text": "\"La Thiên, đây không phải nơi ngươi nên náo loạn, mau đi đi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thanh Thiện",
+      "anchors": [
+        {
+          "actor": "La Thanh Thiện",
+          "start": 93858,
+          "end": 93929,
+          "rule": "semantic-frame-before",
+          "objects": [
+            "La Thiên"
+          ],
+          "source": " La Thanh Thiện ngẩng đầu liếc nhìn La Thiên một cái, hảo tâm nhắc nhở:"
+        }
+      ]
+    },
+    {
+      "row": 1158,
+      "start": 123002,
+      "end": 123140,
+      "text": "\"Tốt một cái miệng lưỡi sắc bén, hy vọng lần này giải đấu săn bắn ngươi có thể lợi hại như cái miệng này, ta tương lai tộc trưởng La gia.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Kiếm Sơn",
+      "anchors": [
+        {
+          "actor": "La Kiếm Sơn",
+          "start": 122942,
+          "end": 123001,
+          "rule": "semantic-frame-before",
+          "objects": [
+            "La Tiêu Sơn"
+          ],
+          "source": "La Kiếm Sơn ngăn La Tiêu Sơn lại, cười nhạt một tiếng, nói:"
+        }
+      ]
+    },
+    {
+      "row": 1778,
+      "start": 192451,
+      "end": 192457,
+      "text": "\"Sát!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 192358,
+          "end": 192450,
+          "rule": "semantic-frame-before",
+          "objects": [],
+          "source": "La Thiên nhẹ nhàng thở ra một hơi, trong lòng bình tĩnh trở lại, lập tức gào thét một tiếng:"
+        }
+      ]
+    },
+    {
+      "row": 1930,
+      "start": 210326,
+      "end": 210383,
+      "text": "\"Hai tên phế vật, đúng là chuyện gì cũng làm không xong!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "anchors": [
+        {
+          "actor": "La Lâm",
+          "start": 210384,
+          "end": 210411,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Lâm rất khinh thường nói"
+        }
+      ]
+    },
+    {
+      "row": 2450,
+      "start": 257772,
+      "end": 257839,
+      "text": "\"Thứ tốt, thứ tốt a, không ngờ La Lâm lại rơi ra đồ khủng như vậy.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 257840,
+          "end": 257866,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên trong lòng tự nói"
+        }
+      ]
+    },
+    {
+      "row": 2466,
+      "start": 260518,
+      "end": 260543,
+      "text": "\"Cảm ơn Tống trưởng lão.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 260544,
+          "end": 260565,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên cảm kích nói"
+        }
+      ]
+    },
+    {
+      "row": 2474,
+      "start": 261215,
+      "end": 261372,
+      "text": "\"Trở lại Ngọc Sơn thành có thời gian nhất định phải đến Tống gia ta chơi, có bất kỳ khó khăn nào Tống gia ta đều sẽ ra sức tương trợ, bất kể là khó khăn gì.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Quần",
+      "anchors": [
+        {
+          "actor": "Tống Nhạn Quần",
+          "start": 261373,
+          "end": 261402,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "Tống Nhạn Quần chân thành nói"
+        }
+      ]
+    },
+    {
+      "row": 2494,
+      "start": 264033,
+      "end": 264127,
+      "text": "\"Ta La Thiên lúc này thề, nhất định sẽ làm cho các ngươi, sẽ để La gia trọng chấn hùng phong!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 264128,
+          "end": 264159,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên kích động cảm khái nói"
+        }
+      ]
+    },
+    {
+      "row": 2532,
+      "start": 269342,
+      "end": 269367,
+      "text": "\"Cảm ơn Tống trưởng lão.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 269368,
+          "end": 269389,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên cảm kích nói"
+        }
+      ]
+    },
+    {
+      "row": 2540,
+      "start": 270039,
+      "end": 270196,
+      "text": "\"Trở lại Ngọc Sơn thành có thời gian nhất định phải đến Tống gia ta chơi, có bất kỳ khó khăn nào Tống gia ta đều sẽ ra sức tương trợ, bất kể là khó khăn gì.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Quần",
+      "anchors": [
+        {
+          "actor": "Tống Nhạn Quần",
+          "start": 270197,
+          "end": 270226,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "Tống Nhạn Quần chân thành nói"
+        }
+      ]
+    },
+    {
+      "row": 2560,
+      "start": 272857,
+      "end": 272951,
+      "text": "\"Ta La Thiên lúc này thề, nhất định sẽ làm cho các ngươi, sẽ để La gia trọng chấn hùng phong!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 272952,
+          "end": 272983,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên kích động cảm khái nói"
+        }
+      ]
+    },
+    {
+      "row": 2770,
+      "start": 296122,
+      "end": 296270,
+      "text": "\"Điểm tích lũy cao hơn ta? Ta nhưng là người đã phá vỡ kỷ lục của La gia, đệ nhất nhân trăm năm qua của La gia. Ngươi có được mười điểm tích lũy...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thần",
+      "anchors": [
+        {
+          "actor": "La Thần",
+          "start": 296271,
+          "end": 296299,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thần rất khinh thường nói"
+        }
+      ]
+    },
+    {
+      "row": 2992,
+      "start": 317596,
+      "end": 317703,
+      "text": "\"Dựa theo tộc quy, người gian lận trong giải đấu săn bắn sẽ bị chặt đứt hai chân và trục xuất khỏi La gia!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Kiếm Sơn",
+      "anchors": [
+        {
+          "actor": "La Kiếm Sơn",
+          "start": 317704,
+          "end": 317752,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Kiếm Sơn lông mày khẽ giật mình, nặng nề quát"
+        }
+      ]
+    },
+    {
+      "row": 3396,
+      "start": 361786,
+      "end": 361886,
+      "text": "\"La lão đệ, ta nghe nói La Kiếm Sơn muốn ngươi khiêu chiến yêu thú tứ giai, có phải thật vậy không?\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Quần",
+      "anchors": [
+        {
+          "actor": "Tống Nhạn Quần",
+          "start": 361887,
+          "end": 361914,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "Tống Nhạn Quần chăm chú hỏi"
+        }
+      ]
+    },
+    {
+      "row": 3538,
+      "start": 376173,
+      "end": 376366,
+      "text": "\"Bất quá, theo tiểu nhân thấy, những ngày này hắn thần thần bí bí như đang âm mưu điều gì đó. Tộc trưởng, hắn có phải sợ tám ngày sau khiêu chiến yêu thú tứ giai nên đang âm mưu bỏ trốn không?\"",
+      "previous": "Chưa xác định",
+      "speaker": "Mã Thống",
+      "anchors": [
+        {
+          "actor": "Mã Thống",
+          "start": 376367,
+          "end": 376388,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "Mã Thống khúm núm nói"
+        }
+      ]
+    },
+    {
+      "row": 3630,
+      "start": 386735,
+      "end": 386817,
+      "text": "\"Một cô nương trong trẻo như vậy, ta đều có chút nhịn không được rồi, ha ha ha...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Tiêu Sơn",
+      "anchors": [
+        {
+          "actor": "La Tiêu Sơn",
+          "start": 386818,
+          "end": 386874,
+          "rule": "semantic-frame-after",
+          "objects": [
+            "Lý Tuyết Nhi"
+          ],
+          "source": "La Tiêu Sơn chằm chằm nhìn Lý Tuyết Nhi, cười dâm tà nói"
+        }
+      ]
+    },
+    {
+      "row": 3774,
+      "start": 405141,
+      "end": 405250,
+      "text": "\"Quả nhiên là công pháp mà Kỷ Ninh trong 'Mãng Hoang Ký' tu luyện, quả nhiên không thể so sánh tầm thường a.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 405251,
+          "end": 405273,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên hưng phấn nói"
+        }
+      ]
+    },
+    {
+      "row": 3838,
+      "start": 412649,
+      "end": 412757,
+      "text": "\"Ai ôi uy, chú ruột của ta a, ngươi sớm làm gì vậy đi, bây giờ mới biết sợ, trước đây ngươi đều ăn cứt sao?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 412758,
+          "end": 412780,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên vui vẻ nói ra"
+        }
+      ]
+    },
+    {
+      "row": 3904,
+      "start": 422400,
+      "end": 422581,
+      "text": "\"La Thiên cái thằng phế vật đó chắc chắn đã chết ở Quỷ Ngục sơn mạch không về được, nếu không thì đã sớm trở về rồi. Bằng không hắn chính là vứt bỏ các ngươi mà một mình chạy trốn.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thần",
+      "anchors": [
+        {
+          "actor": "La Thần",
+          "start": 422338,
+          "end": 422399,
+          "rule": "semantic-frame-before",
+          "objects": [
+            "Phùng Lôi",
+            "Lý Tuyết Nhi"
+          ],
+          "source": " La Thần chặn đường Phùng Lôi và Lý Tuyết Nhi, cười lạnh nói:"
+        }
+      ]
+    },
+    {
+      "row": 4202,
+      "start": 449661,
+      "end": 449829,
+      "text": "\"Dung Nham Cự Tích bị người hạ dược rồi, thực lực của nó bây giờ đã đạt tới yêu thú ngũ giai. Trận đấu này phải đình chỉ, lập tức khởi động biện pháp ứng phó khẩn cấp.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Lý Quý",
+      "anchors": [
+        {
+          "actor": "Lý Quý",
+          "start": 449830,
+          "end": 449850,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "Lý Quý quở trách nói"
+        }
+      ]
+    },
+    {
+      "row": 4438,
+      "start": 470924,
+      "end": 470969,
+      "text": "\"Lão đại, em đột phá Huyền Đồ thất giai rồi!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Phùng Lôi",
+      "anchors": [
+        {
+          "actor": "Phùng Lôi",
+          "start": 470970,
+          "end": 470997,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "Phùng Lôi ngây ngô cười nói"
+        }
+      ]
+    },
+    {
+      "row": 5136,
+      "start": 540592,
+      "end": 540643,
+      "text": "\"Lão tử hiện tại không thèm đếm xỉa đến các ngươi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 540536,
+          "end": 540591,
+          "rule": "semantic-frame-before",
+          "objects": [],
+          "source": " La Thiên ngoảnh mặt làm ngơ, lạnh lùng nhổ ra một câu:"
+        }
+      ]
+    },
+    {
+      "row": 5210,
+      "start": 547144,
+      "end": 547216,
+      "text": "\"Châu gia và Chu gia ý định tổ chức một lần gia tộc thi đấu giao hữu...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Châu Thái Nhiên",
+      "anchors": [
+        {
+          "actor": "Châu Thái Nhiên",
+          "start": 547118,
+          "end": 547143,
+          "rule": "semantic-frame-before",
+          "objects": [],
+          "source": "Châu Thái Nhiên tiếp lời:"
+        }
+      ]
+    },
+    {
+      "row": 5216,
+      "start": 548617,
+      "end": 548665,
+      "text": "\"Không phải La gia không dám, là hắn không dám.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Châu Thái Nhiên",
+      "anchors": [
+        {
+          "actor": "Châu Thái Nhiên",
+          "start": 548584,
+          "end": 548616,
+          "rule": "semantic-frame-before",
+          "objects": [],
+          "source": "Châu Thái Nhiên lập tức phụ họa:"
+        }
+      ]
+    },
+    {
+      "row": 5729,
+      "start": 608959,
+      "end": 609028,
+      "text": "\"Chỉ cần luyện hóa là sẽ tăng trưởng độ thuần thục, đúng ý mình rồi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 609029,
+          "end": 609055,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên nội tâm thầm nghĩ"
+        }
+      ]
+    },
+    {
+      "row": 5837,
+      "start": 627070,
+      "end": 627089,
+      "text": "\"Ta không qua đâu.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 627041,
+          "end": 627069,
+          "rule": "semantic-frame-before",
+          "objects": [],
+          "source": "La Thiên nói rất chân thành:"
+        }
+      ]
+    },
+    {
+      "row": 5903,
+      "start": 631200,
+      "end": 631216,
+      "text": "\"Mẹ muội ở đâu?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 631170,
+          "end": 631199,
+          "rule": "semantic-frame-before",
+          "objects": [],
+          "source": " La Thiên nói rất chân thành:"
+        }
+      ]
+    },
+    {
+      "row": 5945,
+      "start": 635573,
+      "end": 635585,
+      "text": "\"Xuất phát!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 635586,
+          "end": 635611,
+          "rule": "semantic-frame-after",
+          "objects": [],
+          "source": "La Thiên hô lớn một tiếng"
+        }
+      ]
+    }
+  ]
+}

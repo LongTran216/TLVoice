@@ -1,0 +1,287 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "segments": 5949,
+  "offline_unknown": 1807,
+  "inference_executed": false,
+  "ram_benchmarked": false,
+  "accuracy_measured": false,
+  "runs": {
+    "8192_control_mock": {
+      "stats": {
+        "eligible": 2200,
+        "calls": 246,
+        "submitted": 2200,
+        "accepted": 2,
+        "changed": 0,
+        "failed": false,
+        "rejected": 2198,
+        "cached_calls": 0,
+        "completed_groups": 244,
+        "remaining_groups": 0,
+        "total_groups": 244,
+        "planned_groups": 244,
+        "memory_groups": 0,
+        "anonymous_candidates": 2,
+        "anonymous_accepted": 2,
+        "context_limit": 8192,
+        "context_overflow_groups": 0,
+        "overflow_replanned_groups": 0,
+        "overflow_unprocessed_targets": 0,
+        "chronological": true,
+        "disk_evidence_rows": 0,
+        "disk_memory_groups": 0,
+        "skipped_targets": 0,
+        "planned_targets": 2200,
+        "planned_unknown": 1807,
+        "request_upper_bound": 488,
+        "completed_targets": 2200,
+        "remaining_targets": 0,
+        "verified_agreements": 2
+      },
+      "seconds": 1.017,
+      "preflight_attempts": 246,
+      "source_preserved": true,
+      "provisional_changes": [
+        {
+          "row": 196,
+          "start": 25843,
+          "end": 25875,
+          "text": "\"Ngươi đừng chạy lung tung nữa!\"",
+          "before": "Chưa xác định",
+          "after": "Cô gái [chưa rõ tên @735300d79888:25876]"
+        },
+        {
+          "row": 330,
+          "start": 40784,
+          "end": 40852,
+          "text": "\"Chỉ cần ngươi đồng ý từ nay về sau không được tìm hắn gây rắc rối.\"",
+          "before": "Chưa xác định",
+          "after": "Cô gái [chưa rõ tên @735300d79888:40763]"
+        }
+      ],
+      "evidence": [
+        {
+          "target": 196,
+          "label": "Cô gái [chưa rõ tên @735300d79888:25876]",
+          "evidence_row": 197,
+          "quote": "Cô gái lo lắng nhắc nhở"
+        },
+        {
+          "target": 330,
+          "label": "Cô gái [chưa rõ tên @735300d79888:40763]",
+          "evidence_row": 329,
+          "quote": "Cô gái gật đầu, nói"
+        }
+      ],
+      "named_new_speakers": 0
+    },
+    "8192_overflow_mock": {
+      "stats": {
+        "eligible": 2200,
+        "calls": 1377,
+        "submitted": 2200,
+        "accepted": 2,
+        "changed": 0,
+        "failed": false,
+        "rejected": 2198,
+        "cached_calls": 0,
+        "completed_groups": 1375,
+        "remaining_groups": 0,
+        "total_groups": 1375,
+        "planned_groups": 1375,
+        "memory_groups": 0,
+        "anonymous_candidates": 2,
+        "anonymous_accepted": 2,
+        "context_limit": 8192,
+        "context_overflow_groups": 1131,
+        "overflow_replanned_groups": 1131,
+        "overflow_unprocessed_targets": 0,
+        "chronological": true,
+        "disk_evidence_rows": 0,
+        "disk_memory_groups": 0,
+        "skipped_targets": 0,
+        "planned_targets": 2200,
+        "planned_unknown": 1807,
+        "request_upper_bound": 2750,
+        "completed_targets": 2200,
+        "remaining_targets": 0,
+        "verified_agreements": 2
+      },
+      "seconds": 1.904,
+      "preflight_attempts": 2508,
+      "source_preserved": true,
+      "provisional_changes": [
+        {
+          "row": 196,
+          "start": 25843,
+          "end": 25875,
+          "text": "\"Ngươi đừng chạy lung tung nữa!\"",
+          "before": "Chưa xác định",
+          "after": "Cô gái [chưa rõ tên @735300d79888:25876]"
+        },
+        {
+          "row": 330,
+          "start": 40784,
+          "end": 40852,
+          "text": "\"Chỉ cần ngươi đồng ý từ nay về sau không được tìm hắn gây rắc rối.\"",
+          "before": "Chưa xác định",
+          "after": "Cô gái [chưa rõ tên @735300d79888:40763]"
+        }
+      ],
+      "evidence": [
+        {
+          "target": 196,
+          "label": "Cô gái [chưa rõ tên @735300d79888:25876]",
+          "evidence_row": 197,
+          "quote": "Cô gái lo lắng nhắc nhở"
+        },
+        {
+          "target": 330,
+          "label": "Cô gái [chưa rõ tên @735300d79888:40763]",
+          "evidence_row": 329,
+          "quote": "Cô gái gật đầu, nói"
+        }
+      ],
+      "named_new_speakers": 0
+    },
+    "4096_control_mock": {
+      "stats": {
+        "eligible": 2200,
+        "calls": 640,
+        "submitted": 2200,
+        "accepted": 2,
+        "changed": 0,
+        "failed": false,
+        "rejected": 2198,
+        "cached_calls": 0,
+        "completed_groups": 638,
+        "remaining_groups": 0,
+        "total_groups": 638,
+        "planned_groups": 638,
+        "memory_groups": 0,
+        "anonymous_candidates": 2,
+        "anonymous_accepted": 2,
+        "context_limit": 4096,
+        "context_overflow_groups": 0,
+        "overflow_replanned_groups": 0,
+        "overflow_unprocessed_targets": 0,
+        "chronological": true,
+        "disk_evidence_rows": 0,
+        "disk_memory_groups": 0,
+        "skipped_targets": 0,
+        "planned_targets": 2200,
+        "planned_unknown": 1807,
+        "request_upper_bound": 1276,
+        "completed_targets": 2200,
+        "remaining_targets": 0,
+        "verified_agreements": 2
+      },
+      "seconds": 0.956,
+      "preflight_attempts": 640,
+      "source_preserved": true,
+      "provisional_changes": [
+        {
+          "row": 196,
+          "start": 25843,
+          "end": 25875,
+          "text": "\"Ngươi đừng chạy lung tung nữa!\"",
+          "before": "Chưa xác định",
+          "after": "Cô gái [chưa rõ tên @735300d79888:25876]"
+        },
+        {
+          "row": 330,
+          "start": 40784,
+          "end": 40852,
+          "text": "\"Chỉ cần ngươi đồng ý từ nay về sau không được tìm hắn gây rắc rối.\"",
+          "before": "Chưa xác định",
+          "after": "Cô gái [chưa rõ tên @735300d79888:40763]"
+        }
+      ],
+      "evidence": [
+        {
+          "target": 196,
+          "label": "Cô gái [chưa rõ tên @735300d79888:25876]",
+          "evidence_row": 197,
+          "quote": "Cô gái lo lắng nhắc nhở"
+        },
+        {
+          "target": 330,
+          "label": "Cô gái [chưa rõ tên @735300d79888:40763]",
+          "evidence_row": 329,
+          "quote": "Cô gái gật đầu, nói"
+        }
+      ],
+      "named_new_speakers": 0
+    },
+    "4096_overflow_mock": {
+      "stats": {
+        "eligible": 2200,
+        "calls": 1170,
+        "submitted": 2200,
+        "accepted": 2,
+        "changed": 0,
+        "failed": false,
+        "rejected": 2198,
+        "cached_calls": 0,
+        "completed_groups": 1168,
+        "remaining_groups": 0,
+        "total_groups": 1168,
+        "planned_groups": 1168,
+        "memory_groups": 0,
+        "anonymous_candidates": 2,
+        "anonymous_accepted": 2,
+        "context_limit": 4096,
+        "context_overflow_groups": 530,
+        "overflow_replanned_groups": 530,
+        "overflow_unprocessed_targets": 0,
+        "chronological": true,
+        "disk_evidence_rows": 0,
+        "disk_memory_groups": 0,
+        "skipped_targets": 0,
+        "planned_targets": 2200,
+        "planned_unknown": 1807,
+        "request_upper_bound": 2336,
+        "completed_targets": 2200,
+        "remaining_targets": 0,
+        "verified_agreements": 2
+      },
+      "seconds": 1.225,
+      "preflight_attempts": 1700,
+      "source_preserved": true,
+      "provisional_changes": [
+        {
+          "row": 196,
+          "start": 25843,
+          "end": 25875,
+          "text": "\"Ngươi đừng chạy lung tung nữa!\"",
+          "before": "Chưa xác định",
+          "after": "Cô gái [chưa rõ tên @735300d79888:25876]"
+        },
+        {
+          "row": 330,
+          "start": 40784,
+          "end": 40852,
+          "text": "\"Chỉ cần ngươi đồng ý từ nay về sau không được tìm hắn gây rắc rối.\"",
+          "before": "Chưa xác định",
+          "after": "Cô gái [chưa rõ tên @735300d79888:40763]"
+        }
+      ],
+      "evidence": [
+        {
+          "target": 196,
+          "label": "Cô gái [chưa rõ tên @735300d79888:25876]",
+          "evidence_row": 197,
+          "quote": "Cô gái lo lắng nhắc nhở"
+        },
+        {
+          "target": 330,
+          "label": "Cô gái [chưa rõ tên @735300d79888:40763]",
+          "evidence_row": 329,
+          "quote": "Cô gái gật đầu, nói"
+        }
+      ],
+      "named_new_speakers": 0
+    }
+  }
+}

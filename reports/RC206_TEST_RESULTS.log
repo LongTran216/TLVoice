@@ -1,0 +1,5 @@
+........................................................................ [ 80%]
+..............s...                                                       [100%]
+89 passed, 1 skipped in 0.95s
+
+User ASS structural inspection: 98 cues; 26 under 1 s; 57 adjacent gaps <=11 ms. Video duration 311.85 s (ffprobe). No real model inference.

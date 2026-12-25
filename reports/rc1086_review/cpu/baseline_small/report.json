@@ -1,0 +1,974 @@
+{
+  "schema": 1,
+  "version": "18.0.267rc1085",
+  "identity": {
+    "source_sha256": "6621c404c38beaf188e706df2a3f915a2e7a97e3a36551031ac403303652077c",
+    "reference_sha256": "b5b39c59b5474e341d1efdfc67ce9324fc9049b6d0b32d0209a60b9bd86acf12",
+    "duration_ms": 12000
+  },
+  "config": {
+    "method": "asr",
+    "options": {
+      "model_size": "small",
+      "language": "en",
+      "recognition_mode": "adaptive",
+      "beam_size": 5,
+      "alignment_mode": "precise",
+      "audio_enhancement": "recall_auto",
+      "rescan_gaps": true
+    },
+    "roi": null,
+    "ocr_language": "chi_sim+eng",
+    "ocr_profile": "adaptive",
+    "ocr_engine": "tesseract",
+    "workspace_policy": false,
+    "refine_timing": true,
+    "recover_missing": false
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.11.18",
+    "processor": "",
+    "machine": "x86_64",
+    "cpu_count": 9,
+    "physical_cpu_count": 9,
+    "system_ram_bytes": 10451402752,
+    "packages": {
+      "faster-whisper": "1.2.1",
+      "ctranslate2": "4.9.3",
+      "onnxruntime": "1.32.0",
+      "sherpa-onnx": null,
+      "numpy": "2.4.6",
+      "pytesseract": "0.3.13",
+      "psutil": "7.2.2",
+      "rapidocr": null,
+      "opencv-python": null,
+      "Pillow": "13.0.0"
+    },
+    "tool_versions": {
+      "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+      "tesseract": "tesseract 5.5.0"
+    }
+  },
+  "primary_weights": {
+    ".cache/huggingface/.gitignore": "684888c0ebb17f374298b65ee2807526c066094c701bcc7ebbe1c1095f494fc1",
+    ".cache/huggingface/CACHEDIR.TAG": "f6572428f6d5e1575e73a1502895a8731f10757dfbb634909c6e154b849af91d",
+    ".cache/huggingface/download/config.json.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/config.json.metadata": "0f6cfa3b757c6522e570a4549988e952a50857d9b1c4107bcd1e09c3c6dc6364",
+    ".cache/huggingface/download/model.bin.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/model.bin.metadata": "c6fce13a63eb6ae3f20a995d725b804c45f3e36a02b66389fdb1568e3e824367",
+    ".cache/huggingface/download/tokenizer.json.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/tokenizer.json.metadata": "ba86e7bddf92d463e1034b093e0c63208a9f11ac7bc93db5f21296530fc51444",
+    ".cache/huggingface/download/vocabulary.txt.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".cache/huggingface/download/vocabulary.txt.metadata": "4a51d6f50f143461c46f3f589b6cd92076921799f79b3c8dc22031375e6f2367",
+    ".cache/huggingface/trees/536b0662742c02347bc0e980a01041f333bce120.json": "052b45b956271e936827846b5c6b68a80d3c0bd5a445afef3ef9e67061587839",
+    "config.json": "b55496ac7940a7ae47d2c01eab40edfd8701feec1229d9cce3b40014383fb828",
+    "model.bin": "3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+    "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+    "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+  },
+  "ocr_weights": null,
+  "model_path": "/tmp/voice/models/whisper/small",
+  "cache_policy": "disabled; fresh process recommended",
+  "status": "completed",
+  "metrics": {
+    "reference_chars": 42,
+    "prediction_chars": 41,
+    "edits": 3,
+    "cer": 0.07142857142857142,
+    "reference_cues": 3,
+    "prediction_cues": 3,
+    "short_prediction_cues": 0,
+    "coverage": {
+      "reference_ms": 2499,
+      "prediction_ms": 2112,
+      "overlap_ms": 2112,
+      "missed_ms": 387,
+      "extra_ms": 0,
+      "recall": 0.8451380552220888,
+      "precision": 1.0
+    },
+    "boundaries": {
+      "repeated": {
+        "reference_cues": 0,
+        "matched": 0,
+        "onset": null,
+        "offset": null,
+        "max_error_ms": null,
+        "policy": "Equal counts, ordered nonoverlapping occurrences, pairwise temporal intersection"
+      },
+      "matched": 2,
+      "matched_reference_ids": [
+        "c3ab189c05c2f6990271a6908e747f0735228111b8247b1fcf0e16dfc9af7622",
+        "de3f2553268567611a175914fb47a1e6474f42cbcee60cdf1e6139975acb0cc0"
+      ],
+      "reference_cues": 3,
+      "prediction_cues": 3,
+      "reference_match_rate": 0.6666666666666666,
+      "onset": {
+        "median_absolute_ms": 0.0,
+        "p90_absolute_ms": 0,
+        "p95_absolute_ms": 0,
+        "median_signed_ms": 0.0,
+        "within_100ms": 1.0
+      },
+      "offset": {
+        "median_absolute_ms": 190.0,
+        "p90_absolute_ms": 322,
+        "p95_absolute_ms": 322,
+        "median_signed_ms": -190.0,
+        "within_100ms": 0.5
+      },
+      "scope": "Unique exact text with overlapping time only; excludes repeated, split, merged, nonoverlapping and mismatched text. Negative signed error means early."
+    },
+    "scope": "Normalized concatenated text CER and interval coverage; plus boundary error on a strict matched subset; not speaker accuracy. Reference must be human verified and correspond to the same media and language.",
+    "recognition_diagnostics": {
+      "uncovered_reference_cues": 0,
+      "under_half_reference_cues": 0,
+      "uncovered_prediction_cues": 0,
+      "under_half_prediction_cues": 0,
+      "strict_content": {
+        "policy": "nfc_case_punctuation_whitespace_v1",
+        "reference_chars": 56,
+        "edits": 3,
+        "cer": 0.05357142857142857
+      },
+      "temporal_content": {
+        "policy": "overlap_component_cer_v1",
+        "reference_chars": 42,
+        "edits": 3,
+        "cer": 0.07142857142857142,
+        "components": 3,
+        "unmatched_reference_components": 0,
+        "unmatched_prediction_components": 0
+      },
+      "wer": 0.08333333333333333,
+      "reference_word_units": 12,
+      "word_edits": 1,
+      "word_policy": "Whitespace units after Unicode normalization; Vietnamese units may be syllables; unsupported/auto language not scored."
+    }
+  },
+  "telemetry": {
+    "sampled_peak_tree_rss_mib": 646.94140625,
+    "sampled_min_system_available_mib": 2173.26171875,
+    "sampled_peak_system_used_percent": 78.2,
+    "samples": 35,
+    "elapsed_seconds": 8.46141275299999,
+    "parent_cpu_seconds": 17.403217339,
+    "parent_mean_cpu_cores": 2.0567744237308005,
+    "rtf": 0.7051177294166658
+  },
+  "evidence": {
+    "recognition_performance": {
+      "whisper_calls": 3,
+      "whisper_model_loads": 1,
+      "whisper_model_cache_hits": 0,
+      "whisper_acquisition_seconds": 1.081487591000041,
+      "whisper_load_seconds": 1.081487591000041,
+      "whisper_inference_seconds": 6.497960594999881,
+      "stage_seconds": {
+        "prepare": 0.12112029599995822,
+        "speech_map": 0.11336808300006851,
+        "primary": 5.52978102499992,
+        "recovery": 2.1347089060000144,
+        "postprocess_alignment": 0.009477659000026506
+      },
+      "optional_inference": {
+        "schema": 1,
+        "selective": true,
+        "calls": 1,
+        "audio_seconds": 1.51,
+        "elapsed_seconds": 2.05183750599997,
+        "denied": 0,
+        "engines": {
+          "whisper_recovery": {
+            "calls": 1,
+            "audio_seconds": 1.51,
+            "elapsed_seconds": 2.05183750599997,
+            "denied": 0,
+            "failed": 0
+          }
+        },
+        "call_limit": 12,
+        "audio_limit": 9.600000000000001,
+        "time_limit": 20.0
+      },
+      "speech_map_cache": {
+        "status": "bypass"
+      },
+      "automatic_gap_vad_cache": {
+        "status": "bypass",
+        "avoided_vad_calls": 0,
+        "avoided_pcm_samples": 0
+      },
+      "gap_scan": {
+        "schema": 1,
+        "sample_rate": 16000,
+        "mode": "gap_scan",
+        "duration_seconds": 12.0,
+        "primary_vad_spans": [],
+        "alternate_vad_spans": [],
+        "acoustic_routes": {
+          "original_gain": 2
+        },
+        "scanned_samples": 143968,
+        "gap_samples": 143968,
+        "vad_calls": 4,
+        "local_quiet_rescue_calls": 0,
+        "local_quiet_deferred": 0,
+        "short_context_alternate_calls": 0,
+        "extra_context_samples": 0,
+        "covered_core_skips": 0,
+        "avoided_pcm_samples": 0,
+        "pcm_read_samples": 143968,
+        "overlap_pcm_reused_samples": 0,
+        "status": "completed",
+        "vad_calls_new": 4,
+        "pcm_read_samples_new": 143968,
+        "new_spans": 0,
+        "added_seconds": 0.0
+      },
+      "recognition_seconds_after_audio_preparation": 7.796372980000001,
+      "total_seconds_before_report": 7.917496229999983
+    },
+    "recovered_audio": false,
+    "unified_verification": {
+      "schema": 1,
+      "selective": true,
+      "region_limit": 12,
+      "audio_seconds_limit": 60,
+      "reserved_regions": 2,
+      "reserved_seconds": 3.128000000000001,
+      "stages": {
+        "ctc_timing": {
+          "candidates": 2,
+          "selected": 2,
+          "deferred": 0,
+          "selected_seconds": 3.128000000000001
+        }
+      },
+      "ctc_calls": 0,
+      "ctc_cache_hits": 0,
+      "ctc_seconds": 0.0
+    },
+    "timecode_intelligence": {
+      "speech_boundary_precision": {
+        "onset_adjusted": 3,
+        "long_onset_adjusted": 0,
+        "long_onset_trim_ms": 0,
+        "tail_extended": 1,
+        "tail_extension_ms": 62,
+        "long_tail_extended": 0,
+        "long_tail_extension_ms": 0,
+        "head_extended": 0,
+        "head_extension_ms": 0,
+        "unresolved_tail_count": 2,
+        "unresolved_tails": [
+          {
+            "row": 0,
+            "start_ms": 902,
+            "end_ms": 992
+          },
+          {
+            "row": 2,
+            "start_ms": 9226,
+            "end_ms": 9536
+          }
+        ],
+        "unresolved_onset_count": 0,
+        "unresolved_onsets": [],
+        "source_supported_head": 0,
+        "source_supported_tail": 0,
+        "digital_tail_trimmed": 0,
+        "digital_tail_trim_ms": 0,
+        "checked_rows": 3,
+        "skipped_empty": 0,
+        "skipped_invalid": 0,
+        "skipped_karaoke": 0,
+        "skipped_overlap": 0,
+        "incomplete_reads": 0,
+        "background_head_veto": 0,
+        "background_tail_veto": 0
+      },
+      "recovery_timing_candidates": 0,
+      "recovery_timing_matched": 0,
+      "recovery_timing_unmatched": 0,
+      "ctc_selection": {
+        "ranked": [
+          2,
+          0
+        ],
+        "rate_deferred": [],
+        "budget_deferred": [],
+        "selected": [
+          0,
+          2
+        ],
+        "review_not_ranked": []
+      },
+      "ctc_selected": 2,
+      "ctc_deferred": 0,
+      "ctc_status": "unsupported_language",
+      "start_changed": 3,
+      "end_changed": 1,
+      "final_timing_audit": {
+        "cue_key": "15ccfb13afd92edff79cb8d8b71b47ad4ba95641d75f0f0220f0ad29582df885",
+        "targets": [
+          {
+            "row": 0,
+            "start_sample": 14432,
+            "end_sample": 15872,
+            "reason": "timing_unresolved_tail"
+          },
+          {
+            "row": 2,
+            "start_sample": 147616,
+            "end_sample": 152576,
+            "reason": "timing_unresolved_tail"
+          }
+        ],
+        "target_count": 2,
+        "targets_truncated": false,
+        "status": "completed",
+        "checked_rows": 3,
+        "skipped_empty": 0,
+        "skipped_invalid": 0,
+        "skipped_overlap": 0,
+        "skipped_karaoke": 0,
+        "incomplete_reads": 0,
+        "vad_available": 1,
+        "scope": "final PCM/VAD evidence, not verified word alignment",
+        "rows": 3,
+        "onset_candidates": 0,
+        "tail_candidates": 0,
+        "digital_tail_candidates": 0,
+        "unresolved_onset_count": 0,
+        "unresolved_tail_count": 2,
+        "unresolved_onsets": [],
+        "unresolved_tails": [
+          {
+            "row": 0,
+            "start_ms": 902,
+            "end_ms": 992
+          },
+          {
+            "row": 2,
+            "start_ms": 9226,
+            "end_ms": 9536
+          }
+        ]
+      }
+    },
+    "schema": 1,
+    "sample_rate": 16000,
+    "speech_spans": [
+      [
+        8192,
+        15872
+      ],
+      [
+        29184,
+        44544
+      ],
+      [
+        137216,
+        152576
+      ]
+    ],
+    "initial_speech_evidence": [
+      [
+        8192,
+        15872
+      ],
+      [
+        29184,
+        44544
+      ],
+      [
+        137216,
+        152576
+      ]
+    ],
+    "sherpa_evidence": [],
+    "speaker_turns": [],
+    "uncovered": [
+      [
+        147616,
+        152576
+      ]
+    ],
+    "minimum_uncovered_ms": 200,
+    "duration_seconds": 12.0,
+    "map_empty": false,
+    "mode": "adaptive",
+    "sentence_reconstruction": {
+      "split_boundaries": 0,
+      "merged_fragments": 0,
+      "input_rows": 3,
+      "output_rows": 3
+    },
+    "acoustic_intelligence": {
+      "vad_rescue_calls": 3,
+      "vad_rescue_samples": 0,
+      "chunk_classes": {
+        "dynamic": 2
+      },
+      "beam_counts": {
+        "4": 2
+      },
+      "speech_chunk_inference_calls": 2,
+      "speech_chunk_inference_seconds": 5.528747415000112
+    },
+    "gap_scan": {
+      "schema": 1,
+      "sample_rate": 16000,
+      "mode": "gap_scan",
+      "duration_seconds": 12.0,
+      "primary_vad_spans": [],
+      "alternate_vad_spans": [],
+      "acoustic_routes": {
+        "original_gain": 2
+      },
+      "scanned_samples": 143968,
+      "gap_samples": 143968,
+      "vad_calls": 4,
+      "local_quiet_rescue_calls": 0,
+      "local_quiet_deferred": 0,
+      "short_context_alternate_calls": 0,
+      "extra_context_samples": 0,
+      "covered_core_skips": 0,
+      "avoided_pcm_samples": 0,
+      "pcm_read_samples": 143968,
+      "overlap_pcm_reused_samples": 0,
+      "status": "completed",
+      "vad_calls_new": 4,
+      "pcm_read_samples_new": 143968,
+      "new_spans": 0,
+      "added_seconds": 0.0
+    },
+    "audio_enhancement": "recall_auto",
+    "director": {
+      "mode": "adaptive",
+      "speech_first": true,
+      "audit": true,
+      "selective": true,
+      "deep": false,
+      "options": {
+        "cpu_threads": 2,
+        "beam_size": 4,
+        "patience": 1.0
+      },
+      "whisper_model_loads": 1
+    },
+    "recall_audit": {
+      "policy": "rc149-single-recovery-queue",
+      "selective": true,
+      "scanned": 1,
+      "recovered": 0,
+      "unresolved": [
+        {
+          "start": 9.226,
+          "end": 9.536,
+          "reason": "short_context_unconfirmed",
+          "kind": "context-gap"
+        }
+      ],
+      "uncertain_existing": [],
+      "possible_omissions": [],
+      "deferred_confident": [],
+      "digital_silence_skipped": [],
+      "skipped_no_vad": [
+        {
+          "start": 0.0,
+          "end": 0.262
+        },
+        {
+          "start": 0.992,
+          "end": 1.722
+        },
+        {
+          "start": 2.784,
+          "end": 8.326
+        },
+        {
+          "start": 9.536,
+          "end": 12.0
+        }
+      ],
+      "cache_hits": 0,
+      "memory_hits": 0,
+      "decode_calls": 1,
+      "decoded_seconds": 1.51,
+      "whisper_inference_seconds": 2.051827382000056,
+      "call_limit": 8,
+      "audio_seconds_limit": 8.0,
+      "wall_seconds_limit": 20.0,
+      "empty_windows": 0,
+      "deferred": 1,
+      "early_exit": 0,
+      "contextual_calls": 0,
+      "high_recall": true,
+      "empty_retries": 0,
+      "third_pass": 0,
+      "stereo_passes": 0,
+      "completeness_checked": 0,
+      "completeness_unverified": 0,
+      "completeness_planned": 0,
+      "completeness_deferred": 0,
+      "timing_review_candidates": [],
+      "omission_timing_conflicts": 0,
+      "acoustic_view_routing": {
+        "policy": "rc1080-acoustic-routing-v1",
+        "regions": 0,
+        "spectral_classes": {},
+        "filter_not_indicated": 0,
+        "filter_computations": 0,
+        "filter_rejected": 0,
+        "first_band": 0,
+        "first_raw": 0,
+        "gain_applied": 0,
+        "confirm_raw": 0,
+        "confirm_band": 0,
+        "same_pcm_distinct_beam": 0,
+        "stale_weak_checkpoint_rejected": 0,
+        "weak_checkpoint_not_saved": 0,
+        "silent_rows_rejected": 0,
+        "silent_row_regions": []
+      },
+      "contextual_native_retry_enabled": true,
+      "context_native_candidates": 0,
+      "context_native_recovered": 0,
+      "context_native_unconfirmed": 0,
+      "context_boundary_guard_enabled": true,
+      "context_boundary_checked": 0,
+      "context_boundary_conflicts": 0,
+      "context_boundary_skipped_confirmations": 0,
+      "context_boundary_avoided_audio_seconds": 0.0,
+      "deferred_short_vad": [
+        {
+          "start": 0.902,
+          "end": 0.992
+        },
+        {
+          "start": 2.722,
+          "end": 2.784
+        }
+      ],
+      "short_context_cores": 1,
+      "short_context_windows": 1,
+      "short_context_checked": 1,
+      "short_context_recovered": 0,
+      "short_context_deferred": 1,
+      "short_context_residual_vad": [],
+      "visual_corroborated": [],
+      "omission_policy": "rc1062-lexical-insertion-v1",
+      "native_insertion_policy": "rc1068-native-insertion-anchor-v1",
+      "completeness_same_text_unconfirmed": 0,
+      "native_insertion_confirmed": 0,
+      "native_insertion_review_only": 0,
+      "omission_preflight_enabled": true,
+      "omission_preflight_skipped_confirmations": 0,
+      "omission_preflight_avoided_audio_seconds": 0.0,
+      "planned_regions": 1,
+      "adaptive_budget": {
+        "baseline_calls": 8,
+        "baseline_audio_seconds": 8.0,
+        "baseline_wall_seconds": 20.0,
+        "gap_jobs": 0,
+        "demand_calls": 2,
+        "demand_audio_seconds": 3.02
+      },
+      "context_retry_calls": 0,
+      "exact_input_hits": 0,
+      "exact_input_saved_seconds": 0.0,
+      "predicted_budget_denials": [],
+      "acoustic_triage": {
+        "sampled_regions": 0,
+        "deprioritized_regions": 0,
+        "skipped_large_queue": false
+      },
+      "weak_context_retries": 0,
+      "partial_gap_followups": 0,
+      "partial_gap_remaining": 0,
+      "followup_no_material_gain": 0,
+      "partial_agreement_rows": 0,
+      "internal_timing_conflicts": 0,
+      "weak_confirmation_salvaged_rows": 0,
+      "coverage_delta": {
+        "before_samples": 7392,
+        "after_samples": 7392,
+        "net_covered_samples": 0,
+        "before_regions": 3,
+        "after_regions": 3,
+        "sample_rate": 16000,
+        "scope": "VAD coverage only; not verified transcript completeness"
+      },
+      "whisper_audit_seconds": 2.071339478999903,
+      "stereo_status": "Không tạo bản stereo toàn nguồn trong chế độ chọn lọc",
+      "independent_checked": 0,
+      "independent_recovered": 0,
+      "independent_engine": "none",
+      "independent_review_windows": [
+        {
+          "start": 9.226,
+          "end": 9.536,
+          "confirmation": false
+        }
+      ],
+      "independent_status": "Đối chứng không khả dụng hoặc chưa bật; cần duyệt",
+      "independent_pending_windows": [],
+      "independent_budget_remaining": 0,
+      "independent_covered_retired": 0,
+      "convergence": {
+        "schema": 2,
+        "scope": "VAD coverage geometry, not verified transcript correctness",
+        "initial": {
+          "count": 3,
+          "samples": 38400,
+          "regions_samples": [
+            [
+              8192,
+              15872
+            ],
+            [
+              29184,
+              44544
+            ],
+            [
+              137216,
+              152576
+            ]
+          ],
+          "truncated": false
+        },
+        "final": {
+          "count": 2,
+          "samples": 6400,
+          "regions_samples": [
+            [
+              14432,
+              15872
+            ],
+            [
+              147616,
+              152576
+            ]
+          ],
+          "truncated": false
+        },
+        "stages": [
+          {
+            "stage": "whisper_recovery",
+            "before_samples": 38400,
+            "after_samples": 38400,
+            "newly_covered_samples": 0,
+            "newly_uncovered_samples": 0,
+            "residual_count": 3,
+            "net_covered_samples": 0
+          },
+          {
+            "stage": "independent_verification",
+            "before_samples": 38400,
+            "after_samples": 38400,
+            "newly_covered_samples": 0,
+            "newly_uncovered_samples": 0,
+            "residual_count": 3,
+            "net_covered_samples": 0
+          },
+          {
+            "stage": "cue_alignment",
+            "before_samples": 38400,
+            "after_samples": 6400,
+            "newly_covered_samples": 32000,
+            "newly_uncovered_samples": 0,
+            "residual_count": 2,
+            "net_covered_samples": 32000
+          },
+          {
+            "stage": "ctc_recovery",
+            "before_samples": 6400,
+            "after_samples": 6400,
+            "newly_covered_samples": 0,
+            "newly_uncovered_samples": 0,
+            "residual_count": 2,
+            "net_covered_samples": 0
+          },
+          {
+            "stage": "final_after_omissions",
+            "before_samples": 6400,
+            "after_samples": 6400,
+            "newly_covered_samples": 0,
+            "newly_uncovered_samples": 0,
+            "residual_count": 2,
+            "net_covered_samples": 0
+          }
+        ],
+        "action_samples": {
+          "review_original_audio": 6400
+        },
+        "intervals": [
+          {
+            "start_sample": 14432,
+            "end_sample": 15872,
+            "reasons": [
+              "unclassified"
+            ],
+            "action": "review_original_audio",
+            "parent_start_sample": 14432,
+            "parent_end_sample": 15872
+          },
+          {
+            "start_sample": 147616,
+            "end_sample": 152576,
+            "reasons": [
+              "independent_review",
+              "short_context_unconfirmed"
+            ],
+            "action": "review_original_audio",
+            "parent_start_sample": 147616,
+            "parent_end_sample": 152576
+          }
+        ],
+        "interval_count": 2,
+        "intervals_truncated": false
+      },
+      "final_coverage": {
+        "uncovered_regions": 1,
+        "uncovered_seconds": 0.31,
+        "scope": "VAD coverage, not confirmed missing words"
+      }
+    },
+    "quality_control": {
+      "schema": 3,
+      "map_state": "available",
+      "map_scope": "full",
+      "cue_activity": {
+        "scope": "full",
+        "checked": 3,
+        "no_activity": 0,
+        "low_activity": 0,
+        "invalid": 0,
+        "targets": [],
+        "targets_truncated": false
+      },
+      "boundary_evidence": "current",
+      "uncovered": {
+        "count": 1,
+        "samples": 4960,
+        "regions_samples": [
+          [
+            147616,
+            152576
+          ]
+        ],
+        "truncated": false
+      },
+      "short_residual": {
+        "count": 1,
+        "samples": 1440,
+        "regions_samples": [
+          [
+            14432,
+            15872
+          ]
+        ],
+        "truncated": false
+      },
+      "micro_residual": {
+        "count": 0,
+        "samples": 0,
+        "regions_samples": [],
+        "truncated": false
+      },
+      "all_residual": {
+        "count": 2,
+        "samples": 6400,
+        "regions_samples": [
+          [
+            14432,
+            15872
+          ],
+          [
+            147616,
+            152576
+          ]
+        ],
+        "truncated": false
+      },
+      "residual_plan": {
+        "action_samples": {
+          "review_original_audio": 6400
+        },
+        "intervals": [
+          {
+            "start_sample": 14432,
+            "end_sample": 15872,
+            "reasons": [
+              "unclassified"
+            ],
+            "action": "review_original_audio",
+            "parent_start_sample": 14432,
+            "parent_end_sample": 15872
+          },
+          {
+            "start_sample": 147616,
+            "end_sample": 152576,
+            "reasons": [
+              "independent_review",
+              "short_context_unconfirmed"
+            ],
+            "action": "review_original_audio",
+            "parent_start_sample": 147616,
+            "parent_end_sample": 152576
+          }
+        ],
+        "interval_count": 2,
+        "intervals_truncated": false
+      },
+      "reason_codes": [
+        "final_uncovered",
+        "short_speech_residual",
+        "timing_candidates",
+        "timing_unverified",
+        "partial_recovery"
+      ],
+      "next_actions": [
+        "recover_missing_regions",
+        "listen_short_regions",
+        "review_timecode",
+        "review_unresolved_regions"
+      ],
+      "recommended_action": "review_timecode",
+      "review_targets": {
+        "count": 2,
+        "count_exact": true,
+        "regions_samples": [
+          [
+            14432,
+            15872
+          ],
+          [
+            147616,
+            152576
+          ]
+        ],
+        "typed_regions": [
+          {
+            "start_sample": 14432,
+            "end_sample": 15872,
+            "reasons": [
+              "timing_unresolved_tail"
+            ]
+          },
+          {
+            "start_sample": 147616,
+            "end_sample": 152576,
+            "reasons": [
+              "timing_unresolved_tail"
+            ]
+          }
+        ],
+        "truncated": false
+      },
+      "independent_budget_remaining": 0,
+      "scope": "VAD and timing geometry only; no reference transcript or verified word accuracy."
+    },
+    "recognition_outcome": {
+      "outcome_schema": "vnvoice.recognition-outcome.v1",
+      "outcome": "incomplete",
+      "outcome_label": "Chưa hoàn thành",
+      "reason_codes": [
+        "final_uncovered",
+        "short_speech_residual",
+        "timing_candidates",
+        "timing_unverified",
+        "partial_recovery",
+        "deferred",
+        "unresolved",
+        "uncovered"
+      ],
+      "cue_count": 3,
+      "published": null,
+      "next_actions": [
+        "recover_missing_regions",
+        "listen_short_regions",
+        "review_timecode",
+        "review_unresolved_regions",
+        "continue_verified_checkpoint"
+      ],
+      "recommended_action": "review_timecode"
+    },
+    "stage_profile": {
+      "outer_stages": [
+        {
+          "stage": "primary",
+          "seconds": 5.53,
+          "share": 0.6535
+        },
+        {
+          "stage": "recovery",
+          "seconds": 2.135,
+          "share": 0.2523
+        },
+        {
+          "stage": "prepare",
+          "seconds": 0.121,
+          "share": 0.0143
+        },
+        {
+          "stage": "speech_map",
+          "seconds": 0.113,
+          "share": 0.0134
+        },
+        {
+          "stage": "postprocess_alignment",
+          "seconds": 0.009,
+          "share": 0.0011
+        }
+      ],
+      "asr_stages": [
+        {
+          "stage": "primary",
+          "seconds": 5.53,
+          "share": 0.6992
+        },
+        {
+          "stage": "recovery",
+          "seconds": 2.135,
+          "share": 0.2699
+        },
+        {
+          "stage": "prepare",
+          "seconds": 0.121,
+          "share": 0.0153
+        },
+        {
+          "stage": "speech_map",
+          "seconds": 0.113,
+          "share": 0.0143
+        },
+        {
+          "stage": "postprocess_alignment",
+          "seconds": 0.009,
+          "share": 0.0012
+        }
+      ],
+      "nested_whisper": [
+        {
+          "stage": "whisper_inference_seconds",
+          "seconds": 6.498,
+          "share": 0.8216
+        },
+        {
+          "stage": "whisper_load_seconds",
+          "seconds": 1.081,
+          "share": 0.1368
+        }
+      ],
+      "unattributed_seconds": 0.553,
+      "largest_measured_stage": "primary",
+      "scope": "Measured stages only; Hybrid ASR is nested in hybrid_seconds. Missing telemetry is unknown, not zero. Nested counters are not additive with outer stages."
+    }
+  }
+}

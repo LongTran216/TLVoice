@@ -1,0 +1,4190 @@
+{
+  "schema": 1,
+  "scope": "Static import graph, deterministic mocked providers; no real AI quality or GUI certification.",
+  "baseline_version": "18.0.257rc1075",
+  "candidate_version": "18.0.258rc1076",
+  "baseline_architecture": {
+    "modules": 484,
+    "edge_count": 1834,
+    "main_static_reachable_count": 435,
+    "cycle_groups": 8,
+    "mainwindow_methods": 438,
+    "main_direct_imports": 210
+  },
+  "candidate_architecture": {
+    "modules": 490,
+    "edge_count": 1847,
+    "main_static_reachable_count": 441,
+    "cycle_groups": 7,
+    "mainwindow_methods": 410,
+    "main_direct_imports": 203
+  },
+  "gates": {
+    "prompt_policy_unchanged": true,
+    "mainwindow_methods_reduced": true,
+    "cycle_groups_reduced": true,
+    "narrative_clean_parity": true,
+    "narrative_transport_parity": true,
+    "narrative_malformed_parity": true,
+    "narrative_budget_parity": true,
+    "narrative_cancel_parity": true,
+    "narrative_cross_version_cache": true,
+    "legacy_clean_parity": true,
+    "legacy_transport_parity": true,
+    "legacy_malformed_parity": true,
+    "legacy_budget_parity": true,
+    "legacy_cancel_parity": true,
+    "legacy_cross_version_cache": true
+  },
+  "passed": true,
+  "baseline": {
+    "version": "18.0.257rc1075",
+    "policy": "scene-ai-checkpoint-v22-source-descriptors",
+    "prompt_sha256": "5729301bbf8f9c47aec6091b2b6ca5847f90ad305fd4aec18b439d38a9ecfb27",
+    "engines": {
+      "narrative": {
+        "clean": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "La Thiên",
+              "method": "semantic-narrative-v2",
+              "review": "suggested",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "La Lâm",
+              "method": "semantic-narrative-v2",
+              "review": "suggested",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 4,
+            "cached_calls": 0,
+            "submitted": 2,
+            "accepted": 2,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "verified_agreements": 2,
+            "completed_groups": 2,
+            "completed_targets": 2,
+            "remaining_groups": 0,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {
+                "accepted": 2
+              },
+              "author": {
+                "accepted": 2
+              }
+            },
+            "agreement_outcomes": {
+              "agreed": 2
+            },
+            "diagnostics": [
+              {
+                "id": 1,
+                "start": 14,
+                "end": 19,
+                "previous": "Chưa xác định",
+                "final": "La Thiên",
+                "reader": "accepted",
+                "author": "accepted",
+                "outcome": "agreed",
+                "reader_raw": [
+                  {
+                    "id": 1,
+                    "speaker": "La Thiên",
+                    "evidence": [
+                      {
+                        "id": 0,
+                        "quote": "La Thiên nói:"
+                      }
+                    ]
+                  }
+                ],
+                "author_raw": [
+                  {
+                    "id": 1,
+                    "speaker": "La Thiên",
+                    "evidence": [
+                      {
+                        "id": 0,
+                        "quote": "La Thiên nói:"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "start": 41,
+                "end": 48,
+                "previous": "Chưa xác định",
+                "final": "La Lâm",
+                "reader": "accepted",
+                "author": "accepted",
+                "outcome": "agreed",
+                "reader_raw": [
+                  {
+                    "id": 3,
+                    "speaker": "La Lâm",
+                    "evidence": [
+                      {
+                        "id": 2,
+                        "quote": "La Lâm nói:"
+                      }
+                    ]
+                  }
+                ],
+                "author_raw": [
+                  {
+                    "id": 3,
+                    "speaker": "La Lâm",
+                    "evidence": [
+                      {
+                        "id": 2,
+                        "quote": "La Lâm nói:"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [
+              1,
+              3
+            ],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 2,
+              "chosen_unresolved_within_budget": 2,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 0,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 2,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 2,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "needs_review",
+            "outcome_label": "Cần duyệt",
+            "scope_targets": 2,
+            "remaining_target_ids": [],
+            "needs_review_targets": 2,
+            "unresolved_targets": 0,
+            "unknown_after": 0,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 0,
+              "resolved_to_named": 2,
+              "named_to_unresolved": 0,
+              "agreement_rate": 1.0,
+              "completed_coverage": 1.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": true
+            },
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 2,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "\nChương 2\nLa Lâm nói: "
+                  },
+                  {
+                    "id": 3,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Được.”"
+                  }
+                ],
+                "targets": [
+                  3
+                ],
+                "ownership_scope": {
+                  "3": [
+                    2
+                  ]
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 2,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "\nChương 2\nLa Lâm nói: "
+                  },
+                  {
+                    "id": 3,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Được.”"
+                  }
+                ],
+                "targets": [
+                  3
+                ],
+                "ownership_scope": {
+                  "3": [
+                    2
+                  ]
+                }
+              },
+              "verify": true
+            }
+          ],
+          "seconds": 0.062274638999952
+        },
+        "transport": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 2,
+            "cached_calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": true,
+            "rejected": 0,
+            "verified_agreements": 0,
+            "completed_groups": 0,
+            "completed_targets": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {
+                "accepted": 1
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {},
+            "diagnostics": [],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 2,
+              "chosen_unresolved_within_budget": 2,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 2,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 2,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 0,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 2,
+            "service_deferred_targets": 2,
+            "service_request_failures": 1,
+            "memory_trimmed_groups": 0,
+            "message": "<urlopen error temporarily offline>",
+            "error_type": "ServiceDeferred",
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "paused",
+            "outcome_label": "Tạm dừng · có thể chạy tiếp",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": true
+            }
+          ],
+          "seconds": 0.0007372120001036819
+        },
+        "malformed": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 1,
+            "cached_calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": true,
+            "rejected": 0,
+            "verified_agreements": 0,
+            "completed_groups": 0,
+            "completed_targets": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {},
+              "author": {}
+            },
+            "agreement_outcomes": {},
+            "diagnostics": [],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 2,
+              "chosen_unresolved_within_budget": 2,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 2,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 2,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 0,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "terminal_error": true,
+            "error_type": "ValueError",
+            "message": "Phản hồi AI không đúng cấu trúc",
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "failed",
+            "outcome_label": "Lỗi · kiểm tra trước khi chạy lại",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.0005281170001580904
+        },
+        "budget": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 0,
+            "cached_calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "verified_agreements": 0,
+            "completed_groups": 0,
+            "completed_targets": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {},
+              "author": {}
+            },
+            "agreement_outcomes": {},
+            "diagnostics": [],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 0,
+              "chosen_unresolved_within_budget": 0,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 2,
+            "budget_deferred_targets": 2,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 2,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 0,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 0,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "budget_exhausted": true,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "paused",
+            "outcome_label": "Tạm dừng · có thể chạy tiếp",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [],
+          "seconds": 0.00046634399996037246
+        },
+        "cancel": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 1,
+            "cached_calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "verified_agreements": 0,
+            "completed_groups": 0,
+            "completed_targets": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {
+                "accepted": 1
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {},
+            "diagnostics": [],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 2,
+              "chosen_unresolved_within_budget": 2,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 2,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 2,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 0,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "cancelled": true,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "cancelled",
+            "outcome_label": "Đã dừng",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.0004984720001175447
+        }
+      },
+      "legacy": {
+        "clean": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 2,
+            "submitted": 2,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 2,
+            "cached_calls": 0,
+            "completed_groups": 2,
+            "remaining_groups": 0,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 2,
+            "completed_target_ids": [
+              1,
+              3
+            ],
+            "remaining_targets": 0,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {
+                "insufficient_citations": 2
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 2,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "needs_review",
+            "outcome_label": "Cần duyệt",
+            "scope_targets": 2,
+            "remaining_target_ids": [],
+            "needs_review_targets": 2,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": 0.0,
+              "completed_coverage": 1.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "1": {
+                    "scene": 0,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 2,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "\nChương 2\nLa Lâm nói: "
+                  },
+                  {
+                    "id": 3,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Được.”"
+                  }
+                ],
+                "targets": [
+                  3
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "3": {
+                    "scene": 1,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.001152099000137241
+        },
+        "transport": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 2,
+            "submitted": 2,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 2,
+            "cached_calls": 0,
+            "completed_groups": 2,
+            "remaining_groups": 0,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 2,
+            "completed_target_ids": [
+              1,
+              3
+            ],
+            "remaining_targets": 0,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {
+                "insufficient_citations": 2
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 2,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "needs_review",
+            "outcome_label": "Cần duyệt",
+            "scope_targets": 2,
+            "remaining_target_ids": [],
+            "needs_review_targets": 2,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": 0.0,
+              "completed_coverage": 1.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "1": {
+                    "scene": 0,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 2,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "\nChương 2\nLa Lâm nói: "
+                  },
+                  {
+                    "id": 3,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Được.”"
+                  }
+                ],
+                "targets": [
+                  3
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "3": {
+                    "scene": 1,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.0004764889999933075
+        },
+        "malformed": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 1,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": true,
+            "rejected": 0,
+            "cached_calls": 0,
+            "completed_groups": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 0,
+            "completed_target_ids": [],
+            "remaining_targets": 2,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {},
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 0,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "terminal_error": true,
+            "error_type": "ValueError",
+            "message": "Phản hồi AI không đúng cấu trúc",
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "failed",
+            "outcome_label": "Lỗi · kiểm tra trước khi chạy lại",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "1": {
+                    "scene": 0,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.000440635000131806
+        },
+        "budget": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "cached_calls": 0,
+            "completed_groups": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 2,
+            "budget_deferred_targets": 2,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 0,
+            "completed_target_ids": [],
+            "remaining_targets": 2,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {},
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 0,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "budget_exhausted": true,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "paused",
+            "outcome_label": "Tạm dừng · có thể chạy tiếp",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [],
+          "seconds": 0.00036611199993785704
+        },
+        "cancel": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 1,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "cached_calls": 0,
+            "completed_groups": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 0,
+            "completed_target_ids": [],
+            "remaining_targets": 2,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {
+                "insufficient_citations": 1
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 0,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "cancelled": true,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "cancelled",
+            "outcome_label": "Đã dừng",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "1": {
+                    "scene": 0,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.0009574359999078297
+        }
+      }
+    }
+  },
+  "candidate": {
+    "version": "18.0.258rc1076",
+    "policy": "scene-ai-checkpoint-v22-source-descriptors",
+    "prompt_sha256": "5729301bbf8f9c47aec6091b2b6ca5847f90ad305fd4aec18b439d38a9ecfb27",
+    "engines": {
+      "narrative": {
+        "clean": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "La Thiên",
+              "method": "semantic-narrative-v2",
+              "review": "suggested",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "La Lâm",
+              "method": "semantic-narrative-v2",
+              "review": "suggested",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 4,
+            "cached_calls": 0,
+            "submitted": 2,
+            "accepted": 2,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "verified_agreements": 2,
+            "completed_groups": 2,
+            "completed_targets": 2,
+            "remaining_groups": 0,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {
+                "accepted": 2
+              },
+              "author": {
+                "accepted": 2
+              }
+            },
+            "agreement_outcomes": {
+              "agreed": 2
+            },
+            "diagnostics": [
+              {
+                "id": 1,
+                "start": 14,
+                "end": 19,
+                "previous": "Chưa xác định",
+                "final": "La Thiên",
+                "reader": "accepted",
+                "author": "accepted",
+                "outcome": "agreed",
+                "reader_raw": [
+                  {
+                    "id": 1,
+                    "speaker": "La Thiên",
+                    "evidence": [
+                      {
+                        "id": 0,
+                        "quote": "La Thiên nói:"
+                      }
+                    ]
+                  }
+                ],
+                "author_raw": [
+                  {
+                    "id": 1,
+                    "speaker": "La Thiên",
+                    "evidence": [
+                      {
+                        "id": 0,
+                        "quote": "La Thiên nói:"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "start": 41,
+                "end": 48,
+                "previous": "Chưa xác định",
+                "final": "La Lâm",
+                "reader": "accepted",
+                "author": "accepted",
+                "outcome": "agreed",
+                "reader_raw": [
+                  {
+                    "id": 3,
+                    "speaker": "La Lâm",
+                    "evidence": [
+                      {
+                        "id": 2,
+                        "quote": "La Lâm nói:"
+                      }
+                    ]
+                  }
+                ],
+                "author_raw": [
+                  {
+                    "id": 3,
+                    "speaker": "La Lâm",
+                    "evidence": [
+                      {
+                        "id": 2,
+                        "quote": "La Lâm nói:"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [
+              1,
+              3
+            ],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 2,
+              "chosen_unresolved_within_budget": 2,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 0,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 2,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 2,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "needs_review",
+            "outcome_label": "Cần duyệt",
+            "scope_targets": 2,
+            "remaining_target_ids": [],
+            "needs_review_targets": 2,
+            "unresolved_targets": 0,
+            "unknown_after": 0,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 0,
+              "resolved_to_named": 2,
+              "named_to_unresolved": 0,
+              "agreement_rate": 1.0,
+              "completed_coverage": 1.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": true
+            },
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 2,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "\nChương 2\nLa Lâm nói: "
+                  },
+                  {
+                    "id": 3,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Được.”"
+                  }
+                ],
+                "targets": [
+                  3
+                ],
+                "ownership_scope": {
+                  "3": [
+                    2
+                  ]
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 2,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "\nChương 2\nLa Lâm nói: "
+                  },
+                  {
+                    "id": 3,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Được.”"
+                  }
+                ],
+                "targets": [
+                  3
+                ],
+                "ownership_scope": {
+                  "3": [
+                    2
+                  ]
+                }
+              },
+              "verify": true
+            }
+          ],
+          "seconds": 0.041284687000143094
+        },
+        "transport": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 2,
+            "cached_calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": true,
+            "rejected": 0,
+            "verified_agreements": 0,
+            "completed_groups": 0,
+            "completed_targets": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {
+                "accepted": 1
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {},
+            "diagnostics": [],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 2,
+              "chosen_unresolved_within_budget": 2,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 2,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 2,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 0,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 2,
+            "service_deferred_targets": 2,
+            "service_request_failures": 1,
+            "memory_trimmed_groups": 0,
+            "message": "<urlopen error temporarily offline>",
+            "error_type": "ServiceDeferred",
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "paused",
+            "outcome_label": "Tạm dừng · có thể chạy tiếp",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": true
+            }
+          ],
+          "seconds": 0.000669981000100961
+        },
+        "malformed": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 1,
+            "cached_calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": true,
+            "rejected": 0,
+            "verified_agreements": 0,
+            "completed_groups": 0,
+            "completed_targets": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {},
+              "author": {}
+            },
+            "agreement_outcomes": {},
+            "diagnostics": [],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 2,
+              "chosen_unresolved_within_budget": 2,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 2,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 2,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 0,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "terminal_error": true,
+            "error_type": "ValueError",
+            "message": "Phản hồi AI không đúng cấu trúc",
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "failed",
+            "outcome_label": "Lỗi · kiểm tra trước khi chạy lại",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.0005219779998242302
+        },
+        "budget": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 0,
+            "cached_calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "verified_agreements": 0,
+            "completed_groups": 0,
+            "completed_targets": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {},
+              "author": {}
+            },
+            "agreement_outcomes": {},
+            "diagnostics": [],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 0,
+              "chosen_unresolved_within_budget": 0,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 2,
+            "budget_deferred_targets": 2,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 2,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 0,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 0,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "budget_exhausted": true,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "paused",
+            "outcome_label": "Tạm dừng · có thể chạy tiếp",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [],
+          "seconds": 0.00046043499992265424
+        },
+        "cancel": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 1,
+            "cached_calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "verified_agreements": 0,
+            "completed_groups": 0,
+            "completed_targets": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {
+                "accepted": 1
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {},
+            "diagnostics": [],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 2,
+              "chosen_unresolved_within_budget": 2,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 2,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 2,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 0,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "cancelled": true,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "cancelled",
+            "outcome_label": "Đã dừng",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "engine": "narrative-v2",
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "ownership_scope": {
+                  "1": [
+                    0
+                  ]
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.0005076369998278096
+        }
+      },
+      "legacy": {
+        "clean": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 2,
+            "submitted": 2,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 2,
+            "cached_calls": 0,
+            "completed_groups": 2,
+            "remaining_groups": 0,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 2,
+            "completed_target_ids": [
+              1,
+              3
+            ],
+            "remaining_targets": 0,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {
+                "insufficient_citations": 2
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 2,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "needs_review",
+            "outcome_label": "Cần duyệt",
+            "scope_targets": 2,
+            "remaining_target_ids": [],
+            "needs_review_targets": 2,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": 0.0,
+              "completed_coverage": 1.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "1": {
+                    "scene": 0,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 2,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "\nChương 2\nLa Lâm nói: "
+                  },
+                  {
+                    "id": 3,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Được.”"
+                  }
+                ],
+                "targets": [
+                  3
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "3": {
+                    "scene": 1,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.0011913680000361637
+        },
+        "transport": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 2,
+            "submitted": 2,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 2,
+            "cached_calls": 0,
+            "completed_groups": 2,
+            "remaining_groups": 0,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 2,
+            "completed_target_ids": [
+              1,
+              3
+            ],
+            "remaining_targets": 0,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {
+                "insufficient_citations": 2
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 2,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "needs_review",
+            "outcome_label": "Cần duyệt",
+            "scope_targets": 2,
+            "remaining_target_ids": [],
+            "needs_review_targets": 2,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": 0.0,
+              "completed_coverage": 1.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "1": {
+                    "scene": 0,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            },
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 2,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "\nChương 2\nLa Lâm nói: "
+                  },
+                  {
+                    "id": 3,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Được.”"
+                  }
+                ],
+                "targets": [
+                  3
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "3": {
+                    "scene": 1,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.00044439099997362064
+        },
+        "malformed": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 1,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": true,
+            "rejected": 0,
+            "cached_calls": 0,
+            "completed_groups": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 0,
+            "completed_target_ids": [],
+            "remaining_targets": 2,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {},
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 0,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "terminal_error": true,
+            "error_type": "ValueError",
+            "message": "Phản hồi AI không đúng cấu trúc",
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "failed",
+            "outcome_label": "Lỗi · kiểm tra trước khi chạy lại",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "1": {
+                    "scene": 0,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.00035371400008443743
+        },
+        "budget": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 0,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "cached_calls": 0,
+            "completed_groups": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 2,
+            "budget_deferred_targets": 2,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 0,
+            "completed_target_ids": [],
+            "remaining_targets": 2,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {},
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 0,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "budget_exhausted": true,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "paused",
+            "outcome_label": "Tạm dừng · có thể chạy tiếp",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [],
+          "seconds": 0.0003077750000102242
+        },
+        "cancel": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 1,
+            "submitted": 0,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "cached_calls": 0,
+            "completed_groups": 0,
+            "remaining_groups": 2,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 0,
+            "completed_target_ids": [],
+            "remaining_targets": 2,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {
+                "insufficient_citations": 1
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 0,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "cancelled": true,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "cancelled",
+            "outcome_label": "Đã dừng",
+            "scope_targets": 2,
+            "remaining_target_ids": [
+              1,
+              3
+            ],
+            "needs_review_targets": 0,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": null,
+              "completed_coverage": 0.0
+            }
+          },
+          "calls": [
+            {
+              "prompt": {
+                "context": [
+                  {
+                    "id": 0,
+                    "kind": "narration",
+                    "type": "narration",
+                    "text": "La Thiên nói: "
+                  },
+                  {
+                    "id": 1,
+                    "kind": "dialogue",
+                    "type": "dialogue",
+                    "text": "“Đi.”"
+                  }
+                ],
+                "targets": [
+                  1
+                ],
+                "candidates": [],
+                "reader_author_facts": {
+                  "1": {
+                    "scene": 0,
+                    "kind": "dialogue",
+                    "explicit_speakers": [],
+                    "addressees": [],
+                    "named_in_utterance": [],
+                    "explicit_topics": [],
+                    "recent_action_evidence": [],
+                    "last_departure_evidence": [],
+                    "last_explicit_presence": [],
+                    "last_location_events": [],
+                    "conflict": false
+                  }
+                }
+              },
+              "verify": false
+            }
+          ],
+          "seconds": 0.0003182699999797478
+        }
+      }
+    }
+  },
+  "cross_version": {
+    "version": "18.0.258rc1076",
+    "policy": "scene-ai-checkpoint-v22-source-descriptors",
+    "prompt_sha256": "5729301bbf8f9c47aec6091b2b6ca5847f90ad305fd4aec18b439d38a9ecfb27",
+    "engines": {
+      "narrative": {
+        "warm": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "La Thiên",
+              "method": "semantic-narrative-v2",
+              "review": "suggested",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "La Lâm",
+              "method": "semantic-narrative-v2",
+              "review": "suggested",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "engine": "narrative-v2",
+            "eligible": 2,
+            "planned_targets": 2,
+            "calls": 0,
+            "cached_calls": 4,
+            "submitted": 2,
+            "accepted": 2,
+            "changed": 0,
+            "failed": false,
+            "rejected": 0,
+            "verified_agreements": 2,
+            "completed_groups": 2,
+            "completed_targets": 2,
+            "remaining_groups": 0,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "anonymous_accepted": 0,
+            "overflow_unprocessed_targets": 0,
+            "overflow_replanned_groups": 0,
+            "validation_reasons": {
+              "reader": {
+                "accepted": 2
+              },
+              "author": {
+                "accepted": 2
+              }
+            },
+            "agreement_outcomes": {
+              "agreed": 2
+            },
+            "diagnostics": [
+              {
+                "id": 1,
+                "start": 14,
+                "end": 19,
+                "previous": "Chưa xác định",
+                "final": "La Thiên",
+                "reader": "accepted",
+                "author": "accepted",
+                "outcome": "agreed",
+                "reader_raw": [
+                  {
+                    "id": 1,
+                    "speaker": "La Thiên",
+                    "evidence": [
+                      {
+                        "id": 0,
+                        "quote": "La Thiên nói:"
+                      }
+                    ]
+                  }
+                ],
+                "author_raw": [
+                  {
+                    "id": 1,
+                    "speaker": "La Thiên",
+                    "evidence": [
+                      {
+                        "id": 0,
+                        "quote": "La Thiên nói:"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "id": 3,
+                "start": 41,
+                "end": 48,
+                "previous": "Chưa xác định",
+                "final": "La Lâm",
+                "reader": "accepted",
+                "author": "accepted",
+                "outcome": "agreed",
+                "reader_raw": [
+                  {
+                    "id": 3,
+                    "speaker": "La Lâm",
+                    "evidence": [
+                      {
+                        "id": 2,
+                        "quote": "La Lâm nói:"
+                      }
+                    ]
+                  }
+                ],
+                "author_raw": [
+                  {
+                    "id": 3,
+                    "speaker": "La Lâm",
+                    "evidence": [
+                      {
+                        "id": 2,
+                        "quote": "La Lâm nói:"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "skipped_targets": 0,
+            "selected_scope": false,
+            "completed_target_ids": [
+              1,
+              3
+            ],
+            "planning": {
+              "mode": "mixed",
+              "mixed_groups": 2,
+              "chosen_groups": 2,
+              "mixed_unresolved_within_budget": 0,
+              "chosen_unresolved_within_budget": 0,
+              "planned_unresolved_gain": 0
+            },
+            "outside_scope_targets": 0,
+            "oversize_target_ids": [],
+            "oversize_targets": 0,
+            "verification_skipped_empty_reader": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "groups_skipped_no_ownership": 0,
+            "context_recovered_groups": 0,
+            "targets_skipped_no_ownership": 0,
+            "remaining_targets": 0,
+            "budget_priority_reordered": false,
+            "priority_unresolved_planned": 0,
+            "unknown_before": 2,
+            "output_overflow_groups": 0,
+            "edge_context_groups": 0,
+            "edge_context_rows": 0,
+            "local_ownership_scope_targets": 2,
+            "local_ownership_scope_empty": 0,
+            "source_owner_witnesses": 0,
+            "source_registry_names": 0,
+            "source_registry_new_names": [],
+            "source_role_hint_groups": 0,
+            "source_role_hint_targets": 0,
+            "identity_source_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "disputed_prior_roles": 0,
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "memory_trimmed_groups": 0,
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "needs_review",
+            "outcome_label": "Cần duyệt",
+            "scope_targets": 2,
+            "remaining_target_ids": [],
+            "needs_review_targets": 2,
+            "unresolved_targets": 0,
+            "unknown_after": 0,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 0,
+              "resolved_to_named": 2,
+              "named_to_unresolved": 0,
+              "agreement_rate": 1.0,
+              "completed_coverage": 1.0
+            }
+          },
+          "calls": [],
+          "seconds": 0.044683527000188406
+        }
+      },
+      "legacy": {
+        "warm": {
+          "rows": [
+            {
+              "start": 0,
+              "end": 14,
+              "text": "La Thiên nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 14,
+              "end": 19,
+              "text": "“Đi.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            },
+            {
+              "start": 19,
+              "end": 41,
+              "text": "\nChương 2\nLa Lâm nói: ",
+              "kind": "narration",
+              "speaker": "Người kể chuyện",
+              "method": "rule",
+              "review": "confirmed",
+              "subtype": "narration"
+            },
+            {
+              "start": 41,
+              "end": 48,
+              "text": "“Được.”",
+              "kind": "dialogue",
+              "speaker": "Chưa xác định",
+              "method": "unknown",
+              "review": "pending",
+              "subtype": "dialogue"
+            }
+          ],
+          "stats": {
+            "eligible": 2,
+            "calls": 0,
+            "submitted": 2,
+            "accepted": 0,
+            "changed": 0,
+            "failed": false,
+            "rejected": 2,
+            "cached_calls": 2,
+            "completed_groups": 2,
+            "remaining_groups": 0,
+            "total_groups": 2,
+            "planned_groups": 2,
+            "memory_groups": 0,
+            "identity_authorization_groups": 0,
+            "identity_authorization_targets": 0,
+            "identity_link_agreements": 0,
+            "identity_link_details": [],
+            "identity_graph_edges": 0,
+            "identity_hint_groups": 0,
+            "identity_event_groups": 0,
+            "identity_source_groups": 0,
+            "anonymous_candidates": 0,
+            "anonymous_accepted": 0,
+            "context_limit": 8192,
+            "context_overflow_groups": 0,
+            "overflow_replanned_groups": 0,
+            "overflow_unprocessed_targets": 0,
+            "chronological": false,
+            "disk_evidence_rows": 0,
+            "disk_memory_groups": 0,
+            "semantic_hypotheses_saved": 0,
+            "semantic_memory_groups": 0,
+            "skipped_targets": 0,
+            "oversize_targets": 0,
+            "oversize_target_ids": [],
+            "service_deferred_groups": 0,
+            "service_deferred_targets": 0,
+            "service_request_failures": 0,
+            "budget_deferred_groups": 0,
+            "budget_deferred_targets": 0,
+            "planned_targets": 2,
+            "planned_unknown": 2,
+            "request_upper_bound": 4,
+            "completed_targets": 2,
+            "completed_target_ids": [
+              1,
+              3
+            ],
+            "remaining_targets": 0,
+            "verified_agreements": 0,
+            "validation_reasons": {
+              "reader": {
+                "insufficient_citations": 2
+              },
+              "author": {}
+            },
+            "agreement_outcomes": {
+              "reader_not_accepted": 2,
+              "author_not_accepted": 0,
+              "different_speaker": 0,
+              "agreed": 0
+            },
+            "outcome_schema": "vnvoice.story-outcome.v1",
+            "outcome": "needs_review",
+            "outcome_label": "Cần duyệt",
+            "scope_targets": 2,
+            "remaining_target_ids": [],
+            "needs_review_targets": 2,
+            "unresolved_targets": 2,
+            "unknown_before": 2,
+            "unknown_after": 2,
+            "quality_control": {
+              "scope": 2,
+              "unresolved_before": 2,
+              "unresolved_after": 2,
+              "resolved_to_named": 0,
+              "named_to_unresolved": 0,
+              "agreement_rate": 0.0,
+              "completed_coverage": 1.0
+            }
+          },
+          "calls": [],
+          "seconds": 0.0010244869999951334
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,275 @@
+......................................s................................. [  3%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+........................................................................ [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 35%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+................ss...................................................... [ 56%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+.................................................................FFF.... [ 67%]
+..............................................F......................... [ 71%]
+.........F.............................................................. [ 74%]
+................................................................sF...... [ 78%]
+....................................................F..........F........ [ 81%]
+........................................................................ [ 85%]
+............................................s........................... [ 88%]
+........................................................................ [ 92%]
+.............F...F...................................................... [ 95%]
+........................................................................ [ 99%]
+..........                                                               [100%]
+=================================== FAILURES ===================================
+__________________ test_old_batch_rejected_before_processing ___________________
+
+video_path = '/tmp/pytest-of-root/pytest-15/test_old_batch_rejected_before0/source.mp4'
+language = 'zh', model_size = 'small', beam_size = 5, sensitivity = 'balanced'
+progress = <function run_production.<locals>.callback.<locals>.<lambda> at 0x7f5600f367a0>
+cancel = None, alignment_mode = 'balanced', recognition_mode = 'manual'
+return_words = False, glossary = '', gap_recovery = True, gap_verifier = 'none'
+checkpoint_dir = PosixPath('/tmp/pytest-of-root/pytest-15/test_old_batch_rejected_before0/work/0f98ea006de2073870cd/asr')
+independent_report = None, consensus = False, coverage_quality_dir = None
+coverage_out = None, audio_enhancement = 'off', visual_regions = None
+visual_evidence = None, inference_session = None
+
+    @coordinated_model
+    def transcribe_video(video_path: str, language: str = 'auto', model_size: str = 'small', beam_size: int = 5,
+                         sensitivity: str = 'balanced', progress=None, cancel=None, alignment_mode: str = 'balanced', recognition_mode: str = 'manual', return_words=False, glossary="", gap_recovery=True, gap_verifier="none", checkpoint_dir=None, independent_report=None, consensus=False, coverage_quality_dir=None, coverage_out=None, audio_enhancement="off", visual_regions=None, visual_evidence=None, inference_session=None):
+    
+        """Transcribe speech offline with optional faster-whisper, keeping original timings.
+    
+        Downloads model weights on first use if not already cached. Uses CPU/int8.
+        """
+        if progress: progress(0, 1, 'Kiểm tra đầu vào')
+        video = Path(video_path)
+        if not video.is_file():
+            raise FileNotFoundError(video)
+        if consensus and (not independent_report or return_words):
+            raise ValueError("Đối chứng tự sửa cần báo cáo JSON và chế độ phụ đề")
+        if independent_report and (Path(independent_report).suffix.lower() != ".json" or Path(independent_report).resolve() == video.resolve()):
+            raise ValueError("Chọn báo cáo JSON khác file nguồn")
+        from .speech_preprocessing import ASR_FILTERS, enhance_asr_pcm
+        recall_mode = audio_enhancement == "recall_auto"
+        if recall_mode and return_words: raise ValueError("Chế độ phủ lời thoại chỉ dùng cho phụ đề")
+        if audio_enhancement not in ASR_FILTERS and not recall_mode: raise ValueError("Chế độ lọc ASR không hợp lệ")
+        from .chinese_asr import MODELS, transcribe_local
+        if model_size in MODELS:
+            if audio_enhancement != "off": raise ValueError("Lọc ASR hiện chỉ hỗ trợ Whisper")
+            if recognition_mode in ("speech_first", "speech_first_speaker", "batch"): raise ValueError("Chế độ này hiện cần Whisper")
+            if independent_report: raise ValueError("Đối chứng độc lập cần Whisper làm ASR chính")
+            if alignment_mode == 'ctc': raise ValueError('CTC hiện hỗ trợ luồng Whisper tiếng Trung')
+            if return_words: raise ValueError('Căn chỉnh từ cần chọn Whisper; Sherpa ASR hiện chỉ có mốc vùng VAD.')
+            return transcribe_local(video, model_size, language, progress=progress, cancel=cancel, checkpoint_dir=checkpoint_dir)
+        if alignment_mode == 'ctc':
+            if language not in ('zh','auto'):
+                raise ValueError('CTC hiện chỉ hỗ trợ tiếng Trung')
+            from .ctc_alignment import require_model
+            from .model_manager import app_root
+            require_model(app_root()/'models'/'alignment'/'zh')
+        try:
+>           from faster_whisper import WhisperModel
+E           ModuleNotFoundError: No module named 'faster_whisper'
+
+src/vnvoice/subtitle_ai.py:157: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-15/test_old_batch_rejected_before0')
+
+    def test_old_batch_rejected_before_processing(tmp_path):
+        source=tmp_path/'source.mp4';source.touch()
+        with pytest.raises(ValueError,match='Batch không dịch tự động'):
+>           run_production(Production(str(source),str(tmp_path/'work'),language='zh',target='vi',dub=False))
+
+tests/test_rc67_cleanup.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/autonomous.py:270: in run_production
+    stage('Nhận dạng và dịch',srt,recognize,lambda p: validate_cues(read_cues(p), duration()))
+src/vnvoice/autonomous.py:199: in stage
+    director.run(name, output, action, validator, check=check, signature=signature,
+src/vnvoice/production_director.py:62: in run
+    action(output)
+src/vnvoice/autonomous.py:266: in recognize
+    cues = read_subtitles(config.subtitles) if config.subtitles else transcribe_video(str(source), language=config.language, alignment_mode='precise' if config.precise_asr else 'balanced', recognition_mode=config.recognition_mode or ('adaptive' if config.precise_asr else 'manual'), model_size=config.model_size, gap_recovery=config.asr_gap_recovery, glossary=config.asr_glossary, **({"audio_enhancement": config.asr_audio_enhancement, **({"coverage_out": coverage} if config.asr_audio_enhancement == "recall_auto" else {})} if config.asr_audio_enhancement != "off" else {}), cancel=cancel, checkpoint_dir=root/'asr', progress=callback('Nhận dạng và dịch', 0, 100))
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/resource_runtime.py:181: in run
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+video_path = '/tmp/pytest-of-root/pytest-15/test_old_batch_rejected_before0/source.mp4'
+language = 'zh', model_size = 'small', beam_size = 5, sensitivity = 'balanced'
+progress = <function run_production.<locals>.callback.<locals>.<lambda> at 0x7f5600f367a0>
+cancel = None, alignment_mode = 'balanced', recognition_mode = 'manual'
+return_words = False, glossary = '', gap_recovery = True, gap_verifier = 'none'
+checkpoint_dir = PosixPath('/tmp/pytest-of-root/pytest-15/test_old_batch_rejected_before0/work/0f98ea006de2073870cd/asr')
+independent_report = None, consensus = False, coverage_quality_dir = None
+coverage_out = None, audio_enhancement = 'off', visual_regions = None
+visual_evidence = None, inference_session = None
+
+    @coordinated_model
+    def transcribe_video(video_path: str, language: str = 'auto', model_size: str = 'small', beam_size: int = 5,
+                         sensitivity: str = 'balanced', progress=None, cancel=None, alignment_mode: str = 'balanced', recognition_mode: str = 'manual', return_words=False, glossary="", gap_recovery=True, gap_verifier="none", checkpoint_dir=None, independent_report=None, consensus=False, coverage_quality_dir=None, coverage_out=None, audio_enhancement="off", visual_regions=None, visual_evidence=None, inference_session=None):
+    
+        """Transcribe speech offline with optional faster-whisper, keeping original timings.
+    
+        Downloads model weights on first use if not already cached. Uses CPU/int8.
+        """
+        if progress: progress(0, 1, 'Kiểm tra đầu vào')
+        video = Path(video_path)
+        if not video.is_file():
+            raise FileNotFoundError(video)
+        if consensus and (not independent_report or return_words):
+            raise ValueError("Đối chứng tự sửa cần báo cáo JSON và chế độ phụ đề")
+        if independent_report and (Path(independent_report).suffix.lower() != ".json" or Path(independent_report).resolve() == video.resolve()):
+            raise ValueError("Chọn báo cáo JSON khác file nguồn")
+        from .speech_preprocessing import ASR_FILTERS, enhance_asr_pcm
+        recall_mode = audio_enhancement == "recall_auto"
+        if recall_mode and return_words: raise ValueError("Chế độ phủ lời thoại chỉ dùng cho phụ đề")
+        if audio_enhancement not in ASR_FILTERS and not recall_mode: raise ValueError("Chế độ lọc ASR không hợp lệ")
+        from .chinese_asr import MODELS, transcribe_local
+        if model_size in MODELS:
+            if audio_enhancement != "off": raise ValueError("Lọc ASR hiện chỉ hỗ trợ Whisper")
+            if recognition_mode in ("speech_first", "speech_first_speaker", "batch"): raise ValueError("Chế độ này hiện cần Whisper")
+            if independent_report: raise ValueError("Đối chứng độc lập cần Whisper làm ASR chính")
+            if alignment_mode == 'ctc': raise ValueError('CTC hiện hỗ trợ luồng Whisper tiếng Trung')
+            if return_words: raise ValueError('Căn chỉnh từ cần chọn Whisper; Sherpa ASR hiện chỉ có mốc vùng VAD.')
+            return transcribe_local(video, model_size, language, progress=progress, cancel=cancel, checkpoint_dir=checkpoint_dir)
+        if alignment_mode == 'ctc':
+            if language not in ('zh','auto'):
+                raise ValueError('CTC hiện chỉ hỗ trợ tiếng Trung')
+            from .ctc_alignment import require_model
+            from .model_manager import app_root
+            require_model(app_root()/'models'/'alignment'/'zh')
+        try:
+            from faster_whisper import WhisperModel
+        except ImportError as exc:
+>           raise RuntimeError('Thiếu faster-whisper. Cài: uv pip install faster-whisper') from exc
+E           RuntimeError: Thiếu faster-whisper. Cài: uv pip install faster-whisper
+
+src/vnvoice/subtitle_ai.py:159: RuntimeError
+________________ test_batch_options_reject_removed_translation _________________
+
+    def test_batch_options_reject_removed_translation():
+        with pytest.raises(ValueError,match='Batch cần phụ đề'):
+>           validate_options(dict(burn=True,dub=False,target='vi',language='zh'))
+
+tests/test_rc67_cleanup.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+options = {'burn': True, 'dub': False, 'language': 'zh', 'target': 'vi'}
+
+    def validate_options(options):
+        if not any(options[k] for k in ('burn','dub')):
+            raise ValueError('Chọn ghi phụ đề hoặc lồng tiếng. Xóa riêng dùng tab Xóa phụ đề gốc.')
+        if options.get('target') and not options.get('translation_model','gemini-2.5-flash').strip():
+            raise ValueError('Chưa chọn model Gemini.')
+>       if options['remove'] and options['removal_method']=='pro' and not options['region']:
+           ^^^^^^^^^^^^^^^^^
+E       KeyError: 'remove'
+
+src/vnvoice/batch_settings.py:7: KeyError
+___________________ test_grouped_layout_and_compact_actions ____________________
+
+    def test_grouped_layout_and_compact_actions():
+        text=(ROOT/'src/vnvoice/main.py').read_text()
+        for group in ('Âm thanh','Xuất file'):
+>           assert f'workspace_page("{group}")' in text or f"workspace_page('{group}')" in text
+E           assert ('workspace_page("Xuất file")' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n' or "workspace_page('Xuất file')" in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n')
+
+tests/test_rc67_cleanup.py:27: AssertionError
+______________________ test_manual_recovery_and_lifecycle ______________________
+
+    def test_manual_recovery_and_lifecycle():
+        text=(ROOT/'src/vnvoice/main.py').read_text(encoding='utf-8')
+        assert 'QTimer.singleShot(1500, self._video_offer_recovery)' not in text
+>       assert 'recover.clicked.connect(self._video_offer_recovery)' in text
+E       assert 'recover.clicked.connect(self._video_offer_recovery)' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc77_runtime.py:11: AssertionError
+___________ test_all_direct_console_process_calls_have_window_flags ____________
+
+    def test_all_direct_console_process_calls_have_window_flags():
+        for path in (Path(__file__).resolve().parents[1]/'src/vnvoice').rglob('*.py'):
+            for n in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+                if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='subprocess' and n.func.attr in ('run','Popen','check_output','check_call'):
+>                   assert any(k.arg=='creationflags' for k in n.keywords), (path,n.lineno)
+E                   AssertionError: (PosixPath('/tmp/rc177/VNVoice/src/vnvoice/recognition_acceptance.py'), 113)
+E                   assert False
+E                    +  where False = any(<generator object test_all_direct_console_process_calls_have_window_flags.<locals>.<genexpr> at 0x7f5600738e10>)
+
+tests/test_rc7_native_window.py:22: AssertionError
+________________ test_design_panel_never_shown_before_parenting ________________
+
+    def test_design_panel_never_shown_before_parenting():
+        video = SOURCE.split('    def _video_tab(self):',1)[1].split('    def _video_ai_tab(self):',1)[0]
+        assert 'opts = QGroupBox(w)' in video
+>       assert video.index('layout.addWidget(opts)') < video.index('toggle_design(False, persist=False)')
+                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: substring not found
+
+tests/test_rc92_startup_regression.py:13: ValueError
+____________________________ test_workspace_wiring _____________________________
+
+    def test_workspace_wiring():
+        source=(ROOT/'src/vnvoice/main.py').read_text(encoding='utf-8')
+        assert "(self.video_browser_toggle, editor, 'rc100_browser_open', True)" in source
+        assert 'self.pro_timeline.canvas.select.connect(self.video_cues.selectRow)' in source
+        assert 'self.pro_timeline.inspect_cue.connect(self._video_focus_inspector)' in source
+        assert 'layout.addWidget(editor)' in source
+        assert 'player = CueAudition(dialog, source)' in source
+        assert 'split.setOrientation(orientation)' in source
+        assert source.count('self.video_cues = QTableWidget(0, 5)') == 1
+        assert 'self._show_video_workspace(i)' in source
+>       assert 'editor_surface.setVisible(index == 0)' in source
+E       assert 'editor_surface.setVisible(index == 0)' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc97_video_workspace.py:33: AssertionError
+___ test_workspace_navigation_keeps_existing_pages_and_visibility_controller ___
+
+    def test_workspace_navigation_keeps_existing_pages_and_visibility_controller():
+>       assert 'workspace_tabs.show()' in VIDEO
+E       assert 'workspace_tabs.show()' in '\n        """Offline subtitle placement, dubbing, video preview and FFmpeg export."""\n        w = QWidget(); w.setOb...ector_panel.setMaximumWidth(420 if orientation == Qt.Horizontal else 16777215)\n        editor.setVisible(visible)\n\n'
+
+tests/test_rc98_refined_workspace.py:23: AssertionError
+______________________________ test_invalid[kw1] _______________________________
+
+kw = {'target': 'vi'}
+
+    @pytest.mark.parametrize('kw',[dict(burn=False),dict(target='vi'),dict(remove=True,removal_method='pro'),dict(region=(0,0,0,5))])
+    def test_invalid(kw):
+>       with pytest.raises(ValueError): validate_options(opts(**kw))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_unified_160.py:11: Failed
+________________ test_cross_language_batch_rejected_after_rc67 _________________
+
+    def test_cross_language_batch_rejected_after_rc67():
+>       with pytest.raises(ValueError, match='Batch cần phụ đề đã dịch'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_unified_160.py:19: Failed
+=========================== short test summary info ============================
+FAILED tests/test_rc67_cleanup.py::test_old_batch_rejected_before_processing - RuntimeError: Thiếu faster-whisper. Cài: uv pip install faster-whisper
+FAILED tests/test_rc67_cleanup.py::test_batch_options_reject_removed_translation - KeyError: 'remove'
+FAILED tests/test_rc67_cleanup.py::test_grouped_layout_and_compact_actions - assert ('workspace_page("Xuất file")' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n' or "workspace_page('Xuất file')" in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n')
+FAILED tests/test_rc77_runtime.py::test_manual_recovery_and_lifecycle - assert 'recover.clicked.connect(self._video_offer_recovery)' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_rc7_native_window.py::test_all_direct_console_process_calls_have_window_flags - AssertionError: (PosixPath('/tmp/rc177/VNVoice/src/vnvoice/recognition_acceptance.py'), 113)
+assert False
+ +  where False = any(<generator object test_all_direct_console_process_calls_have_window_flags.<locals>.<genexpr> at 0x7f5600738e10>)
+FAILED tests/test_rc92_startup_regression.py::test_design_panel_never_shown_before_parenting - ValueError: substring not found
+FAILED tests/test_rc97_video_workspace.py::test_workspace_wiring - assert 'editor_surface.setVisible(index == 0)' in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_rc98_refined_workspace.py::test_workspace_navigation_keeps_existing_pages_and_visibility_controller - assert 'workspace_tabs.show()' in '\n        """Offline subtitle placement, dubbing, video preview and FFmpeg export."""\n        w = QWidget(); w.setOb...ector_panel.setMaximumWidth(420 if orientation == Qt.Horizontal else 16777215)\n        editor.setVisible(visible)\n\n'
+FAILED tests/test_unified_160.py::test_invalid[kw1] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_unified_160.py::test_cross_language_batch_rejected_after_rc67 - Failed: DID NOT RAISE <class 'ValueError'>
+10 failed, 2011 passed, 6 skipped in 101.55s (0:01:41)

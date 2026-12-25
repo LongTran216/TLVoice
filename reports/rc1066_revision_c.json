@@ -1,0 +1,54 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "runs": {
+    "B": {
+      "seconds_median": 2.262831478999942,
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1853
+    },
+    "C": {
+      "seconds_median": 2.3989270219999526,
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1848
+    }
+  },
+  "new_suggestions": 5,
+  "previous_labels_changed": 0,
+  "source_preserved": true,
+  "accuracy_measured": false,
+  "changes": [
+    {
+      "start": 33879,
+      "end": 33975,
+      "speaker": "La Lâm",
+      "method": "context-scoped-identity"
+    },
+    {
+      "start": 259412,
+      "end": 259449,
+      "speaker": "La Thiên",
+      "method": "context-addressed-subject"
+    },
+    {
+      "start": 268230,
+      "end": 268267,
+      "speaker": "La Thiên",
+      "method": "context-addressed-subject"
+    },
+    {
+      "start": 526320,
+      "end": 526368,
+      "speaker": "La Thiên",
+      "method": "context-addressed-subject"
+    },
+    {
+      "start": 574779,
+      "end": 574938,
+      "speaker": "La Thiên",
+      "method": "context-addressed-subject"
+    }
+  ]
+}

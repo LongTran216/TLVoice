@@ -1,0 +1,4 @@
+RC830 selected regression
+88 passed in 3.24s
+Command: PYTHONPATH=src python -m pytest -q tests/test_rc82[0-9]_*.py tests/test_rc830_final_timing_audit.py tests/test_rc325_recognition_report.py
+Synthetic PCM/mock models; no real speech or GUI acceptance.

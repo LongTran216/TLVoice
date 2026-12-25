@@ -1,0 +1,2 @@
+# RC895
+Cache phổ âm học theo khoảng mẫu PCM chính xác, giới hạn 512 mục mặc định, chỉ dùng trong một luồng PCM bất biến của tác vụ. Cache không lưu PCM. Xếp hạng chính, PCM gốc và đối chứng độc lập dùng chung cache nếu có. Không suy luận sự hiện diện lời nói từ phổ; không đổi ngân sách ASR. Báo cáo hits, scans, bytes_avoided. Preview toàn màn hình dùng lại video surface, thoát bằng Esc hoặc nút thoát. Chưa kiểm thử trực quan Qt/Windows, chưa benchmark ASR thực tế, chưa hợp nhất CTC/VAD, chưa làm thumbnail/waveform.

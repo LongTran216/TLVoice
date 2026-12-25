@@ -1,0 +1,3 @@
+# RC664 – Bounded Subtitle Revalidation
+Nền RC663. Nếu phục hồi thay đổi snapshot sau khi đã căn chỉnh, cho phép tối đa một lượt căn chỉnh lại trước kiểm chứng nội dung. Không tăng ngân sách phục hồi. Cờ kiểm tra lại và thời gian từng công đoạn được lưu cùng checkpoint; đọc được checkpoint RC663. Bỏ callback trùng đã hoàn thành. Báo cáo cuối hiển thị thời gian các công đoạn đã hoàn thành (gồm thời gian chờ duyệt) và số vùng kiểm chứng nội dung trong kế hoạch hiện tại, không phải tổng số lỗi thực tế. Không tự sửa hoặc xuất.
+Kiểm thử chọn lọc: 103 passed in 2.39s (RC650–664, RC648, RC649, RC574), gồm 3 test mới. Chưa nghiệm thu GUI Windows/DPI, ASR thật, toàn bộ suite. Chưa hợp nhất cửa sổ duyệt hoặc giao dịch nhiều loại; chưa checkpoint giữa suy luận. Không thêm model.

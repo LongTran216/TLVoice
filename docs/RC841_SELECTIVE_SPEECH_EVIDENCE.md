@@ -1,0 +1,5 @@
+# RC841 – Selective Speech Evidence Guard
+
+RC840 could defer a high-confidence cue with overlapping words or words extending up to 250 ms beyond the cue. RC841 requires shared native word validation and complete containment before confident deferral. The suspicious-row policy now flags malformed supplied word evidence, but preserves the prior policy when no word evidence is supplied. Valid high-confidence rows still skip extra contextual inference. No new inference engine, model or dependency. This is conservative: real word overlap or normalization differences may increase verification work. No guarantee of correctness of valid evidence. No real speech, Windows GUI or full-suite benchmark.
+
+Tests: six new parameterized cases verify malformed evidence routes to context review and valid evidence defers with zero model calls. 192 selected tests passed. Initial wider run found one legacy metadata-only suspicion regression; fixed by preserving absent-word policy, then reran all selected tests. The model is mocked in new tests.

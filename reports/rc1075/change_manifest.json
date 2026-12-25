@@ -1,0 +1,45 @@
+{
+  "version": "18.0.257rc1075",
+  "source_sha256": "4c5c9cb20b035bc97d6789b3d006dcda30c1d91710e6e0be0b64ca7984c6f5d0",
+  "changed": [
+    "CHANGELOG.md",
+    "README.md",
+    "pyproject.toml",
+    "src/vnvoice/__init__.py",
+    "src/vnvoice/activity_visual.py",
+    "src/vnvoice/gui_task_runtime.py",
+    "src/vnvoice/job_manager.py",
+    "src/vnvoice/local_ai_runtime.py",
+    "src/vnvoice/main.py",
+    "src/vnvoice/quality_center.py",
+    "src/vnvoice/story_ai_presets.py",
+    "src/vnvoice/story_narrative_v2.py",
+    "src/vnvoice/story_scene_ai.py",
+    "src/vnvoice/story_semantic.py",
+    "src/vnvoice/worker.py"
+  ],
+  "added": [
+    "BENCHMARK_RC1075.bat",
+    "VERIFY_RC1075.bat",
+    "VERIFY_RC1075_FULL.bat",
+    "docs/RC1075_SYSTEM_INTEGRITY_VI.md",
+    "reports/rc1075/acceptance.json",
+    "reports/rc1075/architecture.json",
+    "reports/rc1075/benchmark.json",
+    "reports/rc1075/core.log",
+    "reports/rc1075/outcome.log",
+    "reports/rc1075/recent.log",
+    "scripts/audit_rc1075_architecture.py",
+    "scripts/benchmark_rc1075_outcome.py",
+    "scripts/verify_rc1075.py",
+    "src/vnvoice/task_outcome.py",
+    "tests/test_rc1075_outcome.py"
+  ],
+  "removed": [],
+  "gate_summary": {
+    "focused_tests_passed": 178,
+    "source_gate_passed": true,
+    "benchmark_passed": true,
+    "full_release_certified": false
+  }
+}

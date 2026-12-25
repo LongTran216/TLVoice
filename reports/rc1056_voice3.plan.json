@@ -1,0 +1,14 @@
+[
+  "tests/test_rc634_tts_audit.py",
+  "tests/test_rc636_dubbing_transform_reuse.py",
+  "tests/test_rc63_emotional_dubbing.py",
+  "tests/test_rc66_dubbing_quality.py",
+  "tests/test_rc674_tts_empty_recovery.py",
+  "tests/test_rc6_dubbing.py",
+  "tests/test_rc7_dub_reliability.py",
+  "tests/test_rc833_pre_dub_timing.py",
+  "tests/test_rc961_tts_idle_handoff.py",
+  "tests/test_subtitle_dubbing61.py",
+  "tests/test_subtitle_dubbing_duration83.py",
+  "tests/test_tts_voice_1251.py"
+]

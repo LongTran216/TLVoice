@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="12" skipped="0" tests="12" time="0.666" timestamp="2026-12-15T10:14:15.230181+00:00" hostname="21cb04a9248b"><testcase classname="tests.test_rc1056_natural_voice_director" name="test_audio_only_exact_pcm[safe]" time="0.056"><failure message="KeyError: 'output_frames'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_audio_only_exact_pcm_safe0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30eae83490&gt;
+mode = 'safe'
+
+    @pytest.mark.parametrize('mode', ['safe','custom','off','strict','adaptive','natural_no_overlap'])
+    def test_audio_only_exact_pcm(tmp_path, monkeypatch, mode):
+        clips = [np.full(301+i%3, 1000+i, dtype=np.int16) for i in range(24)]
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,clips[int(text)],RATE))
+        report={}; target=tmp_path/'out.wav'
+        d.render_subtitle_dubbing([Cue(i,i+1,str(i)) for i in range(24)],str(target),alignment_mode=mode,timing_out=report)
+        expected=np.concatenate([*clips,np.zeros(6000,dtype=np.int16)])
+&gt;       assert report['output_frames']==len(expected) and report['sample_rate']==RATE
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'output_frames'
+
+tests/test_rc1056_natural_voice_director.py:16: KeyError</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_audio_only_exact_pcm[custom]" time="0.052"><failure message="KeyError: 'output_frames'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_audio_only_exact_pcm_cust0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30eae835c0&gt;
+mode = 'custom'
+
+    @pytest.mark.parametrize('mode', ['safe','custom','off','strict','adaptive','natural_no_overlap'])
+    def test_audio_only_exact_pcm(tmp_path, monkeypatch, mode):
+        clips = [np.full(301+i%3, 1000+i, dtype=np.int16) for i in range(24)]
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,clips[int(text)],RATE))
+        report={}; target=tmp_path/'out.wav'
+        d.render_subtitle_dubbing([Cue(i,i+1,str(i)) for i in range(24)],str(target),alignment_mode=mode,timing_out=report)
+        expected=np.concatenate([*clips,np.zeros(6000,dtype=np.int16)])
+&gt;       assert report['output_frames']==len(expected) and report['sample_rate']==RATE
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'output_frames'
+
+tests/test_rc1056_natural_voice_director.py:16: KeyError</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_audio_only_exact_pcm[off]" time="0.049"><failure message="KeyError: 'output_frames'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_audio_only_exact_pcm_off_0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30ead616d0&gt;
+mode = 'off'
+
+    @pytest.mark.parametrize('mode', ['safe','custom','off','strict','adaptive','natural_no_overlap'])
+    def test_audio_only_exact_pcm(tmp_path, monkeypatch, mode):
+        clips = [np.full(301+i%3, 1000+i, dtype=np.int16) for i in range(24)]
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,clips[int(text)],RATE))
+        report={}; target=tmp_path/'out.wav'
+        d.render_subtitle_dubbing([Cue(i,i+1,str(i)) for i in range(24)],str(target),alignment_mode=mode,timing_out=report)
+        expected=np.concatenate([*clips,np.zeros(6000,dtype=np.int16)])
+&gt;       assert report['output_frames']==len(expected) and report['sample_rate']==RATE
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'output_frames'
+
+tests/test_rc1056_natural_voice_director.py:16: KeyError</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_audio_only_exact_pcm[strict]" time="0.046"><failure message="KeyError: 'output_frames'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_audio_only_exact_pcm_stri0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30ead856a0&gt;
+mode = 'strict'
+
+    @pytest.mark.parametrize('mode', ['safe','custom','off','strict','adaptive','natural_no_overlap'])
+    def test_audio_only_exact_pcm(tmp_path, monkeypatch, mode):
+        clips = [np.full(301+i%3, 1000+i, dtype=np.int16) for i in range(24)]
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,clips[int(text)],RATE))
+        report={}; target=tmp_path/'out.wav'
+        d.render_subtitle_dubbing([Cue(i,i+1,str(i)) for i in range(24)],str(target),alignment_mode=mode,timing_out=report)
+        expected=np.concatenate([*clips,np.zeros(6000,dtype=np.int16)])
+&gt;       assert report['output_frames']==len(expected) and report['sample_rate']==RATE
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'output_frames'
+
+tests/test_rc1056_natural_voice_director.py:16: KeyError</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_audio_only_exact_pcm[adaptive]" time="0.050"><failure message="KeyError: 'output_frames'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_audio_only_exact_pcm_adap0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30ead85bf0&gt;
+mode = 'adaptive'
+
+    @pytest.mark.parametrize('mode', ['safe','custom','off','strict','adaptive','natural_no_overlap'])
+    def test_audio_only_exact_pcm(tmp_path, monkeypatch, mode):
+        clips = [np.full(301+i%3, 1000+i, dtype=np.int16) for i in range(24)]
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,clips[int(text)],RATE))
+        report={}; target=tmp_path/'out.wav'
+        d.render_subtitle_dubbing([Cue(i,i+1,str(i)) for i in range(24)],str(target),alignment_mode=mode,timing_out=report)
+        expected=np.concatenate([*clips,np.zeros(6000,dtype=np.int16)])
+&gt;       assert report['output_frames']==len(expected) and report['sample_rate']==RATE
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'output_frames'
+
+tests/test_rc1056_natural_voice_director.py:16: KeyError</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_audio_only_exact_pcm[natural_no_overlap]" time="0.052"><failure message="KeyError: 'output_frames'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_audio_only_exact_pcm_natu0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30eacdf550&gt;
+mode = 'natural_no_overlap'
+
+    @pytest.mark.parametrize('mode', ['safe','custom','off','strict','adaptive','natural_no_overlap'])
+    def test_audio_only_exact_pcm(tmp_path, monkeypatch, mode):
+        clips = [np.full(301+i%3, 1000+i, dtype=np.int16) for i in range(24)]
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,clips[int(text)],RATE))
+        report={}; target=tmp_path/'out.wav'
+        d.render_subtitle_dubbing([Cue(i,i+1,str(i)) for i in range(24)],str(target),alignment_mode=mode,timing_out=report)
+        expected=np.concatenate([*clips,np.zeros(6000,dtype=np.int16)])
+&gt;       assert report['output_frames']==len(expected) and report['sample_rate']==RATE
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'output_frames'
+
+tests/test_rc1056_natural_voice_director.py:16: KeyError</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_audio_only_keeps_real_gaps" time="0.007"><failure message="assert 7272 == ((960 + 301) + 6000)&#10; +  where 7272 = len(array([0, 0, 0, ..., 0, 0, 0], shape=(7272,), dtype=int16))">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_audio_only_keeps_real_gap0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30eacdf850&gt;
+
+    def test_audio_only_keeps_real_gaps(tmp_path,monkeypatch):
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,np.full(301,1000,dtype=np.int16),RATE))
+        p=tmp_path/'out.wav'; report={}
+        d.render_subtitle_dubbing([Cue(10,11,'a'),Cue(40,41,'b')],str(p),timing_out=report)
+        data=sf.read(p,dtype='int16')[0]
+&gt;       assert len(data)==960+301+6000
+E       assert 7272 == ((960 + 301) + 6000)
+E        +  where 7272 = len(array([0, 0, 0, ..., 0, 0, 0], shape=(7272,), dtype=int16))
+
+tests/test_rc1056_natural_voice_director.py:30: AssertionError</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_cues_snapshot_before_callbacks" time="0.028"><failure message="AssertionError: assert (['a', 'changed'] == ['a', 'b']&#10;  &#10;  At index 1 diff: 'changed' != 'b'&#10;  &#10;  Full diff:&#10;    [&#10;        'a',&#10;  -     'b',&#10;  +     'changed',&#10;    ])">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_cues_snapshot_before_call0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30ea770c80&gt;
+
+    def test_cues_snapshot_before_callbacks(tmp_path,monkeypatch):
+        cues=[Cue(0,1,'a'),Cue(1,2,'b')]; seen=[]
+        def synth(text,path,**kw):
+            seen.append(text); sf.write(path,np.full(301,1000,dtype=np.int16),RATE)
+        def progress(i,n,msg):
+            if i==0: cues[1].text='changed'; cues[1].start_ms=100000
+        monkeypatch.setattr(service,'synthesize',synth)
+        p=tmp_path/'out.wav'
+        d.render_subtitle_dubbing(cues,str(p),progress=progress)
+&gt;       assert seen==['a','b'] and sf.info(p).frames==6602
+E       AssertionError: assert (['a', 'changed'] == ['a', 'b']
+E         
+E         At index 1 diff: 'changed' != 'b'
+E         
+E         Full diff:
+E           [
+E               'a',
+E         -     'b',
+E         +     'changed',
+E           ])
+
+tests/test_rc1056_natural_voice_director.py:44: AssertionError</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_clip_changed_after_planning_rejects[quality]" time="0.008"><failure message="Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_clip_changed_after_planni0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30eacf7890&gt;
+phase = 'quality'
+
+    @pytest.mark.parametrize('phase',['quality','mix','review','review_quality'])
+    def test_clip_changed_after_planning_rejects(tmp_path,monkeypatch,phase):
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,np.full(300,1000,dtype=np.int16),RATE))
+        paths=[]
+        def review(cues,files,*args,**kw):
+            paths.extend(files)
+            return files,dict(model='fake',chunks=[dict(review=False) for _ in files])
+        monkeypatch.setattr('vnvoice.dubbing_quality.review_dubbing',review)
+        # Capture normalized output without relying on the engine's raw file.
+        orig=d.normalize_owned_voice
+        def normalize(raw,target,*args,**kw):
+            result=orig(raw,target,*args,**kw); paths.append(target); return result
+        monkeypatch.setattr(d,'normalize_owned_voice',normalize)
+        def progress(i,n,msg):
+            if ((phase in ('quality','review_quality') and msg=='Đã đối chứng nội dung TTS') or
+                (phase=='mix' and msg.startswith('Căn chỉnh')) or
+                (phase=='review' and msg=='Đã kiểm tra thời lượng TTS')):
+                sf.write(paths[0],np.full(300,2000,dtype=np.int16),RATE)
+        p=tmp_path/'out.wav'; p.write_bytes(b'previous')
+&gt;       with pytest.raises(RuntimeError,match='Audio câu đã thay đổi'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;
+
+tests/test_rc1056_natural_voice_director.py:66: Failed</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_clip_changed_after_planning_rejects[mix]" time="0.007"><failure message="Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_clip_changed_after_planni1')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30ea6f2eb0&gt;
+phase = 'mix'
+
+    @pytest.mark.parametrize('phase',['quality','mix','review','review_quality'])
+    def test_clip_changed_after_planning_rejects(tmp_path,monkeypatch,phase):
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,np.full(300,1000,dtype=np.int16),RATE))
+        paths=[]
+        def review(cues,files,*args,**kw):
+            paths.extend(files)
+            return files,dict(model='fake',chunks=[dict(review=False) for _ in files])
+        monkeypatch.setattr('vnvoice.dubbing_quality.review_dubbing',review)
+        # Capture normalized output without relying on the engine's raw file.
+        orig=d.normalize_owned_voice
+        def normalize(raw,target,*args,**kw):
+            result=orig(raw,target,*args,**kw); paths.append(target); return result
+        monkeypatch.setattr(d,'normalize_owned_voice',normalize)
+        def progress(i,n,msg):
+            if ((phase in ('quality','review_quality') and msg=='Đã đối chứng nội dung TTS') or
+                (phase=='mix' and msg.startswith('Căn chỉnh')) or
+                (phase=='review' and msg=='Đã kiểm tra thời lượng TTS')):
+                sf.write(paths[0],np.full(300,2000,dtype=np.int16),RATE)
+        p=tmp_path/'out.wav'; p.write_bytes(b'previous')
+&gt;       with pytest.raises(RuntimeError,match='Audio câu đã thay đổi'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;
+
+tests/test_rc1056_natural_voice_director.py:66: Failed</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_clip_changed_after_planning_rejects[review]" time="0.004"><failure message="Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_clip_changed_after_planni2')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30ea6f2190&gt;
+phase = 'review'
+
+    @pytest.mark.parametrize('phase',['quality','mix','review','review_quality'])
+    def test_clip_changed_after_planning_rejects(tmp_path,monkeypatch,phase):
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,np.full(300,1000,dtype=np.int16),RATE))
+        paths=[]
+        def review(cues,files,*args,**kw):
+            paths.extend(files)
+            return files,dict(model='fake',chunks=[dict(review=False) for _ in files])
+        monkeypatch.setattr('vnvoice.dubbing_quality.review_dubbing',review)
+        # Capture normalized output without relying on the engine's raw file.
+        orig=d.normalize_owned_voice
+        def normalize(raw,target,*args,**kw):
+            result=orig(raw,target,*args,**kw); paths.append(target); return result
+        monkeypatch.setattr(d,'normalize_owned_voice',normalize)
+        def progress(i,n,msg):
+            if ((phase in ('quality','review_quality') and msg=='Đã đối chứng nội dung TTS') or
+                (phase=='mix' and msg.startswith('Căn chỉnh')) or
+                (phase=='review' and msg=='Đã kiểm tra thời lượng TTS')):
+                sf.write(paths[0],np.full(300,2000,dtype=np.int16),RATE)
+        p=tmp_path/'out.wav'; p.write_bytes(b'previous')
+&gt;       with pytest.raises(RuntimeError,match='Audio câu đã thay đổi'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;
+
+tests/test_rc1056_natural_voice_director.py:66: Failed</failure></testcase><testcase classname="tests.test_rc1056_natural_voice_director" name="test_clip_changed_after_planning_rejects[review_quality]" time="0.004"><failure message="Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-52/test_clip_changed_after_planni3')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f30ea7c60d0&gt;
+phase = 'review_quality'
+
+    @pytest.mark.parametrize('phase',['quality','mix','review','review_quality'])
+    def test_clip_changed_after_planning_rejects(tmp_path,monkeypatch,phase):
+        monkeypatch.setattr(service,'synthesize',lambda text,path,**kw: sf.write(path,np.full(300,1000,dtype=np.int16),RATE))
+        paths=[]
+        def review(cues,files,*args,**kw):
+            paths.extend(files)
+            return files,dict(model='fake',chunks=[dict(review=False) for _ in files])
+        monkeypatch.setattr('vnvoice.dubbing_quality.review_dubbing',review)
+        # Capture normalized output without relying on the engine's raw file.
+        orig=d.normalize_owned_voice
+        def normalize(raw,target,*args,**kw):
+            result=orig(raw,target,*args,**kw); paths.append(target); return result
+        monkeypatch.setattr(d,'normalize_owned_voice',normalize)
+        def progress(i,n,msg):
+            if ((phase in ('quality','review_quality') and msg=='Đã đối chứng nội dung TTS') or
+                (phase=='mix' and msg.startswith('Căn chỉnh')) or
+                (phase=='review' and msg=='Đã kiểm tra thời lượng TTS')):
+                sf.write(paths[0],np.full(300,2000,dtype=np.int16),RATE)
+        p=tmp_path/'out.wav'; p.write_bytes(b'previous')
+&gt;       with pytest.raises(RuntimeError,match='Audio câu đã thay đổi'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'RuntimeError'&gt;
+
+tests/test_rc1056_natural_voice_director.py:66: Failed</failure></testcase></testsuite></testsuites>

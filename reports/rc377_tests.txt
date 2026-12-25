@@ -1,0 +1,4 @@
+........................................................................ [ 69%]
+................................                                         [100%]
+104 passed in 6.09s
+AST parsed 874 Python files. VERIFY_ACTIVE_INSTALL.py --repair: 18.0.6rc377 source and import match.

@@ -1,0 +1,59 @@
+{
+  "reference_turns": [
+    {
+      "start_ms": 500,
+      "end_ms": 960,
+      "speaker": "A"
+    },
+    {
+      "start_ms": 700,
+      "end_ms": 1691,
+      "speaker": "B"
+    },
+    {
+      "start_ms": 1800,
+      "end_ms": 2791,
+      "speaker": "B"
+    },
+    {
+      "start_ms": 8500,
+      "end_ms": 9548,
+      "speaker": "A"
+    }
+  ],
+  "predicted_turns": [
+    {
+      "start_ms": 500,
+      "end_ms": 960,
+      "speaker": "A"
+    },
+    {
+      "start_ms": 1800,
+      "end_ms": 2791,
+      "speaker": "B"
+    },
+    {
+      "start_ms": 8500,
+      "end_ms": 9548,
+      "speaker": "A"
+    }
+  ],
+  "voice_groups": [
+    {
+      "reference": "female",
+      "prediction": "female"
+    },
+    {
+      "reference": "male",
+      "prediction": "unknown"
+    },
+    {
+      "reference": "male",
+      "prediction": "female"
+    },
+    {
+      "reference": "female",
+      "prediction": "female"
+    }
+  ]
+}

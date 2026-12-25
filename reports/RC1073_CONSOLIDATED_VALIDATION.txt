@@ -1,0 +1,6 @@
+RC1073 consolidated source validation
+122 passed in 25.10s (focused RC1072/1073, completion, strategy and acoustic tests).
+34 passed in 4.60s (completion and admission regression).
+Broader 99-module suite timed out; no full-suite pass claimed.
+Windows GUI/DPI, actual ASR/OCR model benchmarks and portable runtime not validated.
+Changes: overlapping/malformed admission windows, proposal containment, pending recovery checkpoint.

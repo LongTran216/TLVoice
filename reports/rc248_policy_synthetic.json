@@ -1,0 +1,13 @@
+{
+  "method": "Synthetic evidence only; not model inference or real accuracy; deliberately constructed eligible cases",
+  "total": 400,
+  "old_assigned": 300,
+  "new_assigned": 400,
+  "reasons": {
+    "direct": 300,
+    "context_corroborated": 100
+  },
+  "old_policy_median_ms": 0.996655000562896,
+  "new_policy_median_ms": 1.6219250001086039,
+  "additional_inference_calls": 0
+}

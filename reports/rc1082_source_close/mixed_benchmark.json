@@ -1,0 +1,19 @@
+{
+  "scope": "Synthetic controller dispatch and persisted interval evidence; no model or latency measurement",
+  "baseline": {
+    "target_ms": 4000,
+    "repeated_ms": 1000,
+    "next_auto_target_ms": 3000
+  },
+  "candidate": {
+    "target_ms": 2000,
+    "repeated_ms": 0,
+    "next_auto_target_ms": 0
+  },
+  "gates": {
+    "only_new_targets": true,
+    "no_repeated_target": true,
+    "back_to_auto": true
+  },
+  "passed": true
+}

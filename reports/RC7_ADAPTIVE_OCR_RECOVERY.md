@@ -1,0 +1,9 @@
+# 18.0.5rc19 — Adaptive OCR & Recovery
+
+Base: 18.0.5rc18. No new dependencies. CPU-only.
+
+Changes: preprocess outlined frames before cache lookup in preview, coarse scan and PTS refinement; use exact filtered-image identity, protect batch cache entries from premature eviction; disable approximate reuse in outlined mode; save sparse ROI tracking checkpoints by source identity and options and resume completed samples; apply shared CPU budget (maximum two threads) to Tesseract and FFmpeg decode. Checkpoint resumes decode from the original range start; they skip OCR, not decoding. System tessdata file versions are not included if the system runtime does not expose a model directory. Completed tracking removes checkpoint and still requires user confirmation before replacing regions.
+
+Verification: 96 targeted RC7/OCR tests passed on Linux after final changes (8.22 s, exit 0). Includes three new tests for filtered cache, cancellation/resume and LRU batch behavior. Whole suite timed out after 18 seconds with progress over 48%, before final CPU budget change; no full regression result. Real Tesseract on an eight-second stream-copy excerpt of the supplied video (Chinese-only, system model, 4 FPS, ROI .18/.84/.64/.09, outlined filter, no PTS refinement): 32 samples, 32 OCR evaluations, four cues, wall time 2.379 s, before final CPU budget change. No OCR call savings on that excerpt; recognition errors remain. Synthetic exact filtered duplicate test: four samples, one engine evaluation. This is not an overall speed or accuracy benchmark.
+
+Open: full Inspector and realtime mastering, continuous tracking, initial PTS scan, real model inference and labeled benchmarks, unified runtime and adaptive lifecycle, native Windows DPI and clean-room offline Portable. No RC7 Stable certification. PySide6 unavailable in this environment. All prior backlog retained.

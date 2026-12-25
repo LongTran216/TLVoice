@@ -1,0 +1,7 @@
+# RC397 – Adaptive Task Director & Narrative Evidence Fusion
+
+- Additional bounded postposed named speech evidence with recipient, explicit position, perception clause, or simple same-subject action. New pass does not use inferred labels to build its identity index; protects manual, confirmed, imported, structural and conflicting roles. Existing pipeline remains; not a full unified semantic engine.
+- Balanced residual recovery skips acoustic ranking if all pending groups fit remaining call and seconds budgets. Otherwise retains priority. Reject invalid decode durations. Chronological order may differ from prior acoustic priority; real ASR output equivalence not validated.
+- Real corpus replay: Test.zip 526205 chars, 3429 segments, 174 named/non-effect suggestions, 1500 unknown, 40 effects (RC396: 166/1508/40). Prior SQLite 784308 chars, 7147 segments, 421 suggestions, 3128 unknown, 24 effects (unchanged). Exact source reconstruction in both. These are coverage metrics, not measured accuracy. No gold annotations.
+- 426 selected regression tests including 25 new cases; see RC397_TESTS.txt. Syntax checked 903 Python files. No additional model/dependency. No personal corpus bundled.
+- Windows 11/PySide6/DPI, full project test suite, real ASR inference, CPU/RAM benchmark and offline portable acceptance not validated. Long multi-turn dialogue, alias/coreference and unified evidence fusion remain incomplete.

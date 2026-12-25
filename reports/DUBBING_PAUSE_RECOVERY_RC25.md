@@ -1,0 +1,8 @@
+# VNVoice 18.0.6rc25 — Dubbing Pause Recovery
+Base: RC24 Smart Subtitle & Dubbing Alignment. No new dependency.
+- Safe/custom recovery first trims digital edge padding, then shortens internal exact-zero PCM runs of at least 350ms only if the measured audio still exceeds the speed ceiling. Keep at least 180ms of every shortened pause; retain all nonzero samples in the pause operation. Bound analysis to cues of 30s or less. Request 1.5% timing headroom when enough digital silence exists. Do not mutate cache or source.
+- Duration review records per-row internal pause reduction; Off-mode review uses the end of video rather than next cue boundary, consistent with explicitly allowed overlap. Actual tempo fit still verified when rendering.
+- Reject any nonzero PCM tail that would be truncated, including very quiet samples previously accepted below a threshold. Existing output preserved on unresolved conflicts.
+- 23 targeted tests passed including real FFmpeg fitting with synthetic speech-like waveform, exact sample preservation, quiet speech protection, Off review and RC24 regressions. No evidence of improved real-model speech or emotional quality. Digital pauses may be intentionally expressive; shortening only when necessary is the chosen policy. Nonzero noise or speech is never removed by this pause operation. No automatic semantic shortening or alternative TTS synthesis. Windows GUI, real AI inference, prior backlog and clean-machine portable acceptance remain open.
+
+Full regression collected before adding final FFmpeg test: 760 passed, 1 skipped, 39.89s; exit 0. Final additional FFmpeg test passed in targeted run.

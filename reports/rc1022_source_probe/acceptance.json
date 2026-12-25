@@ -1,0 +1,77 @@
+{
+  "schema": 8,
+  "source_sha256": "91151707f4babe39abaeee4118abd8753c83023c26f0c8e3a1cb215a4d397ea3",
+  "source_version": "18.0.204rc1022",
+  "installed_version": null,
+  "platform": "linux",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "machine": "x86_64",
+  "probes": [
+    {
+      "name": "target_python",
+      "status": "failed",
+      "log": "target_python.log",
+      "exit_code": 1,
+      "seconds": 0.717
+    },
+    {
+      "name": "target_os",
+      "status": "failed",
+      "log": "target_os.log",
+      "exit_code": 1,
+      "seconds": 0.868
+    },
+    {
+      "name": "package_version",
+      "status": "failed",
+      "log": "package_version.log",
+      "exit_code": 1,
+      "seconds": 0.72
+    },
+    {
+      "name": "dependencies",
+      "status": "failed",
+      "log": "dependencies.log",
+      "exit_code": 1,
+      "seconds": 1.019
+    },
+    {
+      "name": "startup",
+      "status": "failed",
+      "log": "startup.log",
+      "exit_code": 1,
+      "seconds": 9.331
+    },
+    {
+      "name": "regression",
+      "status": "not_run"
+    },
+    {
+      "name": "tts",
+      "status": "not_run"
+    },
+    {
+      "name": "asr",
+      "status": "not_run"
+    },
+    {
+      "name": "sherpa",
+      "status": "not_run"
+    },
+    {
+      "name": "dpi",
+      "status": "failed",
+      "log": "dpi.log",
+      "exit_code": 1,
+      "seconds": 4.596
+    },
+    {
+      "name": "source_integrity",
+      "status": "passed",
+      "after_sha256": "91151707f4babe39abaeee4118abd8753c83023c26f0c8e3a1cb215a4d397ea3"
+    }
+  ],
+  "note": "Smoke checks, not quality/DER/CER or Portable Offline certification. Offline flags are not network isolation.",
+  "status": "incomplete",
+  "release_certified": false
+}

@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "platform": "linux",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "machine": "x86_64",
+  "probes": [
+    {
+      "name": "target_python",
+      "status": "failed",
+      "log": "target_python.log",
+      "exit_code": 1,
+      "seconds": 1.026
+    },
+    {
+      "name": "target_os",
+      "status": "failed",
+      "log": "target_os.log",
+      "exit_code": 1,
+      "seconds": 1.021
+    },
+    {
+      "name": "dependencies",
+      "status": "failed",
+      "log": "dependencies.log",
+      "exit_code": 1,
+      "seconds": 0.114
+    },
+    {
+      "name": "startup",
+      "status": "failed",
+      "log": "startup.log",
+      "exit_code": 1,
+      "seconds": 11.481
+    },
+    {
+      "name": "regression",
+      "status": "not_run"
+    },
+    {
+      "name": "tts",
+      "status": "not_run"
+    },
+    {
+      "name": "asr",
+      "status": "not_run"
+    },
+    {
+      "name": "sherpa",
+      "status": "not_run"
+    }
+  ],
+  "note": "Smoke checks, not quality/DER/CER or Portable Offline certification. Offline flags are not network isolation.",
+  "status": "incomplete"
+}

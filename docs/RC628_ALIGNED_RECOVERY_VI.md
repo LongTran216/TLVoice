@@ -1,0 +1,3 @@
+# RC628 – Aligned Speech Recovery
+
+Bổ sung đối chứng số ký tự xóa, chèn và thay thế theo đường Levenshtein tối ưu, ưu tiên ít thao tác chèn/xóa khi có nhiều đường đồng hạng. Giữ bản gốc nếu số ký tự xóa hoặc chèn tăng ít nhất 3 và 10% chiều dài tham chiếu. Dùng chung Lồng tiếng và Tạo giọng dài. Không thêm lượt ASR/TTS. Giới hạn 250.000 ô cho mỗi phép đối sánh; nếu vượt giới hạn, giữ chính sách RC627. Đây là bằng chứng transcript ASR, không phải xác nhận lỗi audio hay lặp từ. Chưa nghiệm thu model thật, Windows GUI, toàn bộ bộ kiểm thử hoặc tốc độ suy luận. Xem reports/rc628_selected_tests.log.

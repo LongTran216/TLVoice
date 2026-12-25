@@ -1,0 +1,2 @@
+old median ms per selection 2.0064871799968387
+vnvoice.voice_sample_quality median ms per selection 1.2095886899987818

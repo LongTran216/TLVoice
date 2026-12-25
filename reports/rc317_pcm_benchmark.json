@@ -1,0 +1,95 @@
+{
+  "duration_seconds": 60,
+  "repeats": 3,
+  "median_seconds": {
+    "uncached": 0.8757959639997352,
+    "shared": 0.31408645300007265
+  },
+  "runs": [
+    {
+      "uncached": {
+        "seconds": 0.8757959639997352,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "hashes": [
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd"
+        ]
+      },
+      "shared": {
+        "seconds": 0.32090859400022964,
+        "hits": [
+          false,
+          true,
+          true
+        ],
+        "hashes": [
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd"
+        ]
+      }
+    },
+    {
+      "uncached": {
+        "seconds": 0.8163900389999981,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "hashes": [
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd"
+        ]
+      },
+      "shared": {
+        "seconds": 0.31408645300007265,
+        "hits": [
+          false,
+          true,
+          true
+        ],
+        "hashes": [
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd"
+        ]
+      }
+    },
+    {
+      "uncached": {
+        "seconds": 0.8817910669999947,
+        "hits": [
+          false,
+          false,
+          false
+        ],
+        "hashes": [
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd"
+        ]
+      },
+      "shared": {
+        "seconds": 0.3056190830002379,
+        "hits": [
+          false,
+          true,
+          true
+        ],
+        "hashes": [
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd",
+          "b1c4d8bf64bdd22488d6579498f54aa28160aa35486ee81e65bdffe0d8119cfd"
+        ]
+      }
+    }
+  ],
+  "scope": "Three sequential PCM preparations, real FFmpeg, synthetic AAC, no inference; shared cache existed before RC317."
+}

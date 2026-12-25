@@ -1,0 +1,5 @@
+# RC519 — Measured-cost recognition execution
+
+Independent verification now measures elapsed monotonic time around stream creation, waveform submission and decoding (including lazy initialization if it occurs there). Only successful actual compute calls contribute to timing feedback; cache hits retain outcome feedback but not timing. After at least two actual samples per group, the scheduler ranks groups by Laplace-smoothed useful-evidence rate divided by mean elapsed time (floor 50 ms). Prior outcome-only policy is used until enough samples exist. Existing three-consecutive-window exploration bound, per-group order, initial reservations, inference budgets, deep mode, CTC and insertion guards are unchanged. This is a heuristic for already-selected windows, not a new deadline or preemptive model cancellation. Discovery usefulness is text evidence, not verified correctness. Initialization can bias early samples; no Windows or real model benchmark was performed.
+
+Three new tests: measured cost priority with exploration, exclusion of cache/invalid timing samples, actual cache integration. Expanded regression: 1151 passed. No new dependency or model.

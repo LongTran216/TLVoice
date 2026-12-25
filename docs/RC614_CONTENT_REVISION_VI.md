@@ -1,0 +1,7 @@
+# RC614 – Intelligent Content Revision
+
+Tái sử dụng đoạn văn bản đã chuẩn bị khớp tuyệt đối từ lần xuất thành công gần nhất của dự án có tên, khi HF_HUB_OFFLINE=1 và hồ sơ model cục bộ xác thực được. Không cần bật cache audio dùng chung. Giữ nguyên thứ tự mới, không đối sánh gần đúng, không suy diễn nội dung. Đoạn bị buộc tạo lại không lấy từ chỉ mục. Kiểm tra SHA-256 và tín hiệu WAV khi sao chép; khóa nguồn không chờ, nếu bận thì tạo mới. Chỉ mục nhỏ, ghi nguyên tử, không tạo bản sao WAV ngoài checkpoint thông thường, không xóa dữ liệu dự án.
+
+Danh tính gồm tên dự án, preset, fingerprint mẫu giọng, hồ sơ model và cache identity. Namespace checkpoint mới khi đủ điều kiện; không tự chuyển checkpoint cũ. Tính năng chỉnh sửa từng đoạn vẫn dùng đường riêng; không dùng chỉ mục khi bật tự sửa transcript. Khi thiếu điều kiện offline hoặc hồ sơ model, giữ pipeline cũ. Chỉ lưu lần xuất gần nhất (tối đa 10.000 đoạn, chỉ mục 8 MiB); không gom mọi lịch sử. Nếu thay đổi cách phân đoạn, chỉ những đoạn khớp toàn bộ mới được dùng lại. Chỉ mục là metadata, không có giới hạn dung lượng tổng số checkpoint dự án. Hồ sơ inventory không chứng minh tuyệt đối trọng số SDK đã map.
+
+Dùng RUN_TTS_OFFLINE.bat, nhập cùng tên dự án trong Tạo giọng, tạo bản đầu tiên rồi sửa văn bản và xuất lại. Không cần model mới. Báo cáo performance có revision_hits. Tác vụ bật tự sửa transcript giữ đường cũ. Kiểm thử dùng engine giả lập, không có benchmark VieNeu/Whisper thật hay GUI Windows. 288 kiểm thử chọn lọc đạt (12,80 s).

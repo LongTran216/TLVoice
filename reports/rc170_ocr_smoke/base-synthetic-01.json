@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "version": "18.0.6rc170",
+  "identity": {
+    "source_sha256": "df5a69a81d8346c405a40cdf1c18cfb334e70e970aa3397bbd4d247b939faf08",
+    "reference_sha256": "c48b1384ea6d79954a6b5991fdce9fea26601342754ec17f761f36581d7a7e44",
+    "duration_ms": 4000
+  },
+  "config": {
+    "method": "ocr",
+    "options": {
+      "model_size": "small",
+      "language": "zh",
+      "recognition_mode": "adaptive",
+      "beam_size": 5,
+      "alignment_mode": "precise",
+      "audio_enhancement": "off"
+    },
+    "roi": [
+      0.05,
+      0.7,
+      0.9,
+      0.28
+    ],
+    "ocr_language": "eng",
+    "ocr_profile": "smart_hybrid",
+    "ocr_engine": "tesseract",
+    "workspace_policy": false,
+    "refine_timing": true,
+    "recover_missing": false
+  },
+  "environment": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "processor": "",
+    "machine": "x86_64",
+    "cpu_count": 5,
+    "physical_cpu_count": 5,
+    "system_ram_bytes": 6236819456,
+    "packages": {
+      "faster-whisper": null,
+      "ctranslate2": null,
+      "onnxruntime": null,
+      "sherpa-onnx": null,
+      "numpy": "2.3.5",
+      "pytesseract": "0.3.13",
+      "psutil": "7.2.2",
+      "rapidocr": null,
+      "opencv-python": "4.13.0.92",
+      "Pillow": "12.3.0"
+    },
+    "tool_versions": {
+      "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "ffprobe": "ffprobe version 7.1.5-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+      "tesseract": "tesseract 5.5.0"
+    }
+  },
+  "primary_weights": null,
+  "ocr_weights": null,
+  "model_path": null,
+  "cache_policy": "disabled; fresh process recommended",
+  "status": "completed",
+  "metrics": {
+    "reference_chars": 10,
+    "prediction_chars": 10,
+    "edits": 0,
+    "cer": 0.0,
+    "reference_cues": 1,
+    "prediction_cues": 1,
+    "short_prediction_cues": 0,
+    "coverage": {
+      "reference_ms": 2000,
+      "prediction_ms": 2000,
+      "overlap_ms": 2000,
+      "missed_ms": 0,
+      "extra_ms": 0,
+      "recall": 1.0,
+      "precision": 1.0
+    },
+    "boundaries": {
+      "matched": 1,
+      "reference_cues": 1,
+      "prediction_cues": 1,
+      "reference_match_rate": 1.0,
+      "onset": {
+        "median_absolute_ms": 0,
+        "p90_absolute_ms": 0,
+        "p95_absolute_ms": 0,
+        "median_signed_ms": 0,
+        "within_100ms": 1.0
+      },
+      "offset": {
+        "median_absolute_ms": 0,
+        "p90_absolute_ms": 0,
+        "p95_absolute_ms": 0,
+        "median_signed_ms": 0,
+        "within_100ms": 1.0
+      },
+      "scope": "Unique exact text with overlapping time only; excludes repeated, split, merged, nonoverlapping and mismatched text. Negative signed error means early."
+    },
+    "scope": "Normalized concatenated text CER and interval coverage; plus boundary error on a strict matched subset; not speaker accuracy. Reference must be human verified and correspond to the same media and language."
+  },
+  "telemetry": {
+    "sampled_peak_tree_rss_mib": 174.15234375,
+    "sampled_min_system_available_mib": 4512.5546875,
+    "sampled_peak_system_used_percent": 24.1,
+    "samples": 4,
+    "elapsed_seconds": 0.725613897000585,
+    "parent_cpu_seconds": 0.047034751999999846,
+    "parent_mean_cpu_cores": 0.06482063283851622,
+    "rtf": 0.18140347425014625
+  },
+  "evidence": {
+    "visual_performance": {
+      "coarse_seconds": 0.38,
+      "refinement_seconds": 0.342,
+      "hybrid_seconds": 0.0,
+      "total_seconds": 0.723,
+      "scope": "Wall time of current invocation; may include checkpoint reuse; calls are unique composite OCR frame evaluations."
+    },
+    "ocr_timing": {
+      "resumed": 0,
+      "timebase": "source_pts",
+      "boundaries": 2,
+      "deferred": 0,
+      "refined": 1,
+      "unresolved": 1,
+      "rate": null,
+      "samples": 10,
+      "calls": 1,
+      "cache_hits": 10
+    },
+    "ocr_samples": 32,
+    "ocr_calls": 4,
+    "dynamic_scan": {
+      "light_reused": 0,
+      "grid_fps": 8
+    },
+    "stage_profile": {
+      "outer_stages": [
+        {
+          "stage": "coarse_seconds",
+          "seconds": 0.38,
+          "share": 0.5237
+        },
+        {
+          "stage": "refinement_seconds",
+          "seconds": 0.342,
+          "share": 0.4713
+        },
+        {
+          "stage": "hybrid_seconds",
+          "seconds": 0.0,
+          "share": 0.0
+        }
+      ],
+      "asr_stages": [],
+      "nested_whisper": [],
+      "unattributed_seconds": 0.004,
+      "largest_measured_stage": "coarse_seconds",
+      "scope": "Measured stages only; Hybrid ASR is nested in hybrid_seconds. Missing telemetry is unknown, not zero. Nested counters are not additive with outer stages."
+    }
+  }
+}

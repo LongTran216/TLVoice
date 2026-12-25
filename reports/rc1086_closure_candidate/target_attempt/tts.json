@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "version": "18.0.268rc1086",
+  "frozen": false,
+  "engine": "tts",
+  "model": "medium",
+  "status": "failed",
+  "speech_sha256": "6621c404c38beaf188e706df2a3f915a2e7a97e3a36551031ac403303652077c",
+  "error": "ModuleNotFoundError: No module named 'soundfile'",
+  "seconds": 0.006165079000084006
+}

@@ -1,0 +1,6 @@
+# RC653 – Unified Acoustic Acceptance Intelligence
+
+- Trung tâm Hoàn thiện phụ đề kết hợp báo cáo độ bao phủ, đối chứng nội dung RC652 và thống kê căn chỉnh ASR theo từ của tác vụ hiện có. Bằng chứng timecode chỉ trong phiên, ràng buộc nguồn/model/cấu hình, câu, khóa vai, bản đồ âm thanh và liên kết nguyên ngữ; sửa bất kỳ yếu tố nào sẽ không dùng báo cáo cũ. Kết quả đề xuất chưa duyệt không được coi là đã sửa.
+- Phân nhóm vùng nghi thiếu bằng chỉ mục biên câu: vùng dài tối đa 700 ms nằm gần biên trong 350 ms được gợi ý kiểm tra timecode; các vùng khác tiếp tục là ứng viên phục hồi/nghe. Không loại trừ bất kỳ vùng nào khỏi tổng hoặc bộ phục hồi. Nhạc dùng vùng PCM ứng viên, không coi là bằng chứng lời hát và không dùng làm mốc VAD căn chỉnh.
+- Ghi thời gian tạo đề xuất (không gồm ASR) trong báo cáo phiên. Chuyển phần báo cáo dài vào vùng cuộn của QDialog, giữ nút Đóng cố định.
+- Không cần model/phụ thuộc mới. 79 kiểm thử chọn lọc (4 mới); kiểm tra phân nhóm 10.000 vùng giả lập, không phải benchmark video. Chưa kiểm thử Windows/DPI, model thật, toàn bộ test; chưa lưu bằng chứng timecode qua khởi động, chưa resume vòng phục hồi đang dở, chưa phân loại âm học nhạc/nhiễu bằng model, chưa thống kê thời gian toàn pipeline hoặc đồng bộ cache đa tiến trình. ZIP mã nguồn.

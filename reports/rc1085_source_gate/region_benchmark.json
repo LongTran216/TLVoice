@@ -1,0 +1,88 @@
+{
+  "scope": "Real repository speech PCM, scripted empty ASR, fixed budgets, no production-model accuracy or runtime assertion.",
+  "baseline": {
+    "version": "18.0.265rc1083",
+    "history": [],
+    "pending": [
+      [
+        500,
+        960
+      ],
+      [
+        4000,
+        5000
+      ],
+      [
+        8500,
+        9548
+      ]
+    ],
+    "pending_ms": 2508,
+    "first_samples": [
+      33728,
+      35968
+    ],
+    "next_samples": [
+      33728,
+      35968
+    ],
+    "first_proposals": 0,
+    "next_proposals": 0,
+    "first_deferred": 1,
+    "next_deferred": 1,
+    "typed": []
+  },
+  "candidate": {
+    "version": "18.0.267rc1085",
+    "history": [
+      [
+        4000,
+        5000
+      ],
+      [
+        8500,
+        9548
+      ]
+    ],
+    "pending": [
+      [
+        500,
+        960
+      ]
+    ],
+    "pending_ms": 460,
+    "first_samples": [
+      33728,
+      35968
+    ],
+    "next_samples": [
+      7360,
+      24960
+    ],
+    "first_proposals": 0,
+    "next_proposals": 0,
+    "first_deferred": 1,
+    "next_deferred": 0,
+    "typed": [
+      {
+        "start_sample": 8000,
+        "end_sample": 16000,
+        "reasons": [
+          "residual_pcm_conflict"
+        ]
+      }
+    ]
+  },
+  "gates": {
+    "version": true,
+    "first_inference_parity": true,
+    "partial_history_exact": true,
+    "pending_exact": true,
+    "target_work_reduction": true,
+    "resumed_decoder_audio_reduced": true,
+    "deferred_work_reached": true,
+    "no_fabrication": true,
+    "source_conflict_label": true
+  },
+  "passed": true
+}

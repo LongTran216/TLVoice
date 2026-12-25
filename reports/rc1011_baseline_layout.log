@@ -1,0 +1,22 @@
+..F..F                                                                   [100%]
+=================================== FAILURES ===================================
+___________ test_only_backend_is_hidden_but_worker_contract_retained ___________
+
+    def test_only_backend_is_hidden_but_worker_contract_retained():
+        assert "self.video_speaker_engine.addItem('Sherpa-ONNX · CPU Offline', 'sherpa_onnx')" in PART
+        assert 'self.video_speaker_engine.hide()' in PART
+>       assert 'for field in (speaker_count_label, self.video_speaker_count):' in PART
+E       assert 'for field in (speaker_count_label, self.video_speaker_count):' in "\n        speaker_group.setProperty('recognitionCard', True)\n        speaker_layout = QVBoxLayout(speaker_group)\n  ...ting_options.setToolTip('Chỉ áp dụng sau khi bạn nhấn nút Phân vai. Nhận dạng Whisper không tự kích hoạt phân vai.')\n"
+
+tests/test_rc544_compact_speaker_workspace.py:37: AssertionError
+____________ test_menu_actions_disabled_by_existing_busy_containers ____________
+
+    def test_menu_actions_disabled_by_existing_busy_containers():
+>       assert 'speaker_settings, speaker_strip, review_panel, cast_panel)' in PART
+E       assert 'speaker_settings, speaker_strip, review_panel, cast_panel)' in "\n        speaker_group.setProperty('recognitionCard', True)\n        speaker_layout = QVBoxLayout(speaker_group)\n  ...ting_options.setToolTip('Chỉ áp dụng sau khi bạn nhấn nút Phân vai. Nhận dạng Whisper không tự kích hoạt phân vai.')\n"
+
+tests/test_rc544_compact_speaker_workspace.py:65: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc544_compact_speaker_workspace.py::test_only_backend_is_hidden_but_worker_contract_retained - assert 'for field in (speaker_count_label, self.video_speaker_count):' in "\n        speaker_group.setProperty('recognitionCard', True)\n        speaker_layout = QVBoxLayout(speaker_group)\n  ...ting_options.setToolTip('Chỉ áp dụng sau khi bạn nhấn nút Phân vai. Nhận dạng Whisper không tự kích hoạt phân vai.')\n"
+FAILED tests/test_rc544_compact_speaker_workspace.py::test_menu_actions_disabled_by_existing_busy_containers - assert 'speaker_settings, speaker_strip, review_panel, cast_panel)' in "\n        speaker_group.setProperty('recognitionCard', True)\n        speaker_layout = QVBoxLayout(speaker_group)\n  ...ting_options.setToolTip('Chỉ áp dụng sau khi bạn nhấn nút Phân vai. Nhận dạng Whisper không tự kích hoạt phân vai.')\n"
+2 failed, 4 passed in 0.93s

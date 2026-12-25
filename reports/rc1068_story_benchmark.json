@@ -1,0 +1,899 @@
+{
+  "note": "Actual offline runs on original story. Existing reference labels informed earlier development; not held-out accuracy. No Qwen inference. All changes are suggestions, including system type reclassification.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "proposals": 35,
+  "rules": {
+    "anchored-notification-run": 8,
+    "notification-template": 8,
+    "pre-frame": 16,
+    "post-frame": 3
+  },
+  "change_counts": {
+    "system": 16,
+    "named": 19
+  },
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2596,
+      "unknown": 1645,
+      "named": 939,
+      "provisional": 12,
+      "seconds": [
+        3.749495668999998,
+        3.548270488000071,
+        3.47877246500002
+      ],
+      "median_seconds": 3.548270488000071,
+      "reference": {
+        "26": {
+          "matched": 18,
+          "unknown": 8,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 56,
+          "unknown": 30,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2580,
+      "unknown": 1610,
+      "named": 958,
+      "provisional": 12,
+      "seconds": [
+        3.591090468999937,
+        3.698221697000008,
+        3.705627856000092
+      ],
+      "median_seconds": 3.698221697000008,
+      "reference": {
+        "26": {
+          "matched": 19,
+          "unknown": 7,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 56,
+          "unknown": 30,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 19,
+  "system_reclassified": 16,
+  "reassigned": 0,
+  "changes": [
+    {
+      "row": 254,
+      "start": 31047,
+      "end": 31061,
+      "text": "\"Chúc mừng...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "anchored-notification-run",
+        "witnesses": [
+          {
+            "row": 254,
+            "start": 31047,
+            "end": 31061,
+            "quote": "\"Chúc mừng...\""
+          },
+          {
+            "row": 252,
+            "start": 31021,
+            "end": 31046,
+            "quote": "\"Chúc mừng người chơi...\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 350,
+      "start": 42827,
+      "end": 42841,
+      "text": "\"Chúc mừng...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "anchored-notification-run",
+        "witnesses": [
+          {
+            "row": 350,
+            "start": 42827,
+            "end": 42841,
+            "quote": "\"Chúc mừng...\""
+          },
+          {
+            "row": 348,
+            "start": 42715,
+            "end": 42826,
+            "quote": "\"Chúc mừng người chơi 'La Thiên' đã đánh chết kiến lửa, nhận được cộng 1 điểm kinh nghiệm, 0 điểm huyền khí...\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 396,
+      "start": 45166,
+      "end": 45261,
+      "text": "\"Đạt được nhiệm vụ, quét dọn chuồng ngựa vệ sinh, nhiệm vụ ban thưởng 30 điểm kinh nghiệm EXP.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "notification-template",
+        "witnesses": [
+          {
+            "row": 396,
+            "start": 45166,
+            "end": 45261,
+            "quote": "\"Đạt được nhiệm vụ, quét dọn chuồng ngựa vệ sinh, nhiệm vụ ban thưởng 30 điểm kinh nghiệm EXP.\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 398,
+      "start": 45262,
+      "end": 45345,
+      "text": "\"Đạt được nhiệm vụ, dắt ngựa đi rong, nhiệm vụ ban thưởng 20 điểm kinh nghiệm EXP.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "notification-template",
+        "witnesses": [
+          {
+            "row": 398,
+            "start": 45262,
+            "end": 45345,
+            "quote": "\"Đạt được nhiệm vụ, dắt ngựa đi rong, nhiệm vụ ban thưởng 20 điểm kinh nghiệm EXP.\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 400,
+      "start": 45346,
+      "end": 45427,
+      "text": "\"Đạt được nhiệm vụ, cho ngựa ăn cỏ, nhiệm vụ ban thưởng 10 điểm kinh nghiệm EXP.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "notification-template",
+        "witnesses": [
+          {
+            "row": 400,
+            "start": 45346,
+            "end": 45427,
+            "quote": "\"Đạt được nhiệm vụ, cho ngựa ăn cỏ, nhiệm vụ ban thưởng 10 điểm kinh nghiệm EXP.\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 416,
+      "start": 46848,
+      "end": 46862,
+      "text": "\"Chúc mừng...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "anchored-notification-run",
+        "witnesses": [
+          {
+            "row": 416,
+            "start": 46848,
+            "end": 46862,
+            "quote": "\"Chúc mừng...\""
+          },
+          {
+            "row": 414,
+            "start": 46840,
+            "end": 46847,
+            "quote": "\"Đinh!\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 500,
+      "start": 53740,
+      "end": 53823,
+      "text": "\"Đạt được nhiệm vụ, trông chừng ngựa, nhiệm vụ ban thưởng 80 điểm kinh nghiệm EXP.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "notification-template",
+        "witnesses": [
+          {
+            "row": 500,
+            "start": 53740,
+            "end": 53823,
+            "quote": "\"Đạt được nhiệm vụ, trông chừng ngựa, nhiệm vụ ban thưởng 80 điểm kinh nghiệm EXP.\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 552,
+      "start": 59780,
+      "end": 59827,
+      "text": "\"Nơi này nhìn là biết thánh địa thăng cấp rồi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 551,
+            "start": 59697,
+            "end": 59780,
+            "quote": "Nhìn ngọn tùng lâm u ám, La Thiên xoa xoa tay, âm thầm hưng phấn lên, lẩm bẩm nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 554,
+      "start": 59911,
+      "end": 59973,
+      "text": "\"Lôi béo, ngươi ở đây trông ngựa, ta đi tìm chút gì đó ăn về.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 553,
+            "start": 59828,
+            "end": 59911,
+            "quote": "Lập tức, La Thiên đá đá Phùng Lôi đang nằm trên mặt đất mệt mỏi như lợn chết, nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 818,
+      "start": 85182,
+      "end": 85196,
+      "text": "\"Chúc mừng...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "anchored-notification-run",
+        "witnesses": [
+          {
+            "row": 818,
+            "start": 85182,
+            "end": 85196,
+            "quote": "\"Chúc mừng...\""
+          },
+          {
+            "row": 816,
+            "start": 85074,
+            "end": 85181,
+            "quote": "\"Chúc mừng người chơi 'La Thiên' đã đánh chết sói hoang, đạt được kinh nghiệm 20 điểm, huyền khí 1 điểm...\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 894,
+      "start": 94343,
+      "end": 94429,
+      "text": "\"Một tên phế vật ngay cả tên ăn mày cũng không đánh thắng thì lấy đâu ra tư cách chứ.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Chu Mân",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "Chu Mân",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 893,
+            "start": 94284,
+            "end": 94343,
+            "quote": "Bên cạnh hắn, Chu Mân nịnh nọt cười cười, khiêu khích nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 1252,
+      "start": 135378,
+      "end": 135594,
+      "text": "\"Đạt được nhiệm vụ, tranh đoạt săn bắn giải đấu hạng nhất, nhiệm vụ độ khó cấp độ A, nhiệm vụ ban thưởng 2 vạn điểm kinh nghiệm, 1000 điểm huyền khí giá trị, ngẫu nhiên ban thưởng Tam phẩm phụ trợ công pháp một bản!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "notification-template",
+        "witnesses": [
+          {
+            "row": 1252,
+            "start": 135378,
+            "end": 135594,
+            "quote": "\"Đạt được nhiệm vụ, tranh đoạt săn bắn giải đấu hạng nhất, nhiệm vụ độ khó cấp độ A, nhiệm vụ ban thưởng 2 vạn điểm kinh nghiệm, 1000 điểm huyền khí giá trị, ngẫu nhiên ban thưởng Tam phẩm phụ trợ công pháp một bản!\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 1446,
+      "start": 155260,
+      "end": 155379,
+      "text": "\"Sắc trời không còn sớm, ban đêm yêu thú qua lại càng nhiều hơn, số lượng cũng đông, chúng ta tìm chỗ an toàn qua đêm.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 1445,
+            "start": 155130,
+            "end": 155260,
+            "quote": "La Thiên thu hồi suy nghĩ, cười nhạt một tiếng, ngẩng đầu nhìn sắc trời, còn nghĩ đến tình huống của Lý Tuyết Nhi, liền nói ngay: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 1500,
+      "start": 163023,
+      "end": 163142,
+      "text": "\"Sắc trời không còn sớm, ban đêm yêu thú qua lại càng nhiều hơn, số lượng cũng đông, chúng ta tìm chỗ an toàn qua đêm.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 1499,
+            "start": 162893,
+            "end": 163023,
+            "quote": "La Thiên thu hồi suy nghĩ, cười nhạt một tiếng, ngẩng đầu nhìn sắc trời, còn nghĩ đến tình huống của Lý Tuyết Nhi, liền nói ngay: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 1614,
+      "start": 176106,
+      "end": 176215,
+      "text": "\"Người chơi 'La Thiên' đã đánh chết 'La Thanh', đạt được cộng 210 điểm kinh nghiệm EXP, huyền khí 25 điểm...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "notification-template",
+        "witnesses": [
+          {
+            "row": 1614,
+            "start": 176106,
+            "end": 176215,
+            "quote": "\"Người chơi 'La Thiên' đã đánh chết 'La Thanh', đạt được cộng 210 điểm kinh nghiệm EXP, huyền khí 25 điểm...\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 1722,
+      "start": 186642,
+      "end": 186751,
+      "text": "\"Người chơi 'La Thiên' đã đánh chết 'La Thanh', đạt được cộng 210 điểm kinh nghiệm EXP, huyền khí 25 điểm...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "notification-template",
+        "witnesses": [
+          {
+            "row": 1722,
+            "start": 186642,
+            "end": 186751,
+            "quote": "\"Người chơi 'La Thiên' đã đánh chết 'La Thanh', đạt được cộng 210 điểm kinh nghiệm EXP, huyền khí 25 điểm...\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 2200,
+      "start": 233404,
+      "end": 233504,
+      "text": "\"La Thiên, hảo hán không ăn thiệt thòi trước mắt, nhanh lên đi thôi, đã chậm thì không còn kịp nữa.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Quần",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "Tống Nhạn Quần",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 2199,
+            "start": 233355,
+            "end": 233404,
+            "quote": "Mi tâm Tống Nhạn Quần siết chặt, trầm giọng nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 2240,
+      "start": 237340,
+      "end": 237383,
+      "text": "\"Chết phế vật, ngươi đã sớm đáng chết rồi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Lâm",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 2239,
+            "start": 237280,
+            "end": 237340,
+            "quote": "Trên mặt La Lâm lộ ra vẻ tươi cười đắc ý, khinh thường nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 2314,
+      "start": 244814,
+      "end": 244973,
+      "text": "\"Tha cho ngươi một mạng cũng có thể, quỳ xuống dập đầu ba cái, gọi ba tiếng gia gia, lão tử một khi cao hứng nói không chừng thực sự sẽ thả ngươi, ha ha ha...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Lâm",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 2313,
+            "start": 244743,
+            "end": 244814,
+            "quote": "La Lâm hăng hái, trên mặt tràn đầy vẻ ngạo mạn, chỉ vào La Thiên mắng: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 2330,
+      "start": 246247,
+      "end": 246398,
+      "text": "\"Tuyết Nhi muội muội, mặc kệ hắn có chết hay không thân thể của muội đều là của ta, tối nay ta sẽ khiến muội thoải mái lên thiên đường đó, ha ha ha...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Lâm",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 2329,
+            "start": 246162,
+            "end": 246247,
+            "quote": "La Lâm ngửa mặt lên trời cười to, nhìn xem khuôn mặt tinh xảo của Lý Tuyết Nhi, nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 2384,
+      "start": 252379,
+      "end": 252414,
+      "text": "\"Tiện nhân, ngươi im miệng cho ta!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "method": "context-source-utterance-post-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Lâm",
+        "rule": "post-frame",
+        "witnesses": [
+          {
+            "row": 2385,
+            "start": 252415,
+            "end": 252453,
+            "quote": "La Lâm lần nữa dùng sức, nặng nề quát."
+          }
+        ]
+      }
+    },
+    {
+      "row": 2444,
+      "start": 256836,
+      "end": 256857,
+      "text": "\"Bất bại giá trị +1!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "anchored-notification-run",
+        "witnesses": [
+          {
+            "row": 2444,
+            "start": 256836,
+            "end": 256857,
+            "quote": "\"Bất bại giá trị +1!\""
+          },
+          {
+            "row": 2442,
+            "start": 256768,
+            "end": 256835,
+            "quote": "\"Chúc mừng người chơi 'La Thiên' đạt được Chữa Thương Đan 3 miếng.\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 2510,
+      "start": 265653,
+      "end": 265674,
+      "text": "\"Bất bại giá trị +1!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "anchored-notification-run",
+        "witnesses": [
+          {
+            "row": 2510,
+            "start": 265653,
+            "end": 265674,
+            "quote": "\"Bất bại giá trị +1!\""
+          },
+          {
+            "row": 2508,
+            "start": 265585,
+            "end": 265652,
+            "quote": "\"Chúc mừng người chơi 'La Thiên' đạt được Chữa Thương Đan 3 miếng.\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 2576,
+      "start": 274160,
+      "end": 274205,
+      "text": "\"Bài này của ngươi đánh đúng là quá tốt rồi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Lý Tuyết Nhi",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "Lý Tuyết Nhi",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 2575,
+            "start": 274068,
+            "end": 274160,
+            "quote": " Lý Tuyết Nhi ném ra một con ba, hé miệng cười cười, lập tức nhìn Phùng Lôi trừng mắt, nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 2702,
+      "start": 289142,
+      "end": 289173,
+      "text": "\"Các ngươi nhanh chóng lui ra.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 2701,
+            "start": 289109,
+            "end": 289142,
+            "quote": "Mi tâm La Thiên siết chặt, quát: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 3048,
+      "start": 321842,
+      "end": 322001,
+      "text": "\"Quan Âm tỷ tỷ, Hằng Nga muội tử, Tiểu Trạch muội tử, Sora Aoi, Long Trạch MM... Các ngươi đều phù hộ a, nhất định phải giúp ta rút trúng thuật luyện đan nha.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 3047,
+            "start": 321790,
+            "end": 321842,
+            "quote": " La Thiên nhìn thuật luyện đan trong lòng mặc niệm: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 3168,
+      "start": 338573,
+      "end": 338735,
+      "text": "\"Quan Âm tỷ tỷ, Hằng Nga muội tử, Tiểu Trạch muội tử, Sora Aoi, Long Trạch MM... Các ngươi đều phù hộ a, nhất định phải làm cho ta rút trúng thuật luyện đan nha.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 3167,
+            "start": 338521,
+            "end": 338573,
+            "quote": " La Thiên nhìn thuật luyện đan trong lòng mặc niệm: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 3284,
+      "start": 352157,
+      "end": 352246,
+      "text": "\"Chúc mừng thuật khôi lỗi thăng cấp, cấp độ hiện tại Tam cấp, Khôi Lỗi Binh số lượng +1.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "notification-template",
+        "witnesses": [
+          {
+            "row": 3284,
+            "start": 352157,
+            "end": 352246,
+            "quote": "\"Chúc mừng thuật khôi lỗi thăng cấp, cấp độ hiện tại Tam cấp, Khôi Lỗi Binh số lượng +1.\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 3400,
+      "start": 362137,
+      "end": 362234,
+      "text": "\"La Kiếm Sơn thật sự là một tiểu nhân, loại người như hắn không thích hợp làm tộc trưởng La gia.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Quần",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "Tống Nhạn Quần",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 3399,
+            "start": 362079,
+            "end": 362137,
+            "quote": "Mi tâm Tống Nhạn Quần tối sầm lại, tức giận bất bình nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 3620,
+      "start": 385988,
+      "end": 386078,
+      "text": "\"La Thiên ca ca, huynh cứ yên tâm đi Quỷ Ngục sơn mạch thí luyện, chúng ta không sao đâu.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Lý Tuyết Nhi",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "Lý Tuyết Nhi",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 3619,
+            "start": 385929,
+            "end": 385988,
+            "quote": "Lý Tuyết Nhi liếc nhìn La Kiếm Sơn, rồi nhìn La Thiên nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 4102,
+      "start": 439891,
+      "end": 439908,
+      "text": "\"Là La Kiếm Sơn?\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Nam",
+      "method": "context-source-utterance-pre-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "Tống Nhạn Nam",
+        "rule": "pre-frame",
+        "witnesses": [
+          {
+            "row": 4101,
+            "start": 439855,
+            "end": 439891,
+            "quote": "Mi tâm Tống Nhạn Nam nhíu lại, hỏi: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 4612,
+      "start": 486785,
+      "end": 486806,
+      "text": "\"Đinh, đinh, đinh...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "anchored-notification-run",
+        "witnesses": [
+          {
+            "row": 4612,
+            "start": 486785,
+            "end": 486806,
+            "quote": "\"Đinh, đinh, đinh...\""
+          },
+          {
+            "row": 4610,
+            "start": 486777,
+            "end": 486784,
+            "quote": "\"Đinh!\""
+          }
+        ]
+      }
+    },
+    {
+      "row": 5510,
+      "start": 579081,
+      "end": 579143,
+      "text": "\"Thằng béo chết tiệt, ngươi sẽ không còn muốn đi theo ta chứ?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-post-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-frame",
+        "witnesses": [
+          {
+            "row": 5511,
+            "start": 579144,
+            "end": 579177,
+            "quote": "La Thiên trừng mắt Phùng Lôi nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 5677,
+      "start": 598960,
+      "end": 599055,
+      "text": "\"Nghỉ ngơi thật tốt cả đêm, ngày mai sẽ phải đi tìm tên kia, báo thù cho mối thù bị truy đuổi.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-utterance-post-frame",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "post-frame",
+        "witnesses": [
+          {
+            "row": 5678,
+            "start": 599056,
+            "end": 599126,
+            "quote": "La Thiên theo trên giá lửa cầm xuống thịt nướng đưa cho Phùng Lôi nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 5733,
+      "start": 609647,
+      "end": 609670,
+      "text": "\"Độ thuần thục cộng 1.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Hệ thống",
+      "method": "structure-system",
+      "change": "system",
+      "evidence": {
+        "actor": "Hệ thống",
+        "rule": "anchored-notification-run",
+        "witnesses": [
+          {
+            "row": 5733,
+            "start": 609647,
+            "end": 609670,
+            "quote": "\"Độ thuần thục cộng 1.\""
+          },
+          {
+            "row": 5731,
+            "start": 609639,
+            "end": 609646,
+            "quote": "\"Đinh!\""
+          }
+        ]
+      }
+    }
+  ]
+}

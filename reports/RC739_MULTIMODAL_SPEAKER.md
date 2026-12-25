@@ -1,0 +1,4 @@
+# RC739 – Multimodal Speaker Intelligence
+Baseline: RC738. Tightens read-only AV fusion: duplicate, invalid or excessive tracklet IDs and contradictory frame status cannot produce an association. No-face windows with contradictory nonempty ASD scores are uncertain; valid no-face windows retain audio. Boolean ASD identifiers rejected. Runtime evidence cache key updated to rc739-av2 to prevent old associations bypassing validation. No new dependencies or models, no writeback or gender inference changes.
+
+Regression: 289 passed, 1 skipped (see log), 8 new cases. Synthetic reports, not real model or Windows GUI evaluation. No accuracy or speed claims. Limit of eight faces follows existing ASD inspector. Nonnegative integer identifiers retain compatibility with existing fixtures. Old AV cache may require fresh inference; acoustic checkpoints unchanged.

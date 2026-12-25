@@ -1,0 +1,11 @@
+test_cancel_keeps_existing_target (test_rc1082_media_acceptance.MediaAcceptance.test_cancel_keeps_existing_target) ... ok
+test_corrupt_cache_redecodes (test_rc1082_media_acceptance.MediaAcceptance.test_corrupt_cache_redecodes) ... ok
+test_media_mix_retains_each_reference_utterance (test_rc1082_media_acceptance.MediaAcceptance.test_media_mix_retains_each_reference_utterance) ... ok
+test_pcm_decode_repeat_cache_byte_identical (test_rc1082_media_acceptance.MediaAcceptance.test_pcm_decode_repeat_cache_byte_identical) ... ok
+test_reference_geometry_routes_missing_cue (test_rc1082_media_acceptance.MediaAcceptance.test_reference_geometry_routes_missing_cue) ... ok
+test_reference_timing_only_unlocked (test_rc1082_media_acceptance.MediaAcceptance.test_reference_timing_only_unlocked) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.895s
+
+OK

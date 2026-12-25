@@ -1,0 +1,392 @@
+{
+  "schema": 1,
+  "manifest_sha256": "7cd2cabe009c432f09dd5775ff38afa7f895eeb5ef18762a6ee46dd77f4fa6fc",
+  "model_size": "tiny",
+  "model_files": {
+    "model.bin": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+    "config.json": "a73a28cdfe1c43ccc7202fa333d1f89c202477271407ae9a7f19afa52039cac8",
+    "tokenizer.json": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+    "vocabulary.txt": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+  },
+  "cpu_threads": 4,
+  "quality": "proposal-only exact time windows; CER NFKC; WER whitespace/word-like tokens, not segmented Chinese; no release certification",
+  "cases": [
+    {
+      "id": "clean",
+      "language": "en",
+      "audio_sha256": "6621c404c38beaf188e706df2a3f915a2e7a97e3a36551031ac403303652077c",
+      "source_seconds": 12.0,
+      "seconds": 2.7212710680000782,
+      "positive_targets": 3,
+      "negative_targets": 0,
+      "false_positive_targets": 0,
+      "timing_reference_targets": 3,
+      "timing_exact_text_targets": 2,
+      "timing_start_mae_ms": 360.0,
+      "timing_end_mae_ms": 314.0,
+      "targets": 3,
+      "targets_with_proposals": 3,
+      "exact_targets": 2,
+      "cer": 0.09523809523809523,
+      "character_errors": 4,
+      "reference_characters": 42,
+      "wer": 0.08333333333333333,
+      "word_errors": 1,
+      "reference_words": 12,
+      "unexpected_proposals": [],
+      "details": [
+        {
+          "start_ms": 0,
+          "end_ms": 1500,
+          "reference": "Wait here.",
+          "proposal": "Wait here.",
+          "exact": true,
+          "reference_timing_ms": [
+            500,
+            960
+          ],
+          "start_abs_error_ms": 500,
+          "end_abs_error_ms": 440
+        },
+        {
+          "start_ms": 1500,
+          "end_ms": 4200,
+          "reference": "We need to move now.",
+          "proposal": "We need to move that.",
+          "exact": false,
+          "reference_timing_ms": [
+            1800,
+            2791
+          ]
+        },
+        {
+          "start_ms": 7500,
+          "end_ms": 11000,
+          "reference": "I will see you tomorrow.",
+          "proposal": "I will see you tomorrow.",
+          "exact": true,
+          "reference_timing_ms": [
+            8500,
+            9548
+          ],
+          "start_abs_error_ms": 220,
+          "end_abs_error_ms": 188
+        }
+      ],
+      "acoustic_rescue": null,
+      "budget": {
+        "calls": 4,
+        "audio_seconds": 20.54,
+        "call_limit": 48,
+        "audio_limit": 180
+      },
+      "model_inference": {
+        "actual_calls": 4,
+        "actual_audio_seconds": 20.54,
+        "exact_replays": 0,
+        "avoided_audio_seconds": 0.0,
+        "peak_payload_bytes": 3749,
+        "entries": 4,
+        "logical_budget_unchanged": true
+      }
+    },
+    {
+      "id": "quiet",
+      "language": "en",
+      "audio_sha256": "ff41b708eb62213eb0209a7417f9668e54060ceac4bcbed46455f38370eb2592",
+      "source_seconds": 12.0,
+      "seconds": 1.257671183000184,
+      "positive_targets": 3,
+      "negative_targets": 0,
+      "false_positive_targets": 0,
+      "timing_reference_targets": 3,
+      "timing_exact_text_targets": 1,
+      "timing_start_mae_ms": 380.0,
+      "timing_end_mae_ms": 168.0,
+      "targets": 3,
+      "targets_with_proposals": 1,
+      "exact_targets": 1,
+      "cer": 0.5476190476190477,
+      "character_errors": 23,
+      "reference_characters": 42,
+      "wer": 0.5833333333333334,
+      "word_errors": 7,
+      "reference_words": 12,
+      "unexpected_proposals": [
+        {
+          "start_ms": 0,
+          "end_ms": 1520,
+          "text": "Wait here."
+        }
+      ],
+      "details": [
+        {
+          "start_ms": 0,
+          "end_ms": 1500,
+          "reference": "Wait here.",
+          "proposal": "",
+          "exact": false,
+          "reference_timing_ms": [
+            500,
+            960
+          ]
+        },
+        {
+          "start_ms": 1500,
+          "end_ms": 4200,
+          "reference": "We need to move now.",
+          "proposal": "",
+          "exact": false,
+          "reference_timing_ms": [
+            1800,
+            2791
+          ]
+        },
+        {
+          "start_ms": 7500,
+          "end_ms": 11000,
+          "reference": "I will see you tomorrow.",
+          "proposal": "I will see you tomorrow.",
+          "exact": true,
+          "reference_timing_ms": [
+            8500,
+            9548
+          ],
+          "start_abs_error_ms": 380,
+          "end_abs_error_ms": 168
+        }
+      ],
+      "acoustic_rescue": null,
+      "budget": {
+        "calls": 3,
+        "audio_seconds": 17.6,
+        "call_limit": 48,
+        "audio_limit": 180
+      },
+      "model_inference": {
+        "actual_calls": 3,
+        "actual_audio_seconds": 17.599999999999998,
+        "exact_replays": 0,
+        "avoided_audio_seconds": 0.0,
+        "peak_payload_bytes": 1899,
+        "entries": 3,
+        "logical_budget_unchanged": true
+      }
+    },
+    {
+      "id": "quiet_noise",
+      "language": "en",
+      "audio_sha256": "da5e7486fa51d3e1fe5a650a2d0681df8d20226400faa0939953c423b5ab81c4",
+      "source_seconds": 12.0,
+      "seconds": 2.0865138030001162,
+      "positive_targets": 3,
+      "negative_targets": 0,
+      "false_positive_targets": 0,
+      "timing_reference_targets": 3,
+      "timing_exact_text_targets": 0,
+      "timing_start_mae_ms": null,
+      "timing_end_mae_ms": null,
+      "targets": 3,
+      "targets_with_proposals": 1,
+      "exact_targets": 0,
+      "cer": 0.6904761904761905,
+      "character_errors": 29,
+      "reference_characters": 42,
+      "wer": 0.75,
+      "word_errors": 9,
+      "reference_words": 12,
+      "unexpected_proposals": [],
+      "details": [
+        {
+          "start_ms": 0,
+          "end_ms": 1500,
+          "reference": "Wait here.",
+          "proposal": "",
+          "exact": false,
+          "reference_timing_ms": [
+            500,
+            960
+          ]
+        },
+        {
+          "start_ms": 1500,
+          "end_ms": 4200,
+          "reference": "We need to move now.",
+          "proposal": "",
+          "exact": false,
+          "reference_timing_ms": [
+            1800,
+            2791
+          ]
+        },
+        {
+          "start_ms": 7500,
+          "end_ms": 11000,
+          "reference": "I will see you tomorrow.",
+          "proposal": "I'm gonna see you tomorrow.",
+          "exact": false,
+          "reference_timing_ms": [
+            8500,
+            9548
+          ]
+        }
+      ],
+      "acoustic_rescue": null,
+      "budget": {
+        "calls": 5,
+        "audio_seconds": 21.22,
+        "call_limit": 48,
+        "audio_limit": 180
+      },
+      "model_inference": {
+        "actual_calls": 5,
+        "actual_audio_seconds": 21.22,
+        "exact_replays": 0,
+        "avoided_audio_seconds": 0.0,
+        "peak_payload_bytes": 2226,
+        "entries": 4,
+        "logical_budget_unchanged": true
+      }
+    },
+    {
+      "id": "tone_noise",
+      "language": "en",
+      "audio_sha256": "369de3585948b1a639833916480d04cc93404e282cf6bd9b4a281cee40838411",
+      "source_seconds": 12.0,
+      "seconds": 1.986323430000084,
+      "positive_targets": 3,
+      "negative_targets": 0,
+      "false_positive_targets": 0,
+      "timing_reference_targets": 3,
+      "timing_exact_text_targets": 1,
+      "timing_start_mae_ms": 240.0,
+      "timing_end_mae_ms": 188.0,
+      "targets": 3,
+      "targets_with_proposals": 2,
+      "exact_targets": 1,
+      "cer": 0.5476190476190477,
+      "character_errors": 23,
+      "reference_characters": 42,
+      "wer": 0.5833333333333334,
+      "word_errors": 7,
+      "reference_words": 12,
+      "unexpected_proposals": [],
+      "details": [
+        {
+          "start_ms": 0,
+          "end_ms": 1500,
+          "reference": "Wait here.",
+          "proposal": "Thank you.",
+          "exact": false,
+          "reference_timing_ms": [
+            500,
+            960
+          ]
+        },
+        {
+          "start_ms": 1500,
+          "end_ms": 4200,
+          "reference": "We need to move now.",
+          "proposal": "",
+          "exact": false,
+          "reference_timing_ms": [
+            1800,
+            2791
+          ]
+        },
+        {
+          "start_ms": 7500,
+          "end_ms": 11000,
+          "reference": "I will see you tomorrow.",
+          "proposal": "I will see you tomorrow.",
+          "exact": true,
+          "reference_timing_ms": [
+            8500,
+            9548
+          ],
+          "start_abs_error_ms": 240,
+          "end_abs_error_ms": 188
+        }
+      ],
+      "acoustic_rescue": null,
+      "budget": {
+        "calls": 5,
+        "audio_seconds": 27.9,
+        "call_limit": 48,
+        "audio_limit": 180
+      },
+      "model_inference": {
+        "actual_calls": 5,
+        "actual_audio_seconds": 27.9,
+        "exact_replays": 0,
+        "avoided_audio_seconds": 0.0,
+        "peak_payload_bytes": 2797,
+        "entries": 5,
+        "logical_budget_unchanged": true
+      }
+    },
+    {
+      "id": "negative",
+      "language": "en",
+      "audio_sha256": "ce3ade81719b61dbf3d5f40bd392c1dfba80f132dfc03ec8670b41ae2affe373",
+      "source_seconds": 5.0,
+      "seconds": 0.9270511330000772,
+      "positive_targets": 0,
+      "negative_targets": 3,
+      "false_positive_targets": 0,
+      "timing_reference_targets": 0,
+      "timing_exact_text_targets": 0,
+      "timing_start_mae_ms": null,
+      "timing_end_mae_ms": null,
+      "targets": 3,
+      "targets_with_proposals": 0,
+      "exact_targets": 3,
+      "cer": null,
+      "character_errors": 0,
+      "reference_characters": 0,
+      "wer": null,
+      "word_errors": null,
+      "reference_words": null,
+      "unexpected_proposals": [],
+      "details": [
+        {
+          "start_ms": 0,
+          "end_ms": 1000,
+          "reference": "",
+          "proposal": "",
+          "exact": true
+        },
+        {
+          "start_ms": 1000,
+          "end_ms": 3000,
+          "reference": "",
+          "proposal": "",
+          "exact": true
+        },
+        {
+          "start_ms": 3000,
+          "end_ms": 5000,
+          "reference": "",
+          "proposal": "",
+          "exact": true
+        }
+      ],
+      "acoustic_rescue": null,
+      "budget": {
+        "calls": 2,
+        "audio_seconds": 9.6,
+        "call_limit": 48,
+        "audio_limit": 180
+      },
+      "model_inference": {
+        "actual_calls": 2,
+        "actual_audio_seconds": 9.6,
+        "exact_replays": 0,
+        "avoided_audio_seconds": 0.0,
+        "peak_payload_bytes": 497,
+        "entries": 2,
+        "logical_budget_unchanged": true
+      }
+    }
+  ]
+}

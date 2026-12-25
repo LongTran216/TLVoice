@@ -1,0 +1,11 @@
+[
+  "tests/test_rc1040_production_evidence.py",
+  "tests/test_rc1041_autonomous_recognition.py",
+  "tests/test_rc1042_adaptive_multi_engine.py",
+  "tests/test_rc1043_contextual_speaker.py",
+  "tests/test_rc1044_narrative_reasoning.py",
+  "tests/test_rc1045_semantic_translation.py",
+  "tests/test_rc1047_motion_background.py",
+  "tests/test_rc1048_workspace_redesign.py",
+  "tests/test_rc1049_runtime_optimization.py"
+]

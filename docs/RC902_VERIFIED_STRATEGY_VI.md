@@ -1,0 +1,7 @@
+# RC902 – Bộ nhớ chiến lược đã duyệt
+
+Trong chế độ Deep, khi bật tiếp tục ASR, khóa checkpoint hiện hành ràng buộc PCM, metadata model, phiên bản engine, ngôn ngữ và cấu hình giải mã. RC902 lưu tối đa 128 nhóm đối chứng PCM gốc có độ phủ đề xuất dương, chỉ sau khi mọi đề xuất trong nhóm được chọn và có trong bảng phụ đề sau thao tác áp dụng. Không lưu lời thoại trong tệp lịch sử; khóa nhóm và số liệu tổng hợp được lưu với checksum. Cùng khóa nhóm không được tính hai lần. Dữ liệu sai cấu trúc, sai phạm vi, quá 64 KiB hoặc sai checksum được bỏ qua. Tệp được quản lý theo cơ chế dọn cache ASR hiện hành.
+
+Lịch sử chỉ góp phần xếp hạng các nhóm cạnh tranh ngân sách ở lượt Deep tiếp theo. Không cấp lượt ASR bổ sung, không loại vùng chưa giải quyết, không suy diễn khoảng lặng từ kết quả rỗng. Không coi độ phủ hay thao tác duyệt là chứng nhận nội dung đúng tuyệt đối. Không học từ phiên duyệt hỗn hợp, kết quả chưa duyệt hoặc mẫu không có đề xuất. Không hồi tố lịch sử khi hoàn tác/sửa phụ đề: đây là lịch sử thao tác đã duyệt, không phải bằng chứng trạng thái hiện tại. Không chuyển lịch sử giữa nguồn/model/cấu hình khác nhau. Không thêm model.
+
+Kiểm thử: 260 bài được chọn, bao gồm 3 bài mới (duyệt đầy đủ và chống trùng, kiểm tra phạm vi/checksum, xếp hạng và vòng đời worker/cache). Python kiểm tra cú pháp. Chưa chạy ASR thật, chưa nghiệm thu Windows Qt, chưa hoàn thiện hợp nhất ASR/VAD/CTC hoặc PA4 timeline/thumbnail/waveform. Đây là bản nâng cấp mã nguồn, không phải chứng nhận production toàn bộ dự án.

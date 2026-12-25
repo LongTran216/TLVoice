@@ -1,0 +1,97 @@
+{
+  "experiment_gate": {
+    "status": "failed",
+    "checks": {
+      "quality": "passed",
+      "speed_ok": false,
+      "repeat_ok": false,
+      "ram_ok": true
+    },
+    "min_speedup": 1.1,
+    "min_clips": 3,
+    "min_repeats": 3,
+    "max_extra_sampled_rss_mib": 256,
+    "auto_enable": false
+  },
+  "quality_gate": "passed",
+  "clips": [
+    {
+      "id": "synthetic",
+      "repeats": 3,
+      "base_median_seconds": 0.6539927560006618,
+      "candidate_median_seconds": 0.6686303700007556,
+      "speedup": 0.9781080629046549,
+      "base_median_rtf": 0.16349818900016544,
+      "candidate_median_rtf": 0.1671575925001889
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "synthetic",
+      "repeat": 1,
+      "comparison_mode": "smart_hybrid_to_foreground",
+      "batch_status": null,
+      "base": "18.0.6rc170",
+      "candidate": "18.0.6rc170",
+      "checks": {
+        "cer_not_worse": true,
+        "missed_time_not_worse": true,
+        "extra_time_not_worse": true,
+        "onset_p95_not_worse": true,
+        "offset_p95_not_worse": true,
+        "boundary_match_not_lower": true,
+        "foreground_actually_reused": true
+      },
+      "quality_gate": "passed",
+      "rtf_delta": -0.014193558749866497,
+      "ram_peak_delta_mib": -5.921875,
+      "speedup": 1.084884671506474,
+      "scope": "Single clip; sampled memory, strict matched boundary subset; primary Whisper weights matched; verify same hardware, auxiliary models and FFmpeg/Tesseract manually. Not release-wide acceptance."
+    },
+    {
+      "id": "synthetic",
+      "repeat": 2,
+      "comparison_mode": "smart_hybrid_to_foreground",
+      "batch_status": null,
+      "base": "18.0.6rc170",
+      "candidate": "18.0.6rc170",
+      "checks": {
+        "cer_not_worse": true,
+        "missed_time_not_worse": true,
+        "extra_time_not_worse": true,
+        "onset_p95_not_worse": true,
+        "offset_p95_not_worse": true,
+        "boundary_match_not_lower": true,
+        "foreground_actually_reused": true
+      },
+      "quality_gate": "passed",
+      "rtf_delta": 0.0036594035000234726,
+      "ram_peak_delta_mib": 1.87109375,
+      "speedup": 0.9781080629046549,
+      "scope": "Single clip; sampled memory, strict matched boundary subset; primary Whisper weights matched; verify same hardware, auxiliary models and FFmpeg/Tesseract manually. Not release-wide acceptance."
+    },
+    {
+      "id": "synthetic",
+      "repeat": 3,
+      "comparison_mode": "smart_hybrid_to_foreground",
+      "batch_status": null,
+      "base": "18.0.6rc170",
+      "candidate": "18.0.6rc170",
+      "checks": {
+        "cer_not_worse": true,
+        "missed_time_not_worse": true,
+        "extra_time_not_worse": true,
+        "onset_p95_not_worse": true,
+        "offset_p95_not_worse": true,
+        "boundary_match_not_lower": true,
+        "foreground_actually_reused": true
+      },
+      "quality_gate": "passed",
+      "rtf_delta": 0.018594703500639298,
+      "ram_peak_delta_mib": -6.1484375,
+      "speedup": 0.88722399506746,
+      "scope": "Single clip; sampled memory, strict matched boundary subset; primary Whisper weights matched; verify same hardware, auxiliary models and FFmpeg/Tesseract manually. Not release-wide acceptance."
+    }
+  ],
+  "scope": "Strict per-run quality checks; median speed per clip. No automatic release approval. Auxiliary model identity and background conditions require review."
+}

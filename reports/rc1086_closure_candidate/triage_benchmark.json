@@ -1,0 +1,130 @@
+{
+  "scope": "Reference SRT geometry plus generated timelines; Python planning only, no model inference.",
+  "baseline": {
+    "bundled_reference_geometry/acoustic_priorities": {
+      "cues": 3,
+      "spans": 3,
+      "median_seconds": 2.3026999997455277e-05,
+      "repeats": 5,
+      "result_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "stable": true
+    },
+    "bundled_reference_geometry/review_plan": {
+      "cues": 3,
+      "spans": 3,
+      "median_seconds": 0.00011110100001587853,
+      "repeats": 5,
+      "result_sha256": "f1ad318d98a7ed8d794d6b5a88fc1945d53b07352e5166128d8a5cba867fddd6",
+      "stable": true
+    },
+    "generated_long_timeline/acoustic_priorities": {
+      "cues": 1800,
+      "spans": 51428,
+      "median_seconds": 0.056339707000006456,
+      "repeats": 5,
+      "result_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "stable": true
+    },
+    "generated_long_timeline/review_plan": {
+      "cues": 1800,
+      "spans": 51428,
+      "median_seconds": 0.13330317999998442,
+      "repeats": 5,
+      "result_sha256": "62aaa0daa6c738fafc46e58e35337281fa141d34e9edc7c21caf12d2680c2205",
+      "stable": true
+    },
+    "generated_dense_overlap_stress/acoustic_priorities": {
+      "cues": 1800,
+      "spans": 4800,
+      "median_seconds": 0.2549975169999925,
+      "repeats": 5,
+      "result_sha256": "2458147ebe8886b532c817e29c0348ecb1aec1ea395eacba0c648cd0c3893f8b",
+      "stable": true
+    },
+    "generated_dense_overlap_stress/review_plan": {
+      "cues": 1800,
+      "spans": 4800,
+      "median_seconds": 0.2726815789999364,
+      "repeats": 5,
+      "result_sha256": "636c8db769e21a3c695eed93929710d2c68f9d774c04a76474abdd302e76e383",
+      "stable": true
+    }
+  },
+  "candidate": {
+    "bundled_reference_geometry/acoustic_priorities": {
+      "cues": 3,
+      "spans": 3,
+      "median_seconds": 2.4557000074310054e-05,
+      "repeats": 5,
+      "result_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "stable": true
+    },
+    "bundled_reference_geometry/review_plan": {
+      "cues": 3,
+      "spans": 3,
+      "median_seconds": 0.00013142800003151933,
+      "repeats": 5,
+      "result_sha256": "f1ad318d98a7ed8d794d6b5a88fc1945d53b07352e5166128d8a5cba867fddd6",
+      "stable": true
+    },
+    "generated_long_timeline/acoustic_priorities": {
+      "cues": 1800,
+      "spans": 51428,
+      "median_seconds": 0.05567680899991956,
+      "repeats": 5,
+      "result_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "stable": true
+    },
+    "generated_long_timeline/review_plan": {
+      "cues": 1800,
+      "spans": 51428,
+      "median_seconds": 0.12449165900000025,
+      "repeats": 5,
+      "result_sha256": "62aaa0daa6c738fafc46e58e35337281fa141d34e9edc7c21caf12d2680c2205",
+      "stable": true
+    },
+    "generated_dense_overlap_stress/acoustic_priorities": {
+      "cues": 1800,
+      "spans": 4800,
+      "median_seconds": 0.012719418999949994,
+      "repeats": 5,
+      "result_sha256": "2458147ebe8886b532c817e29c0348ecb1aec1ea395eacba0c648cd0c3893f8b",
+      "stable": true
+    },
+    "generated_dense_overlap_stress/review_plan": {
+      "cues": 1800,
+      "spans": 4800,
+      "median_seconds": 0.03423513500001718,
+      "repeats": 5,
+      "result_sha256": "636c8db769e21a3c695eed93929710d2c68f9d774c04a76474abdd302e76e383",
+      "stable": true
+    }
+  },
+  "comparison": {
+    "bundled_reference_geometry/acoustic_priorities": {
+      "identical": true,
+      "speedup": 0.937695969693979
+    },
+    "bundled_reference_geometry/review_plan": {
+      "identical": true,
+      "speedup": 0.8453373709501328
+    },
+    "generated_long_timeline/acoustic_priorities": {
+      "identical": true,
+      "speedup": 1.0119061780298482
+    },
+    "generated_long_timeline/review_plan": {
+      "identical": true,
+      "speedup": 1.0707800110526613
+    },
+    "generated_dense_overlap_stress/acoustic_priorities": {
+      "identical": true,
+      "speedup": 20.047890316451955
+    },
+    "generated_dense_overlap_stress/review_plan": {
+      "identical": true,
+      "speedup": 7.9649628663593575
+    }
+  },
+  "parity_passed": true
+}

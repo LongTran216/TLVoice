@@ -1,0 +1,239 @@
+{
+  "note": "Actual offline runs on the original source, alternating independent baseline and candidate processes. Reference labels informed development and are not a held-out accuracy estimate. No Qwen inference. All changes are unconfirmed suggestions.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "unopposed_witnesses": 479,
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2660,
+      "unknown": 1767,
+      "named_or_provisional": 893,
+      "seconds": [
+        3.5531561949992465,
+        3.3513872749990696
+      ],
+      "median_seconds": 3.452271734999158,
+      "reference": {
+        "26": {
+          "matched": 17,
+          "unknown": 9,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 55,
+          "unknown": 34,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2660,
+      "unknown": 1756,
+      "named_or_provisional": 904,
+      "seconds": [
+        3.4157798169999296,
+        3.5302321939998365
+      ],
+      "median_seconds": 3.473006005499883,
+      "reference": {
+        "26": {
+          "matched": 17,
+          "unknown": 9,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 55,
+          "unknown": 34,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 11,
+  "reassigned": 0,
+  "withdrawn": 0,
+  "changes": [
+    {
+      "row": 1348,
+      "start": 144166,
+      "end": 144227,
+      "text": "“Vừa rồi cái gì? Vừa rồi không có gì xảy ra, không có gì cả!”",
+      "previous": "Chưa xác định",
+      "speaker": "Lý Tuyết Nhi",
+      "previous_method": "unknown",
+      "method": "context-source-pronoun",
+      "witness": {
+        "actor": "Lý Tuyết Nhi",
+        "start": 144100,
+        "end": 144165,
+        "quote": "Ánh mắt Lý Tuyết Nhi thay đổi, nàng giận dữ trừng Phùng Lôi, nói:"
+      }
+    },
+    {
+      "row": 1448,
+      "start": 155857,
+      "end": 155941,
+      "text": "\"Vương Thành, ngươi đi thông báo cho La Lâm thiếu gia, ta tiếp tục theo dõi bọn họ.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thanh",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "La Thanh",
+        "start": 155942,
+        "end": 155997,
+        "quote": "La Thanh nhìn về hướng La Thiên biến mất, hạ giọng nói."
+      }
+    },
+    {
+      "row": 1502,
+      "start": 163620,
+      "end": 163704,
+      "text": "\"Vương Thành, ngươi đi thông báo cho La Lâm thiếu gia, ta tiếp tục theo dõi bọn họ.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thanh",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "La Thanh",
+        "start": 163705,
+        "end": 163760,
+        "quote": "La Thanh nhìn về hướng La Thiên biến mất, hạ giọng nói."
+      }
+    },
+    {
+      "row": 2310,
+      "start": 244432,
+      "end": 244533,
+      "text": "\"Tuyết Nhi muội muội, thấy không đây là La Thiên ca ca trong mắt muội, hắn chính là một tên phế vật.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "La Lâm",
+        "start": 244534,
+        "end": 244565,
+        "quote": "La Lâm sắc mặt dữ tợn cười nói."
+      }
+    },
+    {
+      "row": 2378,
+      "start": 251840,
+      "end": 251951,
+      "text": "\"Tuyết Nhi muội muội thấy không, đây là La Thiên ca ca của muội đó, hắn chính là một tên phế vật, đồ hèn nhát.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "La Lâm",
+        "start": 251952,
+        "end": 251975,
+        "quote": "La Lâm cuồng tiếu mắng."
+      }
+    },
+    {
+      "row": 3326,
+      "start": 356557,
+      "end": 356616,
+      "text": "\"Lão tử đang nói chuyện với ngươi đó, không nghe thấy sao?\"",
+      "previous": "Chưa xác định",
+      "speaker": "Chu Nhất Tiếu",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "Chu Nhất Tiếu",
+        "start": 356617,
+        "end": 356668,
+        "quote": "Chu Nhất Tiếu thu quạt lại, giận dữ trừng mắt quát."
+      }
+    },
+    {
+      "row": 3584,
+      "start": 382652,
+      "end": 382822,
+      "text": "\"Đi Quỷ Ngục sơn mạch thí luyện? Ngươi một phế vật muốn đi vào Quỷ Ngục sơn mạch, nói ra cũng không sợ khiến người ta cười rụng răng. Ta xem ngươi chính là muốn bỏ trốn.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Tiêu Sơn",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "La Tiêu Sơn",
+        "start": 382823,
+        "end": 382860,
+        "quote": "La Tiêu Sơn mặt đầy khinh thường nói."
+      }
+    },
+    {
+      "row": 3590,
+      "start": 383058,
+      "end": 383128,
+      "text": "\"Lão Đại ta nói đi Quỷ Ngục sơn mạch thí luyện chính là đi thí luyện.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Phùng Lôi",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "Phùng Lôi",
+        "start": 383129,
+        "end": 383161,
+        "quote": "Phùng Lôi gầm lên một tiếng nói."
+      }
+    },
+    {
+      "row": 3990,
+      "start": 430081,
+      "end": 430142,
+      "text": "\"Ngươi đừng cản ta, lần này ta nhất định phải giết chết hắn!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thường Sơn",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "La Thường Sơn",
+        "start": 430143,
+        "end": 430182,
+        "quote": "La Thường Sơn phẫn nộ đến cực điểm nói."
+      }
+    },
+    {
+      "row": 4544,
+      "start": 481483,
+      "end": 481618,
+      "text": "\"Nhìn gì? Lão tử nói sai sao? Ngươi có khí phách thì lấy thêm một viên Huyền thạch ra, nếu lấy ra được thì lão tử sẽ dập đầu nhận lỗi!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 481619,
+        "end": 481681,
+        "quote": "La Thiên nhìn ánh mắt giận dữ của La Kiếm Sơn, lạnh lùng quát."
+      }
+    },
+    {
+      "row": 4874,
+      "start": 515766,
+      "end": 515895,
+      "text": "\"Trên dưới La gia không bỏ qua ta sao? Ngươi bảo bọn họ đứng ra động vào lão tử một cái thử xem, nhìn xem là ai không bỏ qua ai?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-owner",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 515896,
+        "end": 515931,
+        "quote": "La Thiên vẻ mặt đắc chí, đắc ý nói."
+      }
+    }
+  ]
+}

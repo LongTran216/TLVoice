@@ -1,0 +1,8 @@
+FFmpeg calls 5->0; seconds 1.727->0.001; (True, {'baseline_ssim': 0.998251, 'candidate_ssim': 0.997503, 'sample_savings': 0.24764188020751454, 'frames': 60})
+......Reference decodes: 2 -> 1; decisions identical
+...........COMBINED False True {'baseline_ssim': 0.998251, 'candidate_ssim': 0.997503, 'sample_savings': 0.24764188020751454, 'frames': 60, 'clip': 0, 'start': 0.0, 'accepted': True}
+.COMBINED True False {'baseline_ssim': 0.996718, 'candidate_ssim': 0.96114, 'sample_savings': 0.5201011402219147, 'frames': 60, 'clip': 0, 'start': 0.0, 'accepted': False}
+.
+19 passed in 19.91s
+..................................                                       [100%]
+34 passed, 7 deselected in 0.74s

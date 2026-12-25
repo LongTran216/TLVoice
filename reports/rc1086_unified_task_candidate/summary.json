@@ -1,0 +1,39 @@
+{
+  "version": "18.0.268rc1086",
+  "source_sha256": "2f1dbc0f96ced04f47041a64660cb3cad01ca280fd3094389670275b07a68a66",
+  "input_zip_sha256": "20dcdcf5cfd9c86b39913aa9fca56f343470df52c0a87d7f1d8940f070094a47",
+  "production_certified": false,
+  "rc1087_started": false,
+  "source_status": "source_passed",
+  "groups": 23,
+  "test_executions": 497,
+  "new_lifecycle_executions": 12,
+  "syntax": {
+    "files": 1981,
+    "errors": [],
+    "passed": true
+  },
+  "target_status": "incomplete",
+  "target_probes": {
+    "target_python": "failed",
+    "target_os": "failed",
+    "package_version": "failed",
+    "dependencies": "passed",
+    "startup": "failed",
+    "regression": "failed",
+    "tts": "failed",
+    "asr": "failed",
+    "sherpa": "failed",
+    "dpi": "failed",
+    "source_integrity": "passed",
+    "speech_integrity": "passed",
+    "dependency_lock": "failed"
+  },
+  "scope": "GUI queue audit and execution/publication lifecycle; no engine changes",
+  "limitations": [
+    "source unit groups include repeated tests, not full pytest",
+    "Windows UI and physical DPI untested",
+    "real models, dependency lock and clean offline bundle unavailable",
+    "not callable replay or crash rollback"
+  ]
+}

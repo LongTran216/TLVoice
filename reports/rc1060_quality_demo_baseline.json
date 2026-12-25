@@ -1,0 +1,17 @@
+{
+  "pairs": 4,
+  "missed": 1,
+  "extra": 1,
+  "cer_including_unpaired": 0.4782608695652174,
+  "max_early_ms": 0,
+  "paired_metrics": {
+    "paired_cues": 4,
+    "normalized_cer": 0.0,
+    "median_start_error_ms": 0.0,
+    "median_end_error_ms": 0.0,
+    "speaker_label_accuracy": 1.0,
+    "unknown_labels": 0,
+    "scope": "Manually paired cues; speaker labels must share mapping. Not DER; excludes unpaired cues."
+  },
+  "scope": "Manually aligned cues, not DER; labels must share mapping; no automatic certification"
+}

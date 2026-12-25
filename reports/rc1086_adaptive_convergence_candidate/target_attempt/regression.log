@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/b113fc5cd8d7/convergence/VNVoice/scripts/production_regression.py", line 93, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/workspace/scratch/b113fc5cd8d7/convergence/VNVoice/scripts/production_regression.py", line 83, in main
+    import pytest
+ModuleNotFoundError: No module named 'pytest'

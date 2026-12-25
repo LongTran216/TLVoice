@@ -1,0 +1,5 @@
+# RC511 — Bounded Recognition PCM Reuse
+
+Packed missing-dialogue recognition previously read each candidate window for silence/edge planning and again for primary inference. Retain exact int16 PCM from planning up to 4 MiB total, reuse it for primary inference (including budget splits), then clear before alternate preparation. Reuse task-local proven digital silence where available; no RMS or VAD-based exclusion added. Caller must own an immutable decoded WAV. No ASR settings, timing, budget or alternate inference logic changed. Additional memory bounded to 4 MiB of raw payload plus dictionary overhead; packed arrays remain unchanged.
+
+Tests compare identical float32 packed input and cues with cache disabled/enabled, verify cap and avoided read count, and verify shared silence bypass. Targeted: 29 passed. Expanded regression: 1076 passed (see RC511_TESTS.txt). No Windows/real model tests. No measured end-to-end speed gain; OS file cache may already make repeated reads cheap. No new dependencies or models. The broader RC511 plan (deduplicate inference, optimize independent ASR, real benchmarks) remains incomplete.

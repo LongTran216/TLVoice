@@ -1,0 +1,5 @@
+# RC859 – Overlap-Safe Gap Recognition
+
+RC858 deduplicated identical VAD proposals but overlapping non-identical proposals could append overlapping cues. RC859 tracks occupied time intervals, skips fully covered candidates before reading PCM or ASR, and rejects overlapping recovered rows. Partial overlap may still require two decodes; only non-overlapping rows are admitted. The original subtitles remain unchanged. Candidate start/end are anchored inward to the 16 kHz sample grid; ASR segment end must not exceed decoded audio length. Existing budget remains conservative (reserves two passes).
+
+Tests: overlapping windows produce one cue; fully covered window uses zero extra ASR calls (two total instead of four); out-of-range segment is rejected; fractional gap starts at the first complete sample after the prior cue. 308 selected tests passed. Synthetic PCM and mocked ASR only; real-world recognition accuracy, throughput, Windows 11 GUI, and multilingual forced alignment are not validated. No model/dependency changes. Preview unchanged.

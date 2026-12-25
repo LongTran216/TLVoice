@@ -1,0 +1,290 @@
+{
+  "note": "A/B controlled workflow replay using actual user PCM excerpts, scripted\nWhisper and CTC results and scripted VAD. No actual transcription, WER, VAD\nor real model performance claims. Cases explicitly test insertion admission.\n",
+  "source_wav_sha256": "e8961903f4203a88bbe5675f39121d3b1bbed3a1ba5cf98802c52ca6229bbfc0",
+  "results": {
+    "baseline": {
+      "cases": [
+        {
+          "name": "anchored_long",
+          "expected_insert": true,
+          "inserted": true,
+          "final_text": "你快走",
+          "whisper_calls": 2,
+          "ctc_calls": 1,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 12,
+          "source_pcm_sha256": "ce85fd402cb86b5f14a830ae37c5103cf78affb7b561c4f5f31235ba8c92f53e"
+        },
+        {
+          "name": "anchored_240ms",
+          "expected_insert": true,
+          "inserted": false,
+          "final_text": "你走",
+          "whisper_calls": 0,
+          "ctc_calls": 0,
+          "decoded_seconds": 0.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 30,
+          "source_pcm_sha256": "a263764b04a00906b4f3d575df59794613e34f1aeb14713efca0b99b5230808f"
+        },
+        {
+          "name": "displaced_words",
+          "expected_insert": false,
+          "inserted": true,
+          "final_text": "你快走",
+          "whisper_calls": 2,
+          "ctc_calls": 1,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 48,
+          "source_pcm_sha256": "30f8b11bd792bc14d593b803d26cb34d83317fa57a9b0a0e8f25b6896d1a92c9"
+        },
+        {
+          "name": "no_native_words",
+          "expected_insert": false,
+          "inserted": true,
+          "final_text": "你快走",
+          "whisper_calls": 2,
+          "ctc_calls": 1,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 66,
+          "source_pcm_sha256": "a1ae6ceff1ef85c36ac5122893362327b988398edde56c0dc5c1fca70b2e0dbb"
+        },
+        {
+          "name": "ambiguous_repeat",
+          "expected_insert": false,
+          "inserted": true,
+          "final_text": "好好走",
+          "whisper_calls": 2,
+          "ctc_calls": 1,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 84,
+          "source_pcm_sha256": "62d12b763b36921d6214cf4eaa14162d34810150d035af382e621beceb3612d0"
+        },
+        {
+          "name": "low_insert_probability",
+          "expected_insert": false,
+          "inserted": true,
+          "final_text": "你快走",
+          "whisper_calls": 2,
+          "ctc_calls": 1,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 102,
+          "source_pcm_sha256": "eeba948bafe9fa708ae376753bc4504604fbf0b94d39ff5a39c52ec284732730"
+        },
+        {
+          "name": "different_text",
+          "expected_insert": false,
+          "inserted": false,
+          "final_text": "你走",
+          "whisper_calls": 2,
+          "ctc_calls": 0,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 120,
+          "source_pcm_sha256": "1f9909a2e25847849ab893ea7e700c1a4a13ac3d5914b6100f99f4effb9712b2"
+        },
+        {
+          "name": "no_vad_in_hole",
+          "expected_insert": false,
+          "inserted": false,
+          "final_text": "你走",
+          "whisper_calls": 0,
+          "ctc_calls": 0,
+          "decoded_seconds": 0.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 138,
+          "source_pcm_sha256": "063561970efb9341cadea0710a41ed5fded6b84b235326e41c42d1d0f39cba1b"
+        }
+      ],
+      "correct": 3,
+      "true_insertions": 1,
+      "false_insertions": 4,
+      "whisper_calls": 12,
+      "ctc_calls": 5,
+      "decoded_seconds": 24.0
+    },
+    "candidate": {
+      "cases": [
+        {
+          "name": "anchored_long",
+          "expected_insert": true,
+          "inserted": true,
+          "final_text": "你快走",
+          "whisper_calls": 2,
+          "ctc_calls": 1,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 1,
+          "source_pcm_start_seconds": 12,
+          "source_pcm_sha256": "ce85fd402cb86b5f14a830ae37c5103cf78affb7b561c4f5f31235ba8c92f53e"
+        },
+        {
+          "name": "anchored_240ms",
+          "expected_insert": true,
+          "inserted": true,
+          "final_text": "你快走",
+          "whisper_calls": 2,
+          "ctc_calls": 1,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 1,
+          "source_pcm_start_seconds": 30,
+          "source_pcm_sha256": "a263764b04a00906b4f3d575df59794613e34f1aeb14713efca0b99b5230808f"
+        },
+        {
+          "name": "displaced_words",
+          "expected_insert": false,
+          "inserted": false,
+          "final_text": "你走",
+          "whisper_calls": 2,
+          "ctc_calls": 0,
+          "decoded_seconds": 4.0,
+          "review": [
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "original": "你走",
+              "candidate": "你快走",
+              "missing": [
+                "快"
+              ],
+              "reason": "contextual_insertion_agreement",
+              "native_anchor_status": "existing_word_displaced",
+              "native_anchors": [],
+              "recovery_status": "native_anchor_unconfirmed"
+            }
+          ],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 48,
+          "source_pcm_sha256": "30f8b11bd792bc14d593b803d26cb34d83317fa57a9b0a0e8f25b6896d1a92c9"
+        },
+        {
+          "name": "no_native_words",
+          "expected_insert": false,
+          "inserted": false,
+          "final_text": "你走",
+          "whisper_calls": 2,
+          "ctc_calls": 0,
+          "decoded_seconds": 4.0,
+          "review": [
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "original": "你走",
+              "candidate": "你快走",
+              "missing": [
+                "快"
+              ],
+              "reason": "contextual_insertion_agreement",
+              "native_anchor_status": "native_words_unavailable",
+              "native_anchors": [],
+              "recovery_status": "native_anchor_unconfirmed"
+            }
+          ],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 66,
+          "source_pcm_sha256": "a1ae6ceff1ef85c36ac5122893362327b988398edde56c0dc5c1fca70b2e0dbb"
+        },
+        {
+          "name": "ambiguous_repeat",
+          "expected_insert": false,
+          "inserted": false,
+          "final_text": "好走",
+          "whisper_calls": 2,
+          "ctc_calls": 0,
+          "decoded_seconds": 4.0,
+          "review": [
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "original": "好走",
+              "candidate": "好好走",
+              "missing": [
+                "好"
+              ],
+              "reason": "contextual_insertion_agreement",
+              "native_anchor_status": "ambiguous_insertion_position",
+              "native_anchors": [],
+              "recovery_status": "native_anchor_unconfirmed"
+            }
+          ],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 84,
+          "source_pcm_sha256": "62d12b763b36921d6214cf4eaa14162d34810150d035af382e621beceb3612d0"
+        },
+        {
+          "name": "low_insert_probability",
+          "expected_insert": false,
+          "inserted": false,
+          "final_text": "你走",
+          "whisper_calls": 2,
+          "ctc_calls": 0,
+          "decoded_seconds": 4.0,
+          "review": [
+            {
+              "start": 2.0,
+              "end": 4.0,
+              "original": "你走",
+              "candidate": "你快走",
+              "missing": [
+                "快"
+              ],
+              "reason": "contextual_insertion_agreement",
+              "native_anchor_status": "inserted_word_outside_hole_or_conflict",
+              "native_anchors": [],
+              "recovery_status": "native_anchor_unconfirmed"
+            }
+          ],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 102,
+          "source_pcm_sha256": "eeba948bafe9fa708ae376753bc4504604fbf0b94d39ff5a39c52ec284732730"
+        },
+        {
+          "name": "different_text",
+          "expected_insert": false,
+          "inserted": false,
+          "final_text": "你走",
+          "whisper_calls": 2,
+          "ctc_calls": 0,
+          "decoded_seconds": 4.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 120,
+          "source_pcm_sha256": "1f9909a2e25847849ab893ea7e700c1a4a13ac3d5914b6100f99f4effb9712b2"
+        },
+        {
+          "name": "no_vad_in_hole",
+          "expected_insert": false,
+          "inserted": false,
+          "final_text": "你走",
+          "whisper_calls": 0,
+          "ctc_calls": 0,
+          "decoded_seconds": 0.0,
+          "review": [],
+          "native_confirmed": 0,
+          "source_pcm_start_seconds": 138,
+          "source_pcm_sha256": "063561970efb9341cadea0710a41ed5fded6b84b235326e41c42d1d0f39cba1b"
+        }
+      ],
+      "correct": 8,
+      "true_insertions": 2,
+      "false_insertions": 0,
+      "whisper_calls": 14,
+      "ctc_calls": 2,
+      "decoded_seconds": 28.0
+    }
+  }
+}

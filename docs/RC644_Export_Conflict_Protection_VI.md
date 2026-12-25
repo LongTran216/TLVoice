@@ -1,0 +1,4 @@
+# RC644 – Long TTS Export Conflict Protection
+
+Khóa không chờ theo đường dẫn đích đã resolve và normcase, dùng ProjectLock trong kho dự án `.export-locks`. Tác vụ TTS dài khác cùng kho và cùng đích bị từ chối trước suy luận; khóa được nhả cả khi khóa checkpoint thất bại. Kiểm tra metadata của file đích và đường dẫn resolve trước commit; nếu file xuất hiện hoặc thay đổi trong lúc xử lý, giữ file hiện tại và checkpoint. Không xóa các file khóa để tránh tranh chấp inode. Không đổi model, key checkpoint hoặc cấu hình cache. Kiểm thử mới 5 trường hợp (4 hàm, một tham số hóa); 367 kiểm thử hồi quy chọn lọc đạt. Chưa kiểm thử Windows, model thật, hoặc toàn hệ thống. Phạm vi khóa chỉ TTS dài dùng chung kho; không chặn chương trình ngoài, không loại bỏ race giữa kiểm tra và replace, không bảo đảm phát hiện sửa file nếu metadata bị giữ nguyên. File khóa nhỏ tồn tại theo từng đích. ZIP mã nguồn không kèm model.
+

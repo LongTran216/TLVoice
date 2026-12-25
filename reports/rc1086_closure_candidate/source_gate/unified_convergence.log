@@ -1,0 +1,32 @@
+test_bounded_geometry (test_rc1082_unified_convergence.Tests.test_bounded_geometry) ... ok
+test_confirmation_stale_after_first_decode (test_rc1082_unified_convergence.Tests.test_confirmation_stale_after_first_decode) ... ok
+test_coverage_recomputed_after_edit (test_rc1082_unified_convergence.Tests.test_coverage_recomputed_after_edit) ... ok
+test_ctc_cancel (test_rc1082_unified_convergence.Tests.test_ctc_cancel) ... ok
+test_ctc_nonzero_keeps_output (test_rc1082_unified_convergence.Tests.test_ctc_nonzero_keeps_output) ... ok
+test_ctc_zero_avoids_decode (test_rc1082_unified_convergence.Tests.test_ctc_zero_avoids_decode) ... ok
+test_fragmented_parent (test_rc1082_unified_convergence.Tests.test_fragmented_parent) ... ok
+test_manual_geometry_exact (test_rc1082_unified_convergence.Tests.test_manual_geometry_exact) ... ok
+test_micro_exact (test_rc1082_unified_convergence.Tests.test_micro_exact) ... ok
+test_missing_map_action (test_rc1082_unified_convergence.Tests.test_missing_map_action) ... ok
+test_no_false_completion (test_rc1082_unified_convergence.Tests.test_no_false_completion) ... ok
+test_nontransitive_timing_conflict (test_rc1082_unified_convergence.Tests.test_nontransitive_timing_conflict) ... ok
+test_partition_random (test_rc1082_unified_convergence.Tests.test_partition_random) ... ok
+test_pending_content_not_discovery (test_rc1082_unified_convergence.Tests.test_pending_content_not_discovery) ... ok
+test_pending_merge_confirmation (test_rc1082_unified_convergence.Tests.test_pending_merge_confirmation) ... ok
+test_short_explicit_budget_retained (test_rc1082_unified_convergence.Tests.test_short_explicit_budget_retained) ... ok
+test_silence_priority (test_rc1082_unified_convergence.Tests.test_silence_priority) ... ok
+test_stale_confirmation_review_no_call (test_rc1082_unified_convergence.Tests.test_stale_confirmation_review_no_call) ... ok
+test_three_buckets_partition (test_rc1082_unified_convergence.Tests.test_three_buckets_partition) ... ok
+test_uncovered_pending_preserved (test_rc1082_unified_convergence.Tests.test_uncovered_pending_preserved) ... ok
+test_all_ranges_and_context (test_rc1082_unified_convergence.WorkspaceTests.test_all_ranges_and_context) ... ok
+test_bound_handoff (test_rc1082_unified_convergence.WorkspaceTests.test_bound_handoff) ... ok
+test_final_hybrid_reconciles_deferred_discovery (test_rc1082_unified_convergence.WorkspaceTests.test_final_hybrid_reconciles_deferred_discovery) ... ok
+test_gate_micro_blocks (test_rc1082_unified_convergence.WorkspaceTests.test_gate_micro_blocks) ... ok
+test_mixed_has_priority (test_rc1082_unified_convergence.WorkspaceTests.test_mixed_has_priority) ... ok
+test_placeholder_parity (test_rc1082_unified_convergence.WorkspaceTests.test_placeholder_parity) ... ok
+test_source_changed (test_rc1082_unified_convergence.WorkspaceTests.test_source_changed) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.110s
+
+OK

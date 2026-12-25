@@ -1,0 +1,18 @@
+[
+  "tests/test_balanced_removal_12331.py",
+  "tests/test_ocr_autodiscovery_12310.py",
+  "tests/test_ocr_batch_rc7.py",
+  "tests/test_ocr_quality_guard_rc7.py",
+  "tests/test_ocr_setup.py",
+  "tests/test_ocr_temporal_consensus_rc7.py",
+  "tests/test_ocr_timing_refinement.py",
+  "tests/test_rc1028_visual_processing.py",
+  "tests/test_rc1037_temporal_visual.py",
+  "tests/test_rc148_dynamic_visual.py",
+  "tests/test_rc175_visual_restoration.py",
+  "tests/test_rc190_restoration.py",
+  "tests/test_rc315_media_processing.py",
+  "tests/test_rc351_ocr_consensus.py",
+  "tests/test_rc376_lazy_ocr_refinement.py",
+  "tests/test_rc565_ocr_exact_optimization.py"
+]

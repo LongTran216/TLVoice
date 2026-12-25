@@ -1,0 +1,17 @@
+test_actual_process_exit_recovery (test_rc1086_task_lifecycle.Lifecycle.test_actual_process_exit_recovery) ... ok
+test_atomic_queue_cancel (test_rc1086_task_lifecycle.Lifecycle.test_atomic_queue_cancel) ... ok
+test_cancel_queued (test_rc1086_task_lifecycle.Lifecycle.test_cancel_queued) ... ok
+test_claim_and_stage (test_rc1086_task_lifecycle.Lifecycle.test_claim_and_stage) ... ok
+test_dashboard (test_rc1086_task_lifecycle.Lifecycle.test_dashboard) ... ok
+test_existing_fifo_controller (test_rc1086_task_lifecycle.Lifecycle.test_existing_fifo_controller) ... ok
+test_fifo_privacy (test_rc1086_task_lifecycle.Lifecycle.test_fifo_privacy) ... ok
+test_gui_callback_failure (test_rc1086_task_lifecycle.Lifecycle.test_gui_callback_failure) ... ok
+test_live_and_dead_owners (test_rc1086_task_lifecycle.Lifecycle.test_live_and_dead_owners) ... ok
+test_migration_and_legacy_resume (test_rc1086_task_lifecycle.Lifecycle.test_migration_and_legacy_resume) ... ok
+test_reentrant_thread_finish (test_rc1086_task_lifecycle.Lifecycle.test_reentrant_thread_finish) ... ok
+test_review_outcome_not_promoted (test_rc1086_task_lifecycle.Lifecycle.test_review_outcome_not_promoted) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.297s
+
+OK

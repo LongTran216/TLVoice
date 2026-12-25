@@ -1,0 +1,14 @@
+# RC160 – Contextual Translation Intelligence
+
+## Sử dụng
+- Trong Nhận dạng & Dịch, chọn phong cách **Lồng tiếng · Dịch theo thời lượng** nếu bản dịch dành cho TTS. Các phong cách khác vẫn ưu tiên nội dung theo thể loại.
+- Mỗi câu tiếng Việt có gợi ý ngân sách âm tiết mềm (4 đơn vị/giây, tối thiểu 1). Không cắt chữ, không bắt buộc đạt chỉ tiêu. Ngữ nghĩa, phủ định, tên riêng và số liệu được ưu tiên trong prompt. Đây là heuristic, không phải số âm tiết đo bằng model hoặc thời lượng TTS thực.
+- Câu vượt ngưỡng cảnh báo (trên max(2, ceil(5.5 × giây)) đơn vị chữ) được đưa vào kiểm tra chất lượng. Dùng Kiểm tra thời lượng TTS trước khi xuất. Không tự sửa bản dịch, không thêm lượt AI kiểm chứng chỉ vì cảnh báo.
+- Ngữ cảnh API có ID, nhãn người nói, câu nguồn và bản dịch đã có; tối đa 4 câu trước, 4 câu sau và 4 ví dụ người nói từ các câu đã dịch. Mỗi đoạn ngữ cảnh tối đa 300 ký tự; câu cần dịch không bị cắt. Nếu vượt ước tính ngân sách đầu vào, bỏ bớt ngữ cảnh trước khi chia lô. Ước tính token không phải tokenizer chính thức.
+- Xuất JSON cho Gemini Web có gợi ý ngân sách nếu chọn phong cách lồng tiếng. ASS giữ metadata và prompt hướng dẫn cân đối thời lượng; không có trường ngân sách riêng trong ASS.
+- Tùy chọn **Tái sử dụng bản dịch đã hoàn thành** mặc định không bật. Khi bật, bản dịch được lưu cục bộ để dùng lại nếu fingerprint nguồn, ngôn ngữ, model, phong cách và prompt trùng khớp. Thời hạn tái sử dụng 7 ngày kể từ lần lưu gần nhất; file hết hạn không tự xóa hàng loạt. Có thể xóa thư mục `%LOCALAPPDATA%\VNVoice\gemini_checkpoints` khi không chạy dịch (sẽ mất cả checkpoint chưa hoàn thành). Không lưu API key. Cache có văn bản dịch; cân nhắc quyền riêng tư. Khi không bật, bản dịch hoàn thành không được dùng lại và file checkpoint tương ứng được xóa sau khi chạy thành công.
+- Chính sách prompt mới dùng khóa checkpoint RC160, không tự tái sử dụng checkpoint dịch Gemini chưa hoàn thành của RC159. Các checkpoint production cũ vẫn giữ cơ chế tương thích hiện có. Tác vụ tự động ghi `translation_audit.json` khi chạy dịch mới; checkpoint production đã hoàn thành không chạy lại chỉ để tạo báo cáo.
+- Cơ chế chọn một giọng hoặc phân vai RC159 không thay đổi.
+
+## Giới hạn
+Không thêm dependency, không tích hợp engine dịch offline mới. Gemini API cần mạng và API key; văn bản phụ đề được gửi đến dịch vụ khi người dùng yêu cầu dịch. Ngữ cảnh và cảnh báo chỉ là hỗ trợ, không chứng minh đúng nghĩa hoặc thời lượng. Chưa thực hiện dịch bằng API thật, đánh giá bản dịch bởi người dùng, benchmark VieNeu/Sherpa, hoặc chạy GUI Windows. Chưa có bộ rút gọn bản dịch tự động, bộ nhớ nhân vật liên dự án, hoặc phân đoạn ngữ nghĩa mới. Không thay đổi thuật toán phân vai. Các tồn đọng hợp nhất timecode, cache bằng chứng toàn hệ thống, worker isolation vẫn chưa hoàn thành. Kiểm thử chọn lọc không thay thế toàn bộ suite.

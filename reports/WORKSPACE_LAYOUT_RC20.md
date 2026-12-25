@@ -1,0 +1,4 @@
+# RC20 — Workspace Layout & DPI Safety
+Base: RC19 Execution Quality Integration. Fixes the conflicting 110 px audio player height cap and progress bar cap; removes per-button graphics effects and pressed-state padding shifts; uses minimum heights for disclosure controls, font-aware checkbox height, elided filename/status, multi-row subtitle toolbar and wrap policies in selected forms. VERIFY_WORKSPACE checks dock control containment, minimum heights and overlap in both expanded and collapsed states at four viewport sizes.
+
+Acceptance limitation: PySide6 is unavailable in the build environment; actual visual layout, Windows DPI and model inference remain unverified. No new dependencies. Other RC19 functional backlog remains open. This is a source release, not a Stable or built Portable package.

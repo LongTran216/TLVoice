@@ -1,0 +1,5 @@
+# RC417 – Confirmed feedback replay and evaluation
+
+Optional exact-source feedback replay and independent prediction metrics. SHA-256 source identity and exact span matching required. Existing confirmed/manual/imported roles protected; no fuzzy or cross-work learning. No GUI change; existing project reanalysis behavior retained. CLI: from installed environment, `python EVALUATE_STORY_FEEDBACK.py "feedback.zip"`. For source-only environment use PYTHONPATH=src. Precision = correct / assigned labelled spans; coverage = assigned / all labelled spans. Unmatched counted separately. Empty labels produce null metrics. Evaluate before replay, not on replayed labels. This is not a trained model or semantic improvement.
+
+237 selected regression tests passed, including five new tests. Both exported feedback ZIPs and supplied SQLite contain zero confirmed manual dialogue labels. Three development corpus comparisons: all nine mode digests match RC416 (default, observers, all experiments); source preservation 1,542,504 characters, 11,657 spans. Default counts unchanged. No held-out gold corpus, no Windows/GUI/model/full suite acceptance. Media unchanged. No new dependencies.

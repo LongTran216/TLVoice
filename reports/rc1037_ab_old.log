@@ -1,0 +1,244 @@
+FFFFFFFFF                                                                [100%]
+=================================== FAILURES ===================================
+___________________ test_returning_ocr_roi_reuses_two_states ___________________
+
+    def test_returning_ocr_roi_reuses_two_states():
+        t=SubtitleBoxTracker(ROI,1,1,threshold=13)
+        calls=[]
+        def read(f):
+            calls.append(int(f[70,0,0]))
+            return [BOX] if calls[-1]==50 else []
+        for i,level in enumerate([50,100,50,100,50]):
+            assert t.update(frame(level),i,read)==([BOX] if level==50 else [])
+>       assert calls==[50,100] and t.hits==3
+E       assert ([50, 100, 50, 100, 50] == [50, 100]
+E         
+E         Left contains 3 more items, first extra item: 50
+E         
+E         Full diff:
+E           [
+E               50,
+E               100,
+E         +     50,
+E         +     100,
+E         +     50,
+E           ])
+
+tests/test_rc1037_temporal_visual.py:23: AssertionError
+__ test_return_before_refresh_recovers_exact_boxes_without_postponing_new_ocr __
+
+    def test_return_before_refresh_recovers_exact_boxes_without_postponing_new_ocr():
+        t=SubtitleBoxTracker(ROI,30,3,threshold=13)
+        calls=[]
+        def read(f): calls.append(int(f[70,0,0])); return [BOX]
+        assert t.update(frame(50),0,read)==[BOX]
+        assert t.update(frame(100),1,read)==[]
+>       assert t.update(frame(50),2,read)==[BOX]
+E       assert [] == [(40, 78, 24, 16)]
+E         
+E         Right contains one more item: (40, 78, 24, 16)
+E         
+E         Full diff:
+E         + []
+E         - [
+E         -     (
+E         -         40,
+E         -         78,
+E         -         24,
+E         -         16,
+E         -     ),
+E         - ]
+
+tests/test_rc1037_temporal_visual.py:31: AssertionError
+____________ test_equal_luminance_colour_change_withholds_old_boxes ____________
+
+    def test_equal_luminance_colour_change_withholds_old_boxes():
+        a=np.full((128,192,3),29,np.uint8); b=a.copy()
+        a[78:94,40:64]=(255,0,0); b[78:94,40:64]=(0,0,97)
+        assert np.array_equal(cv2.cvtColor(a,cv2.COLOR_BGR2GRAY),cv2.cvtColor(b,cv2.COLOR_BGR2GRAY))
+        t=SubtitleBoxTracker(ROI,30,3,threshold=13)
+        assert t.update(a,0,lambda _: [BOX])==[BOX]
+>       assert t.update(b,1,lambda _: pytest.fail('too early'))==[]
+E       assert [(40, 78, 24, 16)] == []
+E         
+E         Left contains one more item: (40, 78, 24, 16)
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     (
+E         +         40,
+E         +         78,
+E         +         24,
+E         +         16,
+E         +     ),
+E         + ]
+
+tests/test_rc1037_temporal_visual.py:41: AssertionError
+___________________ test_ocr_lru_budget_preserves_exactness ____________________
+
+    def test_ocr_lru_budget_preserves_exactness():
+        t=SubtitleBoxTracker(ROI,1,1,threshold=13,max_bytes=2*192*64*3)
+        calls=[]
+        for i,level in enumerate([50,100,50,150,50,100]):
+            t.update(frame(level),i,lambda f: calls.append(int(f[70,0,0])) or [BOX])
+>       assert calls==[50,100,150,100]
+E       assert [50, 100, 50, 150, 50, 100] == [50, 100, 150, 100]
+E         
+E         At index 2 diff: 50 != 150
+E         Left contains 2 more items, first extra item: 50
+E         
+E         Full diff:
+E           [
+E               50,
+E               100,
+E         +     50,
+E               150,
+E         +     50,
+E               100,
+E           ]
+
+tests/test_rc1037_temporal_visual.py:50: AssertionError
+___________________ test_pro_recurrent_context_native_parity ___________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc573f9d350>
+
+    def test_pro_recurrent_context_native_parity(monkeypatch):
+        monkeypatch.setattr(pro,'visual_boxes',lambda *a: [])
+        native=pro._repair_patch; calls=[]
+        def counted(*args): calls.append(1); return native(*args)
+        expected=[pro.repair_checked(frame(n),[BOX],ROI)[0] for n in (50,100)]
+        monkeypatch.setattr(pro,'_repair_patch',counted)
+        cache=pro.ProPatchCache()
+        for i in range(10):
+            f=frame((50,100)[i%2]); f[0,0]=i
+            got,ok=pro.repair_checked(f,[BOX],ROI,patch_cache=cache)
+            e=expected[i%2].copy(); e[0,0]=i
+            assert ok and np.array_equal(got,e)
+>       assert len(calls)==2 and cache.hits==8
+E       assert (10 == 2)
+E        +  where 10 = len([1, 1, 1, 1, 1, 1, ...])
+
+tests/test_rc1037_temporal_visual.py:64: AssertionError
+________________ test_balanced_recurrent_context_native_parity _________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc573f9dcd0>
+
+    def test_balanced_recurrent_context_native_parity(monkeypatch):
+        expected=[repair_balanced_frame(frame(n),[BOX]) for n in (50,100)]
+        native=cv2.inpaint; calls=[]
+        def counted(*a): calls.append(1); return native(*a)
+        monkeypatch.setattr(cv2,'inpaint',counted)
+        cache=BalancedRepairCache()
+        for i in range(10):
+            assert np.array_equal(repair_balanced_frame(frame((50,100)[i%2]),[BOX],cache=cache),expected[i%2])
+>       assert len(calls)==2
+E       assert 10 == 2
+E        +  where 10 = len([1, 1, 1, 1, 1, 1, ...])
+
+tests/test_rc1037_temporal_visual.py:74: AssertionError
+__________________ test_balanced_cache_hit_mutation_isolated ___________________
+
+    def test_balanced_cache_hit_mutation_isolated():
+        cache=BalancedRepairCache(); crop=np.zeros((4,4,3),np.uint8)
+        cache.apply(crop,(),lambda: crop+1)
+        cache.apply(crop,(),lambda: pytest.fail('miss'))[:]=9
+>       assert np.all(cache.apply(crop,(),lambda: pytest.fail('miss'))==1)
+E       assert np.False_
+E        +  where np.False_ = <function all at 0x7fc5957d32b0>(array([[[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n  ... 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]]], dtype=uint8) == 1)
+E        +    where <function all at 0x7fc5957d32b0> = np.all
+E        +    and   array([[[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n  ... 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]]], dtype=uint8) = apply(array([[[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]],\n\n       [[0, 0, 0],\n        [0, 0, 0],\n  ... 0, 0],\n        [0, 0, 0]],\n\n       [[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]]], dtype=uint8), (), <function test_balanced_cache_hit_mutation_isolated.<locals>.<lambda> at 0x7fc573f2b740>)
+E        +      where apply = <vnvoice.balanced_subtitle_removal.BalancedRepairCache object at 0x7fc580216fd0>.apply
+
+tests/test_rc1037_temporal_visual.py:80: AssertionError
+_____________________ test_visual_candidate_recurrent_roi ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fc5800a3d10>
+
+    def test_visual_candidate_recurrent_roi(monkeypatch):
+        calls=[]
+        monkeypatch.setattr(pro,'visual_boxes',lambda f,r: calls.append(1) or [BOX])
+        cache=pro.VisualBoxCache()
+        for i in range(5):
+            f=frame((50,100)[i%2]); f[0,0]=i
+            assert cache.get(f,ROI)==[BOX]
+>       assert len(calls)==2
+E       assert 5 == 2
+E        +  where 5 = len([1, 1, 1, 1, 1])
+
+tests/test_rc1037_temporal_visual.py:89: AssertionError
+_______________________ test_cache_limits_dtype_and_copy _______________________
+
+    def test_cache_limits_dtype_and_copy():
+>       from vnvoice.exact_visual_cache import ExactVisualCache
+E       ModuleNotFoundError: No module named 'vnvoice.exact_visual_cache'
+
+tests/test_rc1037_temporal_visual.py:92: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_rc1037_temporal_visual.py::test_returning_ocr_roi_reuses_two_states - assert ([50, 100, 50, 100, 50] == [50, 100]
+  
+  Left contains 3 more items, first extra item: 50
+  
+  Full diff:
+    [
+        50,
+        100,
+  +     50,
+  +     100,
+  +     50,
+    ])
+FAILED tests/test_rc1037_temporal_visual.py::test_return_before_refresh_recovers_exact_boxes_without_postponing_new_ocr - assert [] == [(40, 78, 24, 16)]
+  
+  Right contains one more item: (40, 78, 24, 16)
+  
+  Full diff:
+  + []
+  - [
+  -     (
+  -         40,
+  -         78,
+  -         24,
+  -         16,
+  -     ),
+  - ]
+FAILED tests/test_rc1037_temporal_visual.py::test_equal_luminance_colour_change_withholds_old_boxes - assert [(40, 78, 24, 16)] == []
+  
+  Left contains one more item: (40, 78, 24, 16)
+  
+  Full diff:
+  - []
+  + [
+  +     (
+  +         40,
+  +         78,
+  +         24,
+  +         16,
+  +     ),
+  + ]
+FAILED tests/test_rc1037_temporal_visual.py::test_ocr_lru_budget_preserves_exactness - assert [50, 100, 50, 150, 50, 100] == [50, 100, 150, 100]
+  
+  At index 2 diff: 50 != 150
+  Left contains 2 more items, first extra item: 50
+  
+  Full diff:
+    [
+        50,
+        100,
+  +     50,
+        150,
+  +     50,
+        100,
+    ]
+FAILED tests/test_rc1037_temporal_visual.py::test_pro_recurrent_context_native_parity - assert (10 == 2)
+ +  where 10 = len([1, 1, 1, 1, 1, 1, ...])
+FAILED tests/test_rc1037_temporal_visual.py::test_balanced_recurrent_context_native_parity - assert 10 == 2
+ +  where 10 = len([1, 1, 1, 1, 1, 1, ...])
+FAILED tests/test_rc1037_temporal_visual.py::test_balanced_cache_hit_mutation_isolated - assert np.False_
+ +  where np.False_ = <function all at 0x7fc5957d32b0>(array([[[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n  ... 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]]], dtype=uint8) == 1)
+ +    where <function all at 0x7fc5957d32b0> = np.all
+ +    and   array([[[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n  ... 9, 9],\n        [9, 9, 9]],\n\n       [[9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9],\n        [9, 9, 9]]], dtype=uint8) = apply(array([[[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]],\n\n       [[0, 0, 0],\n        [0, 0, 0],\n  ... 0, 0],\n        [0, 0, 0]],\n\n       [[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]]], dtype=uint8), (), <function test_balanced_cache_hit_mutation_isolated.<locals>.<lambda> at 0x7fc573f2b740>)
+ +      where apply = <vnvoice.balanced_subtitle_removal.BalancedRepairCache object at 0x7fc580216fd0>.apply
+FAILED tests/test_rc1037_temporal_visual.py::test_visual_candidate_recurrent_roi - assert 5 == 2
+ +  where 5 = len([1, 1, 1, 1, 1])
+FAILED tests/test_rc1037_temporal_visual.py::test_cache_limits_dtype_and_copy - ModuleNotFoundError: No module named 'vnvoice.exact_visual_cache'
+9 failed in 0.34s

@@ -1,0 +1,4 @@
+.........................................                                [100%]
+41 passed in 5.19s
+
+VERIFY_ACTIVE_INSTALL: source/runtime 18.0.6rc365

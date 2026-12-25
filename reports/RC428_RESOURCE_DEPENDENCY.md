@@ -1,0 +1,5 @@
+# RC428 – Resource & Dependency Intelligence (partial scope)
+- Read-only distribution graph from pyproject and installed metadata; all extras and platform marker branches retained conservatively. External optional engine/tool roots protected heuristically. Unclassified packages are not an uninstall allowlist. No lockfile assumed, no network or uninstall.
+- Model quarantine logical bytes exclude symlinks, deduplicate known hardlink identities, flag invalid trees. Display in existing GUI; not guaranteed reclaimable physical bytes.
+- 365 RC400+ tests passed in Linux; 3 new tests. Three story datasets retained exact original text and identical (offset, speaker, method) hashes versus RC427. The benchmark counts all non-unknown dialogue-kind rows (65/274/561), a different metric from the earlier named-proposal count (65/234/537); do not compare them directly.
+- Pending: permanent purge, package uninstall, pip/uv cache inventory and cleanup, semantic upgrades, complete dependencies including dynamic imports and external applications, GUI/Windows NTFS testing, model inference, full project tests. No claim of production acceptance.

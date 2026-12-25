@@ -1,0 +1,321 @@
+.......................................s................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+...............................s........................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+...................F.................................................... [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+..............................................................F......... [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+.....................................F.................................. [ 61%]
+..............................................s......................... [ 62%]
+........................................................................ [ 64%]
+.....................s.................................................. [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+..................................s..................................... [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+s....................................................................... [ 82%]
+..................................................s...............s..s.. [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+.............................................................F.......... [ 90%]
+........................F............................................... [ 91%]
+........................................F...........................F... [ 92%]
+......Fs................................................................ [ 93%]
+...F.F.F................................................................ [ 94%]
+.............................................................s.......... [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+...........................                                              [100%]
+=================================== FAILURES ===================================
+____________________________ test_budget_and_reuse _____________________________
+
+sdk = [('load', {'backend': 'onnx', 'device': 'cpu', 'threads': 1}), ('infer', 'Xin chào', {'denoise': True}), ('save', arra....1, 0.1, 0.1], dtype=float32), '/tmp/pytest-of-root/pytest-86/test_budget_and_reuse0/.vnvoice-tts-kucrvthk/audio.wav')]
+
+    def test_budget_and_reuse(sdk):
+        e=engine.VieNeuEngine()
+        with r.task_cpu_ceiling(1):
+            e.synthesize('Xin chào','a.wav',voice='Mặc định')
+>           e.synthesize('Chào bạn','b.wav',reference_audio='sample.wav')
+
+/tmp/rc746/VNVoice/tests/test_rc373_tts_performance.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tmp/rc746/VNVoice/src/vnvoice/engine.py:98: in run
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+/tmp/rc746/VNVoice/src/vnvoice/engine.py:221: in synthesize
+    stamp = reference_signature(reference_audio) if reference_audio else None
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/tmp/rc746/VNVoice/src/vnvoice/voice_reference_quality.py:140: in reference_signature
+    p = Path(path).resolve(strict=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_local.py:672: in resolve
+    return self.with_segments(os.path.realpath(self, strict=strict))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+filename = 'sample.wav'
+
+>   ???
+E   FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-86/test_budget_and_reuse0/sample.wav'
+
+<frozen posixpath>:451: FileNotFoundError
+_______________________ test_timer_guard_and_disconnect ________________________
+
+    def test_timer_guard_and_disconnect():
+        s=(ROOT/'src/vnvoice/main.py').read_text()
+        assert 'signal.connect(self._schedule_timeline_refresh)' in s
+        assert 'signal.disconnect(self._schedule_timeline_refresh)' in s
+        assert 'isValid(timer)' in s
+        assert 'lambda *args:self._timeline_timer.start()' not in s
+>       assert 'self._closing_window = True\n        self._disconnect_timeline_updates()' in s
+E       assert 'self._closing_window = True\n        self._disconnect_timeline_updates()' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc39_stability.py:17: AssertionError
+_____________________ test_cached_clause_mutation_rejected _____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f327267fcb0>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_cached_clause_mutation_re0')
+
+    def test_cached_clause_mutation_rejected(monkeypatch,tmp_path):
+        import shutil
+        text='Xin chào, chúng ta đi thôi!'
+        monkeypatch.setattr(nc,'local_model_profile',lambda:'model')
+        monkeypatch.setattr(service,'synthesize',lambda t,out,**kw:sf.write(out,np.full(96000 if t==text else 24000,.2),24000))
+        monkeypatch.setattr(d,'run_audio_filter',lambda src,dst,*a,**k:shutil.copyfile(src,dst))
+        cache=tmp_path/'cache'; out=tmp_path/'out.wav'
+        args=([Cue(0,2500,text)],str(out)); kw=dict(target_duration_ms=2500,alignment_mode='safe',checkpoint_dir=cache,review_only=True,verify_fit=True)
+        assert d.render_subtitle_dubbing(*args,**kw)['rows'][0]['clause_recovery']=='shorter'
+        alt=next(cache.glob('clauses-*.wav')); original=d.fit_cached_audio
+        def mutate(*a,**k):
+            result=original(*a,**k)
+            sf.write(alt,np.full(48001,.2),24000)
+            return result
+        monkeypatch.setattr(d,'fit_cached_audio',mutate)
+        with pytest.raises(RuntimeError,match='Checkpoint giọng đã thay đổi'):
+>           d.render_subtitle_dubbing(*args,**kw)
+
+tests/test_rc504_voice_integrity.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/subtitle_dubbing.py:1218: in render_subtitle_dubbing
+    adjusted, actual=fit_for_render(files[i],i,tempo,capacity,limit if limit is not None else float('inf'))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+source = PosixPath('/tmp/pytest-of-root/pytest-86/test_cached_clause_mutation_re0/cache/clauses-515d0dca8e1452f1837b24d6a99c5ddedc11eb480f4b6493606f345acf10a869.wav')
+index = 0, tempo = 1.0, capacity = 60000, limit = 1.3
+
+    def fit_for_render(source, index, tempo, capacity, limit):
+        # Reuse only within this render, before per-cue prosody/mixing.
+        check_cancel(cancel)
+        stamp = source_signature(source)
+        key = (stamp, tempo, capacity, limit, rate)
+        if key in fit_reuse:
+            adjusted, actual, output_stamp, exe_stamp = fit_reuse[key]
+            if (not source_unchanged(source, stamp) or
+                    not source_unchanged(adjusted, output_stamp) or
+                    not source_unchanged(exe_stamp[0], exe_stamp)):
+                raise RuntimeError('Audio hoặc FFmpeg đã thay đổi khi tái sử dụng căn chỉnh')
+            fit_stats['fit_task_reuses'] += 1
+            return adjusted, actual
+        # Unity without an overflow is already cheap; retain the existing path.
+        # Only memoize transformed private audio, not borrowed base clips.
+        exe_stamp = None
+        if abs(tempo-1.) >= 1e-8:
+            exe_stamp = source_signature(require_executable('ffmpeg'))
+        adjusted, actual = fit_cached_audio(source,temp,index,tempo,capacity,limit,rate,cancel,checkpoint_dir,fit_stats)
+        check_cancel(cancel)
+        if not source_unchanged(source, stamp):
+>           raise RuntimeError('Audio đã thay đổi khi căn chỉnh')
+E           RuntimeError: Audio đã thay đổi khi căn chỉnh
+
+src/vnvoice/subtitle_dubbing.py:774: RuntimeError
+
+During handling of the above exception, another exception occurred:
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f327267fcb0>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-86/test_cached_clause_mutation_re0')
+
+    def test_cached_clause_mutation_rejected(monkeypatch,tmp_path):
+        import shutil
+        text='Xin chào, chúng ta đi thôi!'
+        monkeypatch.setattr(nc,'local_model_profile',lambda:'model')
+        monkeypatch.setattr(service,'synthesize',lambda t,out,**kw:sf.write(out,np.full(96000 if t==text else 24000,.2),24000))
+        monkeypatch.setattr(d,'run_audio_filter',lambda src,dst,*a,**k:shutil.copyfile(src,dst))
+        cache=tmp_path/'cache'; out=tmp_path/'out.wav'
+        args=([Cue(0,2500,text)],str(out)); kw=dict(target_duration_ms=2500,alignment_mode='safe',checkpoint_dir=cache,review_only=True,verify_fit=True)
+        assert d.render_subtitle_dubbing(*args,**kw)['rows'][0]['clause_recovery']=='shorter'
+        alt=next(cache.glob('clauses-*.wav')); original=d.fit_cached_audio
+        def mutate(*a,**k):
+            result=original(*a,**k)
+            sf.write(alt,np.full(48001,.2),24000)
+            return result
+        monkeypatch.setattr(d,'fit_cached_audio',mutate)
+>       with pytest.raises(RuntimeError,match='Checkpoint giọng đã thay đổi'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'Checkpoint giọng đã thay đổi'
+E         Actual message: 'Audio đã thay đổi khi căn chỉnh'
+
+tests/test_rc504_voice_integrity.py:49: AssertionError
+______________________ test_manual_recovery_and_lifecycle ______________________
+
+    def test_manual_recovery_and_lifecycle():
+        text=(ROOT/'src/vnvoice/main.py').read_text(encoding='utf-8')
+        assert 'QTimer.singleShot(1500, self._video_offer_recovery)' not in text
+>       assert "('Khôi phục phiên video', self._video_offer_recovery," in text
+E       assert "('Khôi phục phiên video', self._video_offer_recovery," in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc77_runtime.py:11: AssertionError
+___________ test_all_direct_console_process_calls_have_window_flags ____________
+
+    def test_all_direct_console_process_calls_have_window_flags():
+        for path in (Path(__file__).resolve().parents[1]/'src/vnvoice').rglob('*.py'):
+            for n in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+                if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='subprocess' and n.func.attr in ('run','Popen','check_output','check_call'):
+>                   assert any(k.arg=='creationflags' for k in n.keywords), (path,n.lineno)
+E                   AssertionError: (PosixPath('/tmp/rc746/VNVoice/src/vnvoice/tts_precision_benchmark.py'), 227)
+E                   assert False
+E                    +  where False = any(<generator object test_all_direct_console_process_calls_have_window_flags.<locals>.<genexpr> at 0x7f3239a06e90>)
+
+tests/test_rc7_native_window.py:22: AssertionError
+_______________________________ test_gui_wiring ________________________________
+
+    def test_gui_wiring():
+        root=Path(__file__).resolve().parents[1]/'src/vnvoice'
+        s=(root/'main.py').read_text()
+        assert 'self.enqueue(scan_region,video' in s and 'fractions=select_region(self,video,result)' in s
+>       assert 'self.video_translate_mode.hide()' in s and 'actions(discover, quota_button, usage_button)' in s
+E       assert ('self.video_translate_mode.hide()' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n' and 'actions(discover, quota_button, usage_button)' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n')
+
+tests/test_rc84_region.py:31: AssertionError
+____________________________ test_workspace_guards _____________________________
+
+    def test_workspace_guards():
+        s=(Path(__file__).resolve().parents[1]/'src/vnvoice/main.py').read_text(encoding='utf-8')
+        assert "self.video_karaoke.toggled.connect(refresh_effect_rows)" in s
+        assert "field.setVisible(mode == 'custom')" in s
+        assert "gains = self._video_mix_gains() if pro_enabled else" in s
+>       assert "pro_enabled = self.video_audio_mode.currentData() == 'mix' and self.video_pro_mix.isChecked()" in s
+E       assert "pro_enabled = self.video_audio_mode.currentData() == 'mix' and self.video_pro_mix.isChecked()" in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc88_compact.py:27: AssertionError
+____________ test_timeline_toggle_preserves_instance_and_refreshes _____________
+
+    def test_timeline_toggle_preserves_instance_and_refreshes():
+        source=(ROOT/'src/vnvoice/main.py').read_text(encoding='utf-8')
+        ast.parse(source)
+        assert source.count('self.pro_timeline=ProTimeline()')==1
+        assert 'self.timeline_toggle.toggled.connect(toggle_timeline)' in source
+>       assert 'panel_bar.insertWidget(0, self.timeline_toggle, 1)' in source
+E       assert 'panel_bar.insertWidget(0, self.timeline_toggle, 1)' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc91_workspace.py:36: AssertionError
+____________________________ test_workspace_wiring _____________________________
+
+    def test_workspace_wiring():
+        source=(Path(__file__).resolve().parents[1]/'src/vnvoice/main.py').read_text()
+        part=source.split('def _video_tab(self):',1)[1].split('def _video_listen_selected',1)[0]
+        assert 'production_button.clicked.connect(self._video_start_production)' in part
+        assert 'export_button.clicked.connect(self._video_render)' in part
+>       assert 'panel_bar.insertWidget(0, self.timeline_toggle, 1)' in part
+E       assert 'panel_bar.insertWidget(0, self.timeline_toggle, 1)' in '\n        """Offline subtitle placement, dubbing, video preview and FFmpeg export."""\n        class VideoWorkspacePa....setVisible(visible)\n        if ancestor is not None:\n            ancestor.horizontalScrollBar().setValue(0)\n\n    '
+
+tests/test_rc98_redesign.py:42: AssertionError
+__________ test_single_timeline_command_bar_and_preserved_operations ___________
+
+    def test_single_timeline_command_bar_and_preserved_operations():
+        ast.parse(MAIN); ast.parse(TIMELINE)
+        assert 'timeline_tools = self.pro_timeline.command_bar' in VIDEO
+        assert 'insertLayout(0, timeline_tools)' not in VIDEO
+        for callback in ('_video_add_cue', '_video_delete_cue', '_video_focus_inspector'):
+            assert f', self.{callback})' in VIDEO
+        assert 'find_shortcut.activated.connect(self._video_find_cue)' in VIDEO
+        assert 'edit_menu.addMenu(menu)' in VIDEO
+        assert "edit_menu.addAction('Xuất phụ đề…', self._video_export_subtitles)" in VIDEO
+        assert 'snap.toggled.connect' in TIMELINE and 'lock.toggled.connect' in TIMELINE
+>       assert 'info.addWidget(self.scroll, 2)' in TIMELINE
+E       assert 'info.addWidget(self.scroll, 2)' in '"""Interactive timeline; table remains authoritative for subtitle edits."""\nfrom PySide6.QtCore import Qt, Signal, Q..._selection_paint_key\', None) != key:\n            self._selection_paint_key = key\n            self.canvas.update()\n'
+
+tests/test_rc98_refined_workspace.py:20: AssertionError
+____________ test_preview_has_one_style_and_no_duplicate_status_row ____________
+
+    def test_preview_has_one_style_and_no_duplicate_status_row():
+        assert VIDEO.count('controls.setStyleSheet(') == 1
+>       assert 'bar.addWidget(self.video_preview_state, 1)' in VIDEO
+E       assert 'bar.addWidget(self.video_preview_state, 1)' in '\n        """Offline subtitle placement, dubbing, video preview and FFmpeg export."""\n        class VideoWorkspacePa...itor.setVisible(visible)\n        if ancestor is not None:\n            ancestor.horizontalScrollBar().setValue(0)\n\n'
+
+tests/test_rc98_refined_workspace.py:35: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc373_tts_performance.py::test_budget_and_reuse - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-86/test_budget_and_reuse0/sample.wav'
+FAILED tests/test_rc39_stability.py::test_timer_guard_and_disconnect - assert 'self._closing_window = True\n        self._disconnect_timeline_updates()' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_rc504_voice_integrity.py::test_cached_clause_mutation_rejected - AssertionError: Regex pattern did not match.
+  Expected regex: 'Checkpoint giọng đã thay đổi'
+  Actual message: 'Audio đã thay đổi khi căn chỉnh'
+FAILED tests/test_rc77_runtime.py::test_manual_recovery_and_lifecycle - assert "('Khôi phục phiên video', self._video_offer_recovery," in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_rc7_native_window.py::test_all_direct_console_process_calls_have_window_flags - AssertionError: (PosixPath('/tmp/rc746/VNVoice/src/vnvoice/tts_precision_benchmark.py'), 227)
+assert False
+ +  where False = any(<generator object test_all_direct_console_process_calls_have_window_flags.<locals>.<genexpr> at 0x7f3239a06e90>)
+FAILED tests/test_rc84_region.py::test_gui_wiring - assert ('self.video_translate_mode.hide()' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n' and 'actions(discover, quota_button, usage_button)' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n')
+FAILED tests/test_rc88_compact.py::test_workspace_guards - assert "pro_enabled = self.video_audio_mode.currentData() == 'mix' and self.video_pro_mix.isChecked()" in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_rc91_workspace.py::test_timeline_toggle_preserves_instance_and_refreshes - assert 'panel_bar.insertWidget(0, self.timeline_toggle, 1)' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_rc98_redesign.py::test_workspace_wiring - assert 'panel_bar.insertWidget(0, self.timeline_toggle, 1)' in '\n        """Offline subtitle placement, dubbing, video preview and FFmpeg export."""\n        class VideoWorkspacePa....setVisible(visible)\n        if ancestor is not None:\n            ancestor.horizontalScrollBar().setValue(0)\n\n    '
+FAILED tests/test_rc98_refined_workspace.py::test_single_timeline_command_bar_and_preserved_operations - assert 'info.addWidget(self.scroll, 2)' in '"""Interactive timeline; table remains authoritative for subtitle edits."""\nfrom PySide6.QtCore import Qt, Signal, Q..._selection_paint_key\', None) != key:\n            self._selection_paint_key = key\n            self.canvas.update()\n'
+FAILED tests/test_rc98_refined_workspace.py::test_preview_has_one_style_and_no_duplicate_status_row - assert 'bar.addWidget(self.video_preview_state, 1)' in '\n        """Offline subtitle placement, dubbing, video preview and FFmpeg export."""\n        class VideoWorkspacePa...itor.setVisible(visible)\n        if ancestor is not None:\n            ancestor.horizontalScrollBar().setValue(0)\n\n'
+11 failed, 6053 passed, 12 skipped in 256.92s (0:04:16)

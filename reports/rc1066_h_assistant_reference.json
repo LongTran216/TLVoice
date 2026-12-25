@@ -1,0 +1,536 @@
+[
+  {
+    "start": 421,
+    "end": 456,
+    "speaker": "La Thiên",
+    "text": "\"Phì, phì, mùi gì mà thối thế này?\""
+  },
+  {
+    "start": 758,
+    "end": 773,
+    "speaker": "La Thiên",
+    "text": "\"Chuồng ngựa?!\""
+  },
+  {
+    "start": 774,
+    "end": 805,
+    "speaker": "La Thiên",
+    "text": "\"Mẹ nó, cái tình huống gì đây?\""
+  },
+  {
+    "start": 895,
+    "end": 915,
+    "speaker": "La Thiên",
+    "text": "\"Chuyện gì thế này?\""
+  },
+  {
+    "start": 916,
+    "end": 933,
+    "speaker": "La Thiên",
+    "text": "\"Xuyên không ư?!\""
+  },
+  {
+    "start": 934,
+    "end": 1044,
+    "speaker": "La Thiên",
+    "text": "\"Ta không phải chỉ tải mấy trăm bản tiểu thuyết lậu thôi sao, có cần thiết phải trừng phạt ta nặng vậy không?\""
+  },
+  {
+    "start": 1683,
+    "end": 1746,
+    "speaker": "La Thiên",
+    "text": "\"Cuối cùng cũng tải xong rồi, thế này lại có thể đọc mấy ngày.\""
+  },
+  {
+    "start": 3084,
+    "end": 3219,
+    "speaker": "La Thiên",
+    "text": "\"Tuy làm trạch nam có chút khổ, hai tay ban đêm có thể hơi mỏi, nhưng đưa ta đến cái nơi quỷ quái này chẳng phải muốn lấy mạng ta sao?\""
+  },
+  {
+    "start": 7487,
+    "end": 7580,
+    "speaker": "Chu Mân",
+    "text": "\"La Nhạc ca ca giỏi quá, La Nhạc ca ca thật uy vũ, đánh chết hắn, đánh chết cái phế vật này.\""
+  },
+  {
+    "start": 7706,
+    "end": 7770,
+    "speaker": "La Thiên",
+    "text": "\"Cuộc đời bi kịch của hắn đã kết thúc, bây giờ đến lượt ta rồi.\""
+  },
+  {
+    "start": 7880,
+    "end": 8067,
+    "speaker": "La Thiên",
+    "text": "\"Phải làm gì bây giờ? Tiếp theo phải làm gì đây? Ông trời ơi, người ban cho chút phúc lợi đi chứ, một trạch nam như ta làm sao có thể sinh tồn trong cái thế giới người ăn thịt người này?\""
+  },
+  {
+    "start": 8625,
+    "end": 8643,
+    "speaker": "Mã Thống",
+    "text": "\"Ơ a, tỉnh rồi à?\""
+  },
+  {
+    "start": 8824,
+    "end": 8898,
+    "speaker": "Mã Thống",
+    "text": "\"Bị đánh thành như vậy mà không chết, cái phế vật này mệnh thật cứng rắn!\""
+  },
+  {
+    "start": 9140,
+    "end": 9296,
+    "speaker": "Mã Thống",
+    "text": "\"Tỉnh rồi thì đừng có giả chết với lão tử, tỉnh rồi mày mẹ nó còn không đứng dậy mà làm việc cho tao, có tin lão tử quất chết mày không, thằng phế vật này!\""
+  },
+  {
+    "start": 9758,
+    "end": 9802,
+    "speaker": "La Thiên",
+    "text": "\"Ta đây liền dậy, lập tức đi làm việc ngay.\""
+  },
+  {
+    "start": 10321,
+    "end": 10385,
+    "speaker": "Mã Thống",
+    "text": "\"Thằng chó chết, đi nhanh lên cho tao, lề mề muốn chết hay sao?\""
+  },
+  {
+    "start": 10537,
+    "end": 10636,
+    "speaker": "Mã Thống",
+    "text": "\"Nhìn cái dáng phế vật của mày kìa, thật mẹ nó mất mặt, không biết mày sống còn có ý nghĩa gì nữa.\""
+  },
+  {
+    "start": 10637,
+    "end": 10677,
+    "speaker": "La Thiên",
+    "text": "\"Sống như vậy đúng là không có ý nghĩa.\""
+  },
+  {
+    "start": 10992,
+    "end": 11011,
+    "speaker": "La Thiên",
+    "text": "\"Tiếng gì thế nhỉ?\""
+  },
+  {
+    "start": 11065,
+    "end": 11150,
+    "speaker": "Mã Thống",
+    "text": "\"Thằng chó chết nào có tiếng gì, không mau đi nhanh lên lão tử đạp chết mày bây giờ!\""
+  },
+  {
+    "start": 11151,
+    "end": 11176,
+    "speaker": "La Thiên",
+    "text": "\"Chẳng lẽ mình nghe lầm?\""
+  },
+  {
+    "start": 11625,
+    "end": 11666,
+    "speaker": "La Thiên",
+    "text": "\"Cái gì, cái gì, tình huống thế nào đây?\""
+  },
+  {
+    "start": 11772,
+    "end": 11782,
+    "speaker": "La Thiên",
+    "text": "\"Xem xét.\""
+  },
+  {
+    "start": 11971,
+    "end": 11984,
+    "speaker": "La Thiên",
+    "text": "\"Ha ha ha...\""
+  },
+  {
+    "start": 11985,
+    "end": 12118,
+    "speaker": "La Thiên",
+    "text": "\"Ông trời đối xử với ta không tệ chút nào, vậy mà ban tặng ta một bộ hệ thống thăng cấp, phát tài rồi, phát đại tài rồi, ha ha ha...\""
+  },
+  {
+    "start": 13537,
+    "end": 13631,
+    "speaker": "La Thiên",
+    "text": "\"Tu luyện đột phá ta không hiểu, nhưng giết quái thăng cấp thì tin rằng không ai hiểu hơn ta.\""
+  },
+  {
+    "start": 13632,
+    "end": 13803,
+    "speaker": "La Thiên",
+    "text": "\"Mã Thống đúng không! La Nhạc, Chu Mân cái đôi cẩu nam nữ các ngươi đúng không, La Kiếm Sơn đúng không, toàn bộ La gia đúng không, tất cả các ngươi cứ chờ đấy cho lão tử!\""
+  },
+  {
+    "start": 14292,
+    "end": 14371,
+    "speaker": "Mã Thống",
+    "text": "\"Mày bị điên làm gì thế hả, còn không mau dọn dẹp chuồng ngựa cho tao sạch sẽ?\""
+  },
+  {
+    "start": 14640,
+    "end": 14646,
+    "speaker": "La Thiên",
+    "text": "\"Ách?\""
+  },
+  {
+    "start": 14801,
+    "end": 14876,
+    "speaker": "La Thiên",
+    "text": "\"Thôi được, nể mặt ngươi biết ban nhiệm vụ, lão tử tạm thời nhịn một chút.\""
+  },
+  {
+    "start": 14895,
+    "end": 14907,
+    "speaker": "La Thiên",
+    "text": "\"Tiếp nhận!\""
+  },
+  {
+    "start": 15901,
+    "end": 15983,
+    "speaker": "La Thiên",
+    "text": "\"Mã quản sự, chuồng ngựa đã quét dọn xong, còn việc gì khác cần hoàn thành không?\""
+  },
+  {
+    "start": 16046,
+    "end": 16089,
+    "speaker": "La Thiên",
+    "text": "\"Cái này coi như là giao nhiệm vụ rồi chứ?\""
+  },
+  {
+    "start": 16331,
+    "end": 16500,
+    "speaker": "Mã Thống",
+    "text": "\"Làm xong cũng đừng hòng nhàn rỗi, đi ra hậu sơn cắt mười thạch cỏ khô tươi về cho ngựa ăn. Nếu trước khi trời tối mà không cắt đủ mười thạch thì tao đánh gãy chân mày!\""
+  },
+  {
+    "start": 16775,
+    "end": 16796,
+    "speaker": "La Thiên",
+    "text": "\"Phải tiếp nhận chứ.\""
+  },
+  {
+    "start": 16797,
+    "end": 16861,
+    "speaker": "La Thiên",
+    "text": "\"cộng 50 điểm kinh nghiệm đây là một khoản kinh nghiệm lớn đấy.\""
+  },
+  {
+    "start": 16862,
+    "end": 16895,
+    "speaker": "La Thiên",
+    "text": "\"Thăng cấp trông cậy vào nó rồi.\""
+  },
+  {
+    "start": 17119,
+    "end": 17195,
+    "speaker": "La Thiên",
+    "text": "\"Anh bạn phân ngựa, ngại quá, vì cấp độ của ca, anh cứ hy sinh một chút đi.\""
+  },
+  {
+    "start": 17626,
+    "end": 17646,
+    "speaker": "La Thiên",
+    "text": "\"Sát thủ bọ hung...\""
+  },
+  {
+    "start": 17854,
+    "end": 17872,
+    "speaker": "La Thiên",
+    "text": "\"Thăng cấp rồi ư?\""
+  },
+  {
+    "start": 18037,
+    "end": 18113,
+    "speaker": "La Thiên",
+    "text": "\"Hoàn toàn giống như trong game, thăng cấp là đầy máu đầy mana, ha ha ha...\""
+  },
+  {
+    "start": 18392,
+    "end": 18398,
+    "speaker": "La Thiên",
+    "text": "\"Ách?\""
+  },
+  {
+    "start": 18567,
+    "end": 18626,
+    "speaker": "La Thiên",
+    "text": "\"Thế nào là hệ thống ban thưởng công pháp tiểu thuyết nhỉ?\""
+  },
+  {
+    "start": 18902,
+    "end": 19061,
+    "speaker": "La Thiên",
+    "text": "\"Chẳng trách ta cảm thấy cái tên ba quyển công pháp này sao mà quen thuộc đến thế, hóa ra là công pháp mà nhân vật chính trong tiểu thuyết nào đó đã dùng rồi!\""
+  },
+  {
+    "start": 19946,
+    "end": 20026,
+    "speaker": "La Thiên",
+    "text": "\"Chẳng lẽ là 'Kim Cương Bất Ngã Thần Công' biến lớn, biến thô, vô địch uy mãnh?\""
+  },
+  {
+    "start": 20075,
+    "end": 20141,
+    "speaker": "La Thiên",
+    "text": "\"Nếu thật là vậy thì sau này... Nghĩ thôi đã thấy phấn khích rồi!\""
+  },
+  {
+    "start": 20199,
+    "end": 20311,
+    "speaker": "La Thiên",
+    "text": "\"Có nhiều công pháp bá đạo như vậy, ta xem ai mẹ nó còn dám 'làm màu' trước mặt ta, xem ta không giết chết hắn!\""
+  },
+  {
+    "start": 31200,
+    "end": 31211,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Cái đó...\""
+  },
+  {
+    "start": 31213,
+    "end": 31255,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Cái đó... đó là quần áo của ta, ngươi...\""
+  },
+  {
+    "start": 31257,
+    "end": 31288,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"ngươi... ta... ngươi hỗn đản!\""
+  },
+  {
+    "start": 31606,
+    "end": 31699,
+    "speaker": "La Thiên",
+    "text": "\"Không ngờ còn có kinh nghiệm, ở đâu còn có một ổ, xem ra thăng cấp có hy vọng rồi, ha ha...\""
+  },
+  {
+    "start": 31927,
+    "end": 32020,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Ngươi đưa quần áo cho ta, đưa quần áo cho ta, ngươi bảo ta như thế này làm sao về được chứ?\""
+  },
+  {
+    "start": 32153,
+    "end": 32214,
+    "speaker": "La Thiên",
+    "text": "\"Vừa rồi quá kích động, nhất thời quên mất, thực sự xin lỗi.\""
+  },
+  {
+    "start": 32286,
+    "end": 32340,
+    "speaker": "La Thiên",
+    "text": "\"Nếu ngươi không chê thì cứ mặc quần áo của ta về đi.\""
+  },
+  {
+    "start": 32802,
+    "end": 32831,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Trên người ngươi vết sẹo...\""
+  },
+  {
+    "start": 32867,
+    "end": 32990,
+    "speaker": "La Thiên",
+    "text": "\"Không sao, những cái này đều là chuyện trước kia. Từ nay về sau, ai cũng đừng hòng để lại nửa điểm vết sẹo trên người ta.\""
+  },
+  {
+    "start": 33514,
+    "end": 33595,
+    "speaker": "La Lâm",
+    "text": "\"Thằng phế vật chết tiệt, lại dám bắt nạt muội muội Tuyết Nhi của ta, muốn chết!\""
+  },
+  {
+    "start": 33879,
+    "end": 33975,
+    "speaker": "La Lâm",
+    "text": "\"Chỉ bằng một phế vật như ngươi mà cũng muốn cản kiếm của bổn thiếu gia, quả thực là muốn chết!\""
+  },
+  {
+    "start": 34069,
+    "end": 34101,
+    "speaker": "La Lâm",
+    "text": "\"Để ta phế hai tay ngươi trước!\""
+  },
+  {
+    "start": 35682,
+    "end": 35811,
+    "speaker": "La Lâm",
+    "text": "\"Thằng phế vật chết tiệt, chỉ bằng ngươi mà cũng muốn cản kiếm của bổn thiếu gia? Không tự soi gương mà xem mình có đức hạnh gì!\""
+  },
+  {
+    "start": 35926,
+    "end": 35966,
+    "speaker": "La Lâm",
+    "text": "\"Thằng chó chết, xem ngươi trốn đi đâu!\""
+  },
+  {
+    "start": 36217,
+    "end": 36316,
+    "speaker": "La Thiên",
+    "text": "\"Đừng cho lão tử cơ hội sống sót, nếu không lão tử nhất định sẽ đánh cho ngươi tan xương nát thịt!\""
+  },
+  {
+    "start": 36590,
+    "end": 36628,
+    "speaker": "La Lâm",
+    "text": "\"Thằng phế vật chết tiệt, đi chết đi!\""
+  },
+  {
+    "start": 36796,
+    "end": 36899,
+    "speaker": "La Thiên",
+    "text": "\"Có giỏi thì giết chết lão tử đi, nếu không lão tử sẽ khiến ngươi phải trả giá gấp nghìn lần, vạn lần!\""
+  },
+  {
+    "start": 37228,
+    "end": 37239,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Dừng tay!\""
+  },
+  {
+    "start": 37688,
+    "end": 37815,
+    "speaker": "La Lâm",
+    "text": "\"Phế vật thì vẫn là phế vật, thật không biết ngươi sống trên thế giới này còn có ý nghĩa gì? Nếu là ta thì đã sớm đi chết rồi.\""
+  },
+  {
+    "start": 37816,
+    "end": 37825,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"La Lâm!\""
+  },
+  {
+    "start": 37861,
+    "end": 37919,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Hắn cũng là người, xin ngươi hãy tôn trọng hắn một chút.\""
+  },
+  {
+    "start": 37985,
+    "end": 38049,
+    "speaker": "La Lâm",
+    "text": "\"Hắn là người sao? Trong mắt ta hắn còn không bằng một con chó.\""
+  },
+  {
+    "start": 38050,
+    "end": 38326,
+    "speaker": "La Lâm",
+    "text": "\"Muội muội Tuyết Nhi, ngươi không biết đấy thôi. Hắn chính là phế vật lớn nhất của La gia, không đúng, là của cả Ngọc Sơn thành. Chính là phế vật này làm mất hết mặt mũi La gia. Đang giữa mặt tất cả mọi người trong toàn thành mà bị một tên ăn mày đánh cho không đứng dậy nổi.\""
+  },
+  {
+    "start": 38327,
+    "end": 38362,
+    "speaker": "La Lâm",
+    "text": "\"Nếu là ta thì đã sớm đi chết rồi!\""
+  },
+  {
+    "start": 39495,
+    "end": 39675,
+    "speaker": "La Thiên",
+    "text": "\"Cái gia tộc chó má gì thế này, lão tử đọc vô số tiểu thuyết, mà chưa từng thấy gia tộc nào ác độc như vậy. Cứ chờ đấy, chỉ cần để ta sống sót, lão tử nhất định sẽ đòi lại tất cả!\""
+  },
+  {
+    "start": 39716,
+    "end": 39740,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Hắn chính là La Thiên?\""
+  },
+  {
+    "start": 39741,
+    "end": 39783,
+    "speaker": "La Lâm",
+    "text": "\"Đúng! Hắn chính là đại phế vật La Thiên.\""
+  },
+  {
+    "start": 39806,
+    "end": 39830,
+    "speaker": "La Lâm",
+    "text": "\"Muội muội Tuyết Nhi...\""
+  },
+  {
+    "start": 39998,
+    "end": 40010,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Đau không?\""
+  },
+  {
+    "start": 40011,
+    "end": 40017,
+    "speaker": "La Thiên",
+    "text": "\"Ách?\""
+  },
+  {
+    "start": 40169,
+    "end": 40181,
+    "speaker": "La Thiên",
+    "text": "\"Không đau.\""
+  },
+  {
+    "start": 40569,
+    "end": 40686,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Ngươi không phải vẫn muốn ta luyện kiếm cùng ngươi sao? Ngươi hôm nay tha cho hắn, ta đồng ý luyện kiếm cùng ngươi.\""
+  },
+  {
+    "start": 40687,
+    "end": 40696,
+    "speaker": "La Lâm",
+    "text": "\"Cái gì?\""
+  },
+  {
+    "start": 40741,
+    "end": 40762,
+    "speaker": "La Lâm",
+    "text": "\"Ngươi nói thật sao?\""
+  },
+  {
+    "start": 40784,
+    "end": 40852,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"Chỉ cần ngươi đồng ý từ nay về sau không được tìm hắn gây rắc rối.\""
+  },
+  {
+    "start": 40908,
+    "end": 41016,
+    "speaker": "La Lâm",
+    "text": "\"Chỉ cần ngươi đồng ý đi cùng ta luyện kiếm, ta làm sao lại đi gây khó dễ cho một tên phế vật chứ, ha ha...\""
+  },
+  {
+    "start": 41139,
+    "end": 41286,
+    "speaker": "La Lâm",
+    "text": "\"Ta không tìm hắn gây rắc rối, cũng không có nghĩa là ta không thể phái người tìm hắn gây rắc rối, hắn cái phế vật này sớm muộn gì cũng phải chết!\""
+  },
+  {
+    "start": 41458,
+    "end": 41517,
+    "speaker": "Lý Tuyết Nhi",
+    "text": "\"La Thiên ca ca, huynh thật sự không nhớ rõ Tuyết Nhi sao?\""
+  },
+  {
+    "start": 41683,
+    "end": 41729,
+    "speaker": "La Lâm",
+    "text": "\"Thằng chó chết, hôm nay coi như mày may mắn.\""
+  },
+  {
+    "start": 41869,
+    "end": 41943,
+    "speaker": "La Thiên",
+    "text": "\"Nàng là ai nhỉ, cảm giác rất quen thuộc, thế nhưng lại không thể nhớ ra.\""
+  },
+  {
+    "start": 41944,
+    "end": 41956,
+    "speaker": "La Thiên",
+    "text": "\"Thôi được!\""
+  },
+  {
+    "start": 41957,
+    "end": 42019,
+    "speaker": "La Thiên",
+    "text": "\"Nghĩ nhiều cũng vô dụng, bây giờ việc cấp bách là thăng cấp!\""
+  }
+]

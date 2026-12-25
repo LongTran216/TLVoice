@@ -1,0 +1,3 @@
+# RC469 — Compact AI Review Workspace
+
+Base: RC468. Three presets (4/6, 40/12, 100/12 request budget / max targets), custom mode when manual values change, collapsed service controls, checkpoint and optional cross-chapter identity retained. Managed result reports completed targets, accepted role changes, calls, cached calls, remaining groups and elapsed wall time; second-pass progress reports the actual stage. Presets vary budget and grouping, not model reasoning depth. No additional models or dependencies. No model installation or inference tested in this environment. PySide6 absent, so GUI, Windows DPI and live model benchmarks remain unverified. Subtitle AI integration is deferred, not claimed. Regression suite tests/test_rc4*.py: 683 passed. Python syntax checked.

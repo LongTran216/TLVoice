@@ -1,0 +1,2 @@
+# Narrative memory regression reconciliation
+Three legacy history tests failed because their mock providers cited only distant narration for some targets. The current local ownership scope rejects these citations. Update mock responses to include the adjacent narration; retain the remote name citation in the disagreement test. Add a negative regression proving distant-only citations cannot create agreements or memory. No production validator changes, no claim of improved model accuracy. Focused suite: 56 passed. Windows GUI and actual model benchmarks not run.

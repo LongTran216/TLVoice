@@ -1,0 +1,7 @@
+# RC463 – Direct Evidence Arbitration (partial candidate)
+
+Prevent the paragraph subject carry-over heuristic from creating false conflicts when a consecutive quote has a different independent named postposed speech tag. Lazily construct a text-only identity index, reuse existing explicit_post grammar, and defer to the existing explicit-evidence pass. No override of existing confirmed/manual/imported assignments; genuine opposing explicit anchors remain conflicts. Scope is this particular carry-over path, not global conflict arbitration.
+
+Validation: 630 selected RC4xx tests passed (6 new), 5.30 s. Four corpora (2,179,689 characters; 17,606 segments) reconstructed exactly. Against saved RC462 output, all spans/kinds unchanged, two pending conflicts now suggested Phùng Lôi (offsets 383305 and 591523 in Bất Bại Thăng Cấp 1); all other identities/methods unchanged. Counts including special content: 71/275/569/946 vs 71/275/569/944, total 1861 vs 1859. Character suggestions in fourth corpus 662/2660; unresolved 1998. These two examples have explicit post-tags, not independently labeled gold data. One run 0.516/1.156/1.881/1.512 s, total 5.065 s; no controlled performance claim.
+
+Remaining: global evidence ranking and audit, 118 adjacency cases, unified presence, general semantic analysis, independently labeled evaluation, full suite and Windows/DPI/CPU/RAM/media acceptance. No dependency or model changes. Corpus text excluded from source archive.

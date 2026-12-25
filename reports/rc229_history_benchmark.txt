@@ -1,0 +1,4 @@
+Linux-6.18.64-x86_64-with-glibc2.41 3.13.5
+500 synthetic queued rows, local temporary SQLite WAL, 7 iterations, same database; median wall clock; not end-to-end AI benchmark
+RC228 median_ms 133.082 samples_ms [131.337, 136.181, 132.816, 133.082, 132.167, 157.265, 135.064]
+RC229 median_ms 2.606 samples_ms [2.79, 2.53, 2.543, 2.953, 2.606, 2.539, 2.744]

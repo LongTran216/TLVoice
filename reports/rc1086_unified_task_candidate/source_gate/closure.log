@@ -1,0 +1,13 @@
+test_lock_required_for_build_and_offline_install (test_rc1086_closure.AcceptanceTests.test_lock_required_for_build_and_offline_install) ... ok
+test_manifest_rescan_is_explicit_and_typed (test_rc1086_closure.AcceptanceTests.test_manifest_rescan_is_explicit_and_typed) ... ok
+test_source_gate_does_not_promote_skips (test_rc1086_closure.AcceptanceTests.test_source_gate_does_not_promote_skips) ... ok
+test_generator_does_not_bypass_raw_audio_guard (test_rc1086_closure.CoreTests.test_generator_does_not_bypass_raw_audio_guard) ... ok
+test_malformed_core_returns_unknown (test_rc1086_closure.CoreTests.test_malformed_core_returns_unknown) ... ok
+test_empty_touching_and_reversed (test_rc1086_closure.CoverageTests.test_empty_touching_and_reversed) ... ok
+test_malformed_map_is_not_acoustic_evidence (test_rc1086_closure.CoverageTests.test_malformed_map_is_not_acoustic_evidence) ... ok
+test_prefix_exact_parity_random (test_rc1086_closure.CoverageTests.test_prefix_exact_parity_random) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.038s
+
+OK

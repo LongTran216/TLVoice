@@ -1,0 +1,8 @@
+{
+  "NhanVatA": {
+    "neutral": "NhanVatA_BinhThuong",
+    "angry": "NhanVatA_TucGian",
+    "sad": "NhanVatA_Buon",
+    "happy": "NhanVatA_Vui"
+  }
+}

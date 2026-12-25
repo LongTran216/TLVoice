@@ -1,0 +1,87 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "source_preserved": true,
+  "model_inference": false,
+  "accuracy_measured": false,
+  "L": {
+    "segments": 5949,
+    "dialogue_and_thought": 2660,
+    "unknown": 1865,
+    "author_run": 5,
+    "eligible": 2379,
+    "groups": 251,
+    "parse_seconds_single_run": 3.17
+  },
+  "M": {
+    "segments": 5949,
+    "dialogue_and_thought": 2660,
+    "unknown": 1862,
+    "author_run": 5,
+    "eligible": 2379,
+    "groups": 254,
+    "parse_seconds_single_run": 3.177
+  },
+  "planning": {
+    "L": {
+      "8192": {
+        "groups": 251,
+        "targets": 2379,
+        "runs": 560,
+        "split_runs": 45,
+        "runs_with_context_omission": 0
+      },
+      "4096": {
+        "groups": 675,
+        "targets": 2379,
+        "runs": 560,
+        "split_runs": 164,
+        "runs_with_context_omission": 8
+      }
+    },
+    "M": {
+      "8192": {
+        "groups": 254,
+        "targets": 2379,
+        "runs": 560,
+        "split_runs": 2,
+        "runs_with_context_omission": 0
+      },
+      "4096": {
+        "groups": 725,
+        "targets": 2379,
+        "runs": 560,
+        "split_runs": 23,
+        "runs_with_context_omission": 4
+      }
+    }
+  },
+  "anonymous_provider_simulation": {
+    "L": {
+      "candidates": 2,
+      "accepted": 2,
+      "completed_targets": 2379
+    },
+    "M": {
+      "candidates": 4,
+      "accepted": 4,
+      "completed_targets": 2379
+    }
+  },
+  "changes_summary": {
+    "withdrawn": 0,
+    "new_proposals": 3,
+    "different_named": 0
+  },
+  "assistant_reference_unverified": {
+    "L": {
+      "match": 49,
+      "unknown": 40
+    },
+    "M": {
+      "match": 52,
+      "unknown": 37
+    }
+  },
+  "targeted_tests_passed": 446
+}

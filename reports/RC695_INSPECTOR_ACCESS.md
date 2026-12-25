@@ -1,0 +1,3 @@
+# RC695 – Inspector Access and Layout
+Based on RC694. All inspector scroll areas now permit horizontal overflow as a fallback; typography and track layouts enforce content minimum sizes. Removed the typography scroll minimum height and timecode field maximum widths; reduced inspector explicit minimum width from 280 to 240 logical pixels. Initialize the track action before the first volume refresh. No ASR/TTS or Timeline algorithm change.
+Validation: RC690–695 selected regression: 19 passed, 2 skipped. New tests are source/AST checks, not rendered GUI. Windows DPI and actual Qt geometry remain unverified. No full regression or model benchmark.

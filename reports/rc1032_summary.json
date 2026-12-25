@@ -1,0 +1,62 @@
+{
+  "version": "18.0.214rc1032",
+  "groups": [
+    {
+      "group": 1,
+      "files": 38,
+      "tests": 250,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": 2,
+      "files": 22,
+      "tests": 168,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": 3,
+      "files": 22,
+      "tests": 130,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": 4,
+      "files": 22,
+      "tests": 129,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": 5,
+      "files": 22,
+      "tests": 74,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": 6,
+      "files": 19,
+      "tests": 111,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "group": 7,
+      "files": 8,
+      "tests": 136,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "passed": 998,
+  "unique_files": 153,
+  "source_python_ast": 459,
+  "new_tests": 19,
+  "old_ab_passed": 3,
+  "old_ab_failed": 16,
+  "new_ab_passed": 19,
+  "scope": "Linux/Python 3.13, synthetic PCM and simulated VAD; no Windows or real-model certification"
+}

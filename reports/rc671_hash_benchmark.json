@@ -1,0 +1,33 @@
+{
+  "source_bytes": 134217728,
+  "lookups": 3,
+  "baseline": {
+    "seconds": [
+      0.084057,
+      0.083596,
+      0.084391
+    ],
+    "full_hash_bytes": 402653184,
+    "hits": [
+      false,
+      false,
+      false
+    ],
+    "sha256": "413841f1bc5fa31e618e6ac06edd7434db17740dcc89c2052a2aee3fe91032a7"
+  },
+  "rc671": {
+    "seconds": [
+      0.083859,
+      5.4e-05,
+      4.2e-05
+    ],
+    "full_hash_bytes": 134217728,
+    "hits": [
+      false,
+      true,
+      true
+    ],
+    "sha256": "413841f1bc5fa31e618e6ac06edd7434db17740dcc89c2052a2aee3fe91032a7"
+  },
+  "scope": "synthetic binary input; Linux; hash stage only; warm OS cache possible"
+}

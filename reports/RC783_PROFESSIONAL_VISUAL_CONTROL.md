@@ -1,0 +1,3 @@
+# RC783 – Professional Visual Control (caption fit)
+Shared portrait horizontal caption fitting chooses largest estimated fitting size in 16–120 range, preserving words, explicit breaks and karaoke timing. ASS per-event font override and both preview paths share fitting and placement; original project font remains unchanged. Autonomous checkpoint revision 783.
+63 targeted tests passed; actual FFmpeg/libass pixel bounds tested for a long English sample, 100 → 31 ASS units, 15 lines. Not proof for every font, effect or language. Oversized content at minimum size is retained and marked overflow by the helper; no UI warning yet. No direct resize handles, live blur, target size or Qt/Windows acceptance in this release. No full regression.

@@ -1,0 +1,4 @@
+......BENCH 400019 400019 {'crf': 22, 'baseline_ssim': 0.962874, 'candidate_ssim': 0.959732, 'sample_savings': 0.32642972655101443, 'sample_seconds': 2.0}
+.ACCEPTED 279305 254290 {'crf': 26, 'baseline_ssim': 0.9981, 'candidate_ssim': 0.997193, 'sample_savings': 0.18658552955389507, 'sample_seconds': 2.0}
+..............................
+37 passed in 29.42s

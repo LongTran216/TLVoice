@@ -1,0 +1,200 @@
+[
+  {
+    "scenario": "complete",
+    "rc1049": {
+      "status": "passed",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "junit.xml"
+    },
+    "rc1050": {
+      "status": "passed",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "junit.xml",
+      "execution_evidence": {
+        "report": "execution.json",
+        "planned_files": 2,
+        "collected_files": 2,
+        "passed_files": 2,
+        "missing_files": [],
+        "collected_tests": 2,
+        "passed_tests": 2,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    "worker_stdout": "..                                                                       [100%]\n2 passed in 0.01s\n"
+  },
+  {
+    "scenario": "silent_file_omission",
+    "rc1049": {
+      "status": "passed",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "junit.xml"
+    },
+    "rc1050": {
+      "status": "incomplete",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "junit.xml",
+      "execution_evidence": {
+        "report": "execution.json",
+        "planned_files": 2,
+        "collected_files": 1,
+        "passed_files": 1,
+        "missing_files": [
+          "tests/test_b.py"
+        ],
+        "collected_tests": 1,
+        "passed_tests": 1,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      },
+      "execution_error": "Incomplete collection or execution evidence"
+    },
+    "worker_stdout": ".                                                                        [100%]\n1 passed in 0.01s\n"
+  },
+  {
+    "scenario": "deselected",
+    "rc1049": {
+      "status": "passed",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "junit.xml"
+    },
+    "rc1050": {
+      "status": "incomplete",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "junit.xml",
+      "execution_evidence": {
+        "report": "execution.json",
+        "planned_files": 2,
+        "collected_files": 1,
+        "passed_files": 1,
+        "missing_files": [
+          "tests/test_b.py"
+        ],
+        "collected_tests": 1,
+        "passed_tests": 1,
+        "deselected": 1,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      },
+      "execution_error": "Incomplete collection or execution evidence"
+    },
+    "worker_stdout": ".                                                                        [100%]\n1 passed, 1 deselected in 0.01s\n"
+  },
+  {
+    "scenario": "module_skip",
+    "rc1049": {
+      "status": "incomplete",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "junit": "junit.xml"
+    },
+    "rc1050": {
+      "status": "incomplete",
+      "exit_code": 0,
+      "junit_counts": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 1
+      },
+      "junit": "junit.xml",
+      "execution_evidence": {
+        "report": "execution.json",
+        "planned_files": 2,
+        "collected_files": 1,
+        "passed_files": 1,
+        "missing_files": [
+          "tests/test_b.py"
+        ],
+        "collected_tests": 1,
+        "passed_tests": 1,
+        "deselected": 0,
+        "collection_errors": 1,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      },
+      "execution_error": "Incomplete collection or execution evidence"
+    },
+    "worker_stdout": ".                                                                        [100%]\n1 passed, 1 skipped in 0.01s\n"
+  },
+  {
+    "scenario": "teardown_failure",
+    "rc1049": {
+      "status": "failed",
+      "exit_code": 1,
+      "evidence_error": "Missing or invalid JUnit evidence"
+    },
+    "rc1050": {
+      "status": "failed",
+      "exit_code": 1,
+      "evidence_error": "Missing or invalid JUnit evidence",
+      "execution_evidence": {
+        "report": "execution.json",
+        "planned_files": 2,
+        "collected_files": 2,
+        "passed_files": 1,
+        "missing_files": [],
+        "collected_tests": 2,
+        "passed_tests": 1,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 1
+      },
+      "execution_error": "Incomplete collection or execution evidence"
+    },
+    "worker_stdout": "..E                                                                      [100%]\n==================================== ERRORS ====================================\n_________________________ ERROR at teardown of test_b __________________________\n\n    @pytest.fixture\n    def f():\n     yield\n>    assert False\nE    assert False\n\ntests/test_b.py:5: AssertionError\n=========================== short test summary info ============================\nERROR tests/test_b.py::test_b - assert False\n2 passed, 1 error in 0.03s\n"
+  }
+]

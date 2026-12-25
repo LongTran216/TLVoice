@@ -1,0 +1,5 @@
+# RC988 – Tái sử dụng chứng cứ ASR một phần
+
+Cụm có PCM float32, bố cục tương đối, ngôn ngữ chỉ định, beam và patience giống hệt trong cùng tác vụ/model có thể dùng lại chứng cứ ASR hợp lệ về cấu trúc dù chỉ một phần được chấp nhận hoặc tất cả bị từ chối. Không lưu kết quả lỗi cấu trúc, không dùng cho ngôn ngữ auto. Mọi lần cache hit vẫn chạy lại cổng chất lượng và ánh xạ timecode; vùng chưa giải quyết vẫn cần phục hồi, phương án âm thanh khác vẫn suy luận riêng. Cache giữ giới hạn 1 MiB/8 mục như cũ. Thống kê exact_partial_decode_hits đếm hit có hàng ASR nhưng chưa đủ vùng chấp nhận.
+
+Đối chứng giả lập: hai cụm 24,6 giây giống hệt, mỗi cụm chỉ nhận một vùng: 2→1 lần gọi, tránh 24,6 giây audio đầu vào; với đối chứng thay đổi âm thanh 3→2 lần, 4 câu đầu ra giống nhau. Không suy rộng ra tốc độ model thật. Chính sách giả định cùng cấu hình/model cho kết quả xác định như cache hiện có. Hồi quy 90 bài trước kiểm thử bổ sung; nhóm trực tiếp cuối 15 bài, có trùng lặp. Chưa nghiệm thu toàn bộ suite, Windows/Qt, WER hay RAM model thật.

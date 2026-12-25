@@ -1,0 +1,279 @@
+....................................FFFFFFFF...s.FF..................... [ 37%]
+........................................................................ [ 74%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+________________ test_direct_scope_obeys_gui_cross_process_gate ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_direct_scope_obeys_gui_cr0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f06cc730>
+
+    def test_direct_scope_obeys_gui_cross_process_gate(tmp_path,monkeypatch):
+        from vnvoice import config
+        from vnvoice.process_admission import parent_admission, AdmissionBusy
+        monkeypatch.setattr(config,'DATA_DIR',tmp_path)
+        env=dict(os.environ,VNVOICE_DATA_DIR=str(tmp_path))
+        code='''from vnvoice.config import DATA_DIR
+    from vnvoice.process_admission import parent_admission, AdmissionBusy
+    try:
+        with parent_admission(DATA_DIR): pass
+    except AdmissionBusy: raise SystemExit(7)
+    '''
+        with resources.model_scope(task='test'):
+            child=subprocess.run([sys.executable,'-c',code],env=env,timeout=10)
+>           assert child.returncode==7
+E           AssertionError: assert 1 == 7
+E            +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', 'from vnvoice.config import DATA_DIR\nfrom vnvoice.process_admi...sionBusy\ntry:\n    with parent_admission(DATA_DIR): pass\nexcept AdmissionBusy: raise SystemExit(7)\n'], returncode=1).returncode
+
+tests/test_rc236_completion.py:162: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from vnvoice.config import DATA_DIR
+ModuleNotFoundError: No module named 'vnvoice'
+__________ test_delegated_worker_blocks_new_owner_after_parent_crash ___________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_delegated_worker_blocks_n0')
+
+    def test_delegated_worker_blocks_new_owner_after_parent_crash(tmp_path):
+        """Real OS processes; no AI engines. Simulate abrupt termination of parent."""
+        env=dict(os.environ,VNVOICE_DATA_DIR=str(tmp_path))
+        worker = '''import json,time,sys
+    from pathlib import Path
+    from vnvoice.process_admission import child_admission
+    p=Path(sys.argv[1]); ticket=json.loads(p.read_text())
+    with child_admission(ticket):
+        p.with_name('ready').write_text('ready'); time.sleep(30)
+    '''
+        supervisor = '''import json,os,subprocess,sys,time
+    from pathlib import Path
+    from vnvoice.config import DATA_DIR
+    from vnvoice.process_admission import parent_admission,worker_ticket
+    with parent_admission(DATA_DIR):
+        p=DATA_DIR/'ticket.json'; p.write_text(json.dumps(worker_ticket()))
+        child=subprocess.Popen([sys.executable,'-c',sys.argv[1],str(p)])
+        limit=time.monotonic()+8
+        while not (DATA_DIR/'ready').exists() and time.monotonic()<limit: time.sleep(.02)
+        if not (DATA_DIR/'ready').exists(): child.kill(); raise SystemExit(8)
+        os._exit(0)
+    '''
+        parent=subprocess.Popen([sys.executable,'-c',supervisor,worker],env=env)
+        try:
+>           assert parent.wait(timeout=15)==0
+E           assert 1 == 0
+E            +  where 1 = wait(timeout=15)
+E            +    where wait = <Popen: returncode: 1 args: ['/opt/pyvenv/bin/python', '-c', "import json,os...>.wait
+
+tests/test_rc236_completion.py:190: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 3, in <module>
+    from vnvoice.config import DATA_DIR
+ModuleNotFoundError: No module named 'vnvoice'
+__________________ test_real_abrupt_exit_and_restart[copy-71] __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f070b800>
+mode = 'copy', code = 71
+
+    @pytest.mark.parametrize('mode,code', [('copy',71),('publish',72),('committed',73)])
+    def test_real_abrupt_exit_and_restart(tmp_path,monkeypatch,mode,code):
+        from vnvoice import library_transaction as j
+        db,prefs,old,new=_fixture(tmp_path,monkeypatch)
+        env=dict(os.environ, VNVOICE_DATA_DIR=str(tmp_path))
+        proc=subprocess.run([sys.executable,'-c',CRASH,str(tmp_path),mode],env=env,timeout=20)
+>       assert proc.returncode==code
+E       assert 1 == 71
+E        +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...oice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest0', 'copy'], returncode=1).returncode
+
+tests/test_rc236_hardening.py:60: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from vnvoice import db, preferences, library_transaction as j
+ModuleNotFoundError: No module named 'vnvoice'
+________________ test_real_abrupt_exit_and_restart[publish-72] _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f07102d0>
+mode = 'publish', code = 72
+
+    @pytest.mark.parametrize('mode,code', [('copy',71),('publish',72),('committed',73)])
+    def test_real_abrupt_exit_and_restart(tmp_path,monkeypatch,mode,code):
+        from vnvoice import library_transaction as j
+        db,prefs,old,new=_fixture(tmp_path,monkeypatch)
+        env=dict(os.environ, VNVOICE_DATA_DIR=str(tmp_path))
+        proc=subprocess.run([sys.executable,'-c',CRASH,str(tmp_path),mode],env=env,timeout=20)
+>       assert proc.returncode==code
+E       assert 1 == 72
+E        +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...e_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest1', 'publish'], returncode=1).returncode
+
+tests/test_rc236_hardening.py:60: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from vnvoice import db, preferences, library_transaction as j
+ModuleNotFoundError: No module named 'vnvoice'
+_______________ test_real_abrupt_exit_and_restart[committed-73] ________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f0713e30>
+mode = 'committed', code = 73
+
+    @pytest.mark.parametrize('mode,code', [('copy',71),('publish',72),('committed',73)])
+    def test_real_abrupt_exit_and_restart(tmp_path,monkeypatch,mode,code):
+        from vnvoice import library_transaction as j
+        db,prefs,old,new=_fixture(tmp_path,monkeypatch)
+        env=dict(os.environ, VNVOICE_DATA_DIR=str(tmp_path))
+        proc=subprocess.run([sys.executable,'-c',CRASH,str(tmp_path),mode],env=env,timeout=20)
+>       assert proc.returncode==code
+E       assert 1 == 73
+E        +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest2', 'committed'], returncode=1).returncode
+
+tests/test_rc236_hardening.py:60: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from vnvoice import db, preferences, library_transaction as j
+ModuleNotFoundError: No module named 'vnvoice'
+_________ test_recovery_preserves_replaced_file_and_registered_target __________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_recovery_preserves_replac0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f4515fd0>
+
+    def test_recovery_preserves_replaced_file_and_registered_target(tmp_path,monkeypatch):
+        from vnvoice import library_transaction as j
+        db,prefs,old,new=_fixture(tmp_path,monkeypatch)
+        env=dict(os.environ,VNVOICE_DATA_DIR=str(tmp_path))
+>       assert subprocess.run([sys.executable,'-c',CRASH,str(tmp_path),'publish'],env=env,timeout=20).returncode==72
+E       assert 1 == 72
+E        +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...e_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_recovery_preserves_replac0', 'publish'], returncode=1).returncode
+E        +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...e_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_recovery_preserves_replac0', 'publish'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...ferences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_recovery_preserves_replac0', 'publish'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+E        +      where <function run at 0x7f030a69c040> = subprocess.run
+
+tests/test_rc236_hardening.py:81: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from vnvoice import db, preferences, library_transaction as j
+ModuleNotFoundError: No module named 'vnvoice'
+_______ test_settings_conflict_never_overwrites_and_explicit_resolution ________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_settings_conflict_never_o0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f06a6550>
+
+    def test_settings_conflict_never_overwrites_and_explicit_resolution(tmp_path,monkeypatch):
+        from vnvoice import library_transaction as j
+        db,prefs,old,new=_fixture(tmp_path,monkeypatch)
+        env=dict(os.environ,VNVOICE_DATA_DIR=str(tmp_path))
+>       assert subprocess.run([sys.executable,'-c',CRASH,str(tmp_path),'committed'],env=env,timeout=20).returncode==73
+E       assert 1 == 73
+E        +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_settings_conflict_never_o0', 'committed'], returncode=1).returncode
+E        +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_settings_conflict_never_o0', 'committed'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...rences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_settings_conflict_never_o0', 'committed'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+E        +      where <function run at 0x7f030a69c040> = subprocess.run
+
+tests/test_rc236_hardening.py:94: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from vnvoice import db, preferences, library_transaction as j
+ModuleNotFoundError: No module named 'vnvoice'
+____________________ test_offline_destination_keeps_intent _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_offline_destination_keeps0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f06f4bd0>
+
+    def test_offline_destination_keeps_intent(tmp_path,monkeypatch):
+        from vnvoice import library_transaction as j
+        db,prefs,old,new=_fixture(tmp_path,monkeypatch)
+        env=dict(os.environ,VNVOICE_DATA_DIR=str(tmp_path))
+>       assert subprocess.run([sys.executable,'-c',CRASH,str(tmp_path),'copy'],env=env,timeout=20).returncode==71
+E       assert 1 == 71
+E        +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...oice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_offline_destination_keeps0', 'copy'], returncode=1).returncode
+E        +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...oice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_offline_destination_keeps0', 'copy'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...preferences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_offline_destination_keeps0', 'copy'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+E        +      where <function run at 0x7f030a69c040> = subprocess.run
+
+tests/test_rc236_hardening.py:109: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from vnvoice import db, preferences, library_transaction as j
+ModuleNotFoundError: No module named 'vnvoice'
+___ test_missing_committed_copy_is_repaired_only_from_verified_bytes[False] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f2f52c80>
+source_changed = False
+
+    @pytest.mark.parametrize('source_changed',[False,True])
+    def test_missing_committed_copy_is_repaired_only_from_verified_bytes(tmp_path,monkeypatch,source_changed):
+        from vnvoice import library_transaction as j
+        db,prefs,old,new=_fixture(tmp_path,monkeypatch)
+        env=dict(os.environ,VNVOICE_DATA_DIR=str(tmp_path))
+>       assert subprocess.run([sys.executable,'-c',CRASH,str(tmp_path),'committed'],env=env,timeout=20).returncode==73
+E       assert 1 == 73
+E        +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is0', 'committed'], returncode=1).returncode
+E        +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is0', 'committed'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...rences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is0', 'committed'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+E        +      where <function run at 0x7f030a69c040> = subprocess.run
+
+tests/test_rc236_hardening.py:199: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from vnvoice import db, preferences, library_transaction as j
+ModuleNotFoundError: No module named 'vnvoice'
+____ test_missing_committed_copy_is_repaired_only_from_verified_bytes[True] ____
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f02f4947770>
+source_changed = True
+
+    @pytest.mark.parametrize('source_changed',[False,True])
+    def test_missing_committed_copy_is_repaired_only_from_verified_bytes(tmp_path,monkeypatch,source_changed):
+        from vnvoice import library_transaction as j
+        db,prefs,old,new=_fixture(tmp_path,monkeypatch)
+        env=dict(os.environ,VNVOICE_DATA_DIR=str(tmp_path))
+>       assert subprocess.run([sys.executable,'-c',CRASH,str(tmp_path),'committed'],env=env,timeout=20).returncode==73
+E       assert 1 == 73
+E        +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is1', 'committed'], returncode=1).returncode
+E        +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is1', 'committed'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...rences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is1', 'committed'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+E        +      where <function run at 0x7f030a69c040> = subprocess.run
+
+tests/test_rc236_hardening.py:199: AssertionError
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from vnvoice import db, preferences, library_transaction as j
+ModuleNotFoundError: No module named 'vnvoice'
+=========================== short test summary info ============================
+FAILED tests/test_rc236_completion.py::test_direct_scope_obeys_gui_cross_process_gate - AssertionError: assert 1 == 7
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', 'from vnvoice.config import DATA_DIR\nfrom vnvoice.process_admi...sionBusy\ntry:\n    with parent_admission(DATA_DIR): pass\nexcept AdmissionBusy: raise SystemExit(7)\n'], returncode=1).returncode
+FAILED tests/test_rc236_completion.py::test_delegated_worker_blocks_new_owner_after_parent_crash - assert 1 == 0
+ +  where 1 = wait(timeout=15)
+ +    where wait = <Popen: returncode: 1 args: ['/opt/pyvenv/bin/python', '-c', "import json,os...>.wait
+FAILED tests/test_rc236_hardening.py::test_real_abrupt_exit_and_restart[copy-71] - assert 1 == 71
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...oice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest0', 'copy'], returncode=1).returncode
+FAILED tests/test_rc236_hardening.py::test_real_abrupt_exit_and_restart[publish-72] - assert 1 == 72
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...e_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest1', 'publish'], returncode=1).returncode
+FAILED tests/test_rc236_hardening.py::test_real_abrupt_exit_and_restart[committed-73] - assert 1 == 73
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_real_abrupt_exit_and_rest2', 'committed'], returncode=1).returncode
+FAILED tests/test_rc236_hardening.py::test_recovery_preserves_replaced_file_and_registered_target - assert 1 == 72
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...e_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_recovery_preserves_replac0', 'publish'], returncode=1).returncode
+ +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...e_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_recovery_preserves_replac0', 'publish'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...ferences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_recovery_preserves_replac0', 'publish'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+ +      where <function run at 0x7f030a69c040> = subprocess.run
+FAILED tests/test_rc236_hardening.py::test_settings_conflict_never_overwrites_and_explicit_resolution - assert 1 == 73
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_settings_conflict_never_o0', 'committed'], returncode=1).returncode
+ +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_settings_conflict_never_o0', 'committed'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...rences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_settings_conflict_never_o0', 'committed'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+ +      where <function run at 0x7f030a69c040> = subprocess.run
+FAILED tests/test_rc236_hardening.py::test_offline_destination_keeps_intent - assert 1 == 71
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...oice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_offline_destination_keeps0', 'copy'], returncode=1).returncode
+ +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...oice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_offline_destination_keeps0', 'copy'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...preferences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_offline_destination_keeps0', 'copy'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+ +      where <function run at 0x7f030a69c040> = subprocess.run
+FAILED tests/test_rc236_hardening.py::test_missing_committed_copy_is_repaired_only_from_verified_bytes[False] - assert 1 == 73
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is0', 'committed'], returncode=1).returncode
+ +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is0', 'committed'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...rences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is0', 'committed'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+ +      where <function run at 0x7f030a69c040> = subprocess.run
+FAILED tests/test_rc236_hardening.py::test_missing_committed_copy_is_repaired_only_from_verified_bytes[True] - assert 1 == 73
+ +  where 1 = CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is1', 'committed'], returncode=1).returncode
+ +    where CompletedProcess(args=['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import...dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is1', 'committed'], returncode=1) = <function run at 0x7f030a69c040>(['/opt/pyvenv/bin/python', '-c', "\nimport os,sys\nfrom pathlib import Path\nfrom vnvoice import db, preferences, libr...rences={'voice_dir':str(root/'new')})\n", '/tmp/pytest-of-root/pytest-79/test_missing_committed_copy_is1', 'committed'], env={'ACE_TOOLS_FEATURE_SET': 'chatgpt-applied', 'ALL_PROXY': '', 'BIN_APPLY_PATCH': '/opt/apply_patch/bin', 'CDP_PORT': '9222', ...}, timeout=20)
+ +      where <function run at 0x7f030a69c040> = subprocess.run
+10 failed, 183 passed, 1 skipped in 20.38s

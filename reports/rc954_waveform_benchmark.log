@@ -1,0 +1,4 @@
+total=240000 bins=4096 old=0.11890s new=0.05219s speedup=2.278 parity=True
+total=40000 bins=512 old=0.11602s new=0.05129s speedup=2.262 parity=True
+total=4096 bins=4096 old=0.26914s new=0.27167s speedup=0.991 parity=True
+total=12000000 bins=256 old=0.02793s new=0.02007s speedup=1.392 parity=True

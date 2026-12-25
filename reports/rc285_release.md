@@ -1,0 +1,5 @@
+# RC285 – Duration-Aware Dialogue Revision
+- New explicit export of high-risk Vietnamese dubbing cues with estimated duration, available slot, advisory syllable budget, speaker and linked original if valid.
+- External JSON proposal import is read-only. Validates digest (cue metadata, original, rate and mode), exact ID set, duplicates and empty text. Recomputes reflow and estimated speeds with proposed text. Structural audit flags changed numeric tokens and remaining Han characters. No semantic guarantee.
+- Existing subtitle text, audio, timing, casting and caches are not changed. User manually edits accepted proposals. External service use is optional and requires user action; no automatic requests.
+- 82 selected regression tests passed across two runs; static startup guard and compileall passed. No Qt/Windows or real VieNeu inference testing. No voice-specific calibration, integrated AI revision or full regression suite in this release. Last slot still estimated using subtitle end, not probed video. No dependencies added.

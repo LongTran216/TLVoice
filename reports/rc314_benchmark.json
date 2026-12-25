@@ -1,0 +1,17 @@
+{
+  "environment": "same process; synthetic data; no Qt paint time",
+  "geometry_300_repaints": {
+    "rc313_seconds": 0.4948980470001061,
+    "rc314_seconds": 7.01069998285675e-05
+  },
+  "lookup_1000_of_30000_rows": {
+    "rc313_seconds": 0.4421079979999831,
+    "rc314_seconds": 0.00010942499989141652,
+    "index_build_seconds": 0.011147456000117018
+  },
+  "pcm_180s_4096_bins": {
+    "rc313_seconds": 0.041713418999961505,
+    "rc314_seconds": 0.005681417999994665
+  },
+  "outputs_identical": true
+}

@@ -1,0 +1,409 @@
+{
+  "note": "Controlled A/B on real user PCM. Whisper outputs, existing native words and VAD are SCRIPTED\nto isolate boundary conflict admission and retry-policy behavior, not actual ASR accuracy.",
+  "source_wav_sha256": "e8961903f4203a88bbe5675f39121d3b1bbed3a1ba5cf98802c52ca6229bbfc0",
+  "results": {
+    "baseline": {
+      "cases": [
+        {
+          "name": "clear_anchors",
+          "expected": true,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 10,
+          "source_pcm_sha256": "bda781d5dbf8e8bec360da088688c11983e2fca0038a1e9086258cb9621635d5"
+        },
+        {
+          "name": "wrong_left_context",
+          "expected": false,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 29,
+          "source_pcm_sha256": "5ce407c39cb8650c77b4e0d0501a505b28d74e22194bc76975a2b554bb2968df"
+        },
+        {
+          "name": "wrong_right_context",
+          "expected": false,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 48,
+          "source_pcm_sha256": "30f8b11bd792bc14d593b803d26cb34d83317fa57a9b0a0e8f25b6896d1a92c9"
+        },
+        {
+          "name": "wrong_second_view",
+          "expected": false,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 67,
+          "source_pcm_sha256": "f2b415b82751333d529a0e351dcb65bfee596f497bfe99ca2e7d5b739651fd1c"
+        },
+        {
+          "name": "weak_existing_anchor",
+          "expected": true,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 86,
+          "source_pcm_sha256": "942ab440653b661a93f85ece1cf5d7661cac1ed2df80f32c3fdc6d6babcf5ed6"
+        },
+        {
+          "name": "no_complete_anchor",
+          "expected": true,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 105,
+          "source_pcm_sha256": "703b2c5b257b1f593e47c21b9bc5e42da1d84ff1b6513426204b94c77c5347cf"
+        },
+        {
+          "name": "ambiguous_segmentation",
+          "expected": true,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 124,
+          "source_pcm_sha256": "3d91e5821938cd178c058b393e36ffbe4aeb76bbcc865754d24d6d5039095510"
+        },
+        {
+          "name": "timing_disagreement",
+          "expected": false,
+          "inserted": false,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [],
+          "unresolved": [
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "reason": "context_native_unconfirmed",
+              "kind": "gap"
+            }
+          ],
+          "pending": 1,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 143,
+          "source_pcm_sha256": "ed50bb8b0c4137307de79e2cc836d3ab22c95349ee4a23cbc15379d34007c615"
+        },
+        {
+          "name": "budget_exhaustion",
+          "expected": false,
+          "inserted": false,
+          "whisper_calls": 2,
+          "decoded_seconds": 3.2,
+          "recovered": [],
+          "unresolved": [
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "reason": "inference_budget",
+              "kind": "gap"
+            }
+          ],
+          "pending": 1,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 162,
+          "source_pcm_sha256": "0cc6387731015b3793599a15ae23318ddba5c9acd9e5c9f4862c9b5a4258b314"
+        }
+      ],
+      "correct": 6,
+      "true_recovered": 4,
+      "false_recovered": 3,
+      "whisper_calls": 26,
+      "decoded_seconds": 46.400000000000006
+    },
+    "candidate": {
+      "cases": [
+        {
+          "name": "clear_anchors",
+          "expected": true,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 10,
+          "source_pcm_sha256": "bda781d5dbf8e8bec360da088688c11983e2fca0038a1e9086258cb9621635d5"
+        },
+        {
+          "name": "wrong_left_context",
+          "expected": false,
+          "inserted": false,
+          "whisper_calls": 2,
+          "decoded_seconds": 3.2,
+          "recovered": [],
+          "unresolved": [
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "reason": "context_boundary_conflict",
+              "kind": "gap",
+              "boundary": {
+                "compared": 2,
+                "matches": 1,
+                "conflicts": 1,
+                "blocked": true
+              }
+            }
+          ],
+          "pending": 1,
+          "boundary_conflicts": 1,
+          "skipped_confirmations": 1,
+          "source_pcm_start_seconds": 29,
+          "source_pcm_sha256": "5ce407c39cb8650c77b4e0d0501a505b28d74e22194bc76975a2b554bb2968df"
+        },
+        {
+          "name": "wrong_right_context",
+          "expected": false,
+          "inserted": false,
+          "whisper_calls": 2,
+          "decoded_seconds": 3.2,
+          "recovered": [],
+          "unresolved": [
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "reason": "context_boundary_conflict",
+              "kind": "gap",
+              "boundary": {
+                "compared": 2,
+                "matches": 1,
+                "conflicts": 1,
+                "blocked": true
+              }
+            }
+          ],
+          "pending": 1,
+          "boundary_conflicts": 1,
+          "skipped_confirmations": 1,
+          "source_pcm_start_seconds": 48,
+          "source_pcm_sha256": "30f8b11bd792bc14d593b803d26cb34d83317fa57a9b0a0e8f25b6896d1a92c9"
+        },
+        {
+          "name": "wrong_second_view",
+          "expected": false,
+          "inserted": false,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [],
+          "unresolved": [
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "reason": "context_boundary_conflict",
+              "kind": "gap",
+              "boundary": {
+                "compared": 2,
+                "matches": 1,
+                "conflicts": 1,
+                "blocked": true
+              }
+            }
+          ],
+          "pending": 1,
+          "boundary_conflicts": 1,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 67,
+          "source_pcm_sha256": "f2b415b82751333d529a0e351dcb65bfee596f497bfe99ca2e7d5b739651fd1c"
+        },
+        {
+          "name": "weak_existing_anchor",
+          "expected": true,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 86,
+          "source_pcm_sha256": "942ab440653b661a93f85ece1cf5d7661cac1ed2df80f32c3fdc6d6babcf5ed6"
+        },
+        {
+          "name": "no_complete_anchor",
+          "expected": true,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 105,
+          "source_pcm_sha256": "703b2c5b257b1f593e47c21b9bc5e42da1d84ff1b6513426204b94c77c5347cf"
+        },
+        {
+          "name": "ambiguous_segmentation",
+          "expected": true,
+          "inserted": true,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [
+            {
+              "text": "中",
+              "start": 3.05,
+              "end": 3.95
+            }
+          ],
+          "unresolved": [],
+          "pending": 0,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 124,
+          "source_pcm_sha256": "3d91e5821938cd178c058b393e36ffbe4aeb76bbcc865754d24d6d5039095510"
+        },
+        {
+          "name": "timing_disagreement",
+          "expected": false,
+          "inserted": false,
+          "whisper_calls": 3,
+          "decoded_seconds": 5.4,
+          "recovered": [],
+          "unresolved": [
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "reason": "context_native_unconfirmed",
+              "kind": "gap"
+            }
+          ],
+          "pending": 1,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 143,
+          "source_pcm_sha256": "ed50bb8b0c4137307de79e2cc836d3ab22c95349ee4a23cbc15379d34007c615"
+        },
+        {
+          "name": "budget_exhaustion",
+          "expected": false,
+          "inserted": false,
+          "whisper_calls": 2,
+          "decoded_seconds": 3.2,
+          "recovered": [],
+          "unresolved": [
+            {
+              "start": 3.0,
+              "end": 4.0,
+              "reason": "inference_budget",
+              "kind": "gap"
+            }
+          ],
+          "pending": 1,
+          "boundary_conflicts": 0,
+          "skipped_confirmations": 0,
+          "source_pcm_start_seconds": 162,
+          "source_pcm_sha256": "0cc6387731015b3793599a15ae23318ddba5c9acd9e5c9f4862c9b5a4258b314"
+        }
+      ],
+      "correct": 9,
+      "true_recovered": 4,
+      "false_recovered": 0,
+      "whisper_calls": 24,
+      "decoded_seconds": 42.0
+    }
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "scope": "Synthetic 12-second clip, changing uniform backgrounds, two English subtitles, three runs per version, real FFmpeg and Tesseract; no claim for arbitrary video.",
+  "rc564": {
+    "version": "18.0.6rc564",
+    "results": [
+      {
+        "seconds": 0.6383,
+        "calls": 48,
+        "samples": 48,
+        "rows": [
+          {
+            "start_ms": 2000,
+            "end_ms": 4000,
+            "text": "HELLO WORLD",
+            "confidence": 0.96186081,
+            "count": 8,
+            "review": false
+          },
+          {
+            "start_ms": 8000,
+            "end_ms": 8500,
+            "text": "SHORT LINE",
+            "confidence": 0.962390935,
+            "count": 2,
+            "review": false
+          }
+        ]
+      },
+      {
+        "seconds": 0.6851,
+        "calls": 48,
+        "samples": 48,
+        "rows": [
+          {
+            "start_ms": 2000,
+            "end_ms": 4000,
+            "text": "HELLO WORLD",
+            "confidence": 0.96186081,
+            "count": 8,
+            "review": false
+          },
+          {
+            "start_ms": 8000,
+            "end_ms": 8500,
+            "text": "SHORT LINE",
+            "confidence": 0.962390935,
+            "count": 2,
+            "review": false
+          }
+        ]
+      },
+      {
+        "seconds": 0.5994,
+        "calls": 48,
+        "samples": 48,
+        "rows": [
+          {
+            "start_ms": 2000,
+            "end_ms": 4000,
+            "text": "HELLO WORLD",
+            "confidence": 0.96186081,
+            "count": 8,
+            "review": false
+          },
+          {
+            "start_ms": 8000,
+            "end_ms": 8500,
+            "text": "SHORT LINE",
+            "confidence": 0.962390935,
+            "count": 2,
+            "review": false
+          }
+        ]
+      }
+    ]
+  },
+  "rc565": {
+    "version": "18.0.6rc565",
+    "results": [
+      {
+        "seconds": 0.5026,
+        "calls": 10,
+        "samples": 48,
+        "rows": [
+          {
+            "start_ms": 2000,
+            "end_ms": 4000,
+            "text": "HELLO WORLD",
+            "confidence": 0.96186081,
+            "count": 8,
+            "review": false
+          },
+          {
+            "start_ms": 8000,
+            "end_ms": 8500,
+            "text": "SHORT LINE",
+            "confidence": 0.962390935,
+            "count": 2,
+            "review": false
+          }
+        ]
+      },
+      {
+        "seconds": 0.4957,
+        "calls": 10,
+        "samples": 48,
+        "rows": [
+          {
+            "start_ms": 2000,
+            "end_ms": 4000,
+            "text": "HELLO WORLD",
+            "confidence": 0.96186081,
+            "count": 8,
+            "review": false
+          },
+          {
+            "start_ms": 8000,
+            "end_ms": 8500,
+            "text": "SHORT LINE",
+            "confidence": 0.962390935,
+            "count": 2,
+            "review": false
+          }
+        ]
+      },
+      {
+        "seconds": 0.4725,
+        "calls": 10,
+        "samples": 48,
+        "rows": [
+          {
+            "start_ms": 2000,
+            "end_ms": 4000,
+            "text": "HELLO WORLD",
+            "confidence": 0.96186081,
+            "count": 8,
+            "review": false
+          },
+          {
+            "start_ms": 8000,
+            "end_ms": 8500,
+            "text": "SHORT LINE",
+            "confidence": 0.962390935,
+            "count": 2,
+            "review": false
+          }
+        ]
+      }
+    ]
+  },
+  "motion_parity": {
+    "scope": "6-second synthetic moving test pattern; ROI x=0 y=.65 w=1 h=.35; one run per version during full regression; timing not comparable; OCR false positives and imperfect subtitles remain.",
+    "rc564": {
+      "version": "18.0.6rc564",
+      "results": [
+        {
+          "seconds": 0.9263,
+          "calls": 24,
+          "samples": 24,
+          "rows": [
+            {
+              "start_ms": 0,
+              "end_ms": 250,
+              "text": ">",
+              "confidence": 0.33461075,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 250,
+              "end_ms": 500,
+              "text": "-",
+              "confidence": 0.0,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 500,
+              "end_ms": 750,
+              "text": "Bg gs\n—",
+              "confidence": 0.23067394,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 750,
+              "end_ms": 1000,
+              "text": "an",
+              "confidence": 0.29912659,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 1000,
+              "end_ms": 1250,
+              "text": "Sega",
+              "confidence": 0.07085655,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 1500,
+              "end_ms": 1750,
+              "text": "IMOTION TEST",
+              "confidence": 0.483477555,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 1750,
+              "end_ms": 2000,
+              "text": "te VMOLON TEST",
+              "confidence": 0.4887891766666666,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 2250,
+              "end_ms": 2500,
+              "text": "© MOTION TEST",
+              "confidence": 0.6624635833333333,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 3250,
+              "end_ms": 3500,
+              "text": "fe",
+              "confidence": 0.18985558000000002,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 3500,
+              "end_ms": 3750,
+              "text": "3 6\nSoRR. FY.\nae 1 aes",
+              "confidence": 0.3724460371428571,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 3750,
+              "end_ms": 4000,
+              "text": "SS ae",
+              "confidence": 0.160059965,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 4250,
+              "end_ms": 4500,
+              "text": "SHORT",
+              "confidence": 0.9321228,
+              "count": 1,
+              "review": true
+            }
+          ]
+        }
+      ]
+    },
+    "rc565": {
+      "version": "18.0.6rc565",
+      "results": [
+        {
+          "seconds": 0.4416,
+          "calls": 24,
+          "samples": 24,
+          "rows": [
+            {
+              "start_ms": 0,
+              "end_ms": 250,
+              "text": ">",
+              "confidence": 0.33461075,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 250,
+              "end_ms": 500,
+              "text": "-",
+              "confidence": 0.0,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 500,
+              "end_ms": 750,
+              "text": "Bg gs\n—",
+              "confidence": 0.23067394,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 750,
+              "end_ms": 1000,
+              "text": "an",
+              "confidence": 0.29912659,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 1000,
+              "end_ms": 1250,
+              "text": "Sega",
+              "confidence": 0.07085655,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 1500,
+              "end_ms": 1750,
+              "text": "IMOTION TEST",
+              "confidence": 0.483477555,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 1750,
+              "end_ms": 2000,
+              "text": "te VMOLON TEST",
+              "confidence": 0.4887891766666666,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 2250,
+              "end_ms": 2500,
+              "text": "© MOTION TEST",
+              "confidence": 0.6624635833333333,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 3250,
+              "end_ms": 3500,
+              "text": "fe",
+              "confidence": 0.18985558000000002,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 3500,
+              "end_ms": 3750,
+              "text": "3 6\nSoRR. FY.\nae 1 aes",
+              "confidence": 0.3724460371428571,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 3750,
+              "end_ms": 4000,
+              "text": "SS ae",
+              "confidence": 0.160059965,
+              "count": 1,
+              "review": true
+            },
+            {
+              "start_ms": 4250,
+              "end_ms": 4500,
+              "text": "SHORT",
+              "confidence": 0.9321228,
+              "count": 1,
+              "review": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

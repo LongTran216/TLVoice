@@ -1,0 +1,5 @@
+# RC254 – Independent Voice Intelligence (selective boundary correction)
+
+Base RC253. Preserve individual VAD spans in SpeechTiming; verify that every span is completely covered by the primary speaker, with no rival turn within 80 ms, and reject overlap or invalid timing. When ONNX score >= .95 and at least 800 ms of valid speech, accept the direct binary label despite a rival solely outside guarded speech. No identity inheritance from this path. Keep task-local annotation separate from raw evidence cache; invalidate previous raw-cache schema. Audit includes RC253 policy and reference metrics. No new dependencies or model calls for boundary correction. No subtitle edits.
+
+Tests: 187 passed, 1 skipped in broader selection; final audit and boundary tests 26 passed (overlap, not additive). Python compileall passed. Full regression not run. ONNX Runtime, Sherpa, Faster-Whisper and PySide6 unavailable in this environment. No video-model accuracy benchmark; 80 ms and .95 are uncalibrated policy thresholds. Full independent binary architecture and Windows acceptance remain pending. Experimental cluster splitting remains opt-in.

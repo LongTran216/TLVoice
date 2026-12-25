@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "scope": "Synthetic 45s PCM, deterministic mocked primary/retry/recovery and VAD; real orchestrator/cache; not measured model quality.",
+  "baseline_version": "18.0.259rc1077",
+  "candidate_version": "18.0.260rc1078",
+  "baseline": {
+    "version": "18.0.259rc1077",
+    "traces": [
+      {
+        "case": "cold",
+        "calls": {
+          "primary": 1,
+          "retry": 1,
+          "gap": 1,
+          "rescan": 1,
+          "vad": 3
+        },
+        "seconds": 0.03341379200037409,
+        "rows": [
+          [
+            1000,
+            2000,
+            "xin chào"
+          ]
+        ],
+        "speech_spans": [
+          [
+            16000,
+            32000
+          ],
+          [
+            128000,
+            144000
+          ],
+          [
+            320000,
+            336000
+          ],
+          [
+            544000,
+            560000
+          ]
+        ],
+        "gap_checkpoint": 0,
+        "rescan_cache": {},
+        "outcome": null
+      },
+      {
+        "case": "warm",
+        "calls": {
+          "primary": 0,
+          "retry": 0,
+          "gap": 0,
+          "rescan": 1,
+          "vad": 3
+        },
+        "seconds": 0.0069908620002934185,
+        "rows": [
+          [
+            1000,
+            2000,
+            "xin chào"
+          ]
+        ],
+        "speech_spans": [
+          [
+            16000,
+            32000
+          ],
+          [
+            128000,
+            144000
+          ],
+          [
+            320000,
+            336000
+          ],
+          [
+            544000,
+            560000
+          ]
+        ],
+        "gap_checkpoint": 1,
+        "rescan_cache": {},
+        "outcome": null
+      },
+      {
+        "case": "changed_scope",
+        "calls": {
+          "primary": 0,
+          "retry": 0,
+          "gap": 0,
+          "rescan": 0,
+          "vad": 0
+        },
+        "seconds": 0.0032839870000316296,
+        "rows": [
+          [
+            1000,
+            2000,
+            "xin chào"
+          ]
+        ],
+        "speech_spans": [
+          [
+            16000,
+            32000
+          ]
+        ],
+        "gap_checkpoint": 1,
+        "rescan_cache": {},
+        "outcome": null
+      }
+    ],
+    "pcm_seconds": 45,
+    "counts": {
+      "primary": 1,
+      "retry": 1,
+      "gap": 1,
+      "rescan": 2,
+      "vad": 6
+    }
+  },
+  "candidate": {
+    "version": "18.0.260rc1078",
+    "traces": [
+      {
+        "case": "cold",
+        "calls": {
+          "primary": 1,
+          "retry": 1,
+          "gap": 1,
+          "rescan": 1,
+          "vad": 3
+        },
+        "seconds": 0.029180633000123635,
+        "rows": [
+          [
+            1000,
+            2000,
+            "xin chào"
+          ]
+        ],
+        "speech_spans": [
+          [
+            16000,
+            32000
+          ],
+          [
+            128000,
+            144000
+          ],
+          [
+            320000,
+            336000
+          ],
+          [
+            544000,
+            560000
+          ]
+        ],
+        "gap_checkpoint": 0,
+        "rescan_cache": {
+          "status": "miss",
+          "avoided_vad_calls": 0,
+          "avoided_pcm_samples": 0,
+          "stored": true
+        },
+        "outcome": {
+          "outcome_schema": "vnvoice.recognition-outcome.v1",
+          "outcome": "incomplete",
+          "outcome_label": "Chưa hoàn thành",
+          "reason_codes": [
+            "uncovered"
+          ],
+          "cue_count": 1,
+          "published": null
+        }
+      },
+      {
+        "case": "warm",
+        "calls": {
+          "primary": 0,
+          "retry": 0,
+          "gap": 0,
+          "rescan": 0,
+          "vad": 0
+        },
+        "seconds": 0.005939123999723961,
+        "rows": [
+          [
+            1000,
+            2000,
+            "xin chào"
+          ]
+        ],
+        "speech_spans": [
+          [
+            16000,
+            32000
+          ],
+          [
+            128000,
+            144000
+          ],
+          [
+            320000,
+            336000
+          ],
+          [
+            544000,
+            560000
+          ]
+        ],
+        "gap_checkpoint": 1,
+        "rescan_cache": {
+          "status": "hit",
+          "avoided_vad_calls": 3,
+          "avoided_pcm_samples": 704000
+        },
+        "outcome": {
+          "outcome_schema": "vnvoice.recognition-outcome.v1",
+          "outcome": "incomplete",
+          "outcome_label": "Chưa hoàn thành",
+          "reason_codes": [
+            "uncovered"
+          ],
+          "cue_count": 1,
+          "published": null
+        }
+      },
+      {
+        "case": "changed_scope",
+        "calls": {
+          "primary": 0,
+          "retry": 0,
+          "gap": 1,
+          "rescan": 0,
+          "vad": 0
+        },
+        "seconds": 0.0032322580000254675,
+        "rows": [
+          [
+            1000,
+            2000,
+            "xin chào"
+          ]
+        ],
+        "speech_spans": [
+          [
+            16000,
+            32000
+          ]
+        ],
+        "gap_checkpoint": 0,
+        "rescan_cache": {},
+        "outcome": {
+          "outcome_schema": "vnvoice.recognition-outcome.v1",
+          "outcome": "needs_review",
+          "outcome_label": "Cần duyệt",
+          "reason_codes": [],
+          "cue_count": 1,
+          "published": null
+        }
+      }
+    ],
+    "pcm_seconds": 45,
+    "counts": {
+      "primary": 1,
+      "retry": 1,
+      "gap": 2,
+      "rescan": 1,
+      "vad": 3
+    }
+  },
+  "gates": {
+    "rows_parity": true,
+    "evidence_parity": true,
+    "cold_vad_parity": true,
+    "warm_vad_avoided": true,
+    "primary_checkpoint_reused": true,
+    "exact_aggregate_reused": true,
+    "changed_scope_revalidated": true,
+    "no_false_completion": true
+  },
+  "passed": true
+}

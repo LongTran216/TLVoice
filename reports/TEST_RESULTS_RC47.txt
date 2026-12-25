@@ -1,0 +1,4 @@
+..............................................                           [100%]
+46 passed in 4.89s
+
+Python 3.11 grammar: 134 source files. Runtime: Linux Python 3.13.

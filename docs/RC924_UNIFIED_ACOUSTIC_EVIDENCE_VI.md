@@ -1,0 +1,6 @@
+# RC924 – Unified Acoustic Evidence Intelligence
+
+- Mở rộng con trỏ ngữ cảnh rút ngắn từ một đến tối đa tám ứng viên, tương thích đọc định dạng RC923. Kiểm tra từng ứng viên, stage, phạm vi, PCM đệm bằng 0 và vùng phủ 1 ms. Ứng viên lỗi không che khuất ứng viên hợp lệ tiếp theo. Ghi nguyên tử; danh sách giới hạn, dùng lại chính sách dọn cache hiện có.
+- Khi kế hoạch mới gộp các vùng gần nhau, tái sử dụng ngữ cảnh rút ngắn singleton và stage PCM gốc singleton (deep) có vùng phủ đầy đủ, trước khi gọi ASR mới. Các vùng khác vẫn được lập kế hoạch và giữ nguyên trạng thái thiếu. Không hợp nhất các kết quả nhận dạng mâu thuẫn, không suy ra độ chính xác từ độ phủ.
+- 4 kiểm thử mới: ứng viên mất stage, ứng viên lỗi, tái sử dụng ngữ cảnh rút ngắn khi gộp vùng, tái sử dụng raw khi gộp vùng. Hai tình huống gộp dùng ASR giả lập, ngân sách 0, giữ lại 500 ms đã phục hồi và 500 ms chưa giải quyết, không gọi ASR. 376 kiểm thử chọn lọc RC870–924 và RC99 đạt (19.71 s).
+- Chưa thử model thật, Windows DPI, toàn bộ suite; chưa rút ngắn raw decode mới, chưa tái sử dụng kết quả đa vùng tổng quát hoặc ghép chứng cứ phục hồi một phần. Không thêm model hay dependency. ZIP mã nguồn không gồm runtime/model đầy đủ.

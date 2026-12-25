@@ -1,0 +1,272 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "runs": {
+    "D": {
+      "seconds_median": 2.7926932380000835,
+      "seconds": [
+        2.7926932380000835,
+        2.9800314189997152,
+        2.6233700839998164
+      ],
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1846
+    },
+    "E": {
+      "seconds_median": 2.778336710000076,
+      "seconds": [
+        2.8483951460002572,
+        2.778336710000076,
+        2.7768394350000563
+      ],
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1837
+    }
+  },
+  "new_suggestions": 9,
+  "previous_labels_changed": 1,
+  "confirmed_labels_changed": 0,
+  "corrections": [
+    {
+      "row": 1906,
+      "start": 207847,
+      "end": 208141,
+      "speaker": "La Côn Sơn",
+      "text": "\"Là lỗi của ta thì ta nhất định chịu trách nhiệm. Nhưng có phải lỗi của ta hay không, đừng hòng bắt ta gánh nửa xu. Muốn ta từ chức trưởng lão ư? Nằm mơ! Ai cũng không có quyền đó! La Kiếm Sơn, đừng quên thân phận của mình, ngươi chẳng qua chỉ là đại lý tộc trưởng, căn bản không có quyền này.\"",
+      "previous": "La Tiêu Sơn",
+      "previous_method": "context-subject-tag"
+    }
+  ],
+  "correction_anchors": [
+    {
+      "row": 1906,
+      "start": 207847,
+      "end": 208141,
+      "previous": "La Tiêu Sơn",
+      "previous_method": "context-subject-tag",
+      "speaker": "La Côn Sơn",
+      "anchors": [
+        {
+          "actor": "La Côn Sơn",
+          "start": 208142,
+          "end": 208166,
+          "rule": "named-after",
+          "source": "La Côn Sơn kích động nói"
+        }
+      ]
+    }
+  ],
+  "source_preserved": true,
+  "accuracy_measured": false,
+  "discovered_identities": {
+    "la ân": "La Ân",
+    "la chung sơn": "La Chung Sơn",
+    "la nhạc": "La Nhạc",
+    "huyết ẩm": "Huyết Ẩm"
+  },
+  "changes": [
+    {
+      "row": 488,
+      "start": 52959,
+      "end": 53112,
+      "speaker": "Phùng Lôi",
+      "text": "\"Chúng ta chỉ phụ trách ngựa trong chuồng, ra khỏi chuồng thì không liên quan đến chúng ta nữa, muốn người trông chừng ngựa thì ngươi tìm người khác đi.\""
+    },
+    {
+      "row": 576,
+      "start": 61599,
+      "end": 61711,
+      "speaker": "La Ân",
+      "text": "\"Ám ngưng huyền khí, chúng ta giả vờ không phát hiện ra nó, đợi nó phát động tấn công thì chúng ta cùng ra tay.\""
+    },
+    {
+      "row": 1060,
+      "start": 113215,
+      "end": 113320,
+      "speaker": "La Thiên",
+      "text": "\"Mẹ nó, đừng làm cho lão tử sống sót, nếu không lão tử sẽ khiến ngươi hối hận khi đến trên thế giới này!\""
+    },
+    {
+      "row": 2388,
+      "start": 252702,
+      "end": 252731,
+      "speaker": "La Lâm",
+      "text": "\"Trước hết để bọn họ lui ra!\""
+    },
+    {
+      "row": 2730,
+      "start": 290912,
+      "end": 291040,
+      "speaker": "La Thiên",
+      "text": "\"X, tiêu hao cũng quá lớn rồi a, một ngàn điểm huyền khí, lão tử giết lâu như vậy cũng chỉ có chưa đến bốn ngàn điểm huyền khí.\""
+    },
+    {
+      "row": 2908,
+      "start": 309383,
+      "end": 309509,
+      "speaker": "La Chung Sơn",
+      "text": "\"Khu vực săn bắn chỉ duy trì thời gian ba ngày, ba ngày qua đi yêu thú sẽ lần nữa tiến vào. Lúc này tùy tiện đi vào e rằng...\""
+    },
+    {
+      "row": 3112,
+      "start": 328959,
+      "end": 329051,
+      "speaker": "La Nhạc",
+      "text": "\"Thằng chó chết, ai mẹ nó ở ngoài nói phân a, không biết lão tử ở bên trong đang ăn gì sao?\""
+    },
+    {
+      "row": 3232,
+      "start": 345681,
+      "end": 345773,
+      "speaker": "La Nhạc",
+      "text": "\"Thằng chó chết, ai mẹ nó ở ngoài nói phân a, không biết lão tử ở bên trong đang ăn gì sao?\""
+    },
+    {
+      "row": 5302,
+      "start": 556245,
+      "end": 556417,
+      "speaker": "Chu Diệu Tông",
+      "text": "\"Thi đấu giao hữu gia tộc, các đệ tử luận bàn lẫn nhau, có trợ giúp tu vi tăng lên, công pháp tu luyện. Cái này đối với bọn họ mà nói là một lần rèn luyện khó có được đấy.\""
+    }
+  ],
+  "source_anchors": [
+    {
+      "row": 488,
+      "start": 52959,
+      "end": 53112,
+      "speaker": "Phùng Lôi",
+      "anchors": [
+        {
+          "actor": "Phùng Lôi",
+          "start": 53113,
+          "end": 53135,
+          "rule": "named-after",
+          "source": "Phùng Lôi khó chịu nói"
+        }
+      ]
+    },
+    {
+      "row": 576,
+      "start": 61599,
+      "end": 61711,
+      "speaker": "La Ân",
+      "anchors": [
+        {
+          "actor": "La Ân",
+          "start": 61712,
+          "end": 61726,
+          "rule": "named-after",
+          "source": "La Ân phân phó"
+        }
+      ]
+    },
+    {
+      "row": 1060,
+      "start": 113215,
+      "end": 113320,
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 113182,
+          "end": 113214,
+          "rule": "named-before",
+          "source": "La Thiên trong lòng thầm hô lên:"
+        }
+      ]
+    },
+    {
+      "row": 2388,
+      "start": 252702,
+      "end": 252731,
+      "speaker": "La Lâm",
+      "anchors": [
+        {
+          "actor": "La Lâm",
+          "start": 252732,
+          "end": 252751,
+          "rule": "named-after",
+          "source": "La Lâm gào thét nói"
+        }
+      ]
+    },
+    {
+      "row": 2730,
+      "start": 290912,
+      "end": 291040,
+      "speaker": "La Thiên",
+      "anchors": [
+        {
+          "actor": "La Thiên",
+          "start": 291041,
+          "end": 291062,
+          "rule": "named-after",
+          "source": "La Thiên khó chịu nói"
+        }
+      ]
+    },
+    {
+      "row": 2908,
+      "start": 309383,
+      "end": 309509,
+      "speaker": "La Chung Sơn",
+      "anchors": [
+        {
+          "actor": "La Chung Sơn",
+          "start": 309510,
+          "end": 309531,
+          "rule": "named-after",
+          "source": "La Chung Sơn nhắc nhở"
+        }
+      ]
+    },
+    {
+      "row": 3112,
+      "start": 328959,
+      "end": 329051,
+      "speaker": "La Nhạc",
+      "anchors": [
+        {
+          "actor": "La Nhạc",
+          "start": 329052,
+          "end": 329077,
+          "rule": "named-after",
+          "source": "La Nhạc gầm lên một tiếng"
+        }
+      ]
+    },
+    {
+      "row": 3232,
+      "start": 345681,
+      "end": 345773,
+      "speaker": "La Nhạc",
+      "anchors": [
+        {
+          "actor": "La Nhạc",
+          "start": 345774,
+          "end": 345799,
+          "rule": "named-after",
+          "source": "La Nhạc gầm lên một tiếng"
+        }
+      ]
+    },
+    {
+      "row": 5302,
+      "start": 556245,
+      "end": 556417,
+      "speaker": "Chu Diệu Tông",
+      "anchors": [
+        {
+          "actor": "Chu Diệu Tông",
+          "start": 556418,
+          "end": 556446,
+          "rule": "named-after",
+          "source": "Chu Diệu Tông đắc ý cười nói"
+        }
+      ]
+    }
+  ],
+  "audit_warnings": []
+}

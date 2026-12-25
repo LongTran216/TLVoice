@@ -1,0 +1,11 @@
+[
+  "tests/test_rc177_production_acceptance.py",
+  "tests/test_rc236_verification_evidence.py",
+  "tests/test_rc439_acceptance_evidence.py",
+  "tests/test_rc717_acceptance_integrity.py",
+  "tests/test_rc745_release_evidence.py",
+  "tests/test_rc755_production_validation.py",
+  "tests/test_rc736_system_deep_audit.py",
+  "tests/test_rc570_integrated_evidence.py",
+  "tests/test_rc219_production_stability.py"
+]

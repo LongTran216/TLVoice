@@ -1,0 +1,10 @@
+RC953 selected regression, Python 3.13.5 Linux
+Direct: RC953, RC666, RC667, RC668, RC952: 42 passed in 1.68s
+RC870–879: 66 passed in 3.08s
+RC880–889: 118 passed in 6.21s
+RC890–899: 56 passed in 2.31s
+RC900–909: 58 passed in 1.94s
+RC910–919: 51 passed in 11.35s (rerun after command timeout)
+RC920–953 + RC99: 136 passed in 6.49s
+Selected regression total: 485 passed; direct tests overlap regression (RC952: 7, RC953: 10), so 510 distinct passed tests across both sets.
+No completed group had failures. Not full suite. Qt/Windows/model runtime not tested.

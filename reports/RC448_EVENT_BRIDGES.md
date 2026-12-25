@@ -1,0 +1,5 @@
+# RC448 – Narrative Event Bridges
+
+RC447 baseline. Adds bounded independent event evidence for anonymous awakening, auditory self-question and consecutive thought with named reaction. Only fills unknown pending roles; suggestions, not confirmations. No new model/dependencies. Does not implement a comprehensive event graph or persistent relationship memory. Existing final actor-switch guard remains active.
+
+Tests: PYTHONPATH=src:. pytest -q tests/test_rc4*.py: 481 passed in 5.80s (8 new cases). Four source texts replayed with RC447 and RC448, exact reconstruction and identical dialogue spans. Counts of non-unknown dialogue-group rows (including special content): 71→71, 274→274, 561→561, 916→919. All three changes are La Thiên in Bất Bại Thăng Cấp 1 (source offsets 421–456, 11151–11176, 13632–13803). No other speaker changes. 2,179,689 characters, 17,610 segments preserved. The new rules were developed using this corpus, not independent validation; no gold labels. Single run timings not reliable performance comparisons. Linux unit tests only; full suite, Windows, GUI, actual models unverified. Source novels not bundled. Other media workflows unchanged.

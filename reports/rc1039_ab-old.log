@@ -1,0 +1,214 @@
+FFFFFFFFFF                                                               [100%]
+=================================== FAILURES ===================================
+__________________ test_implicit_checkpoint_reuses_raw_digest __________________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_implicit_checkpoint_reuse0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_implicit_checkpoint_reuse0/model'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f880c8e2b10>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_implicit_checkpoint_reuse0')
+
+    def test_implicit_checkpoint_reuses_raw_digest(assets,monkeypatch,tmp_path):
+        wav,model=assets
+        monkeypatch.setattr(memo,'change_token',lambda p:Path(p).stat().st_ctime_ns)
+        options=[['stage',i] for i in range(5)]
+        expected=[c.checkpoint_path(tmp_path,wav,model,o,fingerprints=c.AudioFingerprintSession(tmp_path)) for o in options]
+        reads=count_hash_bytes(monkeypatch)
+        actual=[c.checkpoint_path(tmp_path,wav,model,o) for o in options]
+        assert actual==expected and len(set(actual))==5
+>       assert reads==[30000]
+E       assert [30000, 30000... 30000, 30000] == [30000]
+E         
+E         Left contains 4 more items, first extra item: 30000
+E         
+E         Full diff:
+E           [
+E               30000,
+E         +     30000,
+E         +     30000,
+E         +     30000,
+E         +     30000,
+E           ]
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:40: AssertionError
+______________ test_shared_session_reuses_existing_raw_namespace _______________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_session_reuses_exi0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_session_reuses_exi0/model'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f880c8e2d70>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_session_reuses_exi0')
+
+    def test_shared_session_reuses_existing_raw_namespace(assets,monkeypatch,tmp_path):
+        wav,_=assets
+        monkeypatch.setattr(memo,'change_token',lambda p:Path(p).stat().st_ctime_ns)
+        expected,_=memo.memoized_digest(wav,pcm.source_signature,pcm.digest,pcm.check,None)
+>       session=c.AudioFingerprintSession(tmp_path,shared=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:47: TypeError
+______________ test_shared_session_rehashes_same_size_mtime_edit _______________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_session_rehashes_s0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_session_rehashes_s0/model'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f880c4371d0>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_session_rehashes_s0')
+
+    def test_shared_session_rehashes_same_size_mtime_edit(assets,monkeypatch,tmp_path):
+        wav,_=assets
+        # Explicitly simulate a trusted change token, even on platforms where
+        # creation time is not a write-time indicator.
+        version=[1]
+        monkeypatch.setattr(memo,'change_token',lambda _:version[0])
+>       first=c.AudioFingerprintSession(tmp_path,shared=True).digest(wav)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:58: TypeError
+____________________ test_no_trusted_token_means_full_hash _____________________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_no_trusted_token_means_fu0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_no_trusted_token_means_fu0/model'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f880c3f3680>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_no_trusted_token_means_fu0')
+
+    def test_no_trusted_token_means_full_hash(assets,monkeypatch,tmp_path):
+        wav,_=assets
+        monkeypatch.setattr(memo,'change_token',lambda _:None)
+>       session=c.AudioFingerprintSession(tmp_path,shared=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:68: TypeError
+_________________ test_external_file_does_not_use_shared_memo __________________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_external_file_does_not_us0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_external_file_does_not_us0/model'))
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_external_file_does_not_us0')
+
+    def test_external_file_does_not_use_shared_memo(assets,tmp_path):
+        wav,_=assets
+>       session=c.AudioFingerprintSession(tmp_path/'private',shared=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:75: TypeError
+___________________ test_task_local_cache_is_bounded_and_lru ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_task_local_cache_is_bound0')
+
+    def test_task_local_cache_is_bounded_and_lru(tmp_path):
+        session=c.AudioFingerprintSession(tmp_path)
+        files=[]
+        for i in range(64):
+            path=tmp_path/str(i); path.write_bytes(str(i).encode()); session.digest(path); files.append(path)
+        session.digest(files[0]); path=tmp_path/'extra'; path.write_bytes(b'extra'); session.digest(path)
+>       assert len(session._cache)==64 and files[0] in session._cache and files[1] not in session._cache
+E       AssertionError: assert (65 == 64)
+E        +  where 65 = len({PosixPath('/tmp/pytest-of-root/pytest-100/test_task_local_cache_is_bound0/0'): ((27, 563163, 1, 1797305084293575226, ...2, 1797305084294655566, 1797305084294655566), '4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8'), ...})
+E        +    where {PosixPath('/tmp/pytest-of-root/pytest-100/test_task_local_cache_is_bound0/0'): ((27, 563163, 1, 1797305084293575226, ...2, 1797305084294655566, 1797305084294655566), '4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8'), ...} = <vnvoice.asr_checkpoint.AudioFingerprintSession object at 0x7f880c3a1cc0>._cache
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:86: AssertionError
+______________________ test_shared_cache_hit_cancellation ______________________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_cache_hit_cancella0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_cache_hit_cancella0/model'))
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_cache_hit_cancella0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f880c4609e0>
+
+    def test_shared_cache_hit_cancellation(assets,tmp_path,monkeypatch):
+        wav,_=assets
+        monkeypatch.setattr(memo,'change_token',lambda p:Path(p).stat().st_ctime_ns)
+>       session=c.AudioFingerprintSession(tmp_path,shared=True); session.digest(wav)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:92: TypeError
+__________________ test_shared_change_during_digest_rejected ___________________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_change_during_dige0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_change_during_dige0/model'))
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_shared_change_during_dige0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f880c3d6150>
+
+    def test_shared_change_during_digest_rejected(assets,tmp_path,monkeypatch):
+        wav,_=assets
+        monkeypatch.setattr(memo,'change_token',lambda p:Path(p).stat().st_ctime_ns)
+        original=pcm.digest
+        def mutate(p,cancel):
+            result=original(p,cancel); p.write_bytes(b'changed'); return result
+        monkeypatch.setattr(pcm,'digest',mutate)
+        with pytest.raises(ValueError,match='PCM'):
+>           c.AudioFingerprintSession(tmp_path,shared=True).digest(wav)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:106: TypeError
+______________________ test_local_hit_rechecks_signature _______________________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_local_hit_rechecks_signat0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_local_hit_rechecks_signat0/model'))
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_local_hit_rechecks_signat0')
+
+    def test_local_hit_rechecks_signature(assets,tmp_path):
+        wav,_=assets
+        session=c.AudioFingerprintSession(tmp_path); session.digest(wav)
+        sig=session._signature(wav)
+        with patch.object(session,'_signature',side_effect=[sig,(*sig[:-1],sig[-1]+1)]):
+>           with pytest.raises(ValueError,match='PCM'): session.digest(wav)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:114: Failed
+_______________ test_repeated_consensus_evidence_does_not_rehash _______________
+
+assets = (PosixPath('/tmp/pytest-of-root/pytest-100/test_repeated_consensus_eviden0/audio.wav'), PosixPath('/tmp/pytest-of-root/pytest-100/test_repeated_consensus_eviden0/model'))
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f880c3d6f50>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-100/test_repeated_consensus_eviden0')
+
+    def test_repeated_consensus_evidence_does_not_rehash(assets,monkeypatch,tmp_path):
+        from vnvoice import asr_evidence_cache as e, resource_runtime as r
+        from vnvoice.video_tools import Cue
+        wav,model=assets
+        monkeypatch.setattr(memo,'change_token',lambda p:Path(p).stat().st_ctime_ns)
+        monkeypatch.setattr(r,'memory_snapshot',lambda:None)
+        reads=count_hash_bytes(monkeypatch); calls=[]
+        def compute():
+            calls.append(1); return [dict(row=1,reference_text='x',event='speech')]
+        def run():
+            return e.evidence(wav,[Cue(0,1000,'x')],[0],'sensevoice','zh',model,compute,checkpoint_dir=tmp_path/'cache')
+        assert run()==run()==run()
+>       assert calls==[1] and reads.count(30000)==1
+E       assert ([1] == [1]
+E         
+E         Full diff:
+E           [
+E               1,
+E           ] and 3 == 1)
+E        +  where 3 = <built-in method count of list object at 0x7f880c4b3f00>(30000)
+E        +    where <built-in method count of list object at 0x7f880c4b3f00> = [30000, 30000, 30000].count
+
+tests/test_rc1039_shared_checkpoint_fingerprints.py:130: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_implicit_checkpoint_reuses_raw_digest - assert [30000, 30000... 30000, 30000] == [30000]
+  
+  Left contains 4 more items, first extra item: 30000
+  
+  Full diff:
+    [
+        30000,
+  +     30000,
+  +     30000,
+  +     30000,
+  +     30000,
+    ]
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_shared_session_reuses_existing_raw_namespace - TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_shared_session_rehashes_same_size_mtime_edit - TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_no_trusted_token_means_full_hash - TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_external_file_does_not_use_shared_memo - TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_task_local_cache_is_bounded_and_lru - AssertionError: assert (65 == 64)
+ +  where 65 = len({PosixPath('/tmp/pytest-of-root/pytest-100/test_task_local_cache_is_bound0/0'): ((27, 563163, 1, 1797305084293575226, ...2, 1797305084294655566, 1797305084294655566), '4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8'), ...})
+ +    where {PosixPath('/tmp/pytest-of-root/pytest-100/test_task_local_cache_is_bound0/0'): ((27, 563163, 1, 1797305084293575226, ...2, 1797305084294655566, 1797305084294655566), '4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8'), ...} = <vnvoice.asr_checkpoint.AudioFingerprintSession object at 0x7f880c3a1cc0>._cache
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_shared_cache_hit_cancellation - TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_shared_change_during_digest_rejected - TypeError: AudioFingerprintSession.__init__() got an unexpected keyword argument 'shared'
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_local_hit_rechecks_signature - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1039_shared_checkpoint_fingerprints.py::test_repeated_consensus_evidence_does_not_rehash - assert ([1] == [1]
+  
+  Full diff:
+    [
+        1,
+    ] and 3 == 1)
+ +  where 3 = <built-in method count of list object at 0x7f880c4b3f00>(30000)
+ +    where <built-in method count of list object at 0x7f880c4b3f00> = [30000, 30000, 30000].count
+10 failed in 0.26s

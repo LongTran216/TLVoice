@@ -1,0 +1,629 @@
+FFFFFFFFFFFFFFFF                                                         [100%]
+=================================== FAILURES ===================================
+___________ test_rejected_before_model_and_at_application[opposite] ____________
+
+case = 'opposite'
+
+    @pytest.mark.parametrize('case',['opposite','conflict','shared','missing_digest','overlap','ambiguous','short','weak'])
+    def test_rejected_before_model_and_at_application(case):
+        r,a,v,t,pcm,turns=setup(case)
+        calls=[]
+        def infer(x): calls.append('model'); return [.97,.03]
+        def gate(x): calls.append('vad'); return [(0,len(x))]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,gate,budget=2)
+>       assert 0 not in out and not calls
+E       AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+
+tests/test_rc1063_speaker_resolution.py:41: AssertionError
+___________ test_rejected_before_model_and_at_application[conflict] ____________
+
+case = 'conflict'
+
+    @pytest.mark.parametrize('case',['opposite','conflict','shared','missing_digest','overlap','ambiguous','short','weak'])
+    def test_rejected_before_model_and_at_application(case):
+        r,a,v,t,pcm,turns=setup(case)
+        calls=[]
+        def infer(x): calls.append('model'); return [.97,.03]
+        def gate(x): calls.append('vad'); return [(0,len(x))]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,gate,budget=2)
+>       assert 0 not in out and not calls
+E       AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+
+tests/test_rc1063_speaker_resolution.py:41: AssertionError
+____________ test_rejected_before_model_and_at_application[shared] _____________
+
+case = 'shared'
+
+    @pytest.mark.parametrize('case',['opposite','conflict','shared','missing_digest','overlap','ambiguous','short','weak'])
+    def test_rejected_before_model_and_at_application(case):
+        r,a,v,t,pcm,turns=setup(case)
+        calls=[]
+        def infer(x): calls.append('model'); return [.97,.03]
+        def gate(x): calls.append('vad'); return [(0,len(x))]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,gate,budget=2)
+>       assert 0 not in out and not calls
+E       AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+
+tests/test_rc1063_speaker_resolution.py:41: AssertionError
+________ test_rejected_before_model_and_at_application[missing_digest] _________
+
+case = 'missing_digest'
+
+    @pytest.mark.parametrize('case',['opposite','conflict','shared','missing_digest','overlap','ambiguous','short','weak'])
+    def test_rejected_before_model_and_at_application(case):
+        r,a,v,t,pcm,turns=setup(case)
+        calls=[]
+        def infer(x): calls.append('model'); return [.97,.03]
+        def gate(x): calls.append('vad'); return [(0,len(x))]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,gate,budget=2)
+>       assert 0 not in out and not calls
+E       AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+
+tests/test_rc1063_speaker_resolution.py:41: AssertionError
+____________ test_rejected_before_model_and_at_application[overlap] ____________
+
+case = 'overlap'
+
+    @pytest.mark.parametrize('case',['opposite','conflict','shared','missing_digest','overlap','ambiguous','short','weak'])
+    def test_rejected_before_model_and_at_application(case):
+        r,a,v,t,pcm,turns=setup(case)
+        calls=[]
+        def infer(x): calls.append('model'); return [.97,.03]
+        def gate(x): calls.append('vad'); return [(0,len(x))]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,gate,budget=2)
+>       assert 0 not in out and not calls
+E       AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+
+tests/test_rc1063_speaker_resolution.py:41: AssertionError
+___________ test_rejected_before_model_and_at_application[ambiguous] ___________
+
+case = 'ambiguous'
+
+    @pytest.mark.parametrize('case',['opposite','conflict','shared','missing_digest','overlap','ambiguous','short','weak'])
+    def test_rejected_before_model_and_at_application(case):
+        r,a,v,t,pcm,turns=setup(case)
+        calls=[]
+        def infer(x): calls.append('model'); return [.97,.03]
+        def gate(x): calls.append('vad'); return [(0,len(x))]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,gate,budget=2)
+        assert 0 not in out and not calls
+        before,_=binary_context_decisions(r,a,v,t)
+        after,_=binary_context_decisions(r,a,v,t,turn_votes={0:(LABELS[0],.99)})
+>       assert after==before and after[0][0][0]==UNKNOWN
+E       AssertionError: assert ([(('Nam (ước ...7), 'direct')] == [(('Chưa xác ...7), 'direct')]
+E         
+E         At index 0 diff: (('Nam (ước lượng)', 0.99), 'turn_corroborated') != (('Chưa xác định', 0.0), 'insufficient_speech')
+E         
+E         Full diff:
+E           [
+E               (
+E                   (
+E         -             'Chưa xác định',
+E         +             'Nam (ước lượng)',
+E         -             0.0,
+E         ?               ^
+E         +             0.99,
+E         ?               ^^
+E                   ),
+E         -         'insufficient_speech',
+E         +         'turn_corroborated',
+E               ),
+E               (
+E                   (
+E                       'Nữ (ước lượng)',
+E                       0.97,
+E                   ),
+E                   'direct',
+E               ),
+E           ])
+
+tests/test_rc1063_speaker_resolution.py:44: AssertionError
+_____________ test_rejected_before_model_and_at_application[short] _____________
+
+case = 'short'
+
+    @pytest.mark.parametrize('case',['opposite','conflict','shared','missing_digest','overlap','ambiguous','short','weak'])
+    def test_rejected_before_model_and_at_application(case):
+        r,a,v,t,pcm,turns=setup(case)
+        calls=[]
+        def infer(x): calls.append('model'); return [.97,.03]
+        def gate(x): calls.append('vad'); return [(0,len(x))]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,gate,budget=2)
+        assert 0 not in out and not calls
+        before,_=binary_context_decisions(r,a,v,t)
+        after,_=binary_context_decisions(r,a,v,t,turn_votes={0:(LABELS[0],.99)})
+>       assert after==before and after[0][0][0]==UNKNOWN
+E       AssertionError: assert ([(('Nam (ước ...7), 'direct')] == [(('Chưa xác ...7), 'direct')]
+E         
+E         At index 0 diff: (('Nam (ước lượng)', 0.99), 'turn_corroborated') != (('Chưa xác định', 0.0), 'insufficient_speech')
+E         
+E         Full diff:
+E           [
+E               (
+E                   (
+E         -             'Chưa xác định',
+E         +             'Nam (ước lượng)',
+E         -             0.0,
+E         ?               ^
+E         +             0.99,
+E         ?               ^^
+E                   ),
+E         -         'insufficient_speech',
+E         +         'turn_corroborated',
+E               ),
+E               (
+E                   (
+E                       'Nữ (ước lượng)',
+E                       0.97,
+E                   ),
+E                   'direct',
+E               ),
+E           ])
+
+tests/test_rc1063_speaker_resolution.py:44: AssertionError
+_____________ test_rejected_before_model_and_at_application[weak] ______________
+
+case = 'weak'
+
+    @pytest.mark.parametrize('case',['opposite','conflict','shared','missing_digest','overlap','ambiguous','short','weak'])
+    def test_rejected_before_model_and_at_application(case):
+        r,a,v,t,pcm,turns=setup(case)
+        calls=[]
+        def infer(x): calls.append('model'); return [.97,.03]
+        def gate(x): calls.append('vad'); return [(0,len(x))]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,gate,budget=2)
+        assert 0 not in out and not calls
+        before,_=binary_context_decisions(r,a,v,t)
+        after,_=binary_context_decisions(r,a,v,t,turn_votes={0:(LABELS[0],.99)})
+>       assert after==before and after[0][0][0]==UNKNOWN
+E       AssertionError: assert ([(('Nam (ước ...7), 'direct')] == [(('Chưa xác ...7), 'direct')]
+E         
+E         At index 0 diff: (('Nam (ước lượng)', 0.99), 'turn_corroborated') != (('Chưa xác định', 0.0), 'weak_model')
+E         
+E         Full diff:
+E           [
+E               (
+E                   (
+E         -             'Chưa xác định',
+E         +             'Nam (ước lượng)',
+E         -             0.0,
+E         ?               ^
+E         +             0.99,
+E         ?               ^^
+E                   ),
+E         -         'weak_model',
+E         +         'turn_corroborated',
+E               ),
+E               (
+E                   (
+E                       'Nữ (ước lượng)',
+E                       0.97,
+E                   ),
+E                   'direct',
+E               ),
+E           ])
+
+tests/test_rc1063_speaker_resolution.py:44: AssertionError
+_____ test_valid_recovery_keeps_direct_votes_and_bounds_confidence[normal] _____
+
+case = 'normal'
+
+    @pytest.mark.parametrize('case',['normal','matching','legacy','weak_opposite'])
+    def test_valid_recovery_keeps_direct_votes_and_bounds_confidence(case):
+        r,a,v,t,pcm,turns=setup(case); calls=[]
+        def infer(x): calls.append(1); return [.97,.03]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,lambda x:[(0,len(x))],budget=2)
+        assert out[0]==(LABELS[0],.90) and len(calls)==2
+        before,_=binary_context_decisions(r,a,v,t)
+        after,_=binary_context_decisions(r,a,v,t,turn_votes={0:(LABELS[0],.99)})
+>       assert after[0]==((LABELS[0],.90),'turn_corroborated') and after[1]==before[1]
+E       AssertionError: assert ((('Nam (ước l...corroborated') == (('Nam (ước l...corroborated')
+E         
+E         At index 0 diff: ('Nam (ước lượng)', 0.99) != ('Nam (ước lượng)', 0.9)
+E         
+E         Full diff:
+E           (
+E               (
+E                   'Nam (ước lượng)',
+E         -         0.9,
+E         +         0.99,
+E         ?            +
+E               ),
+E               'turn_corroborated',
+E           ))
+
+tests/test_rc1063_speaker_resolution.py:54: AssertionError
+____ test_valid_recovery_keeps_direct_votes_and_bounds_confidence[matching] ____
+
+case = 'matching'
+
+    @pytest.mark.parametrize('case',['normal','matching','legacy','weak_opposite'])
+    def test_valid_recovery_keeps_direct_votes_and_bounds_confidence(case):
+        r,a,v,t,pcm,turns=setup(case); calls=[]
+        def infer(x): calls.append(1); return [.97,.03]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,lambda x:[(0,len(x))],budget=2)
+        assert out[0]==(LABELS[0],.90) and len(calls)==2
+        before,_=binary_context_decisions(r,a,v,t)
+        after,_=binary_context_decisions(r,a,v,t,turn_votes={0:(LABELS[0],.99)})
+>       assert after[0]==((LABELS[0],.90),'turn_corroborated') and after[1]==before[1]
+E       AssertionError: assert ((('Nam (ước l...corroborated') == (('Nam (ước l...corroborated')
+E         
+E         At index 0 diff: ('Nam (ước lượng)', 0.99) != ('Nam (ước lượng)', 0.9)
+E         
+E         Full diff:
+E           (
+E               (
+E                   'Nam (ước lượng)',
+E         -         0.9,
+E         +         0.99,
+E         ?            +
+E               ),
+E               'turn_corroborated',
+E           ))
+
+tests/test_rc1063_speaker_resolution.py:54: AssertionError
+_____ test_valid_recovery_keeps_direct_votes_and_bounds_confidence[legacy] _____
+
+case = 'legacy'
+
+    @pytest.mark.parametrize('case',['normal','matching','legacy','weak_opposite'])
+    def test_valid_recovery_keeps_direct_votes_and_bounds_confidence(case):
+        r,a,v,t,pcm,turns=setup(case); calls=[]
+        def infer(x): calls.append(1); return [.97,.03]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,lambda x:[(0,len(x))],budget=2)
+        assert out[0]==(LABELS[0],.90) and len(calls)==2
+        before,_=binary_context_decisions(r,a,v,t)
+        after,_=binary_context_decisions(r,a,v,t,turn_votes={0:(LABELS[0],.99)})
+>       assert after[0]==((LABELS[0],.90),'turn_corroborated') and after[1]==before[1]
+E       AssertionError: assert ((('Nam (ước l...corroborated') == (('Nam (ước l...corroborated')
+E         
+E         At index 0 diff: ('Nam (ước lượng)', 0.99) != ('Nam (ước lượng)', 0.9)
+E         
+E         Full diff:
+E           (
+E               (
+E                   'Nam (ước lượng)',
+E         -         0.9,
+E         +         0.99,
+E         ?            +
+E               ),
+E               'turn_corroborated',
+E           ))
+
+tests/test_rc1063_speaker_resolution.py:54: AssertionError
+_ test_valid_recovery_keeps_direct_votes_and_bounds_confidence[weak_opposite] __
+
+case = 'weak_opposite'
+
+    @pytest.mark.parametrize('case',['normal','matching','legacy','weak_opposite'])
+    def test_valid_recovery_keeps_direct_votes_and_bounds_confidence(case):
+        r,a,v,t,pcm,turns=setup(case); calls=[]
+        def infer(x): calls.append(1); return [.97,.03]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,lambda x:[(0,len(x))],budget=2)
+        assert out[0]==(LABELS[0],.90) and len(calls)==2
+        before,_=binary_context_decisions(r,a,v,t)
+        after,_=binary_context_decisions(r,a,v,t,turn_votes={0:(LABELS[0],.99)})
+>       assert after[0]==((LABELS[0],.90),'turn_corroborated') and after[1]==before[1]
+E       AssertionError: assert ((('Nam (ước l...corroborated') == (('Nam (ước l...corroborated')
+E         
+E         At index 0 diff: ('Nam (ước lượng)', 0.99) != ('Nam (ước lượng)', 0.9)
+E         
+E         Full diff:
+E           (
+E               (
+E                   'Nam (ước lượng)',
+E         -         0.9,
+E         +         0.99,
+E         ?            +
+E               ),
+E               'turn_corroborated',
+E           ))
+
+tests/test_rc1063_speaker_resolution.py:54: AssertionError
+________________ test_identity_veto_not_overridden_by_turn_vote ________________
+
+    def test_identity_veto_not_overridden_by_turn_vote():
+        r,a,v,t,*_=setup('normal')
+        d,_=binary_context_decisions(r,a,v,t,identity_verdicts={0:'identity_rival'},turn_votes={0:(LABELS[0],.90)})
+>       assert d[0][0][0]==UNKNOWN
+E       AssertionError: assert 'Nam (ước lượng)' == 'Chưa xác định'
+E         
+E         - Chưa xác định
+E         + Nam (ước lượng)
+
+tests/test_rc1063_speaker_resolution.py:60: AssertionError
+________________________ test_preflight_digest_mismatch ________________________
+
+    def test_preflight_digest_mismatch():
+        r,a,v,t,pcm,turns=setup('normal'); v.region_digests=['a']
+>       with pytest.raises(ValueError,match='PCM'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1063_speaker_resolution.py:65: Failed
+___________________ test_budget_saved_for_unconflicted_turn ____________________
+
+    def test_budget_saved_for_unconflicted_turn():
+        r,a,v,t,pcm,turns=setup('opposite')
+        r.append((9000,9500)); a.append(CueAssessment('C',.96,False,False))
+        v.append((LABELS[0],.90)); v.region_digests.append('c')
+        t.append(SpeechTiming(9000,9500,500,1,())); turns.append(SpeakerTurn(8000,12000,'C'))
+        pcm=np.pad(pcm,(0,64000),constant_values=2000)
+        calls=[]
+        def infer(x): calls.append(round(float(x.mean())*32768)); return [.97,.03]
+        out=recover_turn_votes(r,a,v,t,pcm,turns,infer,lambda x:[(0,len(x))],budget=2)
+>       assert out=={2:(LABELS[0],.90)} and calls==[2000,2000]
+E       AssertionError: assert ({0: ('Nam (ước lượng)', 0.9)} == {2: ('Nam (ước lượng)', 0.9)}
+E         
+E         Left contains 1 more item:
+E         {0: ('Nam (ước lượng)', 0.9)}
+E         Right contains 1 more item:
+E         {2: ('Nam (ước lượng)', 0.9)}
+E         
+E         Full diff:
+E           {
+E         -     2: (
+E         ?     ^
+E         +     0: (
+E         ?     ^
+E                   'Nam (ước lượng)',
+E                   0.9,
+E               ),
+E           })
+
+tests/test_rc1063_speaker_resolution.py:78: AssertionError
+__________________ test_invalid_row_key_does_not_restore_vote __________________
+
+    def test_invalid_row_key_does_not_restore_vote():
+        r,a,v,t,*_=setup('normal')
+>       d,_=binary_context_decisions(r,a,v,t,turn_votes={0.0:(LABELS[0],.90)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1063_speaker_resolution.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+regions = [(1000, 1500), (5000, 6500)]
+assessments = [CueAssessment(speaker='A', score=0.96, ambiguous=False, overlap=False, alternatives=()), CueAssessment(speaker='B', score=0.96, ambiguous=False, overlap=False, alternatives=())]
+results = [('Nam (ước lượng)', 0.9), ('Nữ (ước lượng)', 0.97)]
+timing = [SpeechTiming(start_ms=1000, end_ms=1500, speech_ms=500, span_count=1, flags=(), spans_ms=(), silent_rival_clear=False...peechTiming(start_ms=5000, end_ms=6500, speech_ms=1500, span_count=1, flags=(), spans_ms=(), silent_rival_clear=False)]
+
+    def binary_context_decisions(regions, assessments, results, timing=(), *, identity_verdicts=None, turn_votes=None):
+        """Recover only agreeing weak direct votes with independent local anchors.
+    
+        Sherpa cluster membership is supporting evidence, not proof of identity.
+        Profiles are built only from original strong votes, never recovered votes.
+        """
+        from .voice_classifier import UNKNOWN, LABELS
+        from dataclasses import replace
+        from bisect import bisect_left
+        if not len(regions) == len(assessments) == len(results):
+            raise ValueError('Số dòng bằng chứng phân vai không khớp')
+        digests, shared = _pcm_evidence(results, assessments)
+        evs = [timing[i] if i < len(timing) else None for i in range(len(regions))]
+        decisions = [binary_decision(r, a, v, e) for r,a,v,e in zip(regions, assessments, results, evs)]
+        from .speaker_quality import clean_interval_indices
+        clean_indices = clean_interval_indices([(r[0], r[1], a.speaker) for r,a in zip(regions,assessments)])
+        candidates = defaultdict(list)
+        labels = defaultdict(set)
+        blocked = set()
+        def clean_assessment(a):
+            return (not a.ambiguous and not a.overlap and not a.alternatives
+                    and a.speaker not in ('', 'Chưa rõ', 'Chưa xác định')
+                    and a.score is not None and isfinite(a.score) and .85 <= a.score <= 1)
+        for i,(r,a,(label,score),ev,(decision,reason)) in enumerate(zip(regions,assessments,results,evs,decisions)):
+            # Even an otherwise unusable cue can warn against propagation.
+            if ev is not None and 'voice_conflict' in ev.flags:
+                blocked.add(a.speaker)
+            if label in LABELS and isfinite(score) and .78 <= score <= 1:
+                labels[a.speaker].add(label)
+            if i not in clean_indices or not clean_assessment(a) or ev is None or ev.span_count != 1:
+                continue
+            if (reason == 'direct' and score >= .95 and ev.speech_ms >= 1000
+                    and not (set(ev.flags) - {'leading_gap','trailing_gap'})):
+                candidates[a.speaker].append((r[0],r[1],ev.speech_ms,label,score,i))
+        anchors = {}
+        profiles = {}
+        for speaker, rows in candidates.items():
+            if speaker in blocked or len(labels[speaker]) != 1:
+                continue
+            # Earliest-finish scheduling prevents duplicate or overlapping votes.
+            independent = _independent_rows(rows, digests, shared, index_at=5)
+            if len(independent) >= 3 and sum(row[2] for row in independent) >= 3000:
+                anchors[speaker] = (independent, [row[0] for row in independent], _anchor_digests(independent, digests))
+                profiles[speaker] = (independent[0][3], min(row[4] for row in independent))
+        for i,(r,a,(label,score),ev) in enumerate(zip(regions,assessments,results,evs)):
+            if i not in clean_indices or decisions[i][0][0] != UNKNOWN or a.speaker not in anchors or not clean_assessment(a):
+                continue
+            if (label != profiles[a.speaker][0] or not isfinite(score) or not .78 <= score <= 1
+                    or ev is None or ev.span_count != 1
+                    or set(ev.flags) - {'leading_gap','trailing_gap'}
+                    or not supported_timing(r,replace(ev,flags=()),550)):
+                continue
+            rows, starts, anchor_digests = anchors[a.speaker]
+            if not _independent_target(i, anchor_digests, digests, shared):
+                continue
+            # Require nearby, independent anchors on both sides. No extrapolation
+            # across distant scenes, overlapping cues or missing acoustic votes.
+            pos = bisect_left(starts,r[0])
+            if pos == 0 or pos == len(rows):
+                continue
+            left,right = rows[pos-1],rows[pos]
+            if not (0 <= r[0]-left[1] <= 30000 and 0 <= right[0]-r[1] <= 30000):
+                continue
+            decisions[i] = ((label,min(score,a.score,profiles[a.speaker][1])), 'context_corroborated')
+        if identity_verdicts is not None:
+            for i, (decision, reason) in enumerate(decisions):
+                if reason == "context_corroborated":
+                    verdict = identity_verdicts.get(i, "identity_unavailable")
+                    decisions[i] = (decision, "identity_verified") if verdict == "identity_verified" else ((UNKNOWN, 0.), verdict)
+        if turn_votes is not None:
+            for i, vote in turn_votes.items():
+>               if 0 <= i < len(decisions) and i in clean_indices and decisions[i][0][0] == UNKNOWN and decisions[i][1] in ("weak_model", "insufficient_speech", "context_corroborated"):
+                                                                      ^^^^^^^^^^^^
+E               TypeError: list indices must be integers or slices, not float
+
+src/vnvoice/speaker_identity.py:235: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_rc1063_speaker_resolution.py::test_rejected_before_model_and_at_application[opposite] - AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+FAILED tests/test_rc1063_speaker_resolution.py::test_rejected_before_model_and_at_application[conflict] - AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+FAILED tests/test_rc1063_speaker_resolution.py::test_rejected_before_model_and_at_application[shared] - AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+FAILED tests/test_rc1063_speaker_resolution.py::test_rejected_before_model_and_at_application[missing_digest] - AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+FAILED tests/test_rc1063_speaker_resolution.py::test_rejected_before_model_and_at_application[overlap] - AssertionError: assert (0 not in {0: ('Nam (ước lượng)', 0.9)})
+FAILED tests/test_rc1063_speaker_resolution.py::test_rejected_before_model_and_at_application[ambiguous] - AssertionError: assert ([(('Nam (ước ...7), 'direct')] == [(('Chưa xác ...7), 'direct')]
+  
+  At index 0 diff: (('Nam (ước lượng)', 0.99), 'turn_corroborated') != (('Chưa xác định', 0.0), 'insufficient_speech')
+  
+  Full diff:
+    [
+        (
+            (
+  -             'Chưa xác định',
+  +             'Nam (ước lượng)',
+  -             0.0,
+  ?               ^
+  +             0.99,
+  ?               ^^
+            ),
+  -         'insufficient_speech',
+  +         'turn_corroborated',
+        ),
+        (
+            (
+                'Nữ (ước lượng)',
+                0.97,
+            ),
+            'direct',
+        ),
+    ])
+FAILED tests/test_rc1063_speaker_resolution.py::test_rejected_before_model_and_at_application[short] - AssertionError: assert ([(('Nam (ước ...7), 'direct')] == [(('Chưa xác ...7), 'direct')]
+  
+  At index 0 diff: (('Nam (ước lượng)', 0.99), 'turn_corroborated') != (('Chưa xác định', 0.0), 'insufficient_speech')
+  
+  Full diff:
+    [
+        (
+            (
+  -             'Chưa xác định',
+  +             'Nam (ước lượng)',
+  -             0.0,
+  ?               ^
+  +             0.99,
+  ?               ^^
+            ),
+  -         'insufficient_speech',
+  +         'turn_corroborated',
+        ),
+        (
+            (
+                'Nữ (ước lượng)',
+                0.97,
+            ),
+            'direct',
+        ),
+    ])
+FAILED tests/test_rc1063_speaker_resolution.py::test_rejected_before_model_and_at_application[weak] - AssertionError: assert ([(('Nam (ước ...7), 'direct')] == [(('Chưa xác ...7), 'direct')]
+  
+  At index 0 diff: (('Nam (ước lượng)', 0.99), 'turn_corroborated') != (('Chưa xác định', 0.0), 'weak_model')
+  
+  Full diff:
+    [
+        (
+            (
+  -             'Chưa xác định',
+  +             'Nam (ước lượng)',
+  -             0.0,
+  ?               ^
+  +             0.99,
+  ?               ^^
+            ),
+  -         'weak_model',
+  +         'turn_corroborated',
+        ),
+        (
+            (
+                'Nữ (ước lượng)',
+                0.97,
+            ),
+            'direct',
+        ),
+    ])
+FAILED tests/test_rc1063_speaker_resolution.py::test_valid_recovery_keeps_direct_votes_and_bounds_confidence[normal] - AssertionError: assert ((('Nam (ước l...corroborated') == (('Nam (ước l...corroborated')
+  
+  At index 0 diff: ('Nam (ước lượng)', 0.99) != ('Nam (ước lượng)', 0.9)
+  
+  Full diff:
+    (
+        (
+            'Nam (ước lượng)',
+  -         0.9,
+  +         0.99,
+  ?            +
+        ),
+        'turn_corroborated',
+    ))
+FAILED tests/test_rc1063_speaker_resolution.py::test_valid_recovery_keeps_direct_votes_and_bounds_confidence[matching] - AssertionError: assert ((('Nam (ước l...corroborated') == (('Nam (ước l...corroborated')
+  
+  At index 0 diff: ('Nam (ước lượng)', 0.99) != ('Nam (ước lượng)', 0.9)
+  
+  Full diff:
+    (
+        (
+            'Nam (ước lượng)',
+  -         0.9,
+  +         0.99,
+  ?            +
+        ),
+        'turn_corroborated',
+    ))
+FAILED tests/test_rc1063_speaker_resolution.py::test_valid_recovery_keeps_direct_votes_and_bounds_confidence[legacy] - AssertionError: assert ((('Nam (ước l...corroborated') == (('Nam (ước l...corroborated')
+  
+  At index 0 diff: ('Nam (ước lượng)', 0.99) != ('Nam (ước lượng)', 0.9)
+  
+  Full diff:
+    (
+        (
+            'Nam (ước lượng)',
+  -         0.9,
+  +         0.99,
+  ?            +
+        ),
+        'turn_corroborated',
+    ))
+FAILED tests/test_rc1063_speaker_resolution.py::test_valid_recovery_keeps_direct_votes_and_bounds_confidence[weak_opposite] - AssertionError: assert ((('Nam (ước l...corroborated') == (('Nam (ước l...corroborated')
+  
+  At index 0 diff: ('Nam (ước lượng)', 0.99) != ('Nam (ước lượng)', 0.9)
+  
+  Full diff:
+    (
+        (
+            'Nam (ước lượng)',
+  -         0.9,
+  +         0.99,
+  ?            +
+        ),
+        'turn_corroborated',
+    ))
+FAILED tests/test_rc1063_speaker_resolution.py::test_identity_veto_not_overridden_by_turn_vote - AssertionError: assert 'Nam (ước lượng)' == 'Chưa xác định'
+  
+  - Chưa xác định
+  + Nam (ước lượng)
+FAILED tests/test_rc1063_speaker_resolution.py::test_preflight_digest_mismatch - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1063_speaker_resolution.py::test_budget_saved_for_unconflicted_turn - AssertionError: assert ({0: ('Nam (ước lượng)', 0.9)} == {2: ('Nam (ước lượng)', 0.9)}
+  
+  Left contains 1 more item:
+  {0: ('Nam (ước lượng)', 0.9)}
+  Right contains 1 more item:
+  {2: ('Nam (ước lượng)', 0.9)}
+  
+  Full diff:
+    {
+  -     2: (
+  ?     ^
+  +     0: (
+  ?     ^
+            'Nam (ước lượng)',
+            0.9,
+        ),
+    })
+FAILED tests/test_rc1063_speaker_resolution.py::test_invalid_row_key_does_not_restore_vote - TypeError: list indices must be integers or slices, not float
+16 failed in 0.30s

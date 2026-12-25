@@ -1,0 +1,14 @@
+# RC145 – Recognition Performance & Acceptance
+Base: RC144. Windows 11 CPU-only, no added dependencies.
+
+## Implemented
+- Instrumentation in the Whisper session includes lazy iterator consumption (not just transcribe() setup), model loading and count, actual calls, and elapsed time after PCM preparation. Existing independent/CTC audit metrics remain separate. GUI completion status includes Whisper telemetry; not a measurement of every engine.
+- Adaptive recall persistent checkpoints use exact region/PCM-role/gain/channel identity rather than phase names. This extends RC140's in-memory exact reuse beyond its 32-entry LRU; preserves distinct raw/filtered/bandpass/stereo evidence. Existing checkpoint key includes decoded PCM digests, options, model metadata and version. Exact silence check uses byte counting instead of Python byte iteration, with unchanged semantics.
+- Offline recognition acceptance harness runs ASR, OCR or Hybrid from a source and human-verified reference SRT. Outputs prediction.srt, report.json, and Hybrid fusion.json when applicable. Records normalized CER, interval coverage, strict unique-text matched onset/offset error (P95), RTF, wall time, parent CPU time and sampled process-tree RSS every 250 ms. Sampling may underestimate brief peaks or double-count shared pages. Hashes input/reference and primary Whisper weights before and after inference; records package versions and basic environment. Comparison rejects changed identity/config/environment/primary weights and flags CER, missed/extra interval coverage and timing regressions; inconclusive when no eligible boundary matches. Does not assert equivalence of auxiliary models or hardware automatically.
+- Same benchmark harness can run against RC144 by selecting its source root and Python environment (see docs/RC145_BENCHMARK_VI.md). Fresh invocation and no optional persistent recognition checkpoint. No forced cloud/model downloads.
+
+## Verification
+197 selected regression tests passed, including 3 new tests covering process measurement, real FFprobe WAV + mocked recognition, failure persistence, comparison guards and exact checkpoint reuse. 520 Python files parsed (src/tests/scripts). Entire suite collection: 1792 tests; execution not completed. See RC145_TEST_RESULTS.txt.
+
+## Carry-forward / limitations
+No actual Whisper/CTC/OCR inference or Windows Qt GUI acceptance in this environment. No measured overall speed gain or accuracy improvement. Benchmark is a single clip per invocation; repeat across labeled clip types, compare identical settings and auxiliary models, use fresh processes and comparable hardware conditions. OCR/adaptive samples remain fixed 8 FPS plus selective refinement. Global multi-engine scheduling, first-pass OCR-guided ASR, robust speech/music classification, separation, independent overlap alignment, multilingual alignment and full UI redesign remain outstanding. Do not mark as release-wide acceptance based on mocked tests.

@@ -1,0 +1,37 @@
+.......................................................F................ [ 75%]
+.......................                                                  [100%]
+=================================== FAILURES ===================================
+__________________ test_worker_no_replay_when_source_changed ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-46/test_worker_no_replay_when_sou0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f5d65fb2200>
+
+    def test_worker_no_replay_when_source_changed(tmp_path,monkeypatch):
+        src=tmp_path/'book.txt';src.write_text('old')
+        calls=[]
+        def run(*a,**kw):
+            calls.append(kw);src.write_text('changed');raise TTSMemoryPause('low')
+        monkeypatch.setattr(book_worker,'_run_isolated_once',run)
+        monkeypatch.setattr('vnvoice.resource_runtime.memory_snapshot',lambda:{'available':4*2**30})
+        monkeypatch.setattr(book_worker.time,'sleep',lambda _:None)
+>       with pytest.raises(RuntimeError,match='thay đổi'):book_worker.run_isolated_audiobook(src,tmp_path/'out',auto_resume=True)
+                                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc168_narration_performance.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/book_worker.py:107: in run_isolated_audiobook
+    return _run_isolated_once(path, output_dir, overall_progress=overall_progress, cancel=cancel,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+a = (PosixPath('/tmp/pytest-of-root/pytest-46/test_worker_no_replay_when_sou0/book.txt'), PosixPath('/tmp/pytest-of-root/pytest-46/test_worker_no_replay_when_sou0/out'))
+kw = {'cancel': None, 'overall_progress': None}
+
+    def run(*a,**kw):
+>       calls.append(kw);src.write_text('changed');raise TTSMemoryPause('low')
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       vnvoice.tts_memory.TTSMemoryPause: low
+
+tests/test_rc168_narration_performance.py:56: TTSMemoryPause
+=========================== short test summary info ============================
+FAILED tests/test_rc168_narration_performance.py::test_worker_no_replay_when_source_changed - vnvoice.tts_memory.TTSMemoryPause: low
+1 failed, 94 passed in 7.20s

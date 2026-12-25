@@ -1,0 +1,3 @@
+# RC377 – Precision Karaoke WebVTT
+
+Base: RC376. Changed music_subtitles.py, main.py, version metadata and tests. Optional existing Karaoke export now produces LRC and WebVTT independently with collision-safe publishing. VTT retains cue bounds and native word start markers at millisecond precision; no fabricated timing. LRC retains existing centisecond validation. VTT import preserves cue timing/text, not word metadata. No new dependencies/models; no change to dubbing or TTS. No audio forced alignment, syllable-level evidence, or editor/renderer changes. Player karaoke rendering varies. Real model, Windows GUI/DPI and portable deployment untested. Selected regression: 104 passed. Full suite not run.

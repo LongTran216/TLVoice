@@ -1,0 +1,3 @@
+# RC780 – Unified Portrait Editor (limited release candidate)
+Base: RC779. Adds synchronized numeric X/Y and drag coordinates, reset, current/selected/all caption scopes and stale table/source/lock checks. Keep-source preview uses decoded dimensions rather than defaulting to portrait. Native-size preview does not implicitly apply portrait safe area.
+Validation: prior targeted run 63 passed in 15.81s (see rc780_regression.log). Seven new scope/geometry cases. Python 3.13 environment; PySide6 absent. No Windows/DPI, interactive drag or full regression acceptance. No continuous transformed playback, exact ASS rendering, typography editing, vertical-column editing or target-size implementation in this candidate.

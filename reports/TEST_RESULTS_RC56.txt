@@ -1,0 +1,8 @@
+......................................ss..s.s........................... [ 73%]
+..........................                                               [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_rc51_workflow_regressions.py:91: could not import 'PySide6': No module named 'PySide6'
+SKIPPED [1] tests/test_alignment_review_rc52.py:4: could not import 'PySide6': No module named 'PySide6'
+SKIPPED [1] tests/test_rc53_workspace.py:6: could not import 'PySide6': No module named 'PySide6'
+SKIPPED [1] tests/test_speaker_review_rc54.py:17: could not import 'PySide6': No module named 'PySide6'
+94 passed, 4 skipped in 11.55s

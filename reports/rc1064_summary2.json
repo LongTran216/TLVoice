@@ -1,0 +1,169 @@
+{
+  "scope": "selected regression only",
+  "release_certified": false,
+  "shards": [
+    {
+      "name": "story3",
+      "files": [
+        "tests/test_rc410_dynamic_identity.py",
+        "tests/test_rc411_semantic_events.py",
+        "tests/test_rc412_dynamic_relationship.py",
+        "tests/test_rc413_perspective.py",
+        "tests/test_rc414_scene_state.py",
+        "tests/test_rc415_global_solver.py",
+        "tests/test_rc416_workspace.py",
+        "tests/test_rc417_adaptive.py",
+        "tests/test_rc418_quality_audit.py",
+        "tests/test_rc419_hybrid.py",
+        "tests/test_rc420_resolution.py",
+        "tests/test_rc421_address.py",
+        "tests/test_rc422_dialogue_tags.py",
+        "tests/test_rc423_clause_cache.py",
+        "tests/test_rc424_reliability.py",
+        "tests/test_rc425_continuation.py",
+        "tests/test_rc436_semantic_leads.py",
+        "tests/test_rc442_scene_perspective.py",
+        "tests/test_rc443_presence.py",
+        "tests/test_rc447_reaction.py",
+        "tests/test_rc448_event_bridge.py",
+        "tests/test_rc449_system_reaction.py",
+        "tests/test_rc450_context_fusion.py"
+      ],
+      "status": "passed",
+      "log": "story3.log",
+      "exit_code": 0,
+      "seconds": 5.926,
+      "junit_counts": {
+        "tests": 241,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "story3.xml",
+      "execution_evidence": {
+        "report": "story3.execution.json",
+        "planned_files": 23,
+        "collected_files": 23,
+        "passed_files": 23,
+        "missing_files": [],
+        "collected_tests": 241,
+        "passed_tests": 241,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "story4",
+      "files": [
+        "tests/test_rc451_episode.py",
+        "tests/test_rc453_thought_memory.py",
+        "tests/test_rc454_author_focus.py",
+        "tests/test_rc455_continuity.py",
+        "tests/test_rc456_unquoted_thought.py",
+        "tests/test_rc457_shared_memory.py",
+        "tests/test_rc458_semantic_reconstruction.py",
+        "tests/test_rc459_owned_episodes.py",
+        "tests/test_rc460_presence_roster.py",
+        "tests/test_rc461_discourse.py",
+        "tests/test_rc462_body_subject.py",
+        "tests/test_rc463_evidence_arbitration.py",
+        "tests/test_rc464_relational_events.py",
+        "tests/test_rc465_revalidation.py",
+        "tests/test_rc466_checkpoint.py",
+        "tests/test_rc466_managed_runtime.py",
+        "tests/test_rc466_scene_ai.py",
+        "tests/test_rc467_ai_reliability.py",
+        "tests/test_rc468_project_memory.py",
+        "tests/test_rc493_adaptive_ai_performance.py",
+        "tests/test_rc494_lazy_story_ai.py",
+        "tests/test_rc721_character_intelligence.py",
+        "tests/test_rc730_contextual_reasoning.py"
+      ],
+      "status": "passed",
+      "log": "story4.log",
+      "exit_code": 0,
+      "seconds": 5.694,
+      "junit_counts": {
+        "tests": 203,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "story4.xml",
+      "execution_evidence": {
+        "report": "story4.execution.json",
+        "planned_files": 23,
+        "collected_files": 23,
+        "passed_files": 23,
+        "missing_files": [],
+        "collected_tests": 203,
+        "passed_tests": 203,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    },
+    {
+      "name": "recent",
+      "files": [
+        "tests/test_rc1055_hymt_translation.py",
+        "tests/test_rc1056_natural_voice_director.py",
+        "tests/test_rc1057_temporal_reconstruction.py",
+        "tests/test_rc1058_smart_workspace.py",
+        "tests/test_rc1059_cpu_performance.py",
+        "tests/test_rc1060_quality_acceptance.py",
+        "tests/test_rc1061_recognition_director.py",
+        "tests/test_rc1062_speech_completeness.py",
+        "tests/test_rc1063_speaker_resolution.py"
+      ],
+      "status": "passed",
+      "log": "recent.log",
+      "exit_code": 0,
+      "seconds": 8.052,
+      "junit_counts": {
+        "tests": 181,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "recent.xml",
+      "execution_evidence": {
+        "report": "recent.execution.json",
+        "planned_files": 9,
+        "collected_files": 9,
+        "passed_files": 9,
+        "missing_files": [],
+        "collected_tests": 181,
+        "passed_tests": 181,
+        "deselected": 0,
+        "collection_errors": 0,
+        "anomalies": 0,
+        "collection_finished": true,
+        "exit_code": 0
+      }
+    }
+  ],
+  "summary": {
+    "shards": 3,
+    "states": {
+      "passed": 3
+    },
+    "shards_with_evidence": 3,
+    "planned_files": 55,
+    "collected_files": 55,
+    "passed_files": 55,
+    "reported_counts": {
+      "tests": 625,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 625,
+    "all_shards_passed": true
+  }
+}

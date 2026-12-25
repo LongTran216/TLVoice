@@ -1,0 +1,29 @@
+{
+  "query": {
+    "rows": 30000,
+    "queries": 749,
+    "old_ms": 2695.435037000152,
+    "new_ms": 41.93239899996115,
+    "sha256": "2e937d1f78cee79ca02942e548b5b0986d475f21e6a6021051a241a0d6659c03",
+    "includes_index_build": true
+  },
+  "edges": {
+    "samples_per_block": 120000,
+    "iterations": 1000,
+    "old_ms": 465.5324410000503,
+    "new_ms": 78.08692399999018,
+    "nonzero_index_bytes": 959992,
+    "new_boolean_mask_bytes": 120000,
+    "sha256": "0bed8c2f6dc971ca70aeb0c46d3d37015830d8f63de74571498c99533d442110"
+  },
+  "verifier": {
+    "cues": 1600,
+    "pending": 319,
+    "embedding_calls": 32,
+    "old_ms": 176.57589800001006,
+    "new_ms": 124.08229799984838,
+    "sha256": "0042eb629d0c6b42fd6160a9e1b9391126c58dbaa017a2859a887e13e61e1af1",
+    "pcm_bytes": 56316800,
+    "mock_embedding": true
+  }
+}

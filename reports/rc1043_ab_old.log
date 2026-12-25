@@ -1,0 +1,401 @@
+FFFFFFFFFFFF..FFFFF                                                      [100%]
+=================================== FAILURES ===================================
+_________ test_pcm_profile_admission[digests0-False-False-False-False] _________
+
+binary = False, digests = ['a', 'a', 't', 'c'], rival = False, profile = False
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+>       assert ('A' in profiles)==profile
+E       AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+
+tests/test_rc1043_contextual_speaker.py:42: AssertionError
+_________ test_pcm_profile_admission[digests0-False-False-False-True] __________
+
+binary = True, digests = ['a', 'a', 't', 'c'], rival = False, profile = False
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+>       assert ('A' in profiles)==profile
+E       AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+
+tests/test_rc1043_contextual_speaker.py:42: AssertionError
+_________ test_pcm_profile_admission[digests1-False-False-False-False] _________
+
+binary = False, digests = ['a', None, 't', 'c'], rival = False, profile = False
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+>       assert ('A' in profiles)==profile
+E       AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+
+tests/test_rc1043_contextual_speaker.py:42: AssertionError
+_________ test_pcm_profile_admission[digests1-False-False-False-True] __________
+
+binary = True, digests = ['a', None, 't', 'c'], rival = False, profile = False
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+>       assert ('A' in profiles)==profile
+E       AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+
+tests/test_rc1043_contextual_speaker.py:42: AssertionError
+_________ test_pcm_profile_admission[digests2-True-False-False-False] __________
+
+binary = False, digests = ['a', 'b', 't', 'c', 'a'], rival = True
+profile = False, recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+>       assert ('A' in profiles)==profile
+E       AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+
+tests/test_rc1043_contextual_speaker.py:42: AssertionError
+__________ test_pcm_profile_admission[digests2-True-False-False-True] __________
+
+binary = True, digests = ['a', 'b', 't', 'c', 'a'], rival = True
+profile = False, recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+>       assert ('A' in profiles)==profile
+E       AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+
+tests/test_rc1043_contextual_speaker.py:42: AssertionError
+_________ test_pcm_profile_admission[digests3-False-True-False-False] __________
+
+binary = False, digests = ['a', 'b', 'a', 'c'], rival = False, profile = True
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+        assert ('A' in profiles)==profile
+>       assert (out[2][0]!=UNKNOWN)==recovered
+E       AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+
+tests/test_rc1043_contextual_speaker.py:43: AssertionError
+__________ test_pcm_profile_admission[digests3-False-True-False-True] __________
+
+binary = True, digests = ['a', 'b', 'a', 'c'], rival = False, profile = True
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+        assert ('A' in profiles)==profile
+>       assert (out[2][0]!=UNKNOWN)==recovered
+E       AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+
+tests/test_rc1043_contextual_speaker.py:43: AssertionError
+_________ test_pcm_profile_admission[digests4-False-True-False-False] __________
+
+binary = False, digests = ['a', 'b', None, 'c'], rival = False, profile = True
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+        assert ('A' in profiles)==profile
+>       assert (out[2][0]!=UNKNOWN)==recovered
+E       AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+
+tests/test_rc1043_contextual_speaker.py:43: AssertionError
+__________ test_pcm_profile_admission[digests4-False-True-False-True] __________
+
+binary = True, digests = ['a', 'b', None, 'c'], rival = False, profile = True
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+        assert ('A' in profiles)==profile
+>       assert (out[2][0]!=UNKNOWN)==recovered
+E       AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+
+tests/test_rc1043_contextual_speaker.py:43: AssertionError
+__________ test_pcm_profile_admission[digests5-True-True-False-False] __________
+
+binary = False, digests = ['a', 'b', 't', 'c', 't'], rival = True
+profile = True, recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+        assert ('A' in profiles)==profile
+>       assert (out[2][0]!=UNKNOWN)==recovered
+E       AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+
+tests/test_rc1043_contextual_speaker.py:43: AssertionError
+__________ test_pcm_profile_admission[digests5-True-True-False-True] ___________
+
+binary = True, digests = ['a', 'b', 't', 'c', 't'], rival = True, profile = True
+recovered = False
+
+    @pytest.mark.parametrize('binary',[False,True])
+    @pytest.mark.parametrize('digests,rival,profile,recovered',[
+        (['a','a','t','c'],False,False,False),
+        (['a',None,'t','c'],False,False,False),
+        (['a','b','t','c','a'],True,False,False),
+        (['a','b','a','c'],False,True,False),
+        (['a','b',None,'c'],False,True,False),
+        (['a','b','t','c','t'],True,True,False),
+        (['a','b','t','c'],False,True,True),
+    ])
+    def test_pcm_profile_admission(binary,digests,rival,profile,recovered):
+        args=fixture(digests,binary=binary,rival=rival)
+        if binary:
+            decisions,profiles=binary_context_decisions(*args)
+            out=[x[0] for x in decisions]
+        else:
+            out,profiles=reconcile_groups(*args)
+        assert ('A' in profiles)==profile
+>       assert (out[2][0]!=UNKNOWN)==recovered
+E       AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+
+tests/test_rc1043_contextual_speaker.py:43: AssertionError
+________________ test_malformed_digest_count[reconcile_groups] _________________
+
+policy = <function reconcile_groups at 0x7f84994aaac0>
+
+    @pytest.mark.parametrize('policy',[reconcile_groups,binary_context_decisions])
+    def test_malformed_digest_count(policy):
+>       with pytest.raises(ValueError,match='PCM'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1043_contextual_speaker.py:50: Failed
+____________ test_malformed_digest_count[binary_context_decisions] _____________
+
+policy = <function binary_context_decisions at 0x7f84994aac00>
+
+    @pytest.mark.parametrize('policy',[reconcile_groups,binary_context_decisions])
+    def test_malformed_digest_count(policy):
+>       with pytest.raises(ValueError,match='PCM'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1043_contextual_speaker.py:50: Failed
+______________ test_worker_collects_context_digests_on_cache_hit _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-128/test_worker_collects_context_d0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f8499489a70>
+
+    def test_worker_collects_context_digests_on_cache_hit(tmp_path,monkeypatch):
+        p=tmp_path/'same.wav'; write_pcm(p)
+        monkeypatch.setattr('vnvoice.speaker_identity_verify.verify_with_local_model',lambda *a,**k:{})
+        regions=[(0,1500),(1500,3000),(0,1500)]
+        r=analyze_cues(p,regions,classifier=lambda x:[.97,.03],gate=lambda x:[(0,len(x))],identity_assessments=[CueAssessment('A',.96,False,False)]*3)
+>       assert len(r.region_digests)==3 and len(set(r.region_digests))==1 and r.region_digests[0]
+E       AssertionError: assert (0 == 3)
+E        +  where 0 = len([])
+E        +    where [] = [('Nam (ước lượng)', 0.97), ('Nam (ước lượng)', 0.97), ('Nam (ước lượng)', 0.97)].region_digests
+
+tests/test_rc1043_contextual_speaker.py:66: AssertionError
+__________________________ test_cancel_final_callback __________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-128/test_cancel_final_callback0')
+
+    def test_cancel_final_callback(tmp_path):
+        p=tmp_path/'same.wav';write_pcm(p);event=Event()
+>       with pytest.raises(InterruptedError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'InterruptedError'>
+
+tests/test_rc1043_contextual_speaker.py:72: Failed
+_________________ test_ui_and_production_request_pcm_identity __________________
+
+    def test_ui_and_production_request_pcm_identity():
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]/'src/vnvoice'
+        for name in ('main.py','autonomous.py'):
+            source=(root/name).read_text(encoding='utf8')
+>           assert 'collect_pcm_identity=True, identity_assessments=assessments if ' in source
+E           assert 'collect_pcm_identity=True, identity_assessments=assessments if ' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc1043_contextual_speaker.py:81: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests0-False-False-False-False] - AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests0-False-False-False-True] - AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests1-False-False-False-False] - AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests1-False-False-False-True] - AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests2-True-False-False-False] - AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests2-True-False-False-True] - AssertionError: assert ('A' in {'A': ('Nam (ước lượng)', 0.96)}) == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests3-False-True-False-False] - AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests3-False-True-False-True] - AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests4-False-True-False-False] - AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests4-False-True-False-True] - AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests5-True-True-False-False] - AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_pcm_profile_admission[digests5-True-True-False-True] - AssertionError: assert ('Nam (ước lượng)' != 'Chưa xác định') == False
+FAILED tests/test_rc1043_contextual_speaker.py::test_malformed_digest_count[reconcile_groups] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1043_contextual_speaker.py::test_malformed_digest_count[binary_context_decisions] - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1043_contextual_speaker.py::test_worker_collects_context_digests_on_cache_hit - AssertionError: assert (0 == 3)
+ +  where 0 = len([])
+ +    where [] = [('Nam (ước lượng)', 0.97), ('Nam (ước lượng)', 0.97), ('Nam (ước lượng)', 0.97)].region_digests
+FAILED tests/test_rc1043_contextual_speaker.py::test_cancel_final_callback - Failed: DID NOT RAISE <class 'InterruptedError'>
+FAILED tests/test_rc1043_contextual_speaker.py::test_ui_and_production_request_pcm_identity - assert 'collect_pcm_identity=True, identity_assessments=assessments if ' in 'import sys, csv, threading, json, time, logging, re, os, math\nfrom pathlib import Path\nfrom PySide6.QtCore import Q....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+17 failed, 2 passed in 0.46s

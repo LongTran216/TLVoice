@@ -1,0 +1,74 @@
+test_barriers (test_rc1003_review.Review.test_barriers) ... ok
+test_budget (test_rc1003_review.Review.test_budget) ... ok
+test_cancel (test_rc1003_review.Review.test_cancel) ... ok
+test_drag (test_rc1003_review.Review.test_drag) ... ok
+test_duplicates (test_rc1003_review.Review.test_duplicates) ... ok
+test_interior (test_rc1003_review.Review.test_interior) ... ok
+test_placeholder (test_rc1003_review.Review.test_placeholder) ... ok
+test_regions (test_rc1003_review.Review.test_regions) ... ok
+test_repeated (test_rc1003_review.Review.test_repeated) ... ok
+test_reply (test_rc1003_review.Review.test_reply) ... ok
+test_sparse (test_rc1003_review.Review.test_sparse) ... ok
+test_speaker (test_rc1003_review.Review.test_speaker) ... ok
+test_track_drift (test_rc1003_review.Review.test_track_drift) ... ok
+test_translation (test_rc1003_review.Review.test_translation) ... ok
+test_point_route (test_rc1004_session.Route.test_point_route) ... ok
+test_selected_route (test_rc1004_session.Route.test_selected_route) ... ok
+test_changed_source (test_rc1004_session.Session.test_changed_source) ... ok
+test_incomplete (test_rc1004_session.Session.test_incomplete) ... ok
+test_overlap_unselected (test_rc1004_session.Session.test_overlap_unselected) ... ok
+test_plan (test_rc1004_session.Session.test_plan) ... ok
+test_point (test_rc1004_session.Session.test_point) ... ok
+test_replay (test_rc1004_session.Session.test_replay) ... ok
+test_stop_resume (test_rc1004_session.Session.test_stop_resume) ... ok
+test_time_limit (test_rc1004_session.Session.test_time_limit) ... ok
+test_nonfinite (test_rc1005_context.AV.test_nonfinite) ... ok
+test_peak (test_rc1005_context.AV.test_peak) ... ok
+test_phone (test_rc1005_context.AV.test_phone) ... ok
+test_rebind (test_rc1005_context.AV.test_rebind) ... ok
+test_stable (test_rc1005_context.AV.test_stable) ... ok
+test_switch (test_rc1005_context.AV.test_switch) ... ok
+test_clear (test_rc1005_context.Story.test_clear) ... ok
+test_correct (test_rc1005_context.Story.test_correct) ... ok
+test_sqlite (test_rc1005_context.Story.test_sqlite) ... ok
+test_stop (test_rc1005_context.Story.test_stop) ... ok
+test_two_anchors (test_rc1005_context.Story.test_two_anchors) ... ok
+test_gap (test_rc1005_context.Translation.test_gap) ... ok
+test_payload (test_rc1005_context.Translation.test_payload) ... ok
+test_prior (test_rc1005_context.Translation.test_prior) ... ok
+test_web (test_rc1005_context.Translation.test_web) ... ok
+test_cancel (test_rc1006_integrity.Session.test_cancel) ... ok
+test_chapter_frames (test_rc1006_integrity.Session.test_chapter_frames) ... ok
+test_clip_pairs (test_rc1006_integrity.Session.test_clip_pairs) ... ok
+test_exact_pcm (test_rc1006_integrity.Session.test_exact_pcm) ... ok
+test_failed_encode (test_rc1006_integrity.Session.test_failed_encode) ... ok
+test_failed_rename (test_rc1006_integrity.Session.test_failed_rename) ... ok
+test_lock (test_rc1006_integrity.Session.test_lock) ... ok
+test_missing_model (test_rc1006_integrity.Session.test_missing_model) ... ok
+test_mp3 (test_rc1006_integrity.Session.test_mp3) ... ok
+test_optional_review (test_rc1006_integrity.Session.test_optional_review) ... ok
+test_receipt (test_rc1006_integrity.Session.test_receipt) ... ok
+test_reference_change (test_rc1006_integrity.Session.test_reference_change) ... ok
+test_repeat (test_rc1006_integrity.Session.test_repeat) ... ok
+test_silence (test_rc1006_integrity.Session.test_silence) ... ok
+test_source_change (test_rc1006_integrity.Session.test_source_change) ... ok
+test_tamper (test_rc1006_integrity.Session.test_tamper) ... ok
+test_archive (test_rc1007_runtime.Runtime.test_archive) ... ok
+test_cache (test_rc1007_runtime.Runtime.test_cache) ... ok
+test_drag (test_rc1007_runtime.Runtime.test_drag) ... ok
+test_render (test_rc1007_runtime.Runtime.test_render) ... ok
+test_benchmark (test_rc1008_gap.Gap.test_benchmark) ... ok
+test_damage (test_rc1008_gap.Gap.test_damage) ... ok
+test_distinct (test_rc1008_gap.Gap.test_distinct) ... ok
+test_identity (test_rc1008_gap.Gap.test_identity) ... ok
+test_limited_cache_probe (test_rc1008_gap.Gap.test_limited_cache_probe) ... ok
+test_no_budget (test_rc1008_gap.Gap.test_no_budget) ... ok
+test_resume (test_rc1008_gap.Gap.test_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 66 tests in 2.827s
+
+OK
+ZIP verified: /tmp/tmpr5uivrl2/VNVoice.zip 362
+cold {'calls': 16, 'audio_seconds': 12.0, 'budget_denied': 0, 'accepted': 8, 'pass_hits': 0, 'saved_audio_seconds': 0.0, 'distinct_beam_adjustments': 0, 'cache_only_probes': 0, 'planned': 8, 'checked': 8, 'new_candidates': 8, 'deferred': 0, 'unresolved': 0, 'deferred_regions': [], 'unresolved_regions': [], 'status': 'checked', 'tight_retry_queued': 0, 'tight_retry_checked': 0, 'tight_retry_accepted': 0, 'tight_retry_deferred': 0, 'tight_retry_blocked_hits': 0, 'digital_silence_skipped': 0, 'digital_silence_samples': 0, 'digital_silent_rows_rejected': 0}
+warm {'calls': 0, 'audio_seconds': 0.0, 'budget_denied': 0, 'accepted': 8, 'pass_hits': 16, 'saved_audio_seconds': 12.0, 'distinct_beam_adjustments': 0, 'cache_only_probes': 0, 'planned': 8, 'checked': 8, 'new_candidates': 0, 'deferred': 0, 'unresolved': 0, 'deferred_regions': [], 'unresolved_regions': [], 'status': 'checked', 'tight_retry_queued': 0, 'tight_retry_checked': 0, 'tight_retry_accepted': 0, 'tight_retry_deferred': 0, 'tight_retry_blocked_hits': 0, 'digital_silence_skipped': 0, 'digital_silence_samples': 0, 'digital_silent_rows_rejected': 0}

@@ -1,0 +1,5 @@
+# RC266 – Smart Performance Control Center
+
+Base: RC265 source archive. Changes: GUI classification and retry callbacks now retain classifier stage measurements in a separate local execution-stage report. Performance tab displays up to 50 such reports, sorted stage timings, call counts, mean per call, cache counters. Inclusive timings must not be summed. Existing execution report filtering is unchanged. Invalid numeric rows are ignored. No inference, subtitle, or dependency changes. Portable names bumped.
+
+Verification: 108 selected tests passed (RC256–266 and RC236 Portable); compileall src/scripts passed; static startup scope audit 0 unresolved globals. Tests include pickle preservation and AST callback wiring, not actual Qt GUI interaction. No full regression, Windows/DPI or model benchmark. Only interactive classification completion paths instrumented here; batch production, ASR/TTS stage dashboard and resource scheduling remain outstanding. No claim of speed or accuracy improvement.

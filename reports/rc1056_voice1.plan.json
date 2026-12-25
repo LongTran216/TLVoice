@@ -1,0 +1,16 @@
+[
+  "tests/test_dub_prosody.py",
+  "tests/test_dubbing54.py",
+  "tests/test_dubbing_refit_next.py",
+  "tests/test_rc1027_semantic_dubbing.py",
+  "tests/test_rc1046_intelligent_voice.py",
+  "tests/test_rc116_dubbing_safety.py",
+  "tests/test_rc139_verification_cache.py",
+  "tests/test_rc155_foreground_dubbing.py",
+  "tests/test_rc158_timing_authority.py",
+  "tests/test_rc161_tts_memory.py",
+  "tests/test_rc164_narration.py",
+  "tests/test_rc166_narration_quality.py",
+  "tests/test_rc168_narration_performance.py",
+  "tests/test_rc186_tts_completion.py"
+]

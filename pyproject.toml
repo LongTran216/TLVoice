@@ -1,0 +1,73 @@
+[project]
+name = "vnvoice"
+version = "18.0.271rc1094"
+description = "Vietnamese-first local text-to-speech desktop studio"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "tzdata>=2024.1",
+    "certifi>=2024.8.30",
+  "PySide6>=6.7",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "pydantic>=2.8",
+  "soundfile>=0.12",
+  "numpy>=1.26",
+  "onnxruntime>=1.18,<2",
+  "psutil>=5.9",
+  "pypdf>=5.0",
+  "python-docx>=1.1",
+  "ebooklib>=0.18",
+  "beautifulsoup4>=4.12",
+  "keyring>=25.0",
+  "stable-ts==2.19.1",
+]
+
+[project.optional-dependencies]
+tts_vieneu = ["vieneu==3.8.5"]
+build = ["pyinstaller>=6.10"]
+subtitle_offline = ["faster-whisper==1.2.1"]
+speaker_diarization = ["sherpa-onnx==1.13.8", "sherpa-onnx-core==1.13.8; sys_platform == 'win32'"]
+rapidocr = ["rapidocr==3.10.0"]
+ocr = ["pytesseract>=0.3.13", "Pillow>=10.0", "pdf2image>=1.17", "opencv-python>=4.8"]
+test = ["pytest>=8.0", "httpx>=0.27"]
+
+[project.scripts]
+vnvoice = "vnvoice.main:main"
+vnvoice-engine-check = "vnvoice.engine_preflight_130:main"
+vnvoice-api = "vnvoice.api:run"
+vnvoice-timing-audit = "vnvoice.precision_cli:main"
+vnvoice-health = "vnvoice.health_cli:main"
+vnvoice-runtime-diagnostics = "vnvoice.runtime_diagnostics:main"
+vnvoice-production-audit = "vnvoice.production_audit:main"
+vnvoice-quality = "vnvoice.quality_cli:main"
+vnvoice-quality-acceptance = "vnvoice.quality_acceptance:main"
+vnvoice-subtitle-benchmark = "vnvoice.subtitle_benchmark:main"
+vnvoice-speech-benchmark = "vnvoice.speech_benchmark:main"
+vnvoice-acceptance-metrics = "vnvoice.acceptance_metrics:main"
+vnvoice-models = "vnvoice.studio_tools_cli:main"
+vnvoice-inspect = "vnvoice.smart_media_inspector:main"
+vnvoice-batch-audit = "vnvoice.media_batch_audit:main"
+vnvoice-visual-inspector = "vnvoice.visual_inspector:main"
+vnvoice-visual-gui = "vnvoice.visual_inspector_gui:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vnvoice"]
+
+[tool.uv]
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]

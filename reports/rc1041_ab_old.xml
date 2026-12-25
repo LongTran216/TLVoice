@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="9" skipped="0" tests="10" time="0.256" timestamp="2026-12-15T03:56:55.492232+00:00" hostname="c0d6cd63b473"><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_repeated_pcm_reuses_both_distinct_beams" time="0.013"><failure message="assert [3, 4, 3, 4, 3, 4] == [3, 4]&#10;  &#10;  Left contains 4 more items, first extra item: 3&#10;  &#10;  Full diff:&#10;    [&#10;        3,&#10;        4,&#10;  +     3,&#10;  +     4,&#10;  +     3,&#10;  +     4,&#10;    ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_repeated_pcm_reuses_both_0')
+
+    def test_repeated_pcm_reuses_both_distinct_beams(tmp_path):
+        p,spans=fixture(tmp_path); m=Engine()
+        out,report=run(m,p,spans)
+&gt;       assert m.calls == [3,4]
+E       assert [3, 4, 3, 4, 3, 4] == [3, 4]
+E         
+E         Left contains 4 more items, first extra item: 3
+E         
+E         Full diff:
+E           [
+E               3,
+E               4,
+E         +     3,
+E         +     4,
+E         +     3,
+E         +     4,
+E           ]
+
+tests/test_rc1041_autonomous_recognition.py:47: AssertionError</failure></testcase><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_budget_saves_unique_region" time="0.005"><failure message="AssertionError: assert (2 == 3)&#10; +  where 2 = len([namespace(start=1.05, end=1.95, text='xin chào', avg_logprob=-0.1, no_speech_prob=0.1, compression_ratio=1.0, words=[...amespace(start=3.05, end=3.95, text='xin chào', avg_logprob=-0.1, no_speech_prob=0.1, compression_ratio=1.0, words=[])])">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_budget_saves_unique_regio0')
+
+    def test_budget_saves_unique_region(tmp_path):
+        p,spans=fixture(tmp_path,distinct=True); m=Engine()
+        inf=InferenceDirector(12,high_recall=True)
+        inf.report.update(call_limit=4,audio_limit=4.)
+        out,r=run(m,p,spans,inference=inf)
+&gt;       assert len(out)==3 and m.calls==[3,4,3,4]
+E       AssertionError: assert (2 == 3)
+E        +  where 2 = len([namespace(start=1.05, end=1.95, text='xin chào', avg_logprob=-0.1, no_speech_prob=0.1, compression_ratio=1.0, words=[...amespace(start=3.05, end=3.95, text='xin chào', avg_logprob=-0.1, no_speech_prob=0.1, compression_ratio=1.0, words=[])])
+
+tests/test_rc1041_autonomous_recognition.py:60: AssertionError</failure></testcase><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_no_cross_region_negative_reuse[weak]" time="0.003"><failure message="KeyError: 'exact_input_hits'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_no_cross_region_negative_0')
+kind = 'weak'
+
+    @pytest.mark.parametrize('kind',['weak','empty'])
+    def test_no_cross_region_negative_reuse(tmp_path,kind):
+        p,spans=fixture(tmp_path); m=Engine(kind)
+        out,r=run(m,p,spans)
+        assert not out and m.calls==[3,3,3]
+&gt;       assert r['exact_input_hits']==0 and len(r['unresolved'])==3
+               ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'exact_input_hits'
+
+tests/test_rc1041_autonomous_recognition.py:69: KeyError</failure></testcase><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_no_cross_region_negative_reuse[empty]" time="0.003"><failure message="KeyError: 'exact_input_hits'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_no_cross_region_negative_1')
+kind = 'empty'
+
+    @pytest.mark.parametrize('kind',['weak','empty'])
+    def test_no_cross_region_negative_reuse(tmp_path,kind):
+        p,spans=fixture(tmp_path); m=Engine(kind)
+        out,r=run(m,p,spans)
+        assert not out and m.calls==[3,3,3]
+&gt;       assert r['exact_input_hits']==0 and len(r['unresolved'])==3
+               ^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'exact_input_hits'
+
+tests/test_rc1041_autonomous_recognition.py:69: KeyError</failure></testcase><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_persist_location_checkpoint_and_resume" time="0.012" /><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_coverage_delta_samples_and_scope" time="0.003"><failure message="KeyError: 'coverage_delta'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_coverage_delta_samples_an0')
+
+    def test_coverage_delta_samples_and_scope(tmp_path):
+        p,spans=fixture(tmp_path); out,r=run(Engine(),p,spans)
+&gt;       delta=r['coverage_delta']
+              ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'coverage_delta'
+
+tests/test_rc1041_autonomous_recognition.py:83: KeyError</failure></testcase><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_cancel_after_model_returns_no_segments" time="0.004"><failure message="Failed: DID NOT RAISE &lt;class 'InterruptedError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_cancel_after_model_return0')
+
+    def test_cancel_after_model_returns_no_segments(tmp_path):
+        p,spans=fixture(tmp_path); stop=threading.Event()
+        cp=tmp_path/'cp'
+&gt;       with pytest.raises(InterruptedError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'InterruptedError'&gt;
+
+tests/test_rc1041_autonomous_recognition.py:94: Failed</failure></testcase><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_cancel_at_final_progress" time="0.003"><failure message="Failed: DID NOT RAISE &lt;class 'InterruptedError'&gt;">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_cancel_at_final_progress0')
+
+    def test_cancel_at_final_progress(tmp_path):
+        p,spans=fixture(tmp_path); stop=threading.Event()
+        def progress(done,total,message):
+            if done==total: stop.set()
+&gt;       with pytest.raises(InterruptedError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE &lt;class 'InterruptedError'&gt;
+
+tests/test_rc1041_autonomous_recognition.py:103: Failed</failure></testcase><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_progress_cannot_change_decode_options" time="0.003"><failure message="assert [4, 5, 4, 5, 4, 5] == [3, 4]&#10;  &#10;  At index 0 diff: 4 != 3&#10;  Left contains 4 more items, first extra item: 4&#10;  &#10;  Full diff:&#10;    [&#10;  -     3,&#10;        4,&#10;  +     5,&#10;  +     4,&#10;  +     5,&#10;  +     4,&#10;  +     5,&#10;    ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_progress_cannot_change_de0')
+
+    def test_progress_cannot_change_decode_options(tmp_path):
+        p,spans=fixture(tmp_path); m=Engine(); opts={'beam_size':3}; hints={'hotwords':'xin chào'}
+        def progress(*args): opts['beam_size']=8; hints['hotwords']='other'
+        recover_selectively(m,p,[],'vi',12,opts,spans,adaptive_gaps=True,progress=progress,hints=hints)
+&gt;       assert m.calls==[3,4]
+E       assert [4, 5, 4, 5, 4, 5] == [3, 4]
+E         
+E         At index 0 diff: 4 != 3
+E         Left contains 4 more items, first extra item: 4
+E         
+E         Full diff:
+E           [
+E         -     3,
+E               4,
+E         +     5,
+E         +     4,
+E         +     5,
+E         +     4,
+E         +     5,
+E           ]
+
+tests/test_rc1041_autonomous_recognition.py:111: AssertionError</failure></testcase><testcase classname="tests.test_rc1041_autonomous_recognition" name="test_diagnostics_keeps_numeric_coverage_without_transcript" time="0.004"><failure message="KeyError: 'coverage_delta'">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-114/test_diagnostics_keeps_numeric0')
+
+    def test_diagnostics_keeps_numeric_coverage_without_transcript(tmp_path):
+        from vnvoice.recognition_report import recognition_diagnostics
+        p,spans=fixture(tmp_path); _,r=run(Engine(),p,spans)
+&gt;       r['coverage_delta']['private']='not for display'
+        ^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'coverage_delta'
+
+tests/test_rc1041_autonomous_recognition.py:117: KeyError</failure></testcase></testsuite></testsuites>

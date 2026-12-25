@@ -1,0 +1,315 @@
+FF.FFFF.FFFFFFFFFF.                                                      [100%]
+=================================== FAILURES ===================================
+____________ test_repeated_pcm_releases_budget_and_projects_offsets ____________
+
+    def test_repeated_pcm_releases_budget_and_projects_offsets():
+        a, b = blocks()
+        x = np.concatenate([a, b, b, b]).astype(np.float32)/32768
+        calls = []
+        def detect(view, threshold):
+            calls.append(view.copy())
+            return [(100, 400)]
+        report = {}
+>       spans, n = ai.rescue_regions(x, [], .5, detect, background_report=report, reuse_exact=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+
+tests/test_rc1032_acoustic_reasoning.py:33: TypeError
+______________ test_empty_results_replay_without_claiming_speech _______________
+
+    def test_empty_results_replay_without_claiming_speech():
+        a, b = blocks(); x = np.concatenate([a,b,b,b]).astype('f')/32768
+        calls=[]; report={}
+        def detect(view, threshold):
+            calls.append(1)
+            return []
+>       spans,n=ai.rescue_regions(x,[],.5,detect,background_report=report,reuse_exact=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+
+tests/test_rc1032_acoustic_reasoning.py:48: TypeError
+______________________ test_invalid_results_not_replayed _______________________
+
+    def test_invalid_results_not_replayed():
+        _,b=blocks(); x=np.tile(b,4).astype('f')/32768
+        report={}
+>       spans,n=ai.rescue_regions(x,[],.5,lambda *_:[(-1,400)],background_report=report,reuse_exact=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+
+tests/test_rc1032_acoustic_reasoning.py:64: TypeError
+_______________________ test_mutated_input_not_replayed ________________________
+
+    def test_mutated_input_not_replayed():
+        _,b=blocks(); x=np.tile(b,4).astype('f')/32768
+        report={}
+        def detect(view, threshold):
+            view[0]=0
+            return [(100,400)]
+>       _,n=ai.rescue_regions(x,[],.5,detect,background_report=report,reuse_exact=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+
+tests/test_rc1032_acoustic_reasoning.py:74: TypeError
+_____________________ test_cancel_at_last_detector_return ______________________
+
+    def test_cancel_at_last_detector_return():
+        _,b=blocks(); x=b.astype('f')/32768; cancel=Event()
+        def detect(view, threshold):
+            cancel.set(); return []
+        with pytest.raises(InterruptedError):
+>           ai.rescue_regions(x,[],.5,detect,cancel,reuse_exact=True)
+E           TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+
+tests/test_rc1032_acoustic_reasoning.py:83: TypeError
+____________________ test_builtin_scan_reuses_budget[False] ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-51/test_builtin_scan_reuses_budge0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fa081e60180>
+disable_cache = False
+
+    @pytest.mark.parametrize('disable_cache',[False,True])
+    def test_builtin_scan_reuses_budget(tmp_path,monkeypatch,disable_cache):
+        from vnvoice import speech_evidence
+        speech_evidence.clear()
+        if disable_cache: monkeypatch.setenv('VNVOICE_DISABLE_VAD_CACHE','1')
+        else: monkeypatch.delenv('VNVOICE_DISABLE_VAD_CACHE',raising=False)
+        a,b=blocks(); p=tmp_path/'audio.wav'
+        with wave.open(str(p),'wb') as f:
+            f.setparams((1,2,RATE,0,'NONE','')); f.writeframes(np.concatenate([a,b,b,b]).tobytes())
+        @dataclass(frozen=True)
+        class VadOptions:
+            threshold: float=.5
+            speech_pad_ms: int=0
+            min_speech_duration_ms: int=180
+            min_silence_duration_ms: int=450
+        rescue_calls=[]
+        def get_speech_timestamps(x,options,sampling_rate):
+            if options.threshold>=.5: return []
+            rescue_calls.append(x.copy()); return [{'start':100,'end':400}]
+        vad=types.ModuleType('faster_whisper.vad'); vad.VadOptions=VadOptions; vad.get_speech_timestamps=get_speech_timestamps
+        package=types.ModuleType('faster_whisper'); package.vad=vad
+        monkeypatch.setitem(sys.modules,'faster_whisper',package)
+        monkeypatch.setitem(sys.modules,'faster_whisper.vad',vad)
+        report={}
+        try:
+            spans,total=scan(p,{'threshold':.5},acoustic_report=report)
+            assert total==4*BLOCK
+            if disable_cache:
+                assert spans==[(i*BLOCK+100,i*BLOCK+400) for i in range(1,4)]
+                assert report['vad_rescue_calls']==len(rescue_calls)==3
+                assert not report.get('vad_rescue_exact_hits')
+                assert report['vad_rescue_samples']==900
+            else:
+>               assert spans==[(i*BLOCK+100,i*BLOCK+400) for i in range(4)]
+E               assert [(64100, 6440...2100, 192400)] == [(100, 400), ...2100, 192400)]
+E                 
+E                 At index 0 diff: (64100, 64400) != (100, 400)
+E                 Right contains one more item: (192100, 192400)
+E                 
+E                 Full diff:
+E                   [
+E                 -     (
+E                 -         100,
+E                 -         400,
+E                 -     ),
+E                       (
+E                           64100,
+E                           64400,
+E                       ),
+E                       (
+E                           128100,
+E                           128400,
+E                       ),
+E                       (
+E                           192100,
+E                           192400,
+E                       ),
+E                   ]
+
+tests/test_rc1032_acoustic_reasoning.py:119: AssertionError
+___________________ test_diagnostics_exposes_reused_samples ____________________
+
+    def test_diagnostics_exposes_reused_samples():
+        out=recognition_diagnostics({'acoustic_intelligence':{'vad_rescue_exact_hits':2,'vad_rescue_exact_samples':2*BLOCK}})
+>       assert out['acoustic_intelligence']['vad_rescue_exact_hits']==2
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'vad_rescue_exact_hits'
+
+tests/test_rc1032_acoustic_reasoning.py:128: KeyError
+________________ test_high_quality_beam_never_reduced[7-quiet] _________________
+
+kind = 'quiet', beam = 7
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 7
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(7, {'kind': 'quiet'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+_______________ test_high_quality_beam_never_reduced[7-clipped] ________________
+
+kind = 'clipped', beam = 7
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 7
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(7, {'kind': 'clipped'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+____________ test_high_quality_beam_never_reduced[7-steady_energy] _____________
+
+kind = 'steady_energy', beam = 7
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 7
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(7, {'kind': 'steady_energy'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+________________ test_high_quality_beam_never_reduced[8-quiet] _________________
+
+kind = 'quiet', beam = 8
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 8
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(8, {'kind': 'quiet'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+_______________ test_high_quality_beam_never_reduced[8-clipped] ________________
+
+kind = 'clipped', beam = 8
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 8
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(8, {'kind': 'clipped'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+____________ test_high_quality_beam_never_reduced[8-steady_energy] _____________
+
+kind = 'steady_energy', beam = 8
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 8
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(8, {'kind': 'steady_energy'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+________________ test_high_quality_beam_never_reduced[10-quiet] ________________
+
+kind = 'quiet', beam = 10
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 10
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(10, {'kind': 'quiet'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+_______________ test_high_quality_beam_never_reduced[10-clipped] _______________
+
+kind = 'clipped', beam = 10
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 10
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(10, {'kind': 'clipped'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+____________ test_high_quality_beam_never_reduced[10-steady_energy] ____________
+
+kind = 'steady_energy', beam = 10
+
+    @pytest.mark.parametrize('kind',['quiet','clipped','steady_energy'])
+    @pytest.mark.parametrize('beam',[7,8,10])
+    def test_high_quality_beam_never_reduced(kind,beam):
+>       assert ai.regional_beam(beam,{'kind':kind})==beam
+E       AssertionError: assert 6 == 10
+E        +  where 6 = <function regional_beam at 0x7fa0821085e0>(10, {'kind': 'steady_energy'})
+E        +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+
+tests/test_rc1032_acoustic_reasoning.py:135: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_repeated_pcm_releases_budget_and_projects_offsets - TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_empty_results_replay_without_claiming_speech - TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_invalid_results_not_replayed - TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_mutated_input_not_replayed - TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_cancel_at_last_detector_return - TypeError: rescue_regions() got an unexpected keyword argument 'reuse_exact'
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_builtin_scan_reuses_budget[False] - assert [(64100, 6440...2100, 192400)] == [(100, 400), ...2100, 192400)]
+  
+  At index 0 diff: (64100, 64400) != (100, 400)
+  Right contains one more item: (192100, 192400)
+  
+  Full diff:
+    [
+  -     (
+  -         100,
+  -         400,
+  -     ),
+        (
+            64100,
+            64400,
+        ),
+        (
+            128100,
+            128400,
+        ),
+        (
+            192100,
+            192400,
+        ),
+    ]
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_diagnostics_exposes_reused_samples - KeyError: 'vad_rescue_exact_hits'
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[7-quiet] - AssertionError: assert 6 == 7
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(7, {'kind': 'quiet'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[7-clipped] - AssertionError: assert 6 == 7
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(7, {'kind': 'clipped'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[7-steady_energy] - AssertionError: assert 6 == 7
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(7, {'kind': 'steady_energy'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[8-quiet] - AssertionError: assert 6 == 8
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(8, {'kind': 'quiet'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[8-clipped] - AssertionError: assert 6 == 8
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(8, {'kind': 'clipped'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[8-steady_energy] - AssertionError: assert 6 == 8
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(8, {'kind': 'steady_energy'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[10-quiet] - AssertionError: assert 6 == 10
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(10, {'kind': 'quiet'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[10-clipped] - AssertionError: assert 6 == 10
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(10, {'kind': 'clipped'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+FAILED tests/test_rc1032_acoustic_reasoning.py::test_high_quality_beam_never_reduced[10-steady_energy] - AssertionError: assert 6 == 10
+ +  where 6 = <function regional_beam at 0x7fa0821085e0>(10, {'kind': 'steady_energy'})
+ +    where <function regional_beam at 0x7fa0821085e0> = ai.regional_beam
+16 failed, 3 passed in 0.33s

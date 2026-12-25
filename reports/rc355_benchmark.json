@@ -1,0 +1,7 @@
+{
+  "rows": 20000,
+  "queries": 100,
+  "median_ms_rc354": 46.93073499947786,
+  "median_ms_rc355": 0.8961839994299226,
+  "identical": true
+}

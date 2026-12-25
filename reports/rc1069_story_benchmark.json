@@ -1,0 +1,862 @@
+{
+  "note": "Actual offline runs on original story. Existing reference labels informed earlier development; not held-out accuracy. All changes are unconfirmed source-grounded character suggestions; no Qwen inference.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "proposals": 17,
+  "rules": {
+    "explicit-laughter-reference": 1,
+    "same-owner-topic-clarification": 1,
+    "instruction-execution": 1,
+    "interrupted-question-answer-chain": 3,
+    "reply-action-binding": 1,
+    "spoken-private-contrast": 2,
+    "completed-reply-followup": 2,
+    "directed-reply-nucleus": 1,
+    "answer-literal-continuation": 2,
+    "reported-laughter": 3
+  },
+  "change_counts": {
+    "named": 17
+  },
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2580,
+      "unknown": 1610,
+      "named": 958,
+      "provisional": 12,
+      "seconds": [
+        3.634194713999932,
+        3.6826390890000766,
+        3.6563878709999926
+      ],
+      "median_seconds": 3.6563878709999926,
+      "reference": {
+        "26": {
+          "matched": 19,
+          "unknown": 7,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 56,
+          "unknown": 30,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2580,
+      "unknown": 1593,
+      "named": 975,
+      "provisional": 12,
+      "seconds": [
+        3.828021235000051,
+        3.6774499189999688,
+        3.6740176019999353
+      ],
+      "median_seconds": 3.6774499189999688,
+      "reference": {
+        "26": {
+          "matched": 19,
+          "unknown": 7,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 57,
+          "unknown": 29,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 17,
+  "system_reclassified": 0,
+  "reassigned": 0,
+  "changes": [
+    {
+      "row": 75,
+      "start": 11971,
+      "end": 11984,
+      "text": "\"Ha ha ha...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-exchange-explicit-laughter-reference",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "explicit-laughter-reference",
+        "witnesses": [
+          {
+            "row": 75,
+            "start": 11971,
+            "end": 11984,
+            "quote": "\"Ha ha ha...\""
+          },
+          {
+            "row": 77,
+            "start": 11985,
+            "end": 12118,
+            "quote": "\"Ông trời đối xử với ta không tệ chút nào, vậy mà ban tặng ta một bộ hệ thống thăng cấp, phát tài rồi, phát đại tài rồi, ha ha ha...\""
+          },
+          {
+            "row": 78,
+            "start": 12119,
+            "end": 12193,
+            "quote": "La Thiên trong lòng kích động khôn tả, điên cuồng cười lớn. Tiếng cười này"
+          }
+        ]
+      }
+    },
+    {
+      "row": 428,
+      "start": 48316,
+      "end": 48376,
+      "text": "\"Lôi béo, gần Ngọc Sơn thành có chỗ nào nhiều dã thú không?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-exchange-same-owner-topic-clarification",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "same-owner-topic-clarification",
+        "witnesses": [
+          {
+            "row": 425,
+            "start": 48124,
+            "end": 48202,
+            "quote": "Hành hung Mã Thống một trận, La Thiên ngồi xổm dưới chân chuồng ngựa lẩm bẩm: "
+          },
+          {
+            "row": 426,
+            "start": 48202,
+            "end": 48315,
+            "quote": "\"Hiện tại không có nhiệm vụ thì phải nghĩ cách khác để thu hoạch kinh nghiệm, cứ chờ đợi như vậy thì không được.\""
+          },
+          {
+            "row": 428,
+            "start": 48316,
+            "end": 48376,
+            "quote": "\"Lôi béo, gần Ngọc Sơn thành có chỗ nào nhiều dã thú không?\""
+          },
+          {
+            "row": 430,
+            "start": 48377,
+            "end": 48409,
+            "quote": "\"Là dã thú, không phải yêu thú.\""
+          },
+          {
+            "row": 431,
+            "start": 48410,
+            "end": 48436,
+            "quote": "La Thiên nhắc nhở một câu."
+          }
+        ]
+      }
+    },
+    {
+      "row": 742,
+      "start": 78372,
+      "end": 78384,
+      "text": "\"Tuân lệnh!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Phùng Lôi",
+      "method": "context-source-exchange-instruction-execution",
+      "change": "named",
+      "evidence": {
+        "actor": "Phùng Lôi",
+        "rule": "instruction-execution",
+        "witnesses": [
+          {
+            "row": 739,
+            "start": 78248,
+            "end": 78295,
+            "quote": "La Thiên thực sự chịu không nổi, vội vàng nói: "
+          },
+          {
+            "row": 740,
+            "start": 78295,
+            "end": 78371,
+            "quote": "\"Mau đi làm sạch thịt báo, nhóm lửa nướng thịt đi, bụng ta đói dẹp lép rồi.\""
+          },
+          {
+            "row": 742,
+            "start": 78372,
+            "end": 78384,
+            "quote": "\"Tuân lệnh!\""
+          },
+          {
+            "row": 743,
+            "start": 78385,
+            "end": 78454,
+            "quote": "Phùng Lôi ôm con báo đen hấp tấp phóng tới bên cạnh một dòng suối nhỏ"
+          }
+        ]
+      }
+    },
+    {
+      "row": 784,
+      "start": 82796,
+      "end": 82810,
+      "text": "\"Đương nhiên!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Phùng Lôi",
+      "method": "context-source-exchange-interrupted-question-answer-chain",
+      "change": "named",
+      "evidence": {
+        "actor": "Phùng Lôi",
+        "rule": "interrupted-question-answer-chain",
+        "witnesses": [
+          {
+            "row": 781,
+            "start": 82689,
+            "end": 82758,
+            "quote": "Chưa đợi Phùng Lôi nói xong, La Thiên trừng mắt, giả bộ tức giận nói:"
+          },
+          {
+            "row": 780,
+            "start": 82604,
+            "end": 82688,
+            "quote": "\"Thiếu gia, huynh vẫn nên tự mình giữ đi, ta ăn những thứ này thật sự không dùng...\""
+          },
+          {
+            "row": 781,
+            "start": 82689,
+            "end": 82759,
+            "quote": "Chưa đợi Phùng Lôi nói xong, La Thiên trừng mắt, giả bộ tức giận nói: "
+          },
+          {
+            "row": 782,
+            "start": 82759,
+            "end": 82795,
+            "quote": "\"Ta vẫn còn là thiếu gia hay không?\""
+          },
+          {
+            "row": 784,
+            "start": 82796,
+            "end": 82810,
+            "quote": "\"Đương nhiên!\""
+          },
+          {
+            "row": 786,
+            "start": 82811,
+            "end": 82848,
+            "quote": "\"Vậy lời ta nói ngươi có nghe không?\""
+          },
+          {
+            "row": 788,
+            "start": 82849,
+            "end": 82856,
+            "quote": "\"Nghe!\""
+          },
+          {
+            "row": 790,
+            "start": 82857,
+            "end": 82938,
+            "quote": "\"Cho ta uống đan dược vào ngay, nếu không thì đừng nhận ta là thiếu gia này nữa.\""
+          },
+          {
+            "row": 791,
+            "start": 82939,
+            "end": 82971,
+            "quote": "La Thiên nói bằng giọng ra lệnh."
+          }
+        ]
+      }
+    },
+    {
+      "row": 786,
+      "start": 82811,
+      "end": 82848,
+      "text": "\"Vậy lời ta nói ngươi có nghe không?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-exchange-interrupted-question-answer-chain",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "interrupted-question-answer-chain",
+        "witnesses": [
+          {
+            "row": 781,
+            "start": 82689,
+            "end": 82758,
+            "quote": "Chưa đợi Phùng Lôi nói xong, La Thiên trừng mắt, giả bộ tức giận nói:"
+          },
+          {
+            "row": 780,
+            "start": 82604,
+            "end": 82688,
+            "quote": "\"Thiếu gia, huynh vẫn nên tự mình giữ đi, ta ăn những thứ này thật sự không dùng...\""
+          },
+          {
+            "row": 781,
+            "start": 82689,
+            "end": 82759,
+            "quote": "Chưa đợi Phùng Lôi nói xong, La Thiên trừng mắt, giả bộ tức giận nói: "
+          },
+          {
+            "row": 782,
+            "start": 82759,
+            "end": 82795,
+            "quote": "\"Ta vẫn còn là thiếu gia hay không?\""
+          },
+          {
+            "row": 784,
+            "start": 82796,
+            "end": 82810,
+            "quote": "\"Đương nhiên!\""
+          },
+          {
+            "row": 786,
+            "start": 82811,
+            "end": 82848,
+            "quote": "\"Vậy lời ta nói ngươi có nghe không?\""
+          },
+          {
+            "row": 788,
+            "start": 82849,
+            "end": 82856,
+            "quote": "\"Nghe!\""
+          },
+          {
+            "row": 790,
+            "start": 82857,
+            "end": 82938,
+            "quote": "\"Cho ta uống đan dược vào ngay, nếu không thì đừng nhận ta là thiếu gia này nữa.\""
+          },
+          {
+            "row": 791,
+            "start": 82939,
+            "end": 82971,
+            "quote": "La Thiên nói bằng giọng ra lệnh."
+          }
+        ]
+      }
+    },
+    {
+      "row": 788,
+      "start": 82849,
+      "end": 82856,
+      "text": "\"Nghe!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Phùng Lôi",
+      "method": "context-source-exchange-interrupted-question-answer-chain",
+      "change": "named",
+      "evidence": {
+        "actor": "Phùng Lôi",
+        "rule": "interrupted-question-answer-chain",
+        "witnesses": [
+          {
+            "row": 781,
+            "start": 82689,
+            "end": 82758,
+            "quote": "Chưa đợi Phùng Lôi nói xong, La Thiên trừng mắt, giả bộ tức giận nói:"
+          },
+          {
+            "row": 780,
+            "start": 82604,
+            "end": 82688,
+            "quote": "\"Thiếu gia, huynh vẫn nên tự mình giữ đi, ta ăn những thứ này thật sự không dùng...\""
+          },
+          {
+            "row": 781,
+            "start": 82689,
+            "end": 82759,
+            "quote": "Chưa đợi Phùng Lôi nói xong, La Thiên trừng mắt, giả bộ tức giận nói: "
+          },
+          {
+            "row": 782,
+            "start": 82759,
+            "end": 82795,
+            "quote": "\"Ta vẫn còn là thiếu gia hay không?\""
+          },
+          {
+            "row": 784,
+            "start": 82796,
+            "end": 82810,
+            "quote": "\"Đương nhiên!\""
+          },
+          {
+            "row": 786,
+            "start": 82811,
+            "end": 82848,
+            "quote": "\"Vậy lời ta nói ngươi có nghe không?\""
+          },
+          {
+            "row": 788,
+            "start": 82849,
+            "end": 82856,
+            "quote": "\"Nghe!\""
+          },
+          {
+            "row": 790,
+            "start": 82857,
+            "end": 82938,
+            "quote": "\"Cho ta uống đan dược vào ngay, nếu không thì đừng nhận ta là thiếu gia này nữa.\""
+          },
+          {
+            "row": 791,
+            "start": 82939,
+            "end": 82971,
+            "quote": "La Thiên nói bằng giọng ra lệnh."
+          }
+        ]
+      }
+    },
+    {
+      "row": 1352,
+      "start": 144457,
+      "end": 144480,
+      "text": "“Thế này còn tạm được.”",
+      "previous": "Chưa xác định",
+      "speaker": "Lý Tuyết Nhi",
+      "method": "context-source-exchange-reply-action-binding",
+      "change": "named",
+      "evidence": {
+        "actor": "Lý Tuyết Nhi",
+        "rule": "reply-action-binding",
+        "witnesses": [
+          {
+            "row": 1349,
+            "start": 144306,
+            "end": 144375,
+            "quote": "La Thiên đứng dậy từ mặt đất, phủi phủi bùn đất trên mông, cười nói: "
+          },
+          {
+            "row": 1350,
+            "start": 144375,
+            "end": 144456,
+            "quote": "“Hiểu rồi, cũng giống như lần trước, vừa rồi ngươi hôn ta không có gì xảy ra cả.”"
+          },
+          {
+            "row": 1352,
+            "start": 144457,
+            "end": 144480,
+            "quote": "“Thế này còn tạm được.”"
+          },
+          {
+            "row": 1353,
+            "start": 144481,
+            "end": 144565,
+            "quote": "Lý Tuyết Nhi thỏa mãn gật đầu, mi tâm nhíu lại, lẩm bẩm một câu, rồi lớn tiếng nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 1374,
+      "start": 147072,
+      "end": 147096,
+      "text": "“Ta biết rất nguy hiểm.”",
+      "previous": "Chưa xác định",
+      "speaker": "Lý Tuyết Nhi",
+      "method": "context-source-exchange-spoken-private-contrast",
+      "change": "named",
+      "evidence": {
+        "actor": "Lý Tuyết Nhi",
+        "rule": "spoken-private-contrast",
+        "witnesses": [
+          {
+            "row": 1371,
+            "start": 146856,
+            "end": 146902,
+            "quote": "La Thiên mi tâm nhíu lại, rất chân thành nói: "
+          },
+          {
+            "row": 1372,
+            "start": 146902,
+            "end": 147071,
+            "quote": "“Muội tử, Quỷ Ngục sơn mạch yêu thú hoành hành, với thực lực hai chúng ta tối đa tự bảo vệ mình, căn bản không thể chiếu cố muội được, huống hồ ở cùng ta rất nguy hiểm!”"
+          },
+          {
+            "row": 1374,
+            "start": 147072,
+            "end": 147096,
+            "quote": "“Ta biết rất nguy hiểm.”"
+          },
+          {
+            "row": 1376,
+            "start": 147097,
+            "end": 147132,
+            "quote": "“Ta cũng không cần huynh chiếu cố.”"
+          },
+          {
+            "row": 1377,
+            "start": 147133,
+            "end": 147206,
+            "quote": "Biểu cảm Lý Tuyết Nhi cũng trở nên nghiêm túc, nhưng trong lòng thì nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 1376,
+      "start": 147097,
+      "end": 147132,
+      "text": "“Ta cũng không cần huynh chiếu cố.”",
+      "previous": "Chưa xác định",
+      "speaker": "Lý Tuyết Nhi",
+      "method": "context-source-exchange-spoken-private-contrast",
+      "change": "named",
+      "evidence": {
+        "actor": "Lý Tuyết Nhi",
+        "rule": "spoken-private-contrast",
+        "witnesses": [
+          {
+            "row": 1371,
+            "start": 146856,
+            "end": 146902,
+            "quote": "La Thiên mi tâm nhíu lại, rất chân thành nói: "
+          },
+          {
+            "row": 1372,
+            "start": 146902,
+            "end": 147071,
+            "quote": "“Muội tử, Quỷ Ngục sơn mạch yêu thú hoành hành, với thực lực hai chúng ta tối đa tự bảo vệ mình, căn bản không thể chiếu cố muội được, huống hồ ở cùng ta rất nguy hiểm!”"
+          },
+          {
+            "row": 1374,
+            "start": 147072,
+            "end": 147096,
+            "quote": "“Ta biết rất nguy hiểm.”"
+          },
+          {
+            "row": 1376,
+            "start": 147097,
+            "end": 147132,
+            "quote": "“Ta cũng không cần huynh chiếu cố.”"
+          },
+          {
+            "row": 1377,
+            "start": 147133,
+            "end": 147206,
+            "quote": "Biểu cảm Lý Tuyết Nhi cũng trở nên nghiêm túc, nhưng trong lòng thì nói: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 1544,
+      "start": 169193,
+      "end": 169197,
+      "text": "\"À!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-exchange-completed-reply-followup",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "completed-reply-followup",
+        "witnesses": [
+          {
+            "row": 1544,
+            "start": 169193,
+            "end": 169197,
+            "quote": "\"À!\""
+          },
+          {
+            "row": 1545,
+            "start": 169198,
+            "end": 169231,
+            "quote": "La Thiên khẽ lên tiếng, lại hỏi: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 1652,
+      "start": 179709,
+      "end": 179713,
+      "text": "\"À!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-exchange-completed-reply-followup",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "completed-reply-followup",
+        "witnesses": [
+          {
+            "row": 1652,
+            "start": 179709,
+            "end": 179713,
+            "quote": "\"À!\""
+          },
+          {
+            "row": 1653,
+            "start": 179714,
+            "end": 179747,
+            "quote": "La Thiên khẽ lên tiếng, lại hỏi: "
+          }
+        ]
+      }
+    },
+    {
+      "row": 2408,
+      "start": 253845,
+      "end": 253858,
+      "text": "\"Ha ha ha...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Lâm",
+      "method": "context-source-exchange-directed-reply-nucleus",
+      "change": "named",
+      "evidence": {
+        "actor": "La Lâm",
+        "rule": "directed-reply-nucleus",
+        "witnesses": [
+          {
+            "row": 2405,
+            "start": 253672,
+            "end": 253757,
+            "quote": " một tiếng vang thật lớn, La Thiên cũng trực tiếp tiến lên phía trước, nặng nề quát: "
+          },
+          {
+            "row": 2406,
+            "start": 253757,
+            "end": 253844,
+            "quote": "\"La Lâm, ta khuyên ngươi tốt nhất đừng động thủ, nếu không ngươi sẽ chết vô cùng thảm!\""
+          },
+          {
+            "row": 2408,
+            "start": 253845,
+            "end": 253858,
+            "quote": "\"Ha ha ha...\""
+          },
+          {
+            "row": 2410,
+            "start": 253859,
+            "end": 253946,
+            "quote": "\"La Thiên, ngươi càng nổi giận thì càng đại diện cho việc ngươi càng quan tâm nàng ta.\""
+          },
+          {
+            "row": 2411,
+            "start": 253947,
+            "end": 253969,
+            "quote": "La Lâm hưng phấn nói, "
+          }
+        ]
+      }
+    },
+    {
+      "row": 3090,
+      "start": 326777,
+      "end": 326790,
+      "text": "\"Chuyện tốt.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-exchange-answer-literal-continuation",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "answer-literal-continuation",
+        "witnesses": [
+          {
+            "row": 3087,
+            "start": 326711,
+            "end": 326735,
+            "quote": "Phùng Lôi gãi đầu, hỏi: "
+          },
+          {
+            "row": 3088,
+            "start": 326735,
+            "end": 326776,
+            "quote": "\"Lão đại có chuyện gì mà vui vẻ đến vậy?\""
+          },
+          {
+            "row": 3090,
+            "start": 326777,
+            "end": 326790,
+            "quote": "\"Chuyện tốt.\""
+          },
+          {
+            "row": 3092,
+            "start": 326791,
+            "end": 326816,
+            "quote": "\"Chuyện tốt, ha ha ha...\""
+          },
+          {
+            "row": 3093,
+            "start": 326817,
+            "end": 326840,
+            "quote": "La Thiên hưng phấn nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 3210,
+      "start": 343499,
+      "end": 343512,
+      "text": "\"Chuyện tốt.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "method": "context-source-exchange-answer-literal-continuation",
+      "change": "named",
+      "evidence": {
+        "actor": "La Thiên",
+        "rule": "answer-literal-continuation",
+        "witnesses": [
+          {
+            "row": 3207,
+            "start": 343433,
+            "end": 343457,
+            "quote": "Phùng Lôi gãi đầu, hỏi: "
+          },
+          {
+            "row": 3208,
+            "start": 343457,
+            "end": 343498,
+            "quote": "\"Lão đại có chuyện gì mà vui vẻ đến vậy?\""
+          },
+          {
+            "row": 3210,
+            "start": 343499,
+            "end": 343512,
+            "quote": "\"Chuyện tốt.\""
+          },
+          {
+            "row": 3212,
+            "start": 343513,
+            "end": 343538,
+            "quote": "\"Chuyện tốt, ha ha ha...\""
+          },
+          {
+            "row": 3213,
+            "start": 343539,
+            "end": 343562,
+            "quote": "La Thiên hưng phấn nói."
+          }
+        ]
+      }
+    },
+    {
+      "row": 3554,
+      "start": 379127,
+      "end": 379140,
+      "text": "\"Ha ha ha...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Tiêu Sơn",
+      "method": "context-source-exchange-reported-laughter",
+      "change": "named",
+      "evidence": {
+        "actor": "La Tiêu Sơn",
+        "rule": "reported-laughter",
+        "witnesses": [
+          {
+            "row": 3554,
+            "start": 379127,
+            "end": 379140,
+            "quote": "\"Ha ha ha...\""
+          },
+          {
+            "row": 3556,
+            "start": 379141,
+            "end": 379231,
+            "quote": "\"Nói không sai, dù sao tám ngày sau cũng chết dưới móng vuốt sắc bén của yêu thú tứ giai.\""
+          },
+          {
+            "row": 3557,
+            "start": 379232,
+            "end": 379257,
+            "quote": "La Tiêu Sơn cười lớn nói."
+          },
+          {
+            "row": 3557,
+            "start": 379232,
+            "end": 379256,
+            "quote": "La Tiêu Sơn cười lớn nói"
+          }
+        ]
+      }
+    },
+    {
+      "row": 3608,
+      "start": 384858,
+      "end": 384871,
+      "text": "\"Ha ha ha...\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Kiếm Sơn",
+      "method": "context-source-exchange-reported-laughter",
+      "change": "named",
+      "evidence": {
+        "actor": "La Kiếm Sơn",
+        "rule": "reported-laughter",
+        "witnesses": [
+          {
+            "row": 3608,
+            "start": 384858,
+            "end": 384871,
+            "quote": "\"Ha ha ha...\""
+          },
+          {
+            "row": 3610,
+            "start": 384872,
+            "end": 384968,
+            "quote": "\"Ngươi càng nổi giận thì càng chứng tỏ bọn họ đối với ngươi càng quan trọng, như vậy ta an tâm.\""
+          },
+          {
+            "row": 3611,
+            "start": 384969,
+            "end": 384995,
+            "quote": "La Kiếm Sơn cười lạnh nói."
+          },
+          {
+            "row": 3611,
+            "start": 384969,
+            "end": 384994,
+            "quote": "La Kiếm Sơn cười lạnh nói"
+          }
+        ]
+      }
+    },
+    {
+      "row": 4226,
+      "start": 451887,
+      "end": 451900,
+      "text": "\"Ha ha ha...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Châu Thái Nhiên",
+      "method": "context-source-exchange-reported-laughter",
+      "change": "named",
+      "evidence": {
+        "actor": "Châu Thái Nhiên",
+        "rule": "reported-laughter",
+        "witnesses": [
+          {
+            "row": 4226,
+            "start": 451887,
+            "end": 451900,
+            "quote": "\"Ha ha ha...\""
+          },
+          {
+            "row": 4228,
+            "start": 451901,
+            "end": 451987,
+            "quote": "\"Thằng cho ăn đã bị Dung Nham Cự Tích cắn chết rồi, hắn làm sao mà truy xét được chứ?\""
+          },
+          {
+            "row": 4229,
+            "start": 451988,
+            "end": 452017,
+            "quote": "Châu Thái Nhiên cười lớn nói."
+          },
+          {
+            "row": 4229,
+            "start": 451988,
+            "end": 452016,
+            "quote": "Châu Thái Nhiên cười lớn nói"
+          }
+        ]
+      }
+    }
+  ]
+}

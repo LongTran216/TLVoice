@@ -1,0 +1,8 @@
+{
+  "transition_seconds": 0.35,
+  "images": [
+    {"image": "images/scene_01.jpg", "start": 0.0, "end": 12.5},
+    {"image": "images/scene_02.jpg", "start": 12.5, "end": 25.0},
+    {"image": "images/scene_03.jpg", "start": 25.0, "end": 40.0}
+  ]
+}

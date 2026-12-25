@@ -1,0 +1,43 @@
+{
+  "version": "18.0.204rc1022",
+  "source_sha256": "91151707f4babe39abaeee4118abd8753c83023c26f0c8e3a1cb215a4d397ea3",
+  "platform": "linux",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "release_certified": false,
+  "scope": "Selected regression only; offline flags are not network isolation.",
+  "groups": [
+    {
+      "name": "group_01",
+      "status": "passed",
+      "files": [
+        "tests/test_rc1022_release_candidate.py"
+      ],
+      "log": "group_01.log",
+      "exit_code": 0,
+      "seconds": 2.435,
+      "junit_counts": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit": "group_01.xml"
+    }
+  ],
+  "summary": {
+    "shards": 1,
+    "states": {
+      "passed": 1
+    },
+    "shards_with_evidence": 1,
+    "reported_counts": {
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "reported_passed": 13,
+    "all_shards_passed": true
+  },
+  "source_unchanged": true
+}

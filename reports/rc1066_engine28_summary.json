@@ -1,0 +1,76 @@
+{
+  "note": "Actual offline runs on the original source, alternating independent baseline and candidate processes. Reference labels informed development and are not a held-out accuracy estimate. No Qwen inference. All changes are unconfirmed suggestions.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "source_turn_proposals": 11,
+  "rules": {
+    "completion": 7,
+    "explicit-answer": 2,
+    "self-identification": 1,
+    "enumerated-turn": 1
+  },
+  "change_counts": {
+    "named": 11
+  },
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2596,
+      "unknown": 1660,
+      "named": 924,
+      "provisional": 12,
+      "seconds": [
+        3.840326866997202,
+        3.687296650998178
+      ],
+      "median_seconds": 3.76381175899769,
+      "reference": {
+        "26": {
+          "matched": 17,
+          "unknown": 9,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 56,
+          "unknown": 30,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2596,
+      "unknown": 1649,
+      "named": 935,
+      "provisional": 12,
+      "seconds": [
+        3.853245842998149,
+        3.9240419140005542
+      ],
+      "median_seconds": 3.8886438784993516,
+      "reference": {
+        "26": {
+          "matched": 18,
+          "unknown": 8,
+          "provisional": 0,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 56,
+          "unknown": 30,
+          "provisional": 3,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 11,
+  "reassigned": 0,
+  "withdrawn": 0
+}

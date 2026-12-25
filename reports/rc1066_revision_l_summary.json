@@ -1,0 +1,41 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "source_preserved": true,
+  "model_inference": false,
+  "accuracy_measured": false,
+  "K": {
+    "segments": 5949,
+    "dialogue_and_thought": 2660,
+    "unknown": 1807,
+    "author_run": 0,
+    "eligible": 2200,
+    "groups": 244,
+    "parse_seconds_single_run": 3.425
+  },
+  "L": {
+    "segments": 5949,
+    "dialogue_and_thought": 2660,
+    "unknown": 1865,
+    "author_run": 5,
+    "eligible": 2379,
+    "groups": 251,
+    "parse_seconds_single_run": 3.896
+  },
+  "changes_summary": {
+    "withdrawn": 63,
+    "new_proposals": 5,
+    "different_named": 0
+  },
+  "assistant_reference_unverified": {
+    "K": {
+      "match": 53,
+      "unknown": 36
+    },
+    "L": {
+      "match": 49,
+      "unknown": 40
+    }
+  },
+  "tests_passed": 424
+}

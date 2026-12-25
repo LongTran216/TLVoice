@@ -1,0 +1,26 @@
+{
+  "version": "18.0.217rc1035",
+  "fixture": "24 synthetic 1000.5-ms PCM clips; no model inference",
+  "expected_frames": 576288,
+  "exact": {
+    "accepted": false,
+    "error": "Câu 24 vượt cuối video 0.01s khi giữ giọng tự nhiên; không xuất track thiếu lời.",
+    "seconds": 0.0389121520001936
+  },
+  "slack": {
+    "accepted": true,
+    "seconds": 0.06056990999968548,
+    "output_frames": 577488,
+    "inserted_gap_frames": 276,
+    "speech_pcm_identical": true,
+    "last_sample_end": 576564
+  },
+  "reference": {
+    "calls": 30,
+    "full_hashes": 30,
+    "hashed_bytes": 11521320,
+    "seconds": 0.008816830000796472,
+    "file_bytes": 384044,
+    "all_hashes_equal": true
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "scope": "Actual generated 16k PCM; scripted ASR and replay; not CER/WER or production CPU benchmark.",
+  "baseline_version": "18.0.261rc1079",
+  "candidate_version": "18.0.262rc1080",
+  "baseline": {
+    "version": "18.0.261rc1079",
+    "cases": {
+      "inband": {
+        "calls": 2,
+        "input_samples": 32000,
+        "filter_calls": 1,
+        "rows": [
+          [
+            0,
+            16000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": [],
+        "route": {},
+        "cache_hits": 0
+      },
+      "low_frequency": {
+        "calls": 3,
+        "input_samples": 48000,
+        "filter_calls": 2,
+        "rows": [],
+        "unresolved": [
+          {
+            "start": 0.0,
+            "end": 1.0,
+            "reason": "unconfirmed_candidate",
+            "original": "xin chào"
+          }
+        ],
+        "route": {},
+        "cache_hits": 0
+      },
+      "mixed_silent_row": {
+        "calls": 2,
+        "input_samples": 32000,
+        "filter_calls": 1,
+        "rows": [
+          [
+            0,
+            8000,
+            "xin chào"
+          ],
+          [
+            8000,
+            16000,
+            "ma"
+          ]
+        ],
+        "unresolved": [],
+        "route": {},
+        "cache_hits": 0
+      },
+      "empty_first": {
+        "calls": 2,
+        "input_samples": 32000,
+        "filter_calls": 0,
+        "rows": [],
+        "unresolved": [
+          {
+            "start": 0.0,
+            "end": 1.0,
+            "reason": "vad_supported_whisper_empty"
+          }
+        ],
+        "route": {},
+        "cache_hits": 0
+      },
+      "recover_after_empty": {
+        "calls": 0,
+        "input_samples": 0,
+        "filter_calls": 0,
+        "rows": [],
+        "unresolved": [
+          {
+            "start": 0.0,
+            "end": 1.0,
+            "reason": "vad_supported_whisper_empty"
+          }
+        ],
+        "route": {},
+        "cache_hits": 2
+      },
+      "warm_success": {
+        "calls": 0,
+        "input_samples": 0,
+        "filter_calls": 0,
+        "rows": [],
+        "unresolved": [
+          {
+            "start": 0.0,
+            "end": 1.0,
+            "reason": "vad_supported_whisper_empty"
+          }
+        ],
+        "route": {},
+        "cache_hits": 2
+      }
+    }
+  },
+  "candidate": {
+    "version": "18.0.262rc1080",
+    "cases": {
+      "inband": {
+        "calls": 2,
+        "input_samples": 32000,
+        "filter_calls": 0,
+        "rows": [
+          [
+            0,
+            16000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": [],
+        "route": {
+          "policy": "rc1080-acoustic-routing-v1",
+          "regions": 1,
+          "spectral_classes": {
+            "stable_spectrum": 1
+          },
+          "filter_not_indicated": 1,
+          "filter_computations": 0,
+          "filter_rejected": 0,
+          "first_band": 0,
+          "first_raw": 1,
+          "gain_applied": 0,
+          "confirm_raw": 1,
+          "confirm_band": 0,
+          "same_pcm_distinct_beam": 1,
+          "stale_weak_checkpoint_rejected": 0,
+          "weak_checkpoint_not_saved": 0,
+          "silent_rows_rejected": 0,
+          "silent_row_regions": []
+        },
+        "cache_hits": 0
+      },
+      "low_frequency": {
+        "calls": 2,
+        "input_samples": 32000,
+        "filter_calls": 1,
+        "rows": [
+          [
+            0,
+            16000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": [],
+        "route": {
+          "policy": "rc1080-acoustic-routing-v1",
+          "regions": 1,
+          "spectral_classes": {
+            "out_of_band": 1
+          },
+          "filter_not_indicated": 0,
+          "filter_computations": 1,
+          "filter_rejected": 1,
+          "first_band": 0,
+          "first_raw": 1,
+          "gain_applied": 0,
+          "confirm_raw": 1,
+          "confirm_band": 0,
+          "same_pcm_distinct_beam": 1,
+          "stale_weak_checkpoint_rejected": 0,
+          "weak_checkpoint_not_saved": 0,
+          "silent_rows_rejected": 0,
+          "silent_row_regions": []
+        },
+        "cache_hits": 0
+      },
+      "mixed_silent_row": {
+        "calls": 2,
+        "input_samples": 32000,
+        "filter_calls": 0,
+        "rows": [
+          [
+            0,
+            8000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": [
+          {
+            "start": 0.5,
+            "end": 1.0,
+            "reason": "candidate_pcm_zero",
+            "kind": "gap"
+          }
+        ],
+        "route": {
+          "policy": "rc1080-acoustic-routing-v1",
+          "regions": 1,
+          "spectral_classes": {
+            "stable_spectrum": 1
+          },
+          "filter_not_indicated": 1,
+          "filter_computations": 0,
+          "filter_rejected": 0,
+          "first_band": 0,
+          "first_raw": 1,
+          "gain_applied": 0,
+          "confirm_raw": 1,
+          "confirm_band": 0,
+          "same_pcm_distinct_beam": 1,
+          "stale_weak_checkpoint_rejected": 0,
+          "weak_checkpoint_not_saved": 0,
+          "silent_rows_rejected": 1,
+          "silent_row_regions": [
+            {
+              "start": 0.5,
+              "end": 1.0
+            }
+          ]
+        },
+        "cache_hits": 0
+      },
+      "empty_first": {
+        "calls": 2,
+        "input_samples": 32000,
+        "filter_calls": 0,
+        "rows": [],
+        "unresolved": [
+          {
+            "start": 0.0,
+            "end": 1.0,
+            "reason": "vad_supported_whisper_empty"
+          }
+        ],
+        "route": {
+          "policy": "rc1080-acoustic-routing-v1",
+          "regions": 1,
+          "spectral_classes": {
+            "stable_spectrum": 1
+          },
+          "filter_not_indicated": 0,
+          "filter_computations": 0,
+          "filter_rejected": 0,
+          "first_band": 0,
+          "first_raw": 1,
+          "gain_applied": 0,
+          "confirm_raw": 0,
+          "confirm_band": 0,
+          "same_pcm_distinct_beam": 0,
+          "stale_weak_checkpoint_rejected": 0,
+          "weak_checkpoint_not_saved": 2,
+          "silent_rows_rejected": 0,
+          "silent_row_regions": []
+        },
+        "cache_hits": 0
+      },
+      "recover_after_empty": {
+        "calls": 2,
+        "input_samples": 32000,
+        "filter_calls": 0,
+        "rows": [
+          [
+            0,
+            16000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": [],
+        "route": {
+          "policy": "rc1080-acoustic-routing-v1",
+          "regions": 1,
+          "spectral_classes": {
+            "stable_spectrum": 1
+          },
+          "filter_not_indicated": 1,
+          "filter_computations": 0,
+          "filter_rejected": 0,
+          "first_band": 0,
+          "first_raw": 1,
+          "gain_applied": 0,
+          "confirm_raw": 1,
+          "confirm_band": 0,
+          "same_pcm_distinct_beam": 1,
+          "stale_weak_checkpoint_rejected": 0,
+          "weak_checkpoint_not_saved": 0,
+          "silent_rows_rejected": 0,
+          "silent_row_regions": []
+        },
+        "cache_hits": 0
+      },
+      "warm_success": {
+        "calls": 0,
+        "input_samples": 0,
+        "filter_calls": 0,
+        "rows": [
+          [
+            0,
+            16000,
+            "xin chào"
+          ]
+        ],
+        "unresolved": [],
+        "route": {
+          "policy": "rc1080-acoustic-routing-v1",
+          "regions": 1,
+          "spectral_classes": {
+            "stable_spectrum": 1
+          },
+          "filter_not_indicated": 1,
+          "filter_computations": 0,
+          "filter_rejected": 0,
+          "first_band": 0,
+          "first_raw": 1,
+          "gain_applied": 0,
+          "confirm_raw": 1,
+          "confirm_band": 0,
+          "same_pcm_distinct_beam": 1,
+          "stale_weak_checkpoint_rejected": 0,
+          "weak_checkpoint_not_saved": 0,
+          "silent_rows_rejected": 0,
+          "silent_row_regions": []
+        },
+        "cache_hits": 2
+      }
+    }
+  },
+  "gates": {
+    "baseline_correct": true,
+    "inband_output_parity": true,
+    "inband_filter_avoided": true,
+    "inband_two_decodes": true,
+    "lowfreq_view_preserved": true,
+    "lowfreq_fewer_decodes": true,
+    "mixed_silent_candidate_blocked": true,
+    "mixed_suspicion_retained": true,
+    "stale_empty_retried": true,
+    "weak_not_persisted": true,
+    "positive_checkpoint_reused": true
+  },
+  "passed": true
+}

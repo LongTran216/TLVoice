@@ -1,0 +1,2 @@
+# RC184 Validation
+Linux, Python local runtime. 28 targeted tests passed; expanded selected regression 188 passed in 15.74s; final 4 tests passed in 1.78s (overlap, do not add totals). Tests cover two real Python processes with mocked CTC inference, negative result cache hits without lease, unavailable lock fallback without publication, budget exhaustion, RC183 cross-stage reuse and selected recognition/OCR regression. No real ASR/CTC model benchmark or Windows GUI/Portable validation. Full suite not run. Logs in reports/rc184. No claim of end-to-end speed increase.

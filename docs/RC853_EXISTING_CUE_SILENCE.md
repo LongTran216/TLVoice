@@ -1,0 +1,5 @@
+# RC853 — Existing Cue Silence Guard
+
+Selective coverage audit now checks existing contextual cue intervals and suspicious rows for exact-zero PCM across every available audio view before contextual or isolated inference. Such cues remain in the output and are reported in silent_existing and uncertain_existing, not deferred_confident. Context groups are rebuilt without those targets. Nonzero samples in any view retain eligibility. No new model or dependency. This is not a speech detector or proof of hallucination; a wrong timecode may also point at silence. Nonselective policy unchanged. The added scan incurs PCM reads, especially for confident cues; ASR is avoided for detected silent targets, not necessarily for neighboring context groups.
+
+Five new tests cover strong/weak evidence, zero/nonzero PCM and alternate audio view. Six existing RC841 cases initially failed because their synthetic speech fixture used all-zero PCM; switched only those tests to nonzero PCM to isolate word-evidence policy. Selected regression: 211 passed in 4.34 seconds, Linux, mocked ASR. No real speech benchmark, Windows GUI validation, new alignment model or preview changes.

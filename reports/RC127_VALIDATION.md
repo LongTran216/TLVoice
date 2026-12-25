@@ -1,0 +1,8 @@
+# RC127 – Subtitle Completeness Intelligence
+
+Base: RC126 source ZIP. Automatic recall mode enables contextual auditing. No new packages or models.
+
+- Group nearby gap targets (bridge <= 1.5 s, core <= 12 s) and add 350 ms context on both sides, including overlap between neighboring windows. Preserve every target. Use two acoustic views; only reuse fully contained, valid agreeing hypotheses. Empty, crossing, invalid and conflicting results fall back to the previous isolated gap pipeline. Existing stereo, independent verification and CTC remain available.
+- Audit existing segments between 180 ms and 12 s, including previously high-confidence segments. Report insertion-only normalized text differences when both views agree and validate. Existing text is never automatically rewritten by this audit. Count unverified segments separately. Long segments, substitutions, ambiguous boundary crossings and omissions not detected by either view remain limitations.
+- Contextual Whisper calls use existing per-region checkpoint with RC127 cache key. Report actual decode call count and input seconds (not elapsed time), cache hits, contextual reuse, suspected omissions. Quality center and editor status surface omission warnings. The extra contextual audit can increase first-run work; grouping can avoid isolated calls only when sufficient evidence exists. No speedup claimed.
+- 59 focused tests passed, including 8 new RC127 tests. AST parsed 473 source/test files. ASR logic uses simulated models, FFmpeg tests use actual PCM. No full regression, Windows GUI, real AI inference, CER/WER or wall-clock benchmark. AI source separation, OCR fusion, automatic validated intra-cue insertion, independent-engine checkpoints and other previously listed backlog remain open.

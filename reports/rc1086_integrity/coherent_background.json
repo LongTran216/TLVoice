@@ -1,0 +1,132 @@
+{
+  "scope": "synthetic stationary three-tone interference added to bundled recorded/synthetic English fixture; signal-domain SNR only, no ASR, no music separation",
+  "rows": [
+    {
+      "start_sample": 8000,
+      "end_sample": 24000,
+      "scale": 0.25,
+      "raw_snr_db": -10.95727825164795,
+      "wiener_seconds": 0.0020206890000054045,
+      "wiener_snr_db": 2.7754597663879395,
+      "coherent_seconds": 0.005880043999979989,
+      "coherent_snr_db": 9.042731285095215
+    },
+    {
+      "start_sample": 8000,
+      "end_sample": 24000,
+      "scale": 0.5,
+      "raw_snr_db": -4.9366774559021,
+      "wiener_seconds": 0.0022746530000290477,
+      "wiener_snr_db": 8.365753173828125,
+      "coherent_seconds": 0.005854685999963749,
+      "coherent_snr_db": 15.063332557678223
+    },
+    {
+      "start_sample": 8000,
+      "end_sample": 24000,
+      "scale": 1.0,
+      "raw_snr_db": 1.0839226245880127,
+      "wiener_seconds": 0.0020612210000194864,
+      "wiener_snr_db": 13.110965728759766,
+      "coherent_seconds": 0.005859764000035739,
+      "coherent_snr_db": 21.08393096923828
+    },
+    {
+      "start_sample": 8000,
+      "end_sample": 48000,
+      "scale": 0.25,
+      "raw_snr_db": -13.352360725402832,
+      "wiener_seconds": 0.004131725000036113,
+      "wiener_snr_db": 0.3880837857723236,
+      "coherent_seconds": 0.00816626499999984,
+      "coherent_snr_db": 6.647642135620117
+    },
+    {
+      "start_sample": 8000,
+      "end_sample": 48000,
+      "scale": 0.5,
+      "raw_snr_db": -7.331759452819824,
+      "wiener_seconds": 0.0039355889999797,
+      "wiener_snr_db": 5.953292369842529,
+      "coherent_seconds": 0.008014624999987063,
+      "coherent_snr_db": 12.668242454528809
+    },
+    {
+      "start_sample": 8000,
+      "end_sample": 48000,
+      "scale": 1.0,
+      "raw_snr_db": -1.311159610748291,
+      "wiener_seconds": 0.003867296000009901,
+      "wiener_snr_db": 10.82133674621582,
+      "coherent_seconds": 0.008265794999999798,
+      "coherent_snr_db": 18.6888427734375
+    },
+    {
+      "start_sample": 24000,
+      "end_sample": 48000,
+      "scale": 0.25,
+      "raw_snr_db": -16.28139877319336,
+      "wiener_seconds": 0.0027111019999779273,
+      "wiener_snr_db": -2.6357498168945312,
+      "coherent_seconds": 0.00659832799999549,
+      "coherent_snr_db": 3.718608856201172
+    },
+    {
+      "start_sample": 24000,
+      "end_sample": 48000,
+      "scale": 0.5,
+      "raw_snr_db": -10.260797500610352,
+      "wiener_seconds": 0.002673565000009148,
+      "wiener_snr_db": 2.922954797744751,
+      "coherent_seconds": 0.006627562999995007,
+      "coherent_snr_db": 9.739209175109863
+    },
+    {
+      "start_sample": 24000,
+      "end_sample": 48000,
+      "scale": 1.0,
+      "raw_snr_db": -4.240197658538818,
+      "wiener_seconds": 0.002752333999978873,
+      "wiener_snr_db": 7.893728256225586,
+      "coherent_seconds": 0.006558549000033054,
+      "coherent_snr_db": 15.759810447692871
+    },
+    {
+      "start_sample": 100000,
+      "end_sample": 140000,
+      "scale": 0.25,
+      "raw_snr_db": -16.540943145751953,
+      "wiener_seconds": 0.00398842900000318,
+      "wiener_snr_db": -2.6914448738098145,
+      "coherent_seconds": 0.0079917109999883,
+      "coherent_snr_db": 3.459059238433838
+    },
+    {
+      "start_sample": 100000,
+      "end_sample": 140000,
+      "scale": 0.5,
+      "raw_snr_db": -10.520343780517578,
+      "wiener_seconds": 0.004304446999981337,
+      "wiener_snr_db": 3.2221271991729736,
+      "coherent_seconds": 0.008141937999994298,
+      "coherent_snr_db": 9.479659080505371
+    },
+    {
+      "start_sample": 100000,
+      "end_sample": 140000,
+      "scale": 1.0,
+      "raw_snr_db": -4.4997429847717285,
+      "wiener_seconds": 0.004041619000020091,
+      "wiener_snr_db": 9.000311851501465,
+      "coherent_seconds": 0.008027255000001787,
+      "coherent_snr_db": 15.500260353088379
+    }
+  ],
+  "mean": {
+    "raw_snr_db": -8.262394726276398,
+    "wiener_snr_db": 4.9272349153955775,
+    "coherent_snr_db": 11.737610777219137,
+    "wiener_seconds": 0.0032302224166708506,
+    "coherent_seconds": 0.007165543583331176
+  }
+}

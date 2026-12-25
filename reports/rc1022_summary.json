@@ -1,0 +1,76 @@
+{
+  "version": "18.0.204rc1022",
+  "base": "18.0.203rc1021",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "source_sha256": "91151707f4babe39abaeee4118abd8753c83023c26f0c8e3a1cb215a4d397ea3",
+  "selected_groups": [
+    {
+      "files": 56,
+      "junit": "reports/rc1022_selected_final.xml",
+      "tests": 390,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "files": 50,
+      "junit": "reports/rc1022_extra1_final.xml",
+      "tests": 354,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "files": 50,
+      "junit": "reports/rc1022_extra2.xml",
+      "tests": 403,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "files": 50,
+      "junit": "reports/rc1022_extra3.xml",
+      "tests": 341,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "files": 50,
+      "junit": "reports/rc1022_extra4.xml",
+      "tests": 288,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    {
+      "files": 45,
+      "junit": "reports/rc1022_extra5.xml",
+      "tests": 240,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  ],
+  "selected_tests": 2016,
+  "selected_files": 301,
+  "full_collection_initial": 7802,
+  "full_suite_executed": false,
+  "ab_new_tests": {
+    "RC1021": {
+      "passed": 1,
+      "failed": 12
+    },
+    "RC1022": {
+      "passed": 13,
+      "failed": 0
+    }
+  },
+  "source_probe": "reports/rc1022_source_probe/acceptance.json",
+  "portable_inventory": "incomplete",
+  "release_certified": false,
+  "portable_built": false,
+  "scope": "Selected regression only; native media tools and fake model inference. Windows, Qt, real-model and full production acceptance blocked."
+}

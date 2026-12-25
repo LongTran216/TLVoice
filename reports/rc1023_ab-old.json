@@ -1,0 +1,9 @@
+{
+  "version": "18.0.204rc1022",
+  "files": 3,
+  "seconds": 3,
+  "actual_pcm_equal": true,
+  "vad_scan_calls": 3,
+  "speaker_cache_misses": 3,
+  "model_inference": "simulated"
+}

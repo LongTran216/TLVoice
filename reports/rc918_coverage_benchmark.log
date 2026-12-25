@@ -1,0 +1,2 @@
+1000 cues, 500 queries: baseline 0.116627s, indexed 0.001116s, speedup 104.54x; identical=True
+10000 cues, 500 queries: baseline 1.419549s, indexed 0.004441s, speedup 319.66x; identical=True

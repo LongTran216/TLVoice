@@ -1,0 +1,4 @@
+# RC119 – Group Timeline Drag
+Based on RC118. Select multiple rows in the dialogue table, then drag one selected subtitle block. All selected blocks preview the same offset; release uses the existing atomic group shift validation, bilingual linkage and history. Esc cancels. Snap and video boundaries apply; conflicts are rejected on release. Group drag preview is on the timeline only, not live video overlay. Existing source tools layout unchanged. No new dependencies.
+
+24 focused tests passed (8 new cases), including pure timing and RC112/RC117 regressions. Python AST syntax checked across src and tests. Qt/PySide6 unavailable in this environment, so GUI interaction and Windows DPI not tested. Full regression and AI inference not run. Independent bilingual tracks, live group video preview, full Adaptive Dubbing and resource optimisation remain pending.

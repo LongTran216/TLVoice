@@ -1,0 +1,1 @@
+RC1072 regional evidence integrity: shared exact-key reuse regression, redirected ancestor guard, bounded disk writes, bypass exception propagation. Focused tests: 7 passed. Extended suite timed out; Windows/model benchmark pending.

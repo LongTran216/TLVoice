@@ -1,0 +1,7 @@
+.....{'status': 'metadata_pass', 'av_delta_seconds': 0.0, 'video_seconds': 2.0, 'audio_seconds': 2.0, 'audio_codec': 'aac', 'sample_rate': 48000, 'channels': 1, 'loudness': {'lufs': -18.95, 'true_peak': -12.54}, 'warnings': []}
+..loop jump 0.29998779296875 3.0517578125e-05
+......output RMS gap dB 0.010381259049677405 mastering [{'lufs': -29.75, 'true_peak': -26.02, 'gain_db': 10.75, 'reason': 'linear_gain', 'cache_hit': False, 'chapter': 1}, {'lufs': -17.75, 'true_peak': -13.98, 'gain_db': -1.25, 'reason': 'linear_gain', 'cache_hit': False, 'chapter': 2}, {'lufs': None, 'true_peak': None, 'gain_db': 0.0, 'reason': 'silence_or_short', 'cache_hit': False, 'chapter': 3}]
+.background active=0.01534, no duck=0.19985, silent=0.19985, attenuation=-22.30 dB
+......normalized WAV workspace bytes: 384612
+....
+24 passed in 21.13s

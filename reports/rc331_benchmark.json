@@ -1,0 +1,11 @@
+{
+  "seconds": {
+    "legacy": 0.009990499000025466,
+    "batched": 0.0009331079999697067
+  },
+  "frames": 1440000,
+  "channels": 2,
+  "rate": 48000,
+  "rounds": 7,
+  "equal": true
+}

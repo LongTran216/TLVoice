@@ -1,0 +1,335 @@
+{
+  "note": "Actual offline runs on the original source, alternating independent baseline and candidate processes. Reference labels informed development and are not a held-out accuracy estimate. No Qwen inference. All changes are unconfirmed suggestions.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "source_preserved": true,
+  "unopposed_witnesses": 495,
+  "summary": {
+    "baseline": {
+      "dialogue_thought": 2660,
+      "unknown": 1756,
+      "named_or_provisional": 904,
+      "seconds": [
+        3.6108783869985928,
+        3.9909144840003137
+      ],
+      "median_seconds": 3.800896435499453,
+      "reference": {
+        "26": {
+          "matched": 17,
+          "unknown": 9,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 55,
+          "unknown": 34,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    },
+    "candidate": {
+      "dialogue_thought": 2660,
+      "unknown": 1740,
+      "named_or_provisional": 920,
+      "seconds": [
+        3.3299426729990955,
+        3.282541520999075
+      ],
+      "median_seconds": 3.3062420969990853,
+      "reference": {
+        "26": {
+          "matched": 17,
+          "unknown": 9,
+          "wrong": 0,
+          "not_aligned": 0
+        },
+        "89": {
+          "matched": 55,
+          "unknown": 34,
+          "wrong": 0,
+          "not_aligned": 0
+        }
+      }
+    }
+  },
+  "added": 16,
+  "reassigned": 0,
+  "withdrawn": 0,
+  "changes": [
+    {
+      "row": 612,
+      "start": 65280,
+      "end": 65356,
+      "text": "\"Ngươi giết La Tu, ngươi vậy mà giết La Tu, ngươi vậy mà giết đệ đệ của ta!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Ân",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Ân",
+        "start": 65072,
+        "end": 65279,
+        "quote": "La Ân tay phải vồ một cái, tóm lấy con báo đen kia, dùng sức hất lên trực tiếp ném con báo đen ra xa vài mét. Hắn không thèm nhìn con báo đen nữa, trực tiếp đi về phía La Thiên, mang theo sát ý nồng đậm nói:",
+        "rule": "state-pronoun"
+      }
+    },
+    {
+      "row": 766,
+      "start": 81072,
+      "end": 81276,
+      "text": "\"Ngươi yên tâm đi, những gì La gia đã làm với ta, ta sẽ trả lại gấp trăm lần, nghìn lần, một người cũng sẽ không bỏ qua. Ta muốn cho bọn hắn từng người một toàn bộ phải hối hận khi đến trên thế giới này.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 80972,
+        "end": 81071,
+        "quote": "Trái tim La Thiên cũng không khỏi nặng trĩu. Hắn một tay đặt lên vai Phùng Lôi, nói rất chân thành:",
+        "rule": "state-pronoun"
+      }
+    },
+    {
+      "row": 892,
+      "start": 94257,
+      "end": 94283,
+      "text": "\"Ngươi có tư cách đó sao?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Nhạc",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Nhạc",
+        "start": 94117,
+        "end": 94256,
+        "quote": "La Nhạc một tay ôm eo Chu Mân, một tay phe phẩy quạt, mang vẻ mặt khinh thường nồng đậm đi đến, lạnh lùng liếc qua La Thiên, châm chọc nói:",
+        "rule": "state-finite"
+      }
+    },
+    {
+      "row": 1314,
+      "start": 140959,
+      "end": 141027,
+      "text": "\"Có nên đỡ nàng không? Cao như vậy rơi xuống chắc sẽ không sao chứ?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 140854,
+        "end": 140958,
+        "quote": "Sắc mặt La Thiên kinh ngạc, lập tức nghĩ đến cảnh tượng ở phía sau núi. Hắn mấp máy môi, trong lòng hỏi:",
+        "rule": "state-pronoun"
+      }
+    },
+    {
+      "row": 2662,
+      "start": 285667,
+      "end": 285714,
+      "text": "\"Phòng ngự của nó rất mạnh, toàn lực tấn công.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 285607,
+        "end": 285666,
+        "quote": "La Thiên ý niệm khẽ động, khống chế Nộ Thiên Lôi Ngưu, nói:",
+        "rule": "state-finite"
+      }
+    },
+    {
+      "row": 2682,
+      "start": 287110,
+      "end": 287116,
+      "text": "\"À...\"",
+      "previous": "Chưa xác định",
+      "speaker": "Phùng Lôi",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "Phùng Lôi",
+        "start": 287013,
+        "end": 287109,
+        "quote": "Hai chân Phùng Lôi bị ép lún vào trong đất bùn, sắc mặt đỏ bừng. Hắn lần nữa gào thét một tiếng:",
+        "rule": "state-pronoun"
+      }
+    },
+    {
+      "row": 3066,
+      "start": 324396,
+      "end": 324448,
+      "text": "\"Cô bé ngốc, đừng lo lắng cho ta, ta không sao đâu.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 324324,
+        "end": 324395,
+        "quote": "La Thiên ngón trỏ nhẹ nhàng vuốt nhẹ sống mũi Lý Tuyết Nhi, ôn nhu nói:",
+        "rule": "state-finite"
+      }
+    },
+    {
+      "row": 3186,
+      "start": 341122,
+      "end": 341174,
+      "text": "\"Cô bé ngốc, đừng lo lắng cho ta, ta không sao đâu.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 341050,
+        "end": 341121,
+        "quote": "La Thiên ngón trỏ nhẹ nhàng vuốt nhẹ sống mũi Lý Tuyết Nhi, ôn nhu nói:",
+        "rule": "state-finite"
+      }
+    },
+    {
+      "row": 3458,
+      "start": 367841,
+      "end": 368151,
+      "text": "\"Ngươi coi ta Tống Nhạn Quần là ai vậy hả, La lão đệ. Còn lại tám ngày nữa là phải khiêu chiến yêu thú tứ giai ở đấu thú trường. Huyền Thạch đối với ngươi mà nói rất quan trọng. Lúc này ta lấy đi, ta đây Tống Nhạn Quần tính là người nào? Ngươi mau chóng cất kỹ, nếu không đừng trách ta thu hồi lại tinh thiết.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Quần",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "Tống Nhạn Quần",
+        "start": 367793,
+        "end": 367840,
+        "quote": "Giọng Tống Nhạn Quần trầm xuống, không vui nói:",
+        "rule": "state-finite"
+      }
+    },
+    {
+      "row": 3864,
+      "start": 414435,
+      "end": 414542,
+      "text": "\"X, ngươi cái thằng nghèo kiết xác, chỉ với chút chất béo này mà xứng với danh hiệu quái vật tinh anh sao?\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 414287,
+        "end": 414434,
+        "quote": "La Thiên tinh tế lắng nghe, nhìn những vật phẩm rơi ra có chút thất vọng. Hắn hung hăng đá một cước vào nửa thân thể La Tiêu Sơn, khinh thường nói:",
+        "rule": "state-pronoun"
+      }
+    },
+    {
+      "row": 3920,
+      "start": 423841,
+      "end": 423880,
+      "text": "\"Lôi béo, còn chờ gì nữa, lên phân đi!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 423715,
+        "end": 423840,
+        "quote": "Thấy bọn họ bình yên vô sự, La Thiên trong lòng âm thầm thở phào. Hắn quay người nhìn về phía La Thần, nhếch miệng cười, nói:",
+        "rule": "state-pronoun"
+      }
+    },
+    {
+      "row": 4206,
+      "start": 449919,
+      "end": 450044,
+      "text": "\"Lý tổng quản, nếu như hủy bỏ trận đấu chúng ta sẽ thua lớn đó, điều này có thể liên quan đến doanh thu cả năm của chúng ta.\"",
+      "previous": "Chưa xác định",
+      "speaker": "Lưu Ngự",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "Lưu Ngự",
+        "start": 449868,
+        "end": 449918,
+        "quote": "Phó tổng quản Lưu Ngự đứng dậy, đi đến trước, nói:",
+        "rule": "state-finite"
+      }
+    },
+    {
+      "row": 4274,
+      "start": 456264,
+      "end": 456502,
+      "text": "\"Mười sáu tuổi, Huyền Sư tam giai, nhìn khắp lịch sử ngàn năm Ngọc Sơn thành không một ai có thể làm được. Đáng tiếc... Đáng tiếc a, cứ như vậy mà vẫn lạc, ai... Nếu hắn sinh ra ở Tống gia ta, xưng bá Ngọc Sơn thành chỉ cần mấy năm thôi!\"",
+      "previous": "Chưa xác định",
+      "speaker": "Tống Nhạn Nam",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "Tống Nhạn Nam",
+        "start": 456136,
+        "end": 456263,
+        "quote": "Sắc mặt Tống Nhạn Nam cũng mang theo một tia tức giận, nhìn La Thiên bị thương trong sân, không khỏi có chút tiếc hận, lẩm bẩm:",
+        "rule": "state-finite"
+      }
+    },
+    {
+      "row": 4736,
+      "start": 500461,
+      "end": 500499,
+      "text": "\"Optimus Prime, giết chết hắn cho ta!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 500270,
+        "end": 500460,
+        "quote": "Chỉ còn thiếu một chút kinh nghiệm nữa là thăng cấp, thế nhưng La Thiên một khắc cũng không thể nhẫn nại thêm được.\nHắn ném lên cao, trực tiếp vung ra một miếng không gian mộc bài, quát lớn:",
+        "rule": "state-pronoun"
+      }
+    },
+    {
+      "row": 4776,
+      "start": 503581,
+      "end": 503598,
+      "text": "\"Ngươi cũng lên!\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Kiếm Sơn",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Kiếm Sơn",
+        "start": 503518,
+        "end": 503580,
+        "quote": "La Kiếm Sơn túm lấy Lý Tuyết Nhi, sau đó đẩy La Thần ra, quát:",
+        "rule": "state-finite"
+      }
+    },
+    {
+      "row": 5416,
+      "start": 566755,
+      "end": 567018,
+      "text": "\"Đầu tiên cảm ơn các ngươi. Tiếp theo, tôi sẽ cho các ngươi một cơ hội cuối cùng để cân nhắc. Lần này chúng ta rất có thể sẽ tiến vào sâu trong Quỷ Ngục sơn mạch, nơi đó nguy hiểm hơn bên ngoài rất nhiều. Các ngươi có thể rút lui, ta tuyệt đối sẽ không ngăn cản.\"",
+      "previous": "Chưa xác định",
+      "speaker": "La Thiên",
+      "previous_method": "unknown",
+      "method": "context-source-state",
+      "witness": {
+        "actor": "La Thiên",
+        "start": 566628,
+        "end": 566754,
+        "quote": "La Thiên đứng trên lôi đài trong sân, nhìn mười đệ tử La gia được lựa chọn kỹ lưỡng ở dưới sân, ánh mắt sáng rực. Hắn nói lớn:",
+        "rule": "state-pronoun"
+      }
+    }
+  ]
+}

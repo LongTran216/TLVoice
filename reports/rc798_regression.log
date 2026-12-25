@@ -1,0 +1,5 @@
+....output RMS gap dB 0.010381259049677405 mastering [{'lufs': -29.75, 'true_peak': -26.02, 'gain_db': 10.75, 'reason': 'linear_gain', 'chapter': 1}, {'lufs': -17.75, 'true_peak': -13.98, 'gain_db': -1.25, 'reason': 'linear_gain', 'chapter': 2}, {'lufs': None, 'true_peak': None, 'gain_db': 0.0, 'reason': 'silence_or_short', 'chapter': 3}]
+.background active=0.01534, no duck=0.19985, silent=0.19985, attenuation=-22.30 dB
+......normalized WAV workspace bytes: 384612
+................
+27 passed in 15.93s

@@ -1,0 +1,4 @@
+# 18.0.6rc12 — Adaptive audio preview
+Based on 18.0.6rc11. Preview-only RMS ducking uses 50 ms blocks from soundfile in a cancellable worker, deterministic release over 300 ms, optional lookahead, and conservative gain scaling. No new dependencies. The UI displays analysis status in the live mix tooltip. Unsupported source formats or errors retain ordinary preview gains. The offline FFmpeg mix remains authoritative; Qt playback does not perform sample-accurate PCM DSP, LUFS or true-peak limiting. Clone reference diagnostics add duration-weighted block RMS percentiles and channel DC offset. These are signal statistics, not noise/music detection.
+
+Validation: 54 targeted tests passed (including generated WAV envelope and reference statistics, cancellation, mixer/export, ROI, clone, and subtitle quality regression) on Linux. Qt native playback, Windows DPI, real models and complete regression not verified. All prior unresolved release gates remain.

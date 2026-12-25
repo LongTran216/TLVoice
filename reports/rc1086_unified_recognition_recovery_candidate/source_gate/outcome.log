@@ -1,0 +1,27 @@
+test_abstention (test_rc1075_outcome.Outcomes.test_abstention) ... ok
+test_budget_deep (test_rc1075_outcome.Outcomes.test_budget_deep) ... ok
+test_cached_resume_no_probe (test_rc1075_outcome.Outcomes.test_cached_resume_no_probe) ... ok
+test_cancel_between_phases_without_checkpoint (test_rc1075_outcome.Outcomes.test_cancel_between_phases_without_checkpoint) ... ok
+test_cancel_preflight (test_rc1075_outcome.Outcomes.test_cancel_preflight) ... ok
+test_cancel_resume (test_rc1075_outcome.Outcomes.test_cancel_resume) ... ok
+test_confirmed_no_scope (test_rc1075_outcome.Outcomes.test_confirmed_no_scope) ... ok
+test_empty_selection (test_rc1075_outcome.Outcomes.test_empty_selection) ... ok
+test_gui_runtime_records_explicit_state (test_rc1075_outcome.Outcomes.test_gui_runtime_records_explicit_state) ... ok
+test_identity_error_not_swallowed (test_rc1075_outcome.Outcomes.test_identity_error_not_swallowed) ... ok
+test_job_audit_terminal_states (test_rc1075_outcome.Outcomes.test_job_audit_terminal_states) ... ok
+test_legacy_oversize (test_rc1075_outcome.Outcomes.test_legacy_oversize) ... ok
+test_legacy_transport (test_rc1075_outcome.Outcomes.test_legacy_transport) ... ok
+test_long_target (test_rc1075_outcome.Outcomes.test_long_target) ... ok
+test_mixed_long_and_short (test_rc1075_outcome.Outcomes.test_mixed_long_and_short) ... ok
+test_no_false_unprocessed_review_count (test_rc1075_outcome.Outcomes.test_no_false_unprocessed_review_count) ... ok
+test_offline_needs_review_without_model (test_rc1075_outcome.Outcomes.test_offline_needs_review_without_model) ... ok
+test_permanent_http_runtime (test_rc1075_outcome.Outcomes.test_permanent_http_runtime) ... ok
+test_probe_permanent_and_transient (test_rc1075_outcome.Outcomes.test_probe_permanent_and_transient) ... ok
+test_scope (test_rc1075_outcome.Outcomes.test_scope) ... ok
+test_summary_and_type (test_rc1075_outcome.Outcomes.test_summary_and_type) ... ok
+test_transport_all_modes_and_resume (test_rc1075_outcome.Outcomes.test_transport_all_modes_and_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.239s
+
+OK

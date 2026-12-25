@@ -1,0 +1,15 @@
+test_point_route (__main__.Route.test_point_route) ... ok
+test_selected_route (__main__.Route.test_selected_route) ... ok
+test_changed_source (__main__.Session.test_changed_source) ... ok
+test_incomplete (__main__.Session.test_incomplete) ... ok
+test_overlap_unselected (__main__.Session.test_overlap_unselected) ... ok
+test_plan (__main__.Session.test_plan) ... ok
+test_point (__main__.Session.test_point) ... ok
+test_replay (__main__.Session.test_replay) ... ok
+test_stop_resume (__main__.Session.test_stop_resume) ... ok
+test_time_limit (__main__.Session.test_time_limit) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.897s
+
+OK

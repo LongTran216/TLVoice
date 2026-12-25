@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="23" skipped="0" tests="26" time="0.435" timestamp="2026-12-15T01:56:06.832338+00:00" hostname="c0d6cd63b473"><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_timing_requires_lexical_agreement[1.5-15]" time="0.021"><failure message="AssertionError: assert not True&#10; +  where True = _timing_agreement([namespace(start=0, end=1, text='1.5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='15', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">a = '1.5', b = '15'
+
+    @pytest.mark.parametrize('a,b',[('1.5','15'),('-5','5'),('now here','nowhere'),('không ăn','khôngăn'),('50%','50'),("can't",'cant'),('你好？不是','你好不是')])
+    def test_timing_requires_lexical_agreement(a,b):
+&gt;       assert not _timing_agreement([row(0,1,a)],[row(0,1,b)])
+E       AssertionError: assert not True
+E        +  where True = _timing_agreement([namespace(start=0, end=1, text='1.5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='15', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:42: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_timing_requires_lexical_agreement[-5-5]" time="0.001"><failure message="AssertionError: assert not True&#10; +  where True = _timing_agreement([namespace(start=0, end=1, text='-5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">a = '-5', b = '5'
+
+    @pytest.mark.parametrize('a,b',[('1.5','15'),('-5','5'),('now here','nowhere'),('không ăn','khôngăn'),('50%','50'),("can't",'cant'),('你好？不是','你好不是')])
+    def test_timing_requires_lexical_agreement(a,b):
+&gt;       assert not _timing_agreement([row(0,1,a)],[row(0,1,b)])
+E       AssertionError: assert not True
+E        +  where True = _timing_agreement([namespace(start=0, end=1, text='-5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:42: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_timing_requires_lexical_agreement[now here-nowhere]" time="0.001"><failure message="AssertionError: assert not True&#10; +  where True = _timing_agreement([namespace(start=0, end=1, text='now here', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='nowhere', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">a = 'now here', b = 'nowhere'
+
+    @pytest.mark.parametrize('a,b',[('1.5','15'),('-5','5'),('now here','nowhere'),('không ăn','khôngăn'),('50%','50'),("can't",'cant'),('你好？不是','你好不是')])
+    def test_timing_requires_lexical_agreement(a,b):
+&gt;       assert not _timing_agreement([row(0,1,a)],[row(0,1,b)])
+E       AssertionError: assert not True
+E        +  where True = _timing_agreement([namespace(start=0, end=1, text='now here', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='nowhere', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:42: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_timing_requires_lexical_agreement[kh\xf4ng \u0103n-kh\xf4ng\u0103n]" time="0.000"><failure message="AssertionError: assert not True&#10; +  where True = _timing_agreement([namespace(start=0, end=1, text='không ăn', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='khôngăn', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">a = 'không ăn', b = 'khôngăn'
+
+    @pytest.mark.parametrize('a,b',[('1.5','15'),('-5','5'),('now here','nowhere'),('không ăn','khôngăn'),('50%','50'),("can't",'cant'),('你好？不是','你好不是')])
+    def test_timing_requires_lexical_agreement(a,b):
+&gt;       assert not _timing_agreement([row(0,1,a)],[row(0,1,b)])
+E       AssertionError: assert not True
+E        +  where True = _timing_agreement([namespace(start=0, end=1, text='không ăn', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='khôngăn', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:42: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_timing_requires_lexical_agreement[50%-50]" time="0.001"><failure message="AssertionError: assert not True&#10; +  where True = _timing_agreement([namespace(start=0, end=1, text='50%', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='50', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">a = '50%', b = '50'
+
+    @pytest.mark.parametrize('a,b',[('1.5','15'),('-5','5'),('now here','nowhere'),('không ăn','khôngăn'),('50%','50'),("can't",'cant'),('你好？不是','你好不是')])
+    def test_timing_requires_lexical_agreement(a,b):
+&gt;       assert not _timing_agreement([row(0,1,a)],[row(0,1,b)])
+E       AssertionError: assert not True
+E        +  where True = _timing_agreement([namespace(start=0, end=1, text='50%', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='50', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:42: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_timing_requires_lexical_agreement[can't-cant]" time="0.000"><failure message="assert not True&#10; +  where True = _timing_agreement([namespace(start=0, end=1, text=&quot;can't&quot;, avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='cant', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">a = "can't", b = 'cant'
+
+    @pytest.mark.parametrize('a,b',[('1.5','15'),('-5','5'),('now here','nowhere'),('không ăn','khôngăn'),('50%','50'),("can't",'cant'),('你好？不是','你好不是')])
+    def test_timing_requires_lexical_agreement(a,b):
+&gt;       assert not _timing_agreement([row(0,1,a)],[row(0,1,b)])
+E       assert not True
+E        +  where True = _timing_agreement([namespace(start=0, end=1, text="can't", avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='cant', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:42: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_timing_requires_lexical_agreement[\u4f60\u597d\uff1f\u4e0d\u662f-\u4f60\u597d\u4e0d\u662f]" time="0.001"><failure message="AssertionError: assert not True&#10; +  where True = _timing_agreement([namespace(start=0, end=1, text='你好？不是', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='你好不是', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">a = '你好？不是', b = '你好不是'
+
+    @pytest.mark.parametrize('a,b',[('1.5','15'),('-5','5'),('now here','nowhere'),('không ăn','khôngăn'),('50%','50'),("can't",'cant'),('你好？不是','你好不是')])
+    def test_timing_requires_lexical_agreement(a,b):
+&gt;       assert not _timing_agreement([row(0,1,a)],[row(0,1,b)])
+E       AssertionError: assert not True
+E        +  where True = _timing_agreement([namespace(start=0, end=1, text='你好？不是', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='你好不是', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:42: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_presentation_agreement_preserved[Xin ch\xe0o!-xin ch\xe0o]" time="0.000" /><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_presentation_agreement_preserved[\u4f60\u597d-\u4f60\u597d\u3002]" time="0.000" /><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_presentation_agreement_preserved[Caf\xe9-Cafe\u0301]" time="0.000" /><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_safe_segment_splits" time="0.000"><failure message="AssertionError: assert not True&#10; +  where True = _timing_agreement([namespace(start=0, end=2, text='15', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='1', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[]), namespace(start=1, end=2, text='5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">def test_safe_segment_splits():
+        assert _timing_agreement([row(0,2,'你好')],[row(0,1,'你'),row(1,2,'好')])
+        assert _timing_agreement([row(0,2,'now here')],[row(0,1,'now'),row(1,2,'here')])
+&gt;       assert not _timing_agreement([row(0,2,'15')],[row(0,1,'1'),row(1,2,'5')])
+E       AssertionError: assert not True
+E        +  where True = _timing_agreement([namespace(start=0, end=2, text='15', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])], [namespace(start=0, end=1, text='1', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[]), namespace(start=1, end=2, text='5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:53: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_gap_and_raw_checkpoint_replay" time="0.010"><failure message="AssertionError: assert [namespace(st....0, words=[])] == []&#10;  &#10;  Left contains one more item: namespace(start=0.0, end=1.0, text='50', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     namespace(&#10;  +         start=0.0,&#10;  +         end=1.0,&#10;  +         text='50',&#10;  +         avg_logprob=-0.2,&#10;  +         no_speech_prob=0.05,&#10;  +         compression_ratio=1.0,&#10;  +         words=[],&#10;  +     ),&#10;  + ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_gap_and_raw_checkpoint_re0')
+
+    def test_gap_and_raw_checkpoint_replay(tmp_path):
+        wav=pcm(tmp_path); cp=tmp_path/'cache'; report={}
+        opts=dict(speech_spans=[(0,16000)],checkpoint=cp,report=report)
+        m=Model([[row(0,1,'-50')],[row(0,1,'50')]])
+&gt;       assert recover_gaps(m,wav,[],'vi',10,{'beam_size':4},**opts)==[]
+E       AssertionError: assert [namespace(st....0, words=[])] == []
+E         
+E         Left contains one more item: namespace(start=0.0, end=1.0, text='50', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     namespace(
+E         +         start=0.0,
+E         +         end=1.0,
+E         +         text='50',
+E         +         avg_logprob=-0.2,
+E         +         no_speech_prob=0.05,
+E         +         compression_ratio=1.0,
+E         +         words=[],
+E         +     ),
+E         + ]
+
+tests/test_rc1031_recognition_orchestrator.py:60: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_retry_preserves_original" time="0.003"><failure message="AssertionError: assert [namespace(st....0, words=[])] == [namespace(st....0, words=[])]&#10;  &#10;  At index 0 diff: namespace(start=1.0, end=1.8, text='15', avg_logprob=-0.1, no_speech_prob=0.05, compression_ratio=1.0, words=[]) != namespace(start=1, end=2, text='1.5', avg_logprob=-1.5, no_speech_prob=0.05, compression_ratio=1.0, words=[])&#10;  &#10;  Full diff:&#10;    [&#10;        namespace(&#10;  -         start=1,&#10;  +         start=1.0,&#10;  ?                ++&#10;  -         end=2,&#10;  ?             ^&#10;  +         end=1.8,&#10;  ?             ^^^&#10;  -         text='1.5',&#10;  ?                -&#10;  +         text='15',&#10;  -         avg_logprob=-1.5,&#10;  ?                       --&#10;  +         avg_logprob=-0.1,&#10;  ?                      ++&#10;            no_speech_prob=0.05,&#10;            compression_ratio=1.0,&#10;            words=[],&#10;        ),&#10;    ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_retry_preserves_original0')
+
+    def test_retry_preserves_original(tmp_path):
+        wav=pcm(tmp_path); old=row(1,2,'1.5',-1.5); report={}
+        # singleton retry reads exactly the original interval (or padded context)
+        m=Model([[row(.2,1.0,'15',-.1)]])
+&gt;       assert retry_segments(m,wav,[old],'vi',{'beam_size':4},10,report=report)==[old]
+E       AssertionError: assert [namespace(st....0, words=[])] == [namespace(st....0, words=[])]
+E         
+E         At index 0 diff: namespace(start=1.0, end=1.8, text='15', avg_logprob=-0.1, no_speech_prob=0.05, compression_ratio=1.0, words=[]) != namespace(start=1, end=2, text='1.5', avg_logprob=-1.5, no_speech_prob=0.05, compression_ratio=1.0, words=[])
+E         
+E         Full diff:
+E           [
+E               namespace(
+E         -         start=1,
+E         +         start=1.0,
+E         ?                ++
+E         -         end=2,
+E         ?             ^
+E         +         end=1.8,
+E         ?             ^^^
+E         -         text='1.5',
+E         ?                -
+E         +         text='15',
+E         -         avg_logprob=-1.5,
+E         ?                       --
+E         +         avg_logprob=-0.1,
+E         ?                      ++
+E                   no_speech_prob=0.05,
+E                   compression_ratio=1.0,
+E                   words=[],
+E               ),
+E           ]
+
+tests/test_rc1031_recognition_orchestrator.py:72: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_lean_recall_rejects_conflict" time="0.006"><failure message="AssertionError: assert (not [namespace(start=1.1, end=1.4, text='1.5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_lean_recall_rejects_confl0')
+
+    def test_lean_recall_rejects_conflict(tmp_path):
+        p=pcm(tmp_path); m=Model([[row(.1,.4,'1.5')],[row(.1,.4,'15')]])
+        out,report=recover_selectively(m,p,[],'vi',10,{'beam_size':3},[(16000,32000)])
+&gt;       assert not out and report['unresolved'] and m.calls==2
+E       AssertionError: assert (not [namespace(start=1.1, end=1.4, text='1.5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:79: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_legacy_recall_rejects_conflict" time="0.001"><failure message="AssertionError: assert (not [namespace(start=0.1, end=0.4, text='now here', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_legacy_recall_rejects_con0')
+
+    def test_legacy_recall_rejects_conflict(tmp_path):
+        p=pcm(tmp_path,1); m=Model([[row(.1,.4,'now here')],[row(.1,.4,'nowhere')]])
+        out,report=audit_coverage(m,p,p,[],'en',1,{'beam_size':6})
+&gt;       assert not out and report['unresolved'] and m.calls==2
+E       AssertionError: assert (not [namespace(start=0.1, end=0.4, text='now here', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])])
+
+tests/test_rc1031_recognition_orchestrator.py:85: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_independent_recall_rejects_conflict" time="0.002"><failure message="AssertionError: assert [namespace(st....0, words=[])] == []&#10;  &#10;  Left contains one more item: namespace(start=0.1, end=0.4, text='1.5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     namespace(&#10;  +         start=0.1,&#10;  +         end=0.4,&#10;  +         text='1.5',&#10;  +         avg_logprob=-0.2,&#10;  +         no_speech_prob=0.05,&#10;  +         compression_ratio=1.0,&#10;  +         words=[],&#10;  +     ),&#10;  + ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_independent_recall_reject0')
+
+    def test_independent_recall_rejects_conflict(tmp_path):
+        p=pcm(tmp_path); report=dict(independent_checked=0,independent_recovered=0,recovered=0,unresolved=[dict(start=0,end=1)])
+        v=Verifier('15')
+&gt;       assert confirm_pending([],[(0,1,[[row(.1,.4,'1.5')]])],p,v,report)==[]
+E       AssertionError: assert [namespace(st....0, words=[])] == []
+E         
+E         Left contains one more item: namespace(start=0.1, end=0.4, text='1.5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     namespace(
+E         +         start=0.1,
+E         +         end=0.4,
+E         +         text='1.5',
+E         +         avg_logprob=-0.2,
+E         +         no_speech_prob=0.05,
+E         +         compression_ratio=1.0,
+E         +         words=[],
+E         +     ),
+E         + ]
+
+tests/test_rc1031_recognition_orchestrator.py:91: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_independent_gap_rejects_conflict" time="0.002"><failure message="AssertionError: assert [namespace(st....0, words=[])] == []&#10;  &#10;  Left contains one more item: namespace(start=0, end=1, text='-5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     namespace(&#10;  +         start=0,&#10;  +         end=1,&#10;  +         text='-5',&#10;  +         avg_logprob=-0.2,&#10;  +         no_speech_prob=0.05,&#10;  +         compression_ratio=1.0,&#10;  +         words=[],&#10;  +     ),&#10;  + ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_independent_gap_rejects_c0')
+
+    def test_independent_gap_rejects_conflict(tmp_path):
+        report={}; v=Verifier('5')
+&gt;       assert verify_recovered([row(0,1,'-5')],[],pcm(tmp_path),v,report=report)==[]
+E       AssertionError: assert [namespace(st....0, words=[])] == []
+E         
+E         Left contains one more item: namespace(start=0, end=1, text='-5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     namespace(
+E         +         start=0,
+E         +         end=1,
+E         +         text='-5',
+E         +         avg_logprob=-0.2,
+E         +         no_speech_prob=0.05,
+E         +         compression_ratio=1.0,
+E         +         words=[],
+E         +     ),
+E         + ]
+
+tests/test_rc1031_recognition_orchestrator.py:97: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_old_independent_acceptance_not_reused" time="0.004"><failure message="AssertionError: assert [namespace(st....0, words=[])] == []&#10;  &#10;  Left contains one more item: namespace(start=0, end=1, text='-5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])&#10;  &#10;  Full diff:&#10;  - []&#10;  + [&#10;  +     namespace(&#10;  +         start=0,&#10;  +         end=1,&#10;  +         text='-5',&#10;  +         avg_logprob=-0.2,&#10;  +         no_speech_prob=0.05,&#10;  +         compression_ratio=1.0,&#10;  +         words=[],&#10;  +     ),&#10;  + ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_old_independent_acceptanc0')
+
+    def test_old_independent_acceptance_not_reused(tmp_path):
+        from vnvoice.asr_checkpoint import rows_digest, save_stage
+        p=pcm(tmp_path); cp=tmp_path/'cache'; cue=row(0,1,'-5')
+        digest=rows_digest([cue],10)
+        with wave.open(str(p),'rb') as f: data=f.readframes(16000)
+        key=sha256(data+repr(('independent-gap-v1','vi',digest,0,16000)).encode()).hexdigest()
+        save_stage(cp,'gap-pass-'+key,[cue],'vi',10,upstream=key)
+        v=Verifier('5'); report={}
+&gt;       assert verify_recovered([cue],[],p,v,checkpoint=cp,language='vi',report=report)==[]
+E       AssertionError: assert [namespace(st....0, words=[])] == []
+E         
+E         Left contains one more item: namespace(start=0, end=1, text='-5', avg_logprob=-0.2, no_speech_prob=0.05, compression_ratio=1.0, words=[])
+E         
+E         Full diff:
+E         - []
+E         + [
+E         +     namespace(
+E         +         start=0,
+E         +         end=1,
+E         +         text='-5',
+E         +         avg_logprob=-0.2,
+E         +         no_speech_prob=0.05,
+E         +         compression_ratio=1.0,
+E         +         words=[],
+E         +     ),
+E         + ]
+
+tests/test_rc1031_recognition_orchestrator.py:109: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_existing_row_reports_content_conflict" time="0.001"><failure message="AssertionError: assert 'agreement' == 'content_conflict'&#10;  &#10;  - content_conflict&#10;  + agreement">def test_existing_row_reports_content_conflict():
+&gt;       assert compare_existing(row(0,1,'-5'),[row(0,1,'5')],0)=='content_conflict'
+E       AssertionError: assert 'agreement' == 'content_conflict'
+E         
+E         - content_conflict
+E         + agreement
+
+tests/test_rc1031_recognition_orchestrator.py:114: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_stale_timing_hint_not_relocated" time="0.001"><failure message="assert ({0}, 0) == (set(), 1)&#10;  &#10;  At index 0 diff: {0} != set()&#10;  &#10;  Full diff:&#10;    (&#10;  -     set(),&#10;  +     {&#10;  +         0,&#10;  -     1,&#10;  ?     ^&#10;  +     },&#10;  ?     ^&#10;  +     0,&#10;    )">def test_stale_timing_hint_not_relocated():
+        c=Cue(1000,2000,'15'); r=dict(cue_start_ms=1000,cue_end_ms=2000,original='1.5',hint_start_ms=10,hint_end_ms=3500)
+&gt;       assert matching_cues([c],[r])==(set(),1)
+E       assert ({0}, 0) == (set(), 1)
+E         
+E         At index 0 diff: {0} != set()
+E         
+E         Full diff:
+E           (
+E         -     set(),
+E         +     {
+E         +         0,
+E         -     1,
+E         ?     ^
+E         +     },
+E         ?     ^
+E         +     0,
+E           )
+
+tests/test_rc1031_recognition_orchestrator.py:119: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_multi_engine_consensus_rejects_collapsed_text[1.5-15-15]" time="0.001"><failure message="AssertionError: assert 'agreement' == 'review'&#10;  &#10;  - review&#10;  + agreement">a = '1.5', b = '15', c = '15'
+
+    @pytest.mark.parametrize('a,b,c',[('1.5','15','15'),('你好','你？好','你好'),('你好吗','你？好吗','你？好吗')])
+    def test_multi_engine_consensus_rejects_collapsed_text(a,b,c):
+&gt;       assert decide(a,b,c)=='review'
+E       AssertionError: assert 'agreement' == 'review'
+E         
+E         - review
+E         + agreement
+
+tests/test_rc1031_recognition_orchestrator.py:125: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_multi_engine_consensus_rejects_collapsed_text[\u4f60\u597d-\u4f60\uff1f\u597d-\u4f60\u597d]" time="0.001"><failure message="AssertionError: assert 'agreement' == 'review'&#10;  &#10;  - review&#10;  + agreement">a = '你好', b = '你？好', c = '你好'
+
+    @pytest.mark.parametrize('a,b,c',[('1.5','15','15'),('你好','你？好','你好'),('你好吗','你？好吗','你？好吗')])
+    def test_multi_engine_consensus_rejects_collapsed_text(a,b,c):
+&gt;       assert decide(a,b,c)=='review'
+E       AssertionError: assert 'agreement' == 'review'
+E         
+E         - review
+E         + agreement
+
+tests/test_rc1031_recognition_orchestrator.py:125: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_multi_engine_consensus_rejects_collapsed_text[\u4f60\u597d\u5417-\u4f60\uff1f\u597d\u5417-\u4f60\uff1f\u597d\u5417]" time="0.001"><failure message="AssertionError: assert 'agreement' == 'review'&#10;  &#10;  - review&#10;  + agreement">a = '你好吗', b = '你？好吗', c = '你？好吗'
+
+    @pytest.mark.parametrize('a,b,c',[('1.5','15','15'),('你好','你？好','你好'),('你好吗','你？好吗','你？好吗')])
+    def test_multi_engine_consensus_rejects_collapsed_text(a,b,c):
+&gt;       assert decide(a,b,c)=='review'
+E       AssertionError: assert 'agreement' == 'review'
+E         
+E         - review
+E         + agreement
+
+tests/test_rc1031_recognition_orchestrator.py:125: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_joined_candidate_retains_boundaries" time="0.000"><failure message="ModuleNotFoundError: No module named 'vnvoice.recognition_agreement'">def test_joined_candidate_retains_boundaries():
+&gt;       from vnvoice.recognition_agreement import joined_text
+E       ModuleNotFoundError: No module named 'vnvoice.recognition_agreement'
+
+tests/test_rc1031_recognition_orchestrator.py:129: ModuleNotFoundError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_invalid_verifier_candidate_remains_unresolved" time="0.002"><failure message="assert (0 == 1)">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_invalid_verifier_candidat0')
+
+    def test_invalid_verifier_candidate_remains_unresolved(tmp_path):
+        report={}
+        assert verify_recovered([row(1,0,'wrong')],[],pcm(tmp_path),None,report=report)==[]
+&gt;       assert report['unresolved']==1 and report['calls']==0
+E       assert (0 == 1)
+
+tests/test_rc1031_recognition_orchestrator.py:137: AssertionError</failure></testcase><testcase classname="tests.test_rc1031_recognition_orchestrator" name="test_legacy_aggregate_revalidated" time="0.064"><failure message="AssertionError: assert [Cue(start_ms..., speaker='')] == [Cue(start_ms..., speaker='')]&#10;  &#10;  Left contains one more item: Cue(start_ms=1000, end_ms=1500, text='错误', x=960, y=970, karaoke=False, speaker='')&#10;  &#10;  Full diff:&#10;    [&#10;        Cue(&#10;            start_ms=100,&#10;            end_ms=1000,&#10;            text='八戒',&#10;            x=960,&#10;            y=970,&#10;            karaoke=False,&#10;            speaker='',&#10;        ),&#10;  +     Cue(&#10;  +         start_ms=1000,&#10;  +         end_ms=1500,&#10;  +         text='错误',&#10;  +         x=960,&#10;  +         y=970,&#10;  +         karaoke=False,&#10;  +         speaker='',&#10;  +     ),&#10;    ]">tmp_path = PosixPath('/tmp/pytest-of-root/pytest-44/test_legacy_aggregate_revalida0')
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x7f1898bee060&gt;
+
+    def test_legacy_aggregate_revalidated(tmp_path,monkeypatch):
+        import sys
+        import json
+        from vnvoice import subtitle_ai, model_manager, asr_runtime, adaptive_asr, asr_recovery
+        from vnvoice.asr_checkpoint import save_stage, load_stage, rows_digest
+        source=tmp_path/'source.mp4'; source.write_bytes(b'fake')
+        model=tmp_path/'model'; model.mkdir(); (model/'model.bin').write_bytes(b'm')
+        monkeypatch.setattr(model_manager,'inspect_model',lambda *a: {'ready':True,'path':str(model)})
+        def extract(source,target,cancel=None):
+            with wave.open(str(target),'wb') as f:
+                f.setparams((1,2,16000,0,'NONE','')); f.writeframes(bytes(64000))
+            return {}
+        monkeypatch.setattr(asr_runtime,'extract_audio',extract)
+        calls=[]
+        class Engine:
+            def __init__(self,*a,**k): pass
+            def transcribe(self,*a,**k):
+                calls.append('primary');return iter([row(.1,1,'八戒')]),S(language='zh')
+        monkeypatch.setitem(sys.modules,'faster_whisper',S(WhisperModel=Engine))
+        monkeypatch.setattr(adaptive_asr,'retry_segments',lambda model,wav,rows,*args,**kwargs: calls.append('retry') or rows)
+        def gap(model,wav,rows,*args,**kw):
+            calls.append('gap');kw['report'].update(status='checked',deferred=0,unresolved=0,budget_denied=0);return rows
+        monkeypatch.setattr(asr_recovery,'recover_gaps',gap)
+        cache=tmp_path/'cache'
+        opts=dict(language='zh',recognition_mode='precise',alignment_mode='fast',checkpoint_dir=cache)
+        first=subtitle_ai.transcribe_video(str(source),**opts)
+        assert subtitle_ai.transcribe_video(str(source),**opts)==first
+        assert calls==['primary','retry','gap']
+        # Simulate a valid legacy aggregate in the current namespace. Its checksum
+        # is sound, but the conclusion predates the lexical admission policy.
+        aggregate=next(cache.rglob('verified.json'))
+        save_stage(aggregate.parent,'verified',[row(.1,1,'八戒'),row(1,1.5,'错误')],'zh',2.)
+&gt;       assert subtitle_ai.transcribe_video(str(source),**opts)==first
+E       AssertionError: assert [Cue(start_ms..., speaker='')] == [Cue(start_ms..., speaker='')]
+E         
+E         Left contains one more item: Cue(start_ms=1000, end_ms=1500, text='错误', x=960, y=970, karaoke=False, speaker='')
+E         
+E         Full diff:
+E           [
+E               Cue(
+E                   start_ms=100,
+E                   end_ms=1000,
+E                   text='八戒',
+E                   x=960,
+E                   y=970,
+E                   karaoke=False,
+E                   speaker='',
+E               ),
+E         +     Cue(
+E         +         start_ms=1000,
+E         +         end_ms=1500,
+E         +         text='错误',
+E         +         x=960,
+E         +         y=970,
+E         +         karaoke=False,
+E         +         speaker='',
+E         +     ),
+E           ]
+
+tests/test_rc1031_recognition_orchestrator.py:172: AssertionError</failure></testcase></testsuite></testsuites>

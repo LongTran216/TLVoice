@@ -1,0 +1,5 @@
+# RC381 – Speaker Context Overlap Guard
+
+Base RC380. Group consensus excludes cues overlapping another speaker's annotated interval and cues with competing alternatives, even when the overlap/ambiguity flags were absent. Binary context profiles and contextual/turn recovery exclude conflicting annotated intervals. Direct binary votes remain governed by existing direct evidence policy (including silent-rival clearance); this is not a new acoustic overlap detector. Touching intervals remain eligible. The existing O(n log n) interval sweep is reused; no new inference, models or dependencies.
+
+Validation: 158 passed, 1 skipped, 3.06s in selected speaker/identity/casting suites, including four new regression tests. No full suite on this release. Tests use synthetic evidence; actual Sherpa and voice classifier accuracy, Windows GUI, DPI, portable installation and performance are not accepted yet. Conservative exclusion may increase unresolved cues. TTS/dubbing and ASR unchanged. RC380 cache and remaining resource/GUI/model-quality acceptance gates remain open.

@@ -1,0 +1,8362 @@
+{
+  "regression_pytest_passed": 110,
+  "layout_measurement": {
+    "platform": "Linux",
+    "qt_binding": "PySide6 6.8.3",
+    "requested_window": [
+      1460,
+      1000
+    ],
+    "qt_scale_factor": 1,
+    "advanced_asr_height": {
+      "rc1008": 488,
+      "rc1009": 270
+    },
+    "speaker_card_height": {
+      "rc1008": 444,
+      "rc1009": 288
+    }
+  },
+  "dpi_smoke": {
+    "1": {
+      "status": "SMOKE_PASS",
+      "platform": "linux",
+      "checks": [
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1008,
+              2
+            ],
+            [
+              8,
+              18,
+              1008,
+              467
+            ],
+            [
+              8,
+              493,
+              1008,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1264,
+              61
+            ],
+            [
+              8,
+              77,
+              1264,
+              528
+            ],
+            [
+              8,
+              613,
+              1264,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1584,
+              61
+            ],
+            [
+              8,
+              77,
+              1584,
+              708
+            ],
+            [
+              8,
+              793,
+              1584,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1904,
+              61
+            ],
+            [
+              8,
+              77,
+              1904,
+              888
+            ],
+            [
+              8,
+              973,
+              1904,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "width": 1686,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "width": 778,
+          "direction": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "width": 1366,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "asr_only_workspace": true,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "exclusive_recognition": true,
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_smart_profile": true,
+          "ok": true
+        },
+        {
+          "asr_profile": "cpu",
+          "ok": true
+        },
+        {
+          "asr_profile": "precision",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "small",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "paraformer-zh",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "sensevoice",
+          "ok": true
+        },
+        {
+          "central_model_controls": true,
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "content_width": 778,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "content_width": 1046,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "content_width": 1686,
+          "ok": true
+        },
+        {
+          "shared_theme": "dark",
+          "ok": true
+        },
+        {
+          "shared_theme": "light",
+          "ok": true
+        },
+        {
+          "shared_theme": "creative",
+          "ok": true
+        },
+        {
+          "shared_theme": "obsidian_gold",
+          "ok": true
+        },
+        {
+          "shared_theme": "midnight_sapphire",
+          "ok": true
+        },
+        {
+          "shared_theme": "titanium_silver",
+          "ok": true
+        },
+        {
+          "shared_theme": "carbon_copper",
+          "ok": true
+        },
+        {
+          "shared_theme": "deep_emerald",
+          "ok": true
+        },
+        {
+          "shared_theme": "nordic_frost",
+          "ok": true
+        },
+        {
+          "shared_theme": "royal_amethyst",
+          "ok": true
+        },
+        {
+          "shared_theme": "pearl_platinum",
+          "ok": true
+        },
+        {
+          "shared_theme": "noir_champagne",
+          "ok": true
+        },
+        {
+          "shared_theme": "ink_jade",
+          "ok": true
+        },
+        {
+          "shared_theme": "velvet_bordeaux",
+          "ok": true
+        },
+        {
+          "shared_theme": "ivory_mocha",
+          "ok": true
+        },
+        {
+          "audio_studio_disclosure": true,
+          "ok": true
+        },
+        {
+          "button_finish": "matte",
+          "ok": true
+        },
+        {
+          "button_finish": "gloss",
+          "ok": true
+        },
+        {
+          "button_finish": "metal",
+          "ok": true
+        },
+        {
+          "button_finish": "glow",
+          "ok": true
+        },
+        {
+          "button_finish": "glass",
+          "ok": true
+        },
+        {
+          "button_finish": "gradient",
+          "ok": true
+        },
+        {
+          "button_finish": "silk",
+          "ok": true
+        },
+        {
+          "button_finish": "aurora",
+          "ok": true
+        },
+        {
+          "button_finish": "enamel",
+          "ok": true
+        },
+        {
+          "button_finish": "brushed",
+          "ok": true
+        },
+        {
+          "button_finish": "prism",
+          "ok": true
+        },
+        {
+          "button_finish": "velvet",
+          "ok": true
+        },
+        {
+          "button_finish": "sapphire",
+          "ok": true
+        },
+        {
+          "button_finish": "carbon",
+          "ok": true
+        },
+        {
+          "button_finish": "halo",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "speaker_mode": "gender",
+          "ok": true
+        },
+        {
+          "speaker_mode": "speaker",
+          "ok": true
+        },
+        {
+          "speaker_mode": "combined",
+          "ok": true
+        },
+        {
+          "speaker_profile": "fast",
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            411
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            678
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            509
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            717
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "task_monitor": true,
+          "ok": true
+        },
+        {
+          "qt_shutdown": true,
+          "ok": true
+        }
+      ],
+      "note": "Geometry and screenshot smoke test only; manual DPI, playback and model acceptance still required.",
+      "qt_scale_factor": "1"
+    },
+    "1.25": {
+      "status": "SMOKE_PASS",
+      "platform": "linux",
+      "checks": [
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1008,
+              2
+            ],
+            [
+              8,
+              18,
+              1008,
+              467
+            ],
+            [
+              8,
+              493,
+              1008,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1264,
+              61
+            ],
+            [
+              8,
+              77,
+              1264,
+              528
+            ],
+            [
+              8,
+              613,
+              1264,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1584,
+              61
+            ],
+            [
+              8,
+              77,
+              1584,
+              708
+            ],
+            [
+              8,
+              793,
+              1584,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1904,
+              61
+            ],
+            [
+              8,
+              77,
+              1904,
+              888
+            ],
+            [
+              8,
+              973,
+              1904,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "width": 1686,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "width": 778,
+          "direction": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "width": 1366,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "asr_only_workspace": true,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "exclusive_recognition": true,
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_smart_profile": true,
+          "ok": true
+        },
+        {
+          "asr_profile": "cpu",
+          "ok": true
+        },
+        {
+          "asr_profile": "precision",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "small",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "paraformer-zh",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "sensevoice",
+          "ok": true
+        },
+        {
+          "central_model_controls": true,
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "content_width": 778,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "content_width": 1046,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "content_width": 1686,
+          "ok": true
+        },
+        {
+          "shared_theme": "dark",
+          "ok": true
+        },
+        {
+          "shared_theme": "light",
+          "ok": true
+        },
+        {
+          "shared_theme": "creative",
+          "ok": true
+        },
+        {
+          "shared_theme": "obsidian_gold",
+          "ok": true
+        },
+        {
+          "shared_theme": "midnight_sapphire",
+          "ok": true
+        },
+        {
+          "shared_theme": "titanium_silver",
+          "ok": true
+        },
+        {
+          "shared_theme": "carbon_copper",
+          "ok": true
+        },
+        {
+          "shared_theme": "deep_emerald",
+          "ok": true
+        },
+        {
+          "shared_theme": "nordic_frost",
+          "ok": true
+        },
+        {
+          "shared_theme": "royal_amethyst",
+          "ok": true
+        },
+        {
+          "shared_theme": "pearl_platinum",
+          "ok": true
+        },
+        {
+          "shared_theme": "noir_champagne",
+          "ok": true
+        },
+        {
+          "shared_theme": "ink_jade",
+          "ok": true
+        },
+        {
+          "shared_theme": "velvet_bordeaux",
+          "ok": true
+        },
+        {
+          "shared_theme": "ivory_mocha",
+          "ok": true
+        },
+        {
+          "audio_studio_disclosure": true,
+          "ok": true
+        },
+        {
+          "button_finish": "matte",
+          "ok": true
+        },
+        {
+          "button_finish": "gloss",
+          "ok": true
+        },
+        {
+          "button_finish": "metal",
+          "ok": true
+        },
+        {
+          "button_finish": "glow",
+          "ok": true
+        },
+        {
+          "button_finish": "glass",
+          "ok": true
+        },
+        {
+          "button_finish": "gradient",
+          "ok": true
+        },
+        {
+          "button_finish": "silk",
+          "ok": true
+        },
+        {
+          "button_finish": "aurora",
+          "ok": true
+        },
+        {
+          "button_finish": "enamel",
+          "ok": true
+        },
+        {
+          "button_finish": "brushed",
+          "ok": true
+        },
+        {
+          "button_finish": "prism",
+          "ok": true
+        },
+        {
+          "button_finish": "velvet",
+          "ok": true
+        },
+        {
+          "button_finish": "sapphire",
+          "ok": true
+        },
+        {
+          "button_finish": "carbon",
+          "ok": true
+        },
+        {
+          "button_finish": "halo",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "speaker_mode": "gender",
+          "ok": true
+        },
+        {
+          "speaker_mode": "speaker",
+          "ok": true
+        },
+        {
+          "speaker_mode": "combined",
+          "ok": true
+        },
+        {
+          "speaker_profile": "fast",
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            411
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            678
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            509
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            717
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "task_monitor": true,
+          "ok": true
+        },
+        {
+          "qt_shutdown": true,
+          "ok": true
+        }
+      ],
+      "note": "Geometry and screenshot smoke test only; manual DPI, playback and model acceptance still required.",
+      "qt_scale_factor": "1.25"
+    },
+    "1.5": {
+      "status": "SMOKE_PASS",
+      "platform": "linux",
+      "checks": [
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1008,
+              2
+            ],
+            [
+              8,
+              18,
+              1008,
+              467
+            ],
+            [
+              8,
+              493,
+              1008,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1264,
+              61
+            ],
+            [
+              8,
+              77,
+              1264,
+              528
+            ],
+            [
+              8,
+              613,
+              1264,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1584,
+              61
+            ],
+            [
+              8,
+              77,
+              1584,
+              708
+            ],
+            [
+              8,
+              793,
+              1584,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1904,
+              61
+            ],
+            [
+              8,
+              77,
+              1904,
+              888
+            ],
+            [
+              8,
+              973,
+              1904,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "width": 1686,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "width": 778,
+          "direction": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "width": 1366,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "asr_only_workspace": true,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "exclusive_recognition": true,
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_smart_profile": true,
+          "ok": true
+        },
+        {
+          "asr_profile": "cpu",
+          "ok": true
+        },
+        {
+          "asr_profile": "precision",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "small",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "paraformer-zh",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "sensevoice",
+          "ok": true
+        },
+        {
+          "central_model_controls": true,
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "content_width": 778,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "content_width": 1046,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "content_width": 1686,
+          "ok": true
+        },
+        {
+          "shared_theme": "dark",
+          "ok": true
+        },
+        {
+          "shared_theme": "light",
+          "ok": true
+        },
+        {
+          "shared_theme": "creative",
+          "ok": true
+        },
+        {
+          "shared_theme": "obsidian_gold",
+          "ok": true
+        },
+        {
+          "shared_theme": "midnight_sapphire",
+          "ok": true
+        },
+        {
+          "shared_theme": "titanium_silver",
+          "ok": true
+        },
+        {
+          "shared_theme": "carbon_copper",
+          "ok": true
+        },
+        {
+          "shared_theme": "deep_emerald",
+          "ok": true
+        },
+        {
+          "shared_theme": "nordic_frost",
+          "ok": true
+        },
+        {
+          "shared_theme": "royal_amethyst",
+          "ok": true
+        },
+        {
+          "shared_theme": "pearl_platinum",
+          "ok": true
+        },
+        {
+          "shared_theme": "noir_champagne",
+          "ok": true
+        },
+        {
+          "shared_theme": "ink_jade",
+          "ok": true
+        },
+        {
+          "shared_theme": "velvet_bordeaux",
+          "ok": true
+        },
+        {
+          "shared_theme": "ivory_mocha",
+          "ok": true
+        },
+        {
+          "audio_studio_disclosure": true,
+          "ok": true
+        },
+        {
+          "button_finish": "matte",
+          "ok": true
+        },
+        {
+          "button_finish": "gloss",
+          "ok": true
+        },
+        {
+          "button_finish": "metal",
+          "ok": true
+        },
+        {
+          "button_finish": "glow",
+          "ok": true
+        },
+        {
+          "button_finish": "glass",
+          "ok": true
+        },
+        {
+          "button_finish": "gradient",
+          "ok": true
+        },
+        {
+          "button_finish": "silk",
+          "ok": true
+        },
+        {
+          "button_finish": "aurora",
+          "ok": true
+        },
+        {
+          "button_finish": "enamel",
+          "ok": true
+        },
+        {
+          "button_finish": "brushed",
+          "ok": true
+        },
+        {
+          "button_finish": "prism",
+          "ok": true
+        },
+        {
+          "button_finish": "velvet",
+          "ok": true
+        },
+        {
+          "button_finish": "sapphire",
+          "ok": true
+        },
+        {
+          "button_finish": "carbon",
+          "ok": true
+        },
+        {
+          "button_finish": "halo",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "speaker_mode": "gender",
+          "ok": true
+        },
+        {
+          "speaker_mode": "speaker",
+          "ok": true
+        },
+        {
+          "speaker_mode": "combined",
+          "ok": true
+        },
+        {
+          "speaker_profile": "fast",
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            411
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            678
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            509
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            717
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "task_monitor": true,
+          "ok": true
+        },
+        {
+          "qt_shutdown": true,
+          "ok": true
+        }
+      ],
+      "note": "Geometry and screenshot smoke test only; manual DPI, playback and model acceptance still required.",
+      "qt_scale_factor": "1.5"
+    },
+    "1.75": {
+      "status": "SMOKE_PASS",
+      "platform": "linux",
+      "checks": [
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1008,
+              2
+            ],
+            [
+              8,
+              18,
+              1008,
+              467
+            ],
+            [
+              8,
+              493,
+              1008,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1264,
+              61
+            ],
+            [
+              8,
+              77,
+              1264,
+              528
+            ],
+            [
+              8,
+              613,
+              1264,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1584,
+              61
+            ],
+            [
+              8,
+              77,
+              1584,
+              708
+            ],
+            [
+              8,
+              793,
+              1584,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1904,
+              61
+            ],
+            [
+              8,
+              77,
+              1904,
+              888
+            ],
+            [
+              8,
+              973,
+              1904,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "width": 1686,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "width": 778,
+          "direction": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "width": 1366,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "asr_only_workspace": true,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "exclusive_recognition": true,
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_smart_profile": true,
+          "ok": true
+        },
+        {
+          "asr_profile": "cpu",
+          "ok": true
+        },
+        {
+          "asr_profile": "precision",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "small",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "paraformer-zh",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "sensevoice",
+          "ok": true
+        },
+        {
+          "central_model_controls": true,
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "content_width": 778,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "content_width": 1046,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "content_width": 1686,
+          "ok": true
+        },
+        {
+          "shared_theme": "dark",
+          "ok": true
+        },
+        {
+          "shared_theme": "light",
+          "ok": true
+        },
+        {
+          "shared_theme": "creative",
+          "ok": true
+        },
+        {
+          "shared_theme": "obsidian_gold",
+          "ok": true
+        },
+        {
+          "shared_theme": "midnight_sapphire",
+          "ok": true
+        },
+        {
+          "shared_theme": "titanium_silver",
+          "ok": true
+        },
+        {
+          "shared_theme": "carbon_copper",
+          "ok": true
+        },
+        {
+          "shared_theme": "deep_emerald",
+          "ok": true
+        },
+        {
+          "shared_theme": "nordic_frost",
+          "ok": true
+        },
+        {
+          "shared_theme": "royal_amethyst",
+          "ok": true
+        },
+        {
+          "shared_theme": "pearl_platinum",
+          "ok": true
+        },
+        {
+          "shared_theme": "noir_champagne",
+          "ok": true
+        },
+        {
+          "shared_theme": "ink_jade",
+          "ok": true
+        },
+        {
+          "shared_theme": "velvet_bordeaux",
+          "ok": true
+        },
+        {
+          "shared_theme": "ivory_mocha",
+          "ok": true
+        },
+        {
+          "audio_studio_disclosure": true,
+          "ok": true
+        },
+        {
+          "button_finish": "matte",
+          "ok": true
+        },
+        {
+          "button_finish": "gloss",
+          "ok": true
+        },
+        {
+          "button_finish": "metal",
+          "ok": true
+        },
+        {
+          "button_finish": "glow",
+          "ok": true
+        },
+        {
+          "button_finish": "glass",
+          "ok": true
+        },
+        {
+          "button_finish": "gradient",
+          "ok": true
+        },
+        {
+          "button_finish": "silk",
+          "ok": true
+        },
+        {
+          "button_finish": "aurora",
+          "ok": true
+        },
+        {
+          "button_finish": "enamel",
+          "ok": true
+        },
+        {
+          "button_finish": "brushed",
+          "ok": true
+        },
+        {
+          "button_finish": "prism",
+          "ok": true
+        },
+        {
+          "button_finish": "velvet",
+          "ok": true
+        },
+        {
+          "button_finish": "sapphire",
+          "ok": true
+        },
+        {
+          "button_finish": "carbon",
+          "ok": true
+        },
+        {
+          "button_finish": "halo",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "speaker_mode": "gender",
+          "ok": true
+        },
+        {
+          "speaker_mode": "speaker",
+          "ok": true
+        },
+        {
+          "speaker_mode": "combined",
+          "ok": true
+        },
+        {
+          "speaker_profile": "fast",
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            411
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            678
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            509
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            717
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "task_monitor": true,
+          "ok": true
+        },
+        {
+          "qt_shutdown": true,
+          "ok": true
+        }
+      ],
+      "note": "Geometry and screenshot smoke test only; manual DPI, playback and model acceptance still required.",
+      "qt_scale_factor": "1.75"
+    },
+    "2": {
+      "status": "SMOKE_PASS",
+      "platform": "linux",
+      "checks": [
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1024,
+            600
+          ],
+          "actual": [
+            1024,
+            600
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1280,
+            720
+          ],
+          "actual": [
+            1280,
+            720
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1600,
+            900
+          ],
+          "actual": [
+            1600,
+            900
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 1,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 3,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 4,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 5,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 7,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 8,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 9,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 11,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "requested": [
+            1920,
+            1080
+          ],
+          "actual": [
+            1920,
+            1080
+          ],
+          "page": 12,
+          "fits_requested_size": true,
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1008,
+              2
+            ],
+            [
+              8,
+              18,
+              1008,
+              467
+            ],
+            [
+              8,
+              493,
+              1008,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1264,
+              61
+            ],
+            [
+              8,
+              77,
+              1264,
+              528
+            ],
+            [
+              8,
+              613,
+              1264,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1584,
+              61
+            ],
+            [
+              8,
+              77,
+              1584,
+              708
+            ],
+            [
+              8,
+              793,
+              1584,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "shell_edges": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "gaps": [
+            8,
+            8
+          ],
+          "rects": [
+            [
+              8,
+              8,
+              1904,
+              61
+            ],
+            [
+              8,
+              77,
+              1904,
+              888
+            ],
+            [
+              8,
+              973,
+              1904,
+              77
+            ]
+          ],
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": false,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "audio_dock": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "open": true,
+          "clipped": [],
+          "overlap": false,
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "width": 1686,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "width": 778,
+          "direction": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "clone_workspace": true,
+          "requested": [
+            1600,
+            900
+          ],
+          "width": 1366,
+          "direction": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "asr_only_workspace": true,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1024,
+            600
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1280,
+            720
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "recognition_section": "translation",
+          "requested": [
+            1920,
+            1080
+          ],
+          "horizontal_overflow": 0,
+          "ok": true
+        },
+        {
+          "exclusive_recognition": true,
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "small",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "paraformer-zh",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_advanced": "sensevoice",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "asr_smart_profile": true,
+          "ok": true
+        },
+        {
+          "asr_profile": "cpu",
+          "ok": true
+        },
+        {
+          "asr_profile": "precision",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "small",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "paraformer-zh",
+          "ok": true
+        },
+        {
+          "recognition_mode_specific": "sensevoice",
+          "ok": true
+        },
+        {
+          "central_model_controls": true,
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1024,
+            600
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1280,
+            720
+          ],
+          "ok": true
+        },
+        {
+          "translation_mode_specific": "gemini",
+          "requested": [
+            1920,
+            1080
+          ],
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1024,
+            600
+          ],
+          "content_width": 778,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1280,
+            720
+          ],
+          "content_width": 1046,
+          "ok": true
+        },
+        {
+          "recognition_compact_pair": true,
+          "requested": [
+            1920,
+            1080
+          ],
+          "content_width": 1686,
+          "ok": true
+        },
+        {
+          "shared_theme": "dark",
+          "ok": true
+        },
+        {
+          "shared_theme": "light",
+          "ok": true
+        },
+        {
+          "shared_theme": "creative",
+          "ok": true
+        },
+        {
+          "shared_theme": "obsidian_gold",
+          "ok": true
+        },
+        {
+          "shared_theme": "midnight_sapphire",
+          "ok": true
+        },
+        {
+          "shared_theme": "titanium_silver",
+          "ok": true
+        },
+        {
+          "shared_theme": "carbon_copper",
+          "ok": true
+        },
+        {
+          "shared_theme": "deep_emerald",
+          "ok": true
+        },
+        {
+          "shared_theme": "nordic_frost",
+          "ok": true
+        },
+        {
+          "shared_theme": "royal_amethyst",
+          "ok": true
+        },
+        {
+          "shared_theme": "pearl_platinum",
+          "ok": true
+        },
+        {
+          "shared_theme": "noir_champagne",
+          "ok": true
+        },
+        {
+          "shared_theme": "ink_jade",
+          "ok": true
+        },
+        {
+          "shared_theme": "velvet_bordeaux",
+          "ok": true
+        },
+        {
+          "shared_theme": "ivory_mocha",
+          "ok": true
+        },
+        {
+          "audio_studio_disclosure": true,
+          "ok": true
+        },
+        {
+          "button_finish": "matte",
+          "ok": true
+        },
+        {
+          "button_finish": "gloss",
+          "ok": true
+        },
+        {
+          "button_finish": "metal",
+          "ok": true
+        },
+        {
+          "button_finish": "glow",
+          "ok": true
+        },
+        {
+          "button_finish": "glass",
+          "ok": true
+        },
+        {
+          "button_finish": "gradient",
+          "ok": true
+        },
+        {
+          "button_finish": "silk",
+          "ok": true
+        },
+        {
+          "button_finish": "aurora",
+          "ok": true
+        },
+        {
+          "button_finish": "enamel",
+          "ok": true
+        },
+        {
+          "button_finish": "brushed",
+          "ok": true
+        },
+        {
+          "button_finish": "prism",
+          "ok": true
+        },
+        {
+          "button_finish": "velvet",
+          "ok": true
+        },
+        {
+          "button_finish": "sapphire",
+          "ok": true
+        },
+        {
+          "button_finish": "carbon",
+          "ok": true
+        },
+        {
+          "button_finish": "halo",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "asr",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            760,
+            600
+          ],
+          "layout": "Direction.TopToBottom",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1024,
+            600
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1280,
+            720
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "reflow": "speaker",
+          "requested": [
+            1920,
+            1080
+          ],
+          "layout": "Direction.LeftToRight",
+          "ok": true
+        },
+        {
+          "speaker_mode": "gender",
+          "ok": true
+        },
+        {
+          "speaker_mode": "speaker",
+          "ok": true
+        },
+        {
+          "speaker_mode": "combined",
+          "ok": true
+        },
+        {
+          "speaker_profile": "fast",
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            357
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            723,
+            305
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1280,
+            720
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            723,
+            328
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            411
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            537
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1600,
+            900
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            974,
+            262
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            678
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            509
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 0,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            717
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1920,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            2560,
+            1080
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "removal_mode": 3,
+          "requested": [
+            1920,
+            1080
+          ],
+          "media": [
+            1080,
+            1920
+          ],
+          "canvas": [
+            1206,
+            442
+          ],
+          "vertical_blank": 0,
+          "timeline_gap": 15,
+          "shared_scroll": false,
+          "ok": true
+        },
+        {
+          "task_monitor": true,
+          "ok": true
+        },
+        {
+          "qt_shutdown": true,
+          "ok": true
+        }
+      ],
+      "note": "Geometry and screenshot smoke test only; manual DPI, playback and model acceptance still required.",
+      "qt_scale_factor": "2"
+    }
+  }
+}

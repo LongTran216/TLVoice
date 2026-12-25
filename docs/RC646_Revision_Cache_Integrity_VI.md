@@ -1,0 +1,4 @@
+# RC646 – Revision and Cache Integrity
+
+Kiểm tra dấu trạng thái nguồn (kích thước, mtime, ctime, inode, thiết bị, đường dẫn) trong tái sử dụng bản đọc và xuất bản chỉ mục. Từ chối nguồn thay đổi sau khi sao chép/xác thực, kiểm tra hủy ngay trước commit, giữ chỉ mục cũ nếu nguồn thay đổi trong lúc hash hoặc trước commit. Không đưa symlink vào chỉ mục mới. Cache audio dùng chung kiểm tra lại nguồn ngay trước commit với dấu trạng thái đầy đủ hơn. Không đổi định danh cache, model hoặc tùy chọn. 4 kiểm thử mới, 25 kiểm thử tập trung, 448 kiểm thử hồi quy chọn lọc đạt (có giao nhau). Chưa kiểm thử model thật, Windows 11 hoặc toàn hệ thống; không bảo đảm khóa với chương trình ngoài, vẫn có khoảng đua trước replace. Chưa chứng minh tăng tốc, chưa hoàn thành hợp nhất toàn diện TTS. ZIP mã nguồn không kèm model.
+

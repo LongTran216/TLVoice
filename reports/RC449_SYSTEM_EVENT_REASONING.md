@@ -1,0 +1,5 @@
+# RC449 – Bidirectional system event reasoning
+- Extends existing event bridge: immediately preceding structured system notification with explicit named recipient plus subsequent independent named mental reaction. No inferred labels used as anchors. Reject competing names, hypothetical/future reaction, scene breaks, conflicting direct tags. No changes to confirmed rows or source spans.
+- Six new unit cases; 487 passed in 7.68s (`PYTHONPATH=src:. pytest -q tests/test_rc4*.py`).
+- Four source texts: 2,179,689 characters, 17,610 segments, exact text reconstruction. RC448 -> RC449 identified dialogue/special counts: 71->71, 274->274, 561->561, 919->922. Three new suggestions (La Thiên), no other dialogue records changed. New suggestions concern surprise and advancement following explicit system messages. Not independent accuracy evaluation; development used the same corpus.
+- No dependency changes. Windows GUI, live models, whole test suite, independent gold accuracy and full narrative memory not validated. Narrow rules remain; general system responses and longer-range identity reasoning remain unresolved.

@@ -1,0 +1,17 @@
+test_bounded_and_readonly (test_rc1083_timing_scope.Evidence.test_bounded_and_readonly) ... ok
+test_exact_geometry (test_rc1083_timing_scope.Evidence.test_exact_geometry) ... ok
+test_full_scan_coverage_proof (test_rc1083_timing_scope.Evidence.test_full_scan_coverage_proof) ... ok
+test_full_worker_route_without_mutating_cues (test_rc1083_timing_scope.Evidence.test_full_worker_route_without_mutating_cues) ... ok
+test_gate_and_guidance_priorities (test_rc1083_timing_scope.Evidence.test_gate_and_guidance_priorities) ... ok
+test_guidance_clips_and_ignores_malformed (test_rc1083_timing_scope.Evidence.test_guidance_clips_and_ignores_malformed) ... ok
+test_invalid_map_units (test_rc1083_timing_scope.Evidence.test_invalid_map_units) ... ok
+test_no_and_low_activity (test_rc1083_timing_scope.Evidence.test_no_and_low_activity) ... ok
+test_partial_never_negative (test_rc1083_timing_scope.Evidence.test_partial_never_negative) ... ok
+test_real_pcm_boundary_edges (test_rc1083_timing_scope.Evidence.test_real_pcm_boundary_edges) ... ok
+test_scope_and_timing (test_rc1083_timing_scope.Evidence.test_scope_and_timing) ... ok
+test_stale_and_corrupt_boundary (test_rc1083_timing_scope.Evidence.test_stale_and_corrupt_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.029s
+
+OK

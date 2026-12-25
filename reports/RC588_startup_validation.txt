@@ -1,0 +1,9 @@
+# RC588 – Preview Startup Recovery
+
+Fixes the reported Windows startup AttributeError in VideoOverlayView. Guard virtual Qt callbacks during initialization, retain viewport reference for event filtering, initialize timers before enabling input handling. RC587 recognition behavior unchanged.
+
+Validation: 74 passed, 1 skipped (PySide6 unavailable). No real Windows startup or full regression verified. Existing RC583 mock fixture now initializes the readiness flag and saved viewport. No new dependencies.
+
+...s.................................................................... [ 96%]
+...                                                                      [100%]
+74 passed, 1 skipped in 7.27s

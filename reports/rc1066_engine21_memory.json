@@ -1,0 +1,351 @@
+{
+  "note": "Ablation on the same 2.1 verifier; baseline disables remote identity and disk context; local anonymous anchors remain enabled. Reference answers are supplied, not inferred. No Qwen inference, no accuracy measurement.",
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "source_characters": 637185,
+  "segments": 5949,
+  "offline_unknown": 1860,
+  "reference_unknown": 35,
+  "source_preserved": true,
+  "without_retrieval": {
+    "seconds": 1.054,
+    "matches": 22,
+    "unknown": 13,
+    "wrong": 0,
+    "groups": 276,
+    "completed_targets": 2660,
+    "calls": 552,
+    "identity_link_agreements": 0,
+    "identity_source_groups": 0,
+    "identity_authorization_groups": 0,
+    "disk_memory_groups": 0,
+    "disk_evidence_rows": 0,
+    "max_extra_json_chars": 168,
+    "validation_reasons": {
+      "reader": {
+        "omitted": 2625,
+        "accepted": 22,
+        "identity_not_cited": 13
+      },
+      "author": {
+        "omitted": 2625,
+        "accepted": 22,
+        "identity_not_cited": 13
+      }
+    },
+    "matched_details": [
+      {
+        "start": 7706,
+        "end": 7770,
+        "speaker": "La Thiên",
+        "text": "\"Cuộc đời bi kịch của hắn đã kết thúc, bây giờ đến lượt ta rồi.\""
+      },
+      {
+        "start": 11971,
+        "end": 11984,
+        "speaker": "La Thiên",
+        "text": "\"Ha ha ha...\""
+      },
+      {
+        "start": 14640,
+        "end": 14646,
+        "speaker": "La Thiên",
+        "text": "\"Ách?\""
+      },
+      {
+        "start": 14801,
+        "end": 14876,
+        "speaker": "La Thiên",
+        "text": "\"Thôi được, nể mặt ngươi biết ban nhiệm vụ, lão tử tạm thời nhịn một chút.\""
+      },
+      {
+        "start": 14895,
+        "end": 14907,
+        "speaker": "La Thiên",
+        "text": "\"Tiếp nhận!\""
+      },
+      {
+        "start": 15901,
+        "end": 15983,
+        "speaker": "La Thiên",
+        "text": "\"Mã quản sự, chuồng ngựa đã quét dọn xong, còn việc gì khác cần hoàn thành không?\""
+      },
+      {
+        "start": 16331,
+        "end": 16500,
+        "speaker": "Mã Thống",
+        "text": "\"Làm xong cũng đừng hòng nhàn rỗi, đi ra hậu sơn cắt mười thạch cỏ khô tươi về cho ngựa ăn. Nếu trước khi trời tối mà không cắt đủ mười thạch thì tao đánh gãy chân mày!\""
+      },
+      {
+        "start": 17626,
+        "end": 17646,
+        "speaker": "La Thiên",
+        "text": "\"Sát thủ bọ hung...\""
+      },
+      {
+        "start": 18037,
+        "end": 18113,
+        "speaker": "La Thiên",
+        "text": "\"Hoàn toàn giống như trong game, thăng cấp là đầy máu đầy mana, ha ha ha...\""
+      },
+      {
+        "start": 19946,
+        "end": 20026,
+        "speaker": "La Thiên",
+        "text": "\"Chẳng lẽ là 'Kim Cương Bất Ngã Thần Công' biến lớn, biến thô, vô địch uy mãnh?\""
+      },
+      {
+        "start": 32153,
+        "end": 32214,
+        "speaker": "La Thiên",
+        "text": "\"Vừa rồi quá kích động, nhất thời quên mất, thực sự xin lỗi.\""
+      },
+      {
+        "start": 33514,
+        "end": 33595,
+        "speaker": "La Lâm",
+        "text": "\"Thằng phế vật chết tiệt, lại dám bắt nạt muội muội Tuyết Nhi của ta, muốn chết!\""
+      },
+      {
+        "start": 34069,
+        "end": 34101,
+        "speaker": "La Lâm",
+        "text": "\"Để ta phế hai tay ngươi trước!\""
+      },
+      {
+        "start": 35682,
+        "end": 35811,
+        "speaker": "La Lâm",
+        "text": "\"Thằng phế vật chết tiệt, chỉ bằng ngươi mà cũng muốn cản kiếm của bổn thiếu gia? Không tự soi gương mà xem mình có đức hạnh gì!\""
+      },
+      {
+        "start": 35926,
+        "end": 35966,
+        "speaker": "La Lâm",
+        "text": "\"Thằng chó chết, xem ngươi trốn đi đâu!\""
+      },
+      {
+        "start": 37688,
+        "end": 37815,
+        "speaker": "La Lâm",
+        "text": "\"Phế vật thì vẫn là phế vật, thật không biết ngươi sống trên thế giới này còn có ý nghĩa gì? Nếu là ta thì đã sớm đi chết rồi.\""
+      },
+      {
+        "start": 38050,
+        "end": 38326,
+        "speaker": "La Lâm",
+        "text": "\"Muội muội Tuyết Nhi, ngươi không biết đấy thôi. Hắn chính là phế vật lớn nhất của La gia, không đúng, là của cả Ngọc Sơn thành. Chính là phế vật này làm mất hết mặt mũi La gia. Đang giữa mặt tất cả mọi người trong toàn thành mà bị một tên ăn mày đánh cho không đứng dậy nổi.\""
+      },
+      {
+        "start": 38327,
+        "end": 38362,
+        "speaker": "La Lâm",
+        "text": "\"Nếu là ta thì đã sớm đi chết rồi!\""
+      },
+      {
+        "start": 40011,
+        "end": 40017,
+        "speaker": "La Thiên",
+        "text": "\"Ách?\""
+      },
+      {
+        "start": 40169,
+        "end": 40181,
+        "speaker": "La Thiên",
+        "text": "\"Không đau.\""
+      },
+      {
+        "start": 40687,
+        "end": 40696,
+        "speaker": "La Lâm",
+        "text": "\"Cái gì?\""
+      },
+      {
+        "start": 41139,
+        "end": 41286,
+        "speaker": "La Lâm",
+        "text": "\"Ta không tìm hắn gây rắc rối, cũng không có nghĩa là ta không thể phái người tìm hắn gây rắc rối, hắn cái phế vật này sớm muộn gì cũng phải chết!\""
+      }
+    ]
+  },
+  "with_retrieval": {
+    "seconds": 1.542,
+    "matches": 25,
+    "unknown": 10,
+    "wrong": 0,
+    "groups": 276,
+    "completed_targets": 2660,
+    "calls": 552,
+    "identity_link_agreements": 3,
+    "identity_source_groups": 45,
+    "identity_authorization_groups": 7,
+    "disk_memory_groups": 143,
+    "disk_evidence_rows": 499,
+    "max_extra_json_chars": 3640,
+    "validation_reasons": {
+      "reader": {
+        "omitted": 2625,
+        "accepted": 22,
+        "identity_not_cited": 10,
+        "accepted_identity_link": 3
+      },
+      "author": {
+        "omitted": 2625,
+        "accepted": 22,
+        "identity_not_cited": 10,
+        "accepted_identity_link": 3
+      }
+    },
+    "matched_details": [
+      {
+        "start": 7706,
+        "end": 7770,
+        "speaker": "La Thiên",
+        "text": "\"Cuộc đời bi kịch của hắn đã kết thúc, bây giờ đến lượt ta rồi.\""
+      },
+      {
+        "start": 11971,
+        "end": 11984,
+        "speaker": "La Thiên",
+        "text": "\"Ha ha ha...\""
+      },
+      {
+        "start": 14640,
+        "end": 14646,
+        "speaker": "La Thiên",
+        "text": "\"Ách?\""
+      },
+      {
+        "start": 14801,
+        "end": 14876,
+        "speaker": "La Thiên",
+        "text": "\"Thôi được, nể mặt ngươi biết ban nhiệm vụ, lão tử tạm thời nhịn một chút.\""
+      },
+      {
+        "start": 14895,
+        "end": 14907,
+        "speaker": "La Thiên",
+        "text": "\"Tiếp nhận!\""
+      },
+      {
+        "start": 15901,
+        "end": 15983,
+        "speaker": "La Thiên",
+        "text": "\"Mã quản sự, chuồng ngựa đã quét dọn xong, còn việc gì khác cần hoàn thành không?\""
+      },
+      {
+        "start": 16331,
+        "end": 16500,
+        "speaker": "Mã Thống",
+        "text": "\"Làm xong cũng đừng hòng nhàn rỗi, đi ra hậu sơn cắt mười thạch cỏ khô tươi về cho ngựa ăn. Nếu trước khi trời tối mà không cắt đủ mười thạch thì tao đánh gãy chân mày!\""
+      },
+      {
+        "start": 17626,
+        "end": 17646,
+        "speaker": "La Thiên",
+        "text": "\"Sát thủ bọ hung...\""
+      },
+      {
+        "start": 18037,
+        "end": 18113,
+        "speaker": "La Thiên",
+        "text": "\"Hoàn toàn giống như trong game, thăng cấp là đầy máu đầy mana, ha ha ha...\""
+      },
+      {
+        "start": 19946,
+        "end": 20026,
+        "speaker": "La Thiên",
+        "text": "\"Chẳng lẽ là 'Kim Cương Bất Ngã Thần Công' biến lớn, biến thô, vô địch uy mãnh?\""
+      },
+      {
+        "start": 32153,
+        "end": 32214,
+        "speaker": "La Thiên",
+        "text": "\"Vừa rồi quá kích động, nhất thời quên mất, thực sự xin lỗi.\""
+      },
+      {
+        "start": 33514,
+        "end": 33595,
+        "speaker": "La Lâm",
+        "text": "\"Thằng phế vật chết tiệt, lại dám bắt nạt muội muội Tuyết Nhi của ta, muốn chết!\""
+      },
+      {
+        "start": 34069,
+        "end": 34101,
+        "speaker": "La Lâm",
+        "text": "\"Để ta phế hai tay ngươi trước!\""
+      },
+      {
+        "start": 35682,
+        "end": 35811,
+        "speaker": "La Lâm",
+        "text": "\"Thằng phế vật chết tiệt, chỉ bằng ngươi mà cũng muốn cản kiếm của bổn thiếu gia? Không tự soi gương mà xem mình có đức hạnh gì!\""
+      },
+      {
+        "start": 35926,
+        "end": 35966,
+        "speaker": "La Lâm",
+        "text": "\"Thằng chó chết, xem ngươi trốn đi đâu!\""
+      },
+      {
+        "start": 37688,
+        "end": 37815,
+        "speaker": "La Lâm",
+        "text": "\"Phế vật thì vẫn là phế vật, thật không biết ngươi sống trên thế giới này còn có ý nghĩa gì? Nếu là ta thì đã sớm đi chết rồi.\""
+      },
+      {
+        "start": 37861,
+        "end": 37919,
+        "speaker": "Lý Tuyết Nhi",
+        "text": "\"Hắn cũng là người, xin ngươi hãy tôn trọng hắn một chút.\""
+      },
+      {
+        "start": 38050,
+        "end": 38326,
+        "speaker": "La Lâm",
+        "text": "\"Muội muội Tuyết Nhi, ngươi không biết đấy thôi. Hắn chính là phế vật lớn nhất của La gia, không đúng, là của cả Ngọc Sơn thành. Chính là phế vật này làm mất hết mặt mũi La gia. Đang giữa mặt tất cả mọi người trong toàn thành mà bị một tên ăn mày đánh cho không đứng dậy nổi.\""
+      },
+      {
+        "start": 38327,
+        "end": 38362,
+        "speaker": "La Lâm",
+        "text": "\"Nếu là ta thì đã sớm đi chết rồi!\""
+      },
+      {
+        "start": 39716,
+        "end": 39740,
+        "speaker": "Lý Tuyết Nhi",
+        "text": "\"Hắn chính là La Thiên?\""
+      },
+      {
+        "start": 40011,
+        "end": 40017,
+        "speaker": "La Thiên",
+        "text": "\"Ách?\""
+      },
+      {
+        "start": 40169,
+        "end": 40181,
+        "speaker": "La Thiên",
+        "text": "\"Không đau.\""
+      },
+      {
+        "start": 40687,
+        "end": 40696,
+        "speaker": "La Lâm",
+        "text": "\"Cái gì?\""
+      },
+      {
+        "start": 40784,
+        "end": 40852,
+        "speaker": "Lý Tuyết Nhi",
+        "text": "\"Chỉ cần ngươi đồng ý từ nay về sau không được tìm hắn gây rắc rối.\""
+      },
+      {
+        "start": 41139,
+        "end": 41286,
+        "speaker": "La Lâm",
+        "text": "\"Ta không tìm hắn gây rắc rối, cũng không có nghĩa là ta không thể phái người tìm hắn gây rắc rối, hắn cái phế vật này sớm muộn gì cũng phải chết!\""
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; assert sys.version_info[:2] == (3,11), sys.version
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]

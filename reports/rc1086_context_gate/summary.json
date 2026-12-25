@@ -1,0 +1,12 @@
+{
+  "passed_tests": 220,
+  "syntax_files": 1975,
+  "syntax_errors": [],
+  "release_certified": false,
+  "context_fixture": {
+    "old_samples": 25920,
+    "new_samples": 20320,
+    "reduction_percent": 21.6
+  },
+  "scope": "Scripted decoder window geometry only; no real ASR or Windows validation."
+}

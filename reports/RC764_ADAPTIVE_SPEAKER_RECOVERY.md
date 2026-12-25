@@ -1,0 +1,3 @@
+# RC764 – Adaptive Speaker Recovery
+
+Preflight PCM feasibility before embedding inference: check target quality, then distinct reference fingerprints on both sides and at least three independent fingerprints. Reuse small sample metadata in the same task. No threshold or inference budget changes. Failed model outputs and rival veto remain unchanged. Duplicate reference fixture previously consumed three calls; now zero. Valid reference fixture still consumes four calls and verifies. No model benchmark or Windows Qt validation performed. Extra PCM preprocessing may add overhead for valid candidates. Regression: 328 passed, 1 skipped, 13.86s (Linux). Updated RC372 test expectation from three redundant calls to zero, preserving rejection assertion.

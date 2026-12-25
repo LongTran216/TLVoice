@@ -1,0 +1,9 @@
+# RC315 – Smart Media Processing
+Base RC314; incremental source candidate. No additional dependencies. AI local remains hidden; RC282 dubbing inherited unchanged.
+
+- Pro visual detection: one exact ROI snapshot (maximum 8 MiB), reuse visual boxes only on identical pixels, shape, dtype and ROI. Never reuse repaired pixels. No approximate image skipping; moving backgrounds may not benefit and comparisons incur overhead.
+- Balanced/Pro export reuses source probe FPS metadata instead of two additional ffprobe launches; output checks use one probe instead of two. Existing nominal/average FPS heuristic is not proof of CFR. Output dimension and subtitle stream checks added.
+- FFmpeg safe removal and Balanced/Pro export reject incomplete-source markers even if encoder exit status is zero; safe removal scans binary log with RC307 scanner. Legacy direct removal checks stderr. Atomic publish retained.
+- Synthetic static ROI 1920x280 in Full HD, 60 frames, median 3 repetitions: visual detection 0.280125 -> 0.020556 seconds, exact matching boxes. Excludes decode/inpaint/encode. No claim of full-video acceleration.
+- 91 selected tests passed including 5 new tests, real truncated MP4 rejection/old output preserved, real Tesseract/OpenCV/FFmpeg Pro export (2 seconds, 320x180, 20 frames, one audio stream), exact repair parity. AST 795 files, 14 critical modules byte-identical to RC314. Native export validates metadata, not visual reconstruction quality.
+- Pending: actual moving background/long media benchmarks, encoder policy redesign, explicit media recovery, actual AI inference, shared narrative engine and gold labels, GUI/inspector/typography, CPU/RAM lifecycle, full pytest, Windows 11 DPI and Portable Offline. No new changes to TTS/ASR/Sherpa algorithms, audio mixer or story. No new GUI feature. Current environment lacks PySide6 and ONNX Runtime. Next focus RC316 Production Performance & Stability, with these outstanding items retained.

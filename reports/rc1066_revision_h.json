@@ -1,0 +1,72 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "segments": 5949,
+  "offline_unknown": 1807,
+  "G": {
+    "groups": 273,
+    "targets": 2200,
+    "unknown": 1807,
+    "max_requests_two_pass": 546,
+    "mean_source_chars_per_window": 3650.813186813187,
+    "total_source_chars_across_windows": 996672,
+    "budget_40_worst_case": {
+      "targets": 165,
+      "unknown": 119
+    },
+    "budget_100_worst_case": {
+      "targets": 382,
+      "unknown": 301
+    },
+    "budget_2000_worst_case": {
+      "targets": 2200,
+      "unknown": 1807
+    }
+  },
+  "H": {
+    "groups": 244,
+    "targets": 2200,
+    "unknown": 1807,
+    "max_requests_two_pass": 488,
+    "mean_source_chars_per_window": 4410.3442622950815,
+    "total_source_chars_across_windows": 1076124,
+    "budget_40_worst_case": {
+      "targets": 240,
+      "unknown": 230
+    },
+    "budget_100_worst_case": {
+      "targets": 598,
+      "unknown": 545
+    },
+    "budget_2000_worst_case": {
+      "targets": 2200,
+      "unknown": 1807
+    }
+  },
+  "inference_executed": false,
+  "accuracy_measured_by_inference": false,
+  "source_preserved": true,
+  "notes": "Budget metrics assume two new requests per group, no cache; actual throughput depends on model responses. H changes AI scheduling and prompt, not offline parser.",
+  "assistant_reference_baseline": {
+    "gold_total": 89,
+    "matched": 89,
+    "missing_offsets": [],
+    "baseline": {
+      "answered": 53,
+      "correct": 53,
+      "precision": 1.0,
+      "accuracy": 0.5955056179775281
+    },
+    "reviewed": {
+      "answered": 53,
+      "correct": 53,
+      "precision": 1.0,
+      "accuracy": 0.5955056179775281
+    },
+    "fixed": 0,
+    "regressed": 0,
+    "changed": 0,
+    "net_correct": 0,
+    "complete_alignment": true
+  }
+}

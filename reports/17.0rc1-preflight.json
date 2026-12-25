@@ -1,0 +1,79 @@
+{
+  "root": "/tmp/v17/VNVoice",
+  "packages": {
+    "PySide6": false,
+    "faster_whisper": false,
+    "vieneu": false
+  },
+  "ffmpeg": "/usr/bin/ffmpeg",
+  "ffprobe": "/usr/bin/ffprobe",
+  "whisper": [
+    {
+      "name": "tiny",
+      "ready": false,
+      "missing": [
+        "model.bin",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "path": "/tmp/v17/VNVoice/models/whisper/tiny"
+    },
+    {
+      "name": "base",
+      "ready": false,
+      "missing": [
+        "model.bin",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "path": "/tmp/v17/VNVoice/models/whisper/base"
+    },
+    {
+      "name": "small",
+      "ready": false,
+      "missing": [
+        "model.bin",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "path": "/tmp/v17/VNVoice/models/whisper/small"
+    },
+    {
+      "name": "medium",
+      "ready": false,
+      "missing": [
+        "model.bin",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "path": "/tmp/v17/VNVoice/models/whisper/medium"
+    },
+    {
+      "name": "large-v3-turbo",
+      "ready": false,
+      "missing": [
+        "model.bin",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "path": "/tmp/v17/VNVoice/models/whisper/large-v3-turbo"
+    },
+    {
+      "name": "large-v3",
+      "ready": false,
+      "missing": [
+        "model.bin",
+        "config.json",
+        "tokenizer.json"
+      ],
+      "path": "/tmp/v17/VNVoice/models/whisper/large-v3"
+    }
+  ],
+  "errors": [
+    "Missing Python dependencies",
+    "No complete Whisper model",
+    "SpeechBrain model missing"
+  ],
+  "status": "INCOMPLETE",
+  "scope": "File and import-presence checks only; not a Windows clean-room or AI inference certification"
+}

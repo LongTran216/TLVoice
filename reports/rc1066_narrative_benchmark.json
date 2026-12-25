@@ -1,0 +1,25 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "runs": {
+    "baseline": {
+      "seconds_median": 2.2447216540000454,
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1996
+    },
+    "rc1066": {
+      "seconds_median": 2.4080597139999327,
+      "segments": 5949,
+      "dialogue": 2944,
+      "unknown": 1859
+    }
+  },
+  "new_suggestions": 137,
+  "previous_labels_changed": 0,
+  "source_preserved": true,
+  "accuracy_measured": false,
+  "method_counts": {
+    "context-narrative-bounded": 137
+  }
+}

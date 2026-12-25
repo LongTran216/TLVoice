@@ -1,0 +1,32 @@
+[
+  {
+    "case": "none",
+    "merged": 1,
+    "embedding_calls": 8,
+    "timing_preserved": true
+  },
+  {
+    "case": "duplicate",
+    "merged": 0,
+    "embedding_calls": 4,
+    "timing_preserved": true
+  },
+  {
+    "case": "silence",
+    "merged": 0,
+    "embedding_calls": 4,
+    "timing_preserved": true
+  },
+  {
+    "case": "clipping",
+    "merged": 0,
+    "embedding_calls": 4,
+    "timing_preserved": true
+  },
+  {
+    "case": "cross",
+    "merged": 0,
+    "embedding_calls": 0,
+    "timing_preserved": true
+  }
+]

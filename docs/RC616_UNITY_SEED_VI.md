@@ -1,0 +1,5 @@
+# RC616 – Dialogue Raw Checkpoint Seeding
+
+Lồng tiếng ở tốc độ khác 1× lần đầu có thể lưu checkpoint 1× từ chính WAV nguyên bản, không cần một lượt suy luận thêm. Chỉ áp dụng khi hồ sơ model offline xác thực được, không có override của câu, không tạo lại cưỡng bức hoặc phục hồi chất lượng, WAV PCM16 mono 24 kHz đạt kiểm tra tín hiệu và checkpoint 1× chưa tồn tại. Không thay đổi bộ lọc tempo của lần xuất đầu tiên. Công bố checkpoint từ tệp staging bằng liên kết nguyên tử không ghi đè; nếu hệ thống tệp không hỗ trợ, bỏ qua tối ưu, vẫn giữ kết quả xuất bình thường. Không tạo thêm kho cache riêng; dung lượng checkpoint tăng tối đa một WAV nguyên bản cho mỗi khóa đủ điều kiện mới. Không bật INT8 hoặc cache thử nghiệm mặc định.
+
+Kiểm thử chọn lọc 254 đạt, bao gồm 10 kiểm thử tốc độ lồng tiếng (4 mới); sử dụng TTS giả lập và FFmpeg thật. Chưa kiểm thử model VieNeu/Whisper thật, Windows 11, toàn hệ thống hoặc benchmark tốc độ tổng thể. Chưa hợp nhất hoàn toàn kiến trúc TTS. Xem reports/rc616_selected_tests.log.

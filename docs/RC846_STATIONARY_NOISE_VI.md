@@ -1,0 +1,5 @@
+# RC846 – Adaptive Stationary Noise Suppression
+
+Nguồn: RC845. Bổ sung giảm nhiễu phổ trên bản sao ASR phục hồi, không sửa âm thanh nguồn. Cửa sổ 512 mẫu, bước 256 mẫu, Hann và overlap-add chuẩn hóa. Chỉ xét vùng mono 16 kHz dài 1–12 giây, không clipping. Yêu cầu tương phản năng lượng giữa các phân vị, vùng nền liên tục ít nhất 12 khung, phổ rộng và ổn định giữa các vùng nền. Giới hạn gain phổ tối thiểu 0,65; không triệt tiêu hoàn toàn bin. Giữ nguyên số mẫu. Ưu tiên sau xử lý DC và nhiễu tonal, trước gain/lọc phổ hiện hữu. Cache recovery đổi epoch.
+
+Kiểm thử tín hiệu tổng hợp seed 846: sin 500 Hz + nhiễu trắng Gaussian, 3 giây; RMS vùng nền 0.012111 -> 0.009105; SNR 21.5624 -> 24.0266 dB; hệ số chiếu lên tín hiệu sạch 1.00014. Đây không phải bài thử nhận dạng giọng nói. 230 kiểm thử chọn lọc đạt trên Linux. Không đo WER/CER/RTF/RAM hoặc GUI Windows. Các ngưỡng là heuristic, có thể làm suy giảm phụ âm yếu nếu bị coi nhầm là nền; đường nhận dạng gốc và cơ chế đối chứng hiện hữu được giữ lại. Không tách nhạc nền, không forced alignment đa ngôn ngữ. Không thêm dependency/model. Không cam kết tăng tốc; FFT bổ sung có chi phí.

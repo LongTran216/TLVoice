@@ -1,0 +1,310 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "source_preserved": true,
+  "model_inference": false,
+  "accuracy_measured": false,
+  "reference_note": "Assistant-created reference labels; replay supplies the answer; adversarial replay deliberately proposes an incorrect retrieved candidate. Mechanical citations and two fake passes do not establish semantic correctness.",
+  "O": {
+    "segments": 5949,
+    "speech_and_thought": 2660,
+    "unknown": 1860,
+    "seconds": 3.49,
+    "reference": {
+      "total": 89,
+      "found": 89,
+      "match": 54,
+      "unknown": 35,
+      "different": 0
+    },
+    "reference_label_replay": {
+      "eligible_unknown": 35,
+      "reader_attempts": 35,
+      "author_attempts": 22,
+      "no_local_name_in_narration": 13,
+      "accepted_labels": 22,
+      "bridge_reference_candidates": 0,
+      "bridge_direct_reference": 0,
+      "bridge_agreements": 0,
+      "bridge_groups": 0,
+      "bridge_targets": 0,
+      "bridge_details": [],
+      "adversarial_attempts": 0,
+      "adversarial_accepted": 0,
+      "adversarial_diagnostics": null,
+      "diagnostics": {
+        "reader": {
+          "omitted": 2344,
+          "accepted": 22,
+          "name_outside_context": 13
+        },
+        "author": {
+          "accepted": 22
+        }
+      },
+      "agreements": {
+        "reader_not_accepted": 2357,
+        "author_not_accepted": 0,
+        "different_speaker": 0,
+        "agreed": 22
+      },
+      "provider_calls": 263,
+      "completed_targets": 2379,
+      "planned_targets": 2379,
+      "source_excerpt_reader_groups": 42,
+      "source_excerpt_author_groups": 4,
+      "excerpt_examples": [
+        [
+          {
+            "row": 1231,
+            "start": 130517,
+            "end": 130617,
+            "text": "Kể từ khi Lý Tuyết Nhi đồng ý luyện kiếm cùng La Lâm, nơi đây đã trở thành địa bàn riêng của La Lâm.",
+            "position": "later"
+          }
+        ],
+        [
+          {
+            "row": 1231,
+            "start": 130517,
+            "end": 130617,
+            "text": "Kể từ khi Lý Tuyết Nhi đồng ý luyện kiếm cùng La Lâm, nơi đây đã trở thành địa bàn riêng của La Lâm.",
+            "position": "later"
+          }
+        ],
+        [
+          {
+            "row": 1231,
+            "start": 130516,
+            "end": 130617,
+            "text": "\nKể từ khi Lý Tuyết Nhi đồng ý luyện kiếm cùng La Lâm, nơi đây đã trở thành địa bàn riêng của La Lâm.",
+            "position": "later"
+          }
+        ]
+      ]
+    }
+  },
+  "P": {
+    "segments": 5949,
+    "speech_and_thought": 2660,
+    "unknown": 1860,
+    "seconds": 3.822,
+    "reference": {
+      "total": 89,
+      "found": 89,
+      "match": 54,
+      "unknown": 35,
+      "different": 0
+    },
+    "reference_label_replay": {
+      "eligible_unknown": 35,
+      "reader_attempts": 35,
+      "author_attempts": 25,
+      "no_local_name_in_narration": 13,
+      "accepted_labels": 25,
+      "bridge_reference_candidates": 13,
+      "bridge_direct_reference": 3,
+      "bridge_agreements": 3,
+      "bridge_groups": 7,
+      "bridge_targets": 43,
+      "bridge_details": [
+        {
+          "target": 302,
+          "start": 37861,
+          "end": 37919,
+          "speaker": "Lý Tuyết Nhi",
+          "reader": [
+            {
+              "id": 301,
+              "quote": "Cô gái trừng mắt nhìn La Lâm, nói"
+            },
+            {
+              "id": 306,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 316,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 1231,
+              "quote": "Lý Tuyết Nhi"
+            }
+          ],
+          "author": [
+            {
+              "id": 301,
+              "quote": "Cô gái trừng mắt nhìn La Lâm, nói"
+            },
+            {
+              "id": 306,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 316,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 1231,
+              "quote": "Lý Tuyết Nhi"
+            }
+          ],
+          "status": "unconfirmed_agreement"
+        },
+        {
+          "target": 312,
+          "start": 39716,
+          "end": 39740,
+          "speaker": "Lý Tuyết Nhi",
+          "reader": [
+            {
+              "id": 311,
+              "quote": "Cô gái liếc nhìn La Thiên, lẩm bẩm nói"
+            },
+            {
+              "id": 306,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 316,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 1231,
+              "quote": "Lý Tuyết Nhi"
+            }
+          ],
+          "author": [
+            {
+              "id": 311,
+              "quote": "Cô gái liếc nhìn La Thiên, lẩm bẩm nói"
+            },
+            {
+              "id": 306,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 316,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 1231,
+              "quote": "Lý Tuyết Nhi"
+            }
+          ],
+          "status": "unconfirmed_agreement"
+        },
+        {
+          "target": 330,
+          "start": 40784,
+          "end": 40852,
+          "speaker": "Lý Tuyết Nhi",
+          "reader": [
+            {
+              "id": 329,
+              "quote": "Cô gái gật đầu, nói"
+            },
+            {
+              "id": 306,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 316,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 1231,
+              "quote": "Lý Tuyết Nhi"
+            }
+          ],
+          "author": [
+            {
+              "id": 329,
+              "quote": "Cô gái gật đầu, nói"
+            },
+            {
+              "id": 306,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 316,
+              "quote": "\"Muội muội Tuyết Nhi"
+            },
+            {
+              "id": 1231,
+              "quote": "Lý Tuyết Nhi"
+            }
+          ],
+          "status": "unconfirmed_agreement"
+        }
+      ],
+      "adversarial_attempts": 9,
+      "adversarial_accepted": 0,
+      "adversarial_diagnostics": {
+        "reader": {
+          "omitted": 2370,
+          "identity_ownership_unproven": 9
+        },
+        "author": {}
+      },
+      "diagnostics": {
+        "reader": {
+          "omitted": 2344,
+          "accepted": 22,
+          "identity_ownership_unproven": 10,
+          "accepted_identity_link": 3
+        },
+        "author": {
+          "accepted": 22,
+          "accepted_identity_link": 3
+        }
+      },
+      "agreements": {
+        "reader_not_accepted": 2354,
+        "author_not_accepted": 0,
+        "different_speaker": 0,
+        "agreed": 25
+      },
+      "provider_calls": 263,
+      "completed_targets": 2379,
+      "planned_targets": 2379,
+      "source_excerpt_reader_groups": 42,
+      "source_excerpt_author_groups": 4,
+      "excerpt_examples": [
+        [
+          {
+            "row": 1231,
+            "start": 130517,
+            "end": 130617,
+            "text": "Kể từ khi Lý Tuyết Nhi đồng ý luyện kiếm cùng La Lâm, nơi đây đã trở thành địa bàn riêng của La Lâm.",
+            "position": "later"
+          }
+        ],
+        [
+          {
+            "row": 1231,
+            "start": 130517,
+            "end": 130617,
+            "text": "Kể từ khi Lý Tuyết Nhi đồng ý luyện kiếm cùng La Lâm, nơi đây đã trở thành địa bàn riêng của La Lâm.",
+            "position": "later"
+          }
+        ],
+        [
+          {
+            "row": 1231,
+            "start": 130516,
+            "end": 130617,
+            "text": "\nKể từ khi Lý Tuyết Nhi đồng ý luyện kiếm cùng La Lâm, nơi đây đã trở thành địa bàn riêng của La Lâm.",
+            "position": "later"
+          }
+        ]
+      ]
+    }
+  },
+  "changes": [],
+  "changes_summary": {
+    "new": 0,
+    "withdrawn": 0,
+    "changed": 0
+  }
+}

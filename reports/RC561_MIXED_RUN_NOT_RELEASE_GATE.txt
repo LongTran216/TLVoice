@@ -1,0 +1,351 @@
+.......................................s................................ [  1%]
+........................................................................ [  2%]
+.......................F................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+...................F.................................................... [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+...F........F........................................................... [ 23%]
+........................F.........FF..............................F..... [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+...............................s........................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+............F........................................................... [ 41%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+......F................................................................. [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+....................................................s................... [ 76%]
+........................................................................ [ 77%]
+...........................s............................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+..................................F..................................... [ 89%]
+........................................................................ [ 90%]
+.................s...................................................... [ 92%]
+...........................................F............................ [ 93%]
+.......................................................................s [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+......................F..............                                    [100%]
+=================================== FAILURES ===================================
+___________________________ test_refit_actual_length ___________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_refit_actual_length0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f90c397a7b0>
+
+    def test_refit_actual_length(tmp_path,monkeypatch):
+        import vnvoice.service
+        monkeypatch.setattr(vnvoice.service,'synthesize',lambda text,out,voice='':sf.write(out,np.full(26400,.2),24000))
+        calls=[]
+        def filt(src,dst,tempo,rate,cancel=None):
+            calls.append(tempo)
+            frames=sf.info(src).frames
+            # simulate filter overshoot on initial fit, exact on retry
+            n=frames if tempo==1 else (24500 if len(calls)==2 else int(frames/tempo))
+            sf.write(dst,np.full(n,.2),rate)
+        monkeypatch.setattr(d,'run_audio_filter',filt)
+        out=d.render_subtitle_dubbing([Cue(0,1000,'a')],str(tmp_path/'out.wav'),target_duration_ms=1000,alignment_mode='safe')
+>       assert len(calls)==3 and calls[-1]<=1.3
+E       assert (1 == 3)
+E        +  where 1 = len([1.1])
+
+tests/test_dubbing_refit_next.py:30: AssertionError
+__________________________ test_release_loaded_engine __________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f90894434d0>
+
+    def test_release_loaded_engine(monkeypatch):
+        engine=SimpleNamespace(_tts=object())
+        monkeypatch.setitem(sys.modules,'vnvoice.service',SimpleNamespace(engine=engine))
+>       p.release_tts()
+
+tests/test_rc137_resource_director.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/production_runtime.py:53: in release_tts
+    released = tts_idle.release(engine) or released
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+engine = namespace(_tts=<object object at 0x7f90d09e9170>)
+
+    def release(engine=None):
+        """Caller holds MODEL_LOCK; no release while native inference is running."""
+        targets = list(_engines) if engine is None else [engine]
+        released = False
+        for target in targets:
+>           if target.ready:
+               ^^^^^^^^^^^^
+E           AttributeError: 'types.SimpleNamespace' object has no attribute 'ready'
+
+src/vnvoice/tts_idle.py:77: AttributeError
+____________________ test_reclaim_never_inside_active_scope ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f907cfac670>
+
+    def test_reclaim_never_inside_active_scope(monkeypatch):
+        monkeypatch.setattr(r, 'memory_snapshot', lambda: {'available': 2**30})
+        monkeypatch.setattr(r, '_profile', 'eco')
+        from vnvoice import production_runtime, service
+        monkeypatch.setattr(service, 'engine', SimpleNamespace(ready=True))
+        calls=[]
+        monkeypatch.setattr(production_runtime,'release_tts',lambda: calls.append(1))
+        with r.model_scope():
+            assert not r.reclaim_idle_tts()
+>           assert not calls
+E           assert not [1]
+
+tests/test_rc176_unified_runtime.py:17: AssertionError
+__________________ test_portable_build_name_matches_verifier ___________________
+
+    def test_portable_build_name_matches_verifier():
+        builder=(ROOT/'portable_build/build_portable.ps1').read_text(encoding='utf-8-sig')
+        verifier=(ROOT/'portable_build/verify_portable.py').read_text(encoding='utf-8')
+        from vnvoice import __version__
+        name = 'VNVoice_Studio_18_RC' + __version__.split('rc')[-1]
+        import subprocess, sys
+>       assert subprocess.check_output([sys.executable, str(ROOT/'portable_build/verify_portable.py'), '--name'], text=True).strip() == name
+E       AssertionError: assert 'VNVoice_Studio_18_RC561' == 'VNVoice_Studio_18_RC560'
+E         
+E         - VNVoice_Studio_18_RC560
+E         ?                       ^
+E         + VNVoice_Studio_18_RC561
+E         ?                       ^
+
+tests/test_rc177_production_acceptance.py:46: AssertionError
+______________________________ test_compact_notes ______________________________
+
+    def test_compact_notes():
+        s=(ROOT/'main.py').read_text();ast.parse(s)
+        for name in ('speaker_note','maintenance_note','resource_note'):
+>           assert name+'.setToolTip(' in s
+E           assert ('maintenance_note' + '.setToolTip(') in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+
+tests/test_rc195_compact_guidance.py:13: AssertionError
+_______________ test_portable_verifier_checks_current_executable _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_portable_verifier_checks_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f907d8ac050>
+
+    def test_portable_verifier_checks_current_executable(tmp_path, monkeypatch):
+        spec = importlib.util.spec_from_file_location('portable_verify_rc199', ROOT/'portable_build/verify_portable.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        expected = 'VNVoice_Studio_18_RC' + __version__.split('rc')[-1] + '.exe'
+        (tmp_path/expected).write_bytes(b'fixture')
+>       assert 'exe' not in mod.verify(tmp_path)
+E       AssertionError: assert 'exe' not in ['complete Whisper model', 'VieNeu Turbo ONNX inventory', 'exe', 'ffmpeg', 'ffprobe', 'sherpa_segmentation', ...]
+E        +  where ['complete Whisper model', 'VieNeu Turbo ONNX inventory', 'exe', 'ffmpeg', 'ffprobe', 'sherpa_segmentation', ...] = <function verify at 0x7f907d8ee7a0>(PosixPath('/tmp/pytest-of-root/pytest-0/test_portable_verifier_checks_0'))
+E        +    where <function verify at 0x7f907d8ee7a0> = <module 'portable_verify_rc199' from '/mnt/data/work/VNVoice/portable_build/verify_portable.py'>.verify
+
+tests/test_rc199_release_hardening.py:13: AssertionError
+----------------------------- Captured stdout call -----------------------------
+VieNeu Turbo ONNX inventory: MISSING / OUTSIDE BUNDLE
+MISSING exe /tmp/pytest-of-root/pytest-0/test_portable_verifier_checks_0/VNVoice_Studio_18_RC561.exe
+MISSING ffmpeg /tmp/pytest-of-root/pytest-0/test_portable_verifier_checks_0/tools/ffmpeg/bin/ffmpeg.exe
+MISSING ffprobe /tmp/pytest-of-root/pytest-0/test_portable_verifier_checks_0/tools/ffmpeg/bin/ffprobe.exe
+MISSING sherpa_segmentation /tmp/pytest-of-root/pytest-0/test_portable_verifier_checks_0/models/sherpa_onnx/segmentation.onnx
+MISSING sherpa_embedding /tmp/pytest-of-root/pytest-0/test_portable_verifier_checks_0/models/sherpa_onnx/embedding.onnx
+OPTIONAL ASR paraformer-zh NOT INSTALLED / INCOMPLETE
+OPTIONAL ASR sensevoice NOT INSTALLED / INCOMPLETE
+NOTE: static checks do not verify codec assets, actual model inference or GUI startup.
+FAILED: complete Whisper model, VieNeu Turbo ONNX inventory, exe, ffmpeg, ffprobe, sherpa_segmentation, sherpa_embedding
+_____________________ test_acceptance_profiles_and_version _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_acceptance_profiles_and_v0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f907d8ac910>
+
+    def test_acceptance_profiles_and_version(tmp_path, monkeypatch):
+        spec = importlib.util.spec_from_file_location('acceptance_rc199', ROOT/'scripts/production_acceptance.py')
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        import json
+        profiles = {}
+        def probe(name, command, env, timeout, folder):
+            profiles[name] = env['VNVOICE_DATA_DIR']
+            if name == 'regression':
+                (folder/'regression.xml').write_text('<testsuite tests="1" failures="0" errors="0" skipped="0"><testcase name="ok"/></testsuite>')
+            if name == 'dpi':
+                (folder/'dpi').mkdir()
+                (folder/'dpi'/'summary.json').write_text(json.dumps({'results':[{'scale':s,'exit':0,'valid':True} for s in ('1','1.25','1.5','1.75','2')]}))
+            return {'name': name, 'status': 'passed'}
+        monkeypatch.setattr(mod, 'run_probe', probe)
+        speech = tmp_path/'speech.wav'
+        speech.write_bytes(b'fixture')
+        out = tmp_path/'report'
+        assert mod.main(['--output',str(out),'--tests','--models','--speech',str(speech)]) == 0
+        report = json.loads((out/'acceptance.json').read_text())
+        assert report['source_version'] == __version__
+>       assert report['schema'] == 3
+E       assert 4 == 3
+
+tests/test_rc199_release_hardening.py:40: AssertionError
+----------------------------- Captured stdout call -----------------------------
+target_python
+target_os
+package_version
+dependencies
+startup
+regression
+tts
+asr
+sherpa
+dpi
+/tmp/pytest-of-root/pytest-0/test_acceptance_profiles_and_v0/report/acceptance.json
+__________________ test_single_cast_owner_and_no_emotion_gui ___________________
+
+    def test_single_cast_owner_and_no_emotion_gui():
+        source=(ROOT/'src/vnvoice/main.py').read_text()
+        ast.parse(source)
+        ai=source.split('    def _video_ai_tab(self):',1)[1]
+        assert source.count('self.video_voice_bindings = QTableWidget')==1
+        assert 'self.video_voice_bindings = QTableWidget' in ai
+        assert 'speaker_layout.addWidget(cast_panel)' in ai
+>       assert source.count("('Duyệt & khóa vai', self._video_review_roles)") == 1
+E       assert 0 == 1
+E        +  where 0 = <built-in method count of str object at 0x22d82070>("('Duyệt & khóa vai', self._video_review_roles)")
+E        +    where <built-in method count of str object at 0x22d82070> = 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'.count
+
+tests/test_rc207_unified_cast.py:18: AssertionError
+_______________________ test_ai_controls_not_constructed _______________________
+
+    def test_ai_controls_not_constructed():
+        tree=ast.parse((Path(__file__).parents[1]/'src/vnvoice/main.py').read_text())
+        fn=next(n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef) and n.name=='_director_tab')
+>       assert not any(isinstance(n,ast.Attribute) and n.attr=='director_semantic_endpoint' for n in ast.walk(fn))
+E       assert not True
+E        +  where True = any(<generator object test_ai_controls_not_constructed.<locals>.<genexpr> at 0x7f907d139fc0>)
+
+tests/test_rc304_subject.py:33: AssertionError
+_____________________ test_report_loaded_and_disk_version ______________________
+
+    def test_report_loaded_and_disk_version():
+        report=active_install_report()
+        from vnvoice import __version__
+>       assert __version__ in report and 'Trạng thái: đồng nhất' in report
+E       AssertionError: assert ('18.0.6rc560' in 'Phiên bản đang chạy: 18.0.6rc560\nMã đang nạp: /mnt/data/work/VNVoice/src/vnvoice/__init__.py\nPython: /opt/pyvenv/bin/python\nPhiên bản trên đĩa: 18.0.6rc561\nTrạng thái: không khớp. Đóng ứng dụng, chạy VERIFY_ACTIVE_INSTALL.py --repair.' and 'Trạng thái: đồng nhất' in 'Phiên bản đang chạy: 18.0.6rc560\nMã đang nạp: /mnt/data/work/VNVoice/src/vnvoice/__init__.py\nPython: /opt/pyvenv/bin/python\nPhiên bản trên đĩa: 18.0.6rc561\nTrạng thái: không khớp. Đóng ứng dụng, chạy VERIFY_ACTIVE_INSTALL.py --repair.')
+
+tests/test_rc348_release_language.py:32: AssertionError
+___________ test_all_direct_console_process_calls_have_window_flags ____________
+
+    def test_all_direct_console_process_calls_have_window_flags():
+        for path in (Path(__file__).resolve().parents[1]/'src/vnvoice').rglob('*.py'):
+            for n in ast.walk(ast.parse(path.read_text(encoding='utf-8'))):
+                if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and isinstance(n.func.value,ast.Name) and n.func.value.id=='subprocess' and n.func.attr in ('run','Popen','check_output','check_call'):
+>                   assert any(k.arg=='creationflags' for k in n.keywords), (path,n.lineno)
+E                   AssertionError: (PosixPath('/mnt/data/work/VNVoice/src/vnvoice/visual_model_setup.py'), 183)
+E                   assert False
+E                    +  where False = any(<generator object test_all_direct_console_process_calls_have_window_flags.<locals>.<genexpr> at 0x7f9044da7920>)
+
+tests/test_rc7_native_window.py:22: AssertionError
+___________________________ test_version_consistency ___________________________
+
+    def test_version_consistency():
+        import tomllib
+        from vnvoice import __version__
+>       assert tomllib.loads((ROOT/'pyproject.toml').read_text(encoding="utf-8"))['project']['version']==__version__
+E       AssertionError: assert '18.0.6rc561' == '18.0.6rc560'
+E         
+E         - 18.0.6rc560
+E         ?           ^
+E         + 18.0.6rc561
+E         ?           ^
+
+tests/test_release_170.py:15: AssertionError
+_____________________________ test_workspace_patch _____________________________
+
+    def test_workspace_patch():
+        source = (ROOT / 'src/vnvoice/main.py').read_text(encoding='utf-8')
+        ast.parse(source)
+        assert 'inspector_scroll=QScrollArea()' not in source
+        for marker in ('_subtitle_remove_analyze', '_subtitle_coords_changed',
+                       "Không thể ghi đè lên video nguồn", "_remove_source_size=None",
+                       'math.isfinite(duration)', 'root.addWidget(main, 1)'):
+            assert marker in source, marker
+>       assert tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding="utf-8"))["project"]["version"] == __version__
+E       AssertionError: assert '18.0.6rc561' == '18.0.6rc560'
+E         
+E         - 18.0.6rc560
+E         ?           ^
+E         + 18.0.6rc561
+E         ?           ^
+
+tests/test_workspace_12322_static.py:17: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_dubbing_refit_next.py::test_refit_actual_length - assert (1 == 3)
+ +  where 1 = len([1.1])
+FAILED tests/test_rc137_resource_director.py::test_release_loaded_engine - AttributeError: 'types.SimpleNamespace' object has no attribute 'ready'
+FAILED tests/test_rc176_unified_runtime.py::test_reclaim_never_inside_active_scope - assert not [1]
+FAILED tests/test_rc177_production_acceptance.py::test_portable_build_name_matches_verifier - AssertionError: assert 'VNVoice_Studio_18_RC561' == 'VNVoice_Studio_18_RC560'
+  
+  - VNVoice_Studio_18_RC560
+  ?                       ^
+  + VNVoice_Studio_18_RC561
+  ?                       ^
+FAILED tests/test_rc195_compact_guidance.py::test_compact_notes - assert ('maintenance_note' + '.setToolTip(') in 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'
+FAILED tests/test_rc199_release_hardening.py::test_portable_verifier_checks_current_executable - AssertionError: assert 'exe' not in ['complete Whisper model', 'VieNeu Turbo ONNX inventory', 'exe', 'ffmpeg', 'ffprobe', 'sherpa_segmentation', ...]
+ +  where ['complete Whisper model', 'VieNeu Turbo ONNX inventory', 'exe', 'ffmpeg', 'ffprobe', 'sherpa_segmentation', ...] = <function verify at 0x7f907d8ee7a0>(PosixPath('/tmp/pytest-of-root/pytest-0/test_portable_verifier_checks_0'))
+ +    where <function verify at 0x7f907d8ee7a0> = <module 'portable_verify_rc199' from '/mnt/data/work/VNVoice/portable_build/verify_portable.py'>.verify
+FAILED tests/test_rc199_release_hardening.py::test_acceptance_profiles_and_version - assert 4 == 3
+FAILED tests/test_rc207_unified_cast.py::test_single_cast_owner_and_no_emotion_gui - assert 0 == 1
+ +  where 0 = <built-in method count of str object at 0x22d82070>("('Duyệt & khóa vai', self._video_review_roles)")
+ +    where <built-in method count of str object at 0x22d82070> = 'import sys, csv, threading, json, time, logging, re, os\nfrom pathlib import Path\nfrom PySide6.QtCore import QPointF....singleShot(1000, lambda: smoke_check(app, win))\n    sys.exit(app.exec())\n\nif __name__ == "__main__":\n    main()\n'.count
+FAILED tests/test_rc304_subject.py::test_ai_controls_not_constructed - assert not True
+ +  where True = any(<generator object test_ai_controls_not_constructed.<locals>.<genexpr> at 0x7f907d139fc0>)
+FAILED tests/test_rc348_release_language.py::test_report_loaded_and_disk_version - AssertionError: assert ('18.0.6rc560' in 'Phiên bản đang chạy: 18.0.6rc560\nMã đang nạp: /mnt/data/work/VNVoice/src/vnvoice/__init__.py\nPython: /opt/pyvenv/bin/python\nPhiên bản trên đĩa: 18.0.6rc561\nTrạng thái: không khớp. Đóng ứng dụng, chạy VERIFY_ACTIVE_INSTALL.py --repair.' and 'Trạng thái: đồng nhất' in 'Phiên bản đang chạy: 18.0.6rc560\nMã đang nạp: /mnt/data/work/VNVoice/src/vnvoice/__init__.py\nPython: /opt/pyvenv/bin/python\nPhiên bản trên đĩa: 18.0.6rc561\nTrạng thái: không khớp. Đóng ứng dụng, chạy VERIFY_ACTIVE_INSTALL.py --repair.')
+FAILED tests/test_rc7_native_window.py::test_all_direct_console_process_calls_have_window_flags - AssertionError: (PosixPath('/mnt/data/work/VNVoice/src/vnvoice/visual_model_setup.py'), 183)
+assert False
+ +  where False = any(<generator object test_all_direct_console_process_calls_have_window_flags.<locals>.<genexpr> at 0x7f9044da7920>)
+FAILED tests/test_release_170.py::test_version_consistency - AssertionError: assert '18.0.6rc561' == '18.0.6rc560'
+  
+  - 18.0.6rc560
+  ?           ^
+  + 18.0.6rc561
+  ?           ^
+FAILED tests/test_workspace_12322_static.py::test_workspace_patch - AssertionError: assert '18.0.6rc561' == '18.0.6rc560'
+  
+  - 18.0.6rc560
+  ?           ^
+  + 18.0.6rc561
+  ?           ^
+13 failed, 4986 passed, 7 skipped in 177.28s (0:02:57)

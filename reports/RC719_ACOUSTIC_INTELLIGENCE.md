@@ -1,0 +1,4 @@
+# RC719 – Acoustic Intelligence
+Base RC718. Optimize existing shared spectral profile (used by coverage ASR, pipeline recovery, gap batching, acoustic rescue and priority ranking). Reuse immutable Hann window and frequency mask. Use reshape view for up to 128 frames and gather only sampled frames for longer clips. Keep exact sampling, FFT precision, thresholds, and output format; no input mutation, no model or dependency changes. This shares constants, not source-level acoustic result caching across tasks.
+
+Benchmark on Linux Python 3.13.5 / NumPy 2.3.5: 500 seeded one-second synthetic PCM arrays; seven repetitions per version, median RC718 99.216 ms, RC719 64.188 ms (1.55x, 35.3% reduction). All 500 output dictionaries matched. Not a model inference benchmark. Tests cover noncontiguous inputs, silence, invalid data, partial frames and 128-frame boundary; 77 regression tests passed in 1.61s. No Windows GUI or real AI model acceptance. Source ZIP only.

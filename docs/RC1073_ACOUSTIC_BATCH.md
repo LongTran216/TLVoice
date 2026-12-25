@@ -1,0 +1,1 @@
+Bounded NumPy batches (32 windows) replace per-window Python comparisons in the raw/enhanced acoustic equivalence gate. Thresholds and global checks retained; floating-point reductions may differ near thresholds. No speech classification or model changes. Windows/model benchmark pending.

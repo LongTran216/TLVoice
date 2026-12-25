@@ -1,0 +1,1 @@
+RC43 Linux verification: full suite 905 passed, 1 skipped in 43.65s (before final additional RAM test); final music suite 26 passed in 4.11s. Qt unavailable; native ACE-Step GGUF not run; Gemini mocked. Real FFmpeg editing tested.

@@ -1,0 +1,36 @@
+{
+  "platform": "linux",
+  "scope": "Qt scale simulation, not physical DPI certification",
+  "results": [
+    {
+      "scale": "1",
+      "exit": 1,
+      "report": "scale_1.json",
+      "valid": false
+    },
+    {
+      "scale": "1.25",
+      "exit": 1,
+      "report": "scale_1.25.json",
+      "valid": false
+    },
+    {
+      "scale": "1.5",
+      "exit": 1,
+      "report": "scale_1.5.json",
+      "valid": false
+    },
+    {
+      "scale": "1.75",
+      "exit": 1,
+      "report": "scale_1.75.json",
+      "valid": false
+    },
+    {
+      "scale": "2",
+      "exit": 1,
+      "report": "scale_2.json",
+      "valid": false
+    }
+  ]
+}

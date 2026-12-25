@@ -1,0 +1,236 @@
+..FFFF...F..FF.                                                          [100%]
+=================================== FAILURES ===================================
+____________________ test_windows_transient_retry[emotion] _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_e0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fce55945010>
+writer = <function atomic_json at 0x7fce55ae1300>
+
+    @pytest.mark.parametrize('writer', writers(), ids=['production','ocr','emotion','music','session','vtt'])
+    def test_windows_transient_retry(tmp_path, monkeypatch, writer):
+        target=tmp_path/'out.json'; real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append(Path(src))
+            if len(calls)<3:
+                exc=PermissionError('sharing violation'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace); monkeypatch.setattr(time,'sleep',lambda _:None)
+>       writer(target, {'text':'Tiếng Việt'})
+
+tests/test_rc1021_atomic_storage.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/emotional_dubbing.py:22: in atomic_json
+    os.replace(tmp,path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = '/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_e0/tmp9pp509j6.json'
+dst = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_e0/out.json')
+
+    def replace(src,dst):
+        calls.append(Path(src))
+        if len(calls)<3:
+>           exc=PermissionError('sharing violation'); exc.winerror=32; raise exc
+                                                                       ^^^^^^^^^
+E           PermissionError: sharing violation
+
+tests/test_rc1021_atomic_storage.py:23: PermissionError
+_____________________ test_windows_transient_retry[music] ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_m0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fce55aabce0>
+writer = <function atomic_json at 0x7fce55ae27a0>
+
+    @pytest.mark.parametrize('writer', writers(), ids=['production','ocr','emotion','music','session','vtt'])
+    def test_windows_transient_retry(tmp_path, monkeypatch, writer):
+        target=tmp_path/'out.json'; real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append(Path(src))
+            if len(calls)<3:
+                exc=PermissionError('sharing violation'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace); monkeypatch.setattr(time,'sleep',lambda _:None)
+>       writer(target, {'text':'Tiếng Việt'})
+
+tests/test_rc1021_atomic_storage.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/vnvoice/music_long.py:37: in atomic_json
+    tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8');tmp.replace(path)
+                                                                                                              ^^^^^^^^^^^^^^^^^
+/usr/lib/python3.13/pathlib/_local.py:782: in replace
+    os.replace(self, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_m0/out.tmp')
+dst = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_m0/out.json')
+
+    def replace(src,dst):
+        calls.append(Path(src))
+        if len(calls)<3:
+>           exc=PermissionError('sharing violation'); exc.winerror=32; raise exc
+                                                                       ^^^^^^^^^
+E           PermissionError: sharing violation
+
+tests/test_rc1021_atomic_storage.py:23: PermissionError
+____________________ test_windows_transient_retry[session] _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_s0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fce559b4d10>
+writer = <function writers.<locals>.<lambda> at 0x7fce55ae2b60>
+
+    @pytest.mark.parametrize('writer', writers(), ids=['production','ocr','emotion','music','session','vtt'])
+    def test_windows_transient_retry(tmp_path, monkeypatch, writer):
+        target=tmp_path/'out.json'; real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append(Path(src))
+            if len(calls)<3:
+                exc=PermissionError('sharing violation'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace); monkeypatch.setattr(time,'sleep',lambda _:None)
+>       writer(target, {'text':'Tiếng Việt'})
+
+tests/test_rc1021_atomic_storage.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1021_atomic_storage.py:13: in <lambda>
+    lambda p,v: video_session_recovery._atomic_write(p, json.dumps(v).encode()),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/video_session_recovery.py:73: in _atomic_write
+    os.replace(temp, path)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_s0/.session_kh9960zv.tmp')
+dst = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_s0/out.json')
+
+    def replace(src,dst):
+        calls.append(Path(src))
+        if len(calls)<3:
+>           exc=PermissionError('sharing violation'); exc.winerror=32; raise exc
+                                                                       ^^^^^^^^^
+E           PermissionError: sharing violation
+
+tests/test_rc1021_atomic_storage.py:23: PermissionError
+______________________ test_windows_transient_retry[vtt] _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_v0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fce5594d750>
+writer = <function writers.<locals>.<lambda> at 0x7fce55ae3060>
+
+    @pytest.mark.parametrize('writer', writers(), ids=['production','ocr','emotion','music','session','vtt'])
+    def test_windows_transient_retry(tmp_path, monkeypatch, writer):
+        target=tmp_path/'out.json'; real=os.replace; calls=[]
+        def replace(src,dst):
+            calls.append(Path(src))
+            if len(calls)<3:
+                exc=PermissionError('sharing violation'); exc.winerror=32; raise exc
+            return real(src,dst)
+        monkeypatch.setattr(os,'replace',replace); monkeypatch.setattr(time,'sleep',lambda _:None)
+>       writer(target, {'text':'Tiếng Việt'})
+
+tests/test_rc1021_atomic_storage.py:26: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_rc1021_atomic_storage.py:14: in <lambda>
+    lambda p,v: video_tools.atomic_vtt_text(p, json.dumps(v))]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/vnvoice/video_tools.py:122: in atomic_vtt_text
+    os.replace(temporary, target)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+src = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_v0/.vtt-2bm_f1k9.tmp')
+dst = PosixPath('/tmp/pytest-of-root/pytest-48/test_windows_transient_retry_v0/out.json')
+
+    def replace(src,dst):
+        calls.append(Path(src))
+        if len(calls)<3:
+>           exc=PermissionError('sharing violation'); exc.winerror=32; raise exc
+                                                                       ^^^^^^^^^
+E           PermissionError: sharing violation
+
+tests/test_rc1021_atomic_storage.py:23: PermissionError
+_______________ test_permanent_failure_preserves_previous[music] _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-48/test_permanent_failure_preserv3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fce55b5ea50>
+writer = <function atomic_json at 0x7fce55ae27a0>
+
+    @pytest.mark.parametrize('writer', writers(), ids=['production','ocr','emotion','music','session','vtt'])
+    def test_permanent_failure_preserves_previous(tmp_path,monkeypatch,writer):
+        target=tmp_path/'out.json'; target.write_bytes(b'old'); calls=[]
+        def fail(*a): calls.append(a); raise OSError('disk failure')
+        monkeypatch.setattr(os,'replace',fail)
+        with pytest.raises(OSError): writer(target, {'new':True})
+        assert target.read_bytes()==b'old' and len(calls)==1
+>       assert list(tmp_path.iterdir())==[target]
+E       AssertionError: assert [PosixPath('/...rv3/out.tmp')] == [PosixPath('/...v3/out.json')]
+E         
+E         Left contains one more item: PosixPath('/tmp/pytest-of-root/pytest-48/test_permanent_failure_preserv3/out.tmp')
+E         
+E         Full diff:
+E           [
+E               PosixPath('/tmp/pytest-of-root/pytest-48/test_permanent_failure_preserv3/out.json'),
+E         +     PosixPath('/tmp/pytest-of-root/pytest-48/test_permanent_failure_preserv3/out.tmp'),
+E           ]
+
+tests/test_rc1021_atomic_storage.py:39: AssertionError
+_________________ test_music_does_not_overwrite_unrelated_temp _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-48/test_music_does_not_overwrite_0')
+
+    def test_music_does_not_overwrite_unrelated_temp(tmp_path):
+        p=tmp_path/'music.json'; unrelated=p.with_suffix('.tmp'); unrelated.write_bytes(b'other owner')
+        music_long.atomic_json(p, {'new':True})
+>       assert unrelated.read_bytes()==b'other owner'
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rc1021_atomic_storage.py:45: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/lib/python3.13/pathlib/_abc.py:625: in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = PosixPath('/tmp/pytest-of-root/pytest-48/test_music_does_not_overwrite_0/music.tmp')
+mode = 'rb', buffering = -1, encoding = None, errors = None, newline = None
+
+    def open(self, mode='r', buffering=-1, encoding=None,
+             errors=None, newline=None):
+        """
+        Open the file pointed to by this path and return a file object, as
+        the built-in open() function does.
+        """
+        if "b" not in mode:
+            encoding = io.text_encoding(encoding)
+>       return io.open(self, mode, buffering, encoding, errors, newline)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-48/test_music_does_not_overwrite_0/music.tmp'
+
+/usr/lib/python3.13/pathlib/_local.py:539: FileNotFoundError
+_________________ test_srt_replace_failure_preserves_previous __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-48/test_srt_replace_failure_prese0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fce55aff110>
+
+    def test_srt_replace_failure_preserves_previous(tmp_path,monkeypatch):
+        p=tmp_path/'sub.srt'; p.write_bytes(b'old')
+        def fail(*a): raise OSError('disk failure')
+        monkeypatch.setattr(os,'replace',fail)
+>       with pytest.raises(OSError): video_tools.write_srt([video_tools.Cue(0,1000,'Xin chào')],p)
+             ^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'OSError'>
+
+tests/test_rc1021_atomic_storage.py:53: Failed
+=========================== short test summary info ============================
+FAILED tests/test_rc1021_atomic_storage.py::test_windows_transient_retry[emotion] - PermissionError: sharing violation
+FAILED tests/test_rc1021_atomic_storage.py::test_windows_transient_retry[music] - PermissionError: sharing violation
+FAILED tests/test_rc1021_atomic_storage.py::test_windows_transient_retry[session] - PermissionError: sharing violation
+FAILED tests/test_rc1021_atomic_storage.py::test_windows_transient_retry[vtt] - PermissionError: sharing violation
+FAILED tests/test_rc1021_atomic_storage.py::test_permanent_failure_preserves_previous[music] - AssertionError: assert [PosixPath('/...rv3/out.tmp')] == [PosixPath('/...v3/out.json')]
+  
+  Left contains one more item: PosixPath('/tmp/pytest-of-root/pytest-48/test_permanent_failure_preserv3/out.tmp')
+  
+  Full diff:
+    [
+        PosixPath('/tmp/pytest-of-root/pytest-48/test_permanent_failure_preserv3/out.json'),
+  +     PosixPath('/tmp/pytest-of-root/pytest-48/test_permanent_failure_preserv3/out.tmp'),
+    ]
+FAILED tests/test_rc1021_atomic_storage.py::test_music_does_not_overwrite_unrelated_temp - FileNotFoundError: [Errno 2] No such file or directory: '/tmp/pytest-of-root/pytest-48/test_music_does_not_overwrite_0/music.tmp'
+FAILED tests/test_rc1021_atomic_storage.py::test_srt_replace_failure_preserves_previous - Failed: DID NOT RAISE <class 'OSError'>
+7 failed, 8 passed, 4 deselected in 0.29s

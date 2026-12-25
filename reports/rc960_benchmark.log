@@ -1,0 +1,3 @@
+10000 cues, 200 targets, 1 passes: RC959=1.562ms RC960=1.906ms ratio=0.82 hits=0 identical=True
+10000 cues, 200 targets, 4 passes: RC959=7.304ms RC960=2.257ms ratio=3.24 hits=600 identical=True
+10000 cues, 200 targets, 12 passes: RC959=25.577ms RC960=3.788ms ratio=6.75 hits=2200 identical=True

@@ -1,0 +1,1 @@
+RC1072: đối chứng OCR–ASR giữ bộ đếm và ứng viên đầu tiên thay vì lưu toàn bộ cạnh. Bộ nhớ phụ của đồ thị từ O(E) xuống O(V), không đổi tiêu chí chấp nhận. Kiểm tra hủy trước và sau duyệt. 22 test tập trung đạt; chưa benchmark model thật hoặc Windows.

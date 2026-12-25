@@ -1,0 +1,15 @@
+[
+  "tests/test_gemini53.py",
+  "tests/test_rc1045_semantic_translation.py",
+  "tests/test_rc106_batch_translation.py",
+  "tests/test_rc160_contextual_translation.py",
+  "tests/test_rc470_subtitle_context.py",
+  "tests/test_rc479_speaker_context.py",
+  "tests/test_rc480_speaker_checkpoint.py",
+  "tests/test_rc493_adaptive_ai_performance.py",
+  "tests/test_rc503_translation_voice.py",
+  "tests/test_rc752_semantic_translation.py",
+  "tests/test_rc93_smart_translation.py",
+  "tests/test_translation52.py",
+  "tests/test_v62_export_translation.py"
+]

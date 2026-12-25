@@ -1,0 +1,14 @@
+{
+  "version": "18.0.237rc1055",
+  "cues": 120,
+  "frames_per_clip": 24012,
+  "synthesis_calls": 1,
+  "output_frames": 2888880,
+  "expected_frames": 2887440,
+  "extra_silence_frames": 1440,
+  "extra_silence_ms": 60.0,
+  "nonzero_frames": 2881440,
+  "speech_sha256": "6799540069b2a21240f5a96a6ea5f42ac8fa911c8d002d9fc92eb0e7e927f650",
+  "output_sha256": "d1cfeba704fe83b5b1ad24f1136febafc466800e7563fffb41dd25be75ffb60a",
+  "elapsed_seconds": 0.20467417899999418
+}

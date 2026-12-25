@@ -1,0 +1,222 @@
+FFFFFF.....FFFFFFFF                                                      [100%]
+=================================== FAILURES ===================================
+_ test_zero_cer_not_semantic_agreement[kh\xf4ng \u0103n-kh\xf4ng\u0103n-word_boundary_mismatch] _
+
+expected = 'không ăn', observed = 'khôngăn', reason = 'word_boundary_mismatch'
+
+    @pytest.mark.parametrize('expected,observed,reason',[
+        ('không ăn','khôngăn','word_boundary_mismatch'),
+        ('now here','nowhere','word_boundary_mismatch'),
+        ('-5','5','numeric_marker_mismatch'),
+        ('50%','50','numeric_marker_mismatch'),
+        ('1.5','15','numeric_marker_mismatch'),
+        ('12:30','1230','numeric_marker_mismatch'),
+    ])
+    def test_zero_cer_not_semantic_agreement(expected,observed,reason):
+        row=sv.compare_transcript(expected,observed)
+>       assert row['cer']==0 and row['review'] and reason in row['review_reasons']
+E       assert (0.0 == 0 and False)
+
+tests/test_rc1027_semantic_dubbing.py:17: AssertionError
+_ test_zero_cer_not_semantic_agreement[now here-nowhere-word_boundary_mismatch] _
+
+expected = 'now here', observed = 'nowhere', reason = 'word_boundary_mismatch'
+
+    @pytest.mark.parametrize('expected,observed,reason',[
+        ('không ăn','khôngăn','word_boundary_mismatch'),
+        ('now here','nowhere','word_boundary_mismatch'),
+        ('-5','5','numeric_marker_mismatch'),
+        ('50%','50','numeric_marker_mismatch'),
+        ('1.5','15','numeric_marker_mismatch'),
+        ('12:30','1230','numeric_marker_mismatch'),
+    ])
+    def test_zero_cer_not_semantic_agreement(expected,observed,reason):
+        row=sv.compare_transcript(expected,observed)
+>       assert row['cer']==0 and row['review'] and reason in row['review_reasons']
+E       assert (0.0 == 0 and False)
+
+tests/test_rc1027_semantic_dubbing.py:17: AssertionError
+______ test_zero_cer_not_semantic_agreement[-5-5-numeric_marker_mismatch] ______
+
+expected = '-5', observed = '5', reason = 'numeric_marker_mismatch'
+
+    @pytest.mark.parametrize('expected,observed,reason',[
+        ('không ăn','khôngăn','word_boundary_mismatch'),
+        ('now here','nowhere','word_boundary_mismatch'),
+        ('-5','5','numeric_marker_mismatch'),
+        ('50%','50','numeric_marker_mismatch'),
+        ('1.5','15','numeric_marker_mismatch'),
+        ('12:30','1230','numeric_marker_mismatch'),
+    ])
+    def test_zero_cer_not_semantic_agreement(expected,observed,reason):
+        row=sv.compare_transcript(expected,observed)
+>       assert row['cer']==0 and row['review'] and reason in row['review_reasons']
+E       assert (0.0 == 0 and False)
+
+tests/test_rc1027_semantic_dubbing.py:17: AssertionError
+_____ test_zero_cer_not_semantic_agreement[50%-50-numeric_marker_mismatch] _____
+
+expected = '50%', observed = '50', reason = 'numeric_marker_mismatch'
+
+    @pytest.mark.parametrize('expected,observed,reason',[
+        ('không ăn','khôngăn','word_boundary_mismatch'),
+        ('now here','nowhere','word_boundary_mismatch'),
+        ('-5','5','numeric_marker_mismatch'),
+        ('50%','50','numeric_marker_mismatch'),
+        ('1.5','15','numeric_marker_mismatch'),
+        ('12:30','1230','numeric_marker_mismatch'),
+    ])
+    def test_zero_cer_not_semantic_agreement(expected,observed,reason):
+        row=sv.compare_transcript(expected,observed)
+>       assert row['cer']==0 and row['review'] and reason in row['review_reasons']
+E       assert (0.0 == 0 and False)
+
+tests/test_rc1027_semantic_dubbing.py:17: AssertionError
+_____ test_zero_cer_not_semantic_agreement[1.5-15-numeric_marker_mismatch] _____
+
+expected = '1.5', observed = '15', reason = 'numeric_marker_mismatch'
+
+    @pytest.mark.parametrize('expected,observed,reason',[
+        ('không ăn','khôngăn','word_boundary_mismatch'),
+        ('now here','nowhere','word_boundary_mismatch'),
+        ('-5','5','numeric_marker_mismatch'),
+        ('50%','50','numeric_marker_mismatch'),
+        ('1.5','15','numeric_marker_mismatch'),
+        ('12:30','1230','numeric_marker_mismatch'),
+    ])
+    def test_zero_cer_not_semantic_agreement(expected,observed,reason):
+        row=sv.compare_transcript(expected,observed)
+>       assert row['cer']==0 and row['review'] and reason in row['review_reasons']
+E       assert (0.0 == 0 and False)
+
+tests/test_rc1027_semantic_dubbing.py:17: AssertionError
+___ test_zero_cer_not_semantic_agreement[12:30-1230-numeric_marker_mismatch] ___
+
+expected = '12:30', observed = '1230', reason = 'numeric_marker_mismatch'
+
+    @pytest.mark.parametrize('expected,observed,reason',[
+        ('không ăn','khôngăn','word_boundary_mismatch'),
+        ('now here','nowhere','word_boundary_mismatch'),
+        ('-5','5','numeric_marker_mismatch'),
+        ('50%','50','numeric_marker_mismatch'),
+        ('1.5','15','numeric_marker_mismatch'),
+        ('12:30','1230','numeric_marker_mismatch'),
+    ])
+    def test_zero_cer_not_semantic_agreement(expected,observed,reason):
+        row=sv.compare_transcript(expected,observed)
+>       assert row['cer']==0 and row['review'] and reason in row['review_reasons']
+E       assert (0.0 == 0 and False)
+
+tests/test_rc1027_semantic_dubbing.py:17: AssertionError
+______________ test_manual_lexical_review_preserves_retry_budget _______________
+
+    def test_manual_lexical_review_preserves_retry_budget():
+        rows=[sv.compare_transcript('-5','5'),sv.compare_transcript('Xin chào','sai')]
+        assert sv.select_quality_retries(rows)==[1]
+>       assert rows[0]['review'] and 'listen first' in rows[0]['retry']
+E       assert (False)
+
+tests/test_rc1027_semantic_dubbing.py:29: AssertionError
+_______________ test_lower_cer_cannot_hide_numeric_disagreement ________________
+
+    def test_lower_cer_cannot_hide_numeric_disagreement():
+        old=sv.compare_transcript('-5','sai'); new=sv.compare_transcript('-5','5')
+>       assert not sv.repair_content_improves('-5',old,new,True)
+E       AssertionError: assert not True
+E        +  where True = <function repair_content_improves at 0x7f0f7465e3e0>('-5', {'cer': 3.0, 'excess_length': 2, 'expected': '-5', 'missing_length': 0, ...}, {'cer': 0.0, 'excess_length': 0, 'expected': '-5', 'missing_length': 0, ...}, True)
+E        +    where <function repair_content_improves at 0x7f0f7465e3e0> = sv.repair_content_improves
+
+tests/test_rc1027_semantic_dubbing.py:33: AssertionError
+__________________ test_final_callback_change_rejects_report ___________________
+
+fake = (PosixPath('/tmp/pytest-of-root/pytest-23/test_final_callback_change_rej0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-23/test_final_callback_change_rej0/model'), {'calls': 1, 'load': 1})
+
+    def test_final_callback_change_rejects_report(fake):
+        audio,_,_=fake
+>       with pytest.raises(ValueError,match='Audio đã thay đổi'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1027_semantic_dubbing.py:38: Failed
+__________________ test_prior_clip_changed_by_later_progress ___________________
+
+fake = (PosixPath('/tmp/pytest-of-root/pytest-23/test_prior_clip_changed_by_lat0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-23/test_prior_clip_changed_by_lat0/model'), {'calls': 2, 'load': 1})
+
+    def test_prior_clip_changed_by_later_progress(fake):
+        audio,_,_=fake
+        other=audio.with_name('other.wav'); other.write_bytes(b'other')
+        def progress(i,n,msg):
+            if i==2: audio.write_bytes(b'changed')
+>       with pytest.raises(ValueError,match='Audio đã thay đổi'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1027_semantic_dubbing.py:46: Failed
+_____________ test_injected_read_only_review_rejects_changed_file ______________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-23/test_injected_read_only_review0')
+
+    def test_injected_read_only_review_rejects_changed_file(tmp_path):
+        audio=tmp_path/'a.wav'; audio.write_bytes(b'audio')
+        def review(texts,paths,**kw):
+            audio.write_bytes(b'changed')
+            return dict(model='m',chunks=[dict(chunk=1,**sv.compare_transcript('Xin chào','Xin chào'))])
+>       with pytest.raises(ValueError,match='Audio đã thay đổi'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests/test_rc1027_semantic_dubbing.py:54: Failed
+_____________________ test_cache_recomputes_lexical_review _____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-23/test_cache_recomputes_lexical_0')
+fake = (PosixPath('/tmp/pytest-of-root/pytest-23/test_cache_recomputes_lexical_0/voice.wav'), PosixPath('/tmp/pytest-of-root/pytest-23/test_cache_recomputes_lexical_0/model'), {'calls': 1, 'load': 1})
+
+    def test_cache_recomputes_lexical_review(tmp_path,fake):
+        audio,_,counts=fake
+        sv.review_chunks(['Xin chào'],[audio],checkpoint_dir=tmp_path)
+        report=sv.review_chunks(['Xinchào'],[audio],checkpoint_dir=tmp_path)
+        assert report['cache_hits']==1 and counts['calls']==1
+>       assert report['chunks'][0]['review']
+E       assert False
+
+tests/test_rc1027_semantic_dubbing.py:63: AssertionError
+___________ test_density_warning_before_tts_uses_next_cue_and_speed ____________
+
+    def test_density_warning_before_tts_uses_next_cue_and_speed():
+        from vnvoice.pre_dub_timing import preflight
+        from vnvoice.video_tools import Cue
+        cues=[Cue(0,200,'Một hai ba bốn năm sáu bảy tám'),Cue(1000,2000,'Vâng')]
+>       assert preflight(cues,'',2000,speech_speed=1)['duration_risks']==[dict(row=1,units=8,available_ms=1000)]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: preflight() got an unexpected keyword argument 'speech_speed'
+
+tests/test_rc1027_semantic_dubbing.py:70: TypeError
+_____________ test_density_warning_uses_available_gap_and_no_video _____________
+
+    def test_density_warning_uses_available_gap_and_no_video():
+        from vnvoice.pre_dub_timing import preflight
+        from vnvoice.video_tools import Cue
+        cues=[Cue(0,200,'Một hai ba bốn năm sáu bảy tám')]
+>       assert not preflight(cues,'',3000,speech_speed=1)['duration_risks']
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: preflight() got an unexpected keyword argument 'speech_speed'
+
+tests/test_rc1027_semantic_dubbing.py:79: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_rc1027_semantic_dubbing.py::test_zero_cer_not_semantic_agreement[kh\xf4ng \u0103n-kh\xf4ng\u0103n-word_boundary_mismatch] - assert (0.0 == 0 and False)
+FAILED tests/test_rc1027_semantic_dubbing.py::test_zero_cer_not_semantic_agreement[now here-nowhere-word_boundary_mismatch] - assert (0.0 == 0 and False)
+FAILED tests/test_rc1027_semantic_dubbing.py::test_zero_cer_not_semantic_agreement[-5-5-numeric_marker_mismatch] - assert (0.0 == 0 and False)
+FAILED tests/test_rc1027_semantic_dubbing.py::test_zero_cer_not_semantic_agreement[50%-50-numeric_marker_mismatch] - assert (0.0 == 0 and False)
+FAILED tests/test_rc1027_semantic_dubbing.py::test_zero_cer_not_semantic_agreement[1.5-15-numeric_marker_mismatch] - assert (0.0 == 0 and False)
+FAILED tests/test_rc1027_semantic_dubbing.py::test_zero_cer_not_semantic_agreement[12:30-1230-numeric_marker_mismatch] - assert (0.0 == 0 and False)
+FAILED tests/test_rc1027_semantic_dubbing.py::test_manual_lexical_review_preserves_retry_budget - assert (False)
+FAILED tests/test_rc1027_semantic_dubbing.py::test_lower_cer_cannot_hide_numeric_disagreement - AssertionError: assert not True
+ +  where True = <function repair_content_improves at 0x7f0f7465e3e0>('-5', {'cer': 3.0, 'excess_length': 2, 'expected': '-5', 'missing_length': 0, ...}, {'cer': 0.0, 'excess_length': 0, 'expected': '-5', 'missing_length': 0, ...}, True)
+ +    where <function repair_content_improves at 0x7f0f7465e3e0> = sv.repair_content_improves
+FAILED tests/test_rc1027_semantic_dubbing.py::test_final_callback_change_rejects_report - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1027_semantic_dubbing.py::test_prior_clip_changed_by_later_progress - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1027_semantic_dubbing.py::test_injected_read_only_review_rejects_changed_file - Failed: DID NOT RAISE <class 'ValueError'>
+FAILED tests/test_rc1027_semantic_dubbing.py::test_cache_recomputes_lexical_review - assert False
+FAILED tests/test_rc1027_semantic_dubbing.py::test_density_warning_before_tts_uses_next_cue_and_speed - TypeError: preflight() got an unexpected keyword argument 'speech_speed'
+FAILED tests/test_rc1027_semantic_dubbing.py::test_density_warning_uses_available_gap_and_no_video - TypeError: preflight() got an unexpected keyword argument 'speech_speed'
+14 failed, 5 passed in 0.32s

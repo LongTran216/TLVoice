@@ -1,0 +1,6 @@
+[
+  "tests/test_rc1050_integrated_acceptance.py",
+  "tests/test_rc199_release_hardening.py",
+  "tests/test_rc1040_production_evidence.py",
+  "tests/test_rc235_acceptance.py"
+]

@@ -1,0 +1,5 @@
+# RC461 – Narrative Subject & Discourse Intelligence (partial)
+- Preserve a suspended speaker hypothesis across opaque unnamed narration, revoke closed roster, and disallow inherited assignments until a fresh explicit anchor. Explicit conflict/scene boundary still resets.
+- Permit one-sided explicitly introduced statement episodes only with elaboration markers AND adjacent shared lexical pairs at every transition; reject question/reply/conflicting attribution/owner mention. New suggestions remain unconfirmed. No dependency changes.
+- 611 RC4xx tests passed (9 new), 1005 Python files parsed. Four corpus comparison against saved RC460 tuples: exact matches for all four; original text reconstructed exactly. 1081/3429/7147/5949 segments; assigned including special 71/274/565/942. Times 0.472/1.095/1.641/1.371 seconds, single run. No real coverage increase. Corpus not included in ZIP.
+- Limitations: no independent gold labels; no full suite, Windows/DPI, end-to-end or memory measurement. No general clause parser, unified presence, full audit or 118-case manual validation. This is a partial candidate, not acceptance of the full RC461 roadmap.

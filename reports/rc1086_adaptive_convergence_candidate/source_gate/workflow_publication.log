@@ -1,0 +1,20 @@
+test_actual_controller_records_rejection (test_rc1086_workflow_publication.Workflow.test_actual_controller_records_rejection) ... ok
+test_actual_translation_stale (test_rc1086_workflow_publication.Workflow.test_actual_translation_stale) ... ok
+test_bad_receipt_rejected (test_rc1086_workflow_publication.Workflow.test_bad_receipt_rejected) ... ok
+test_batch_cancelled_keeps_remaining (test_rc1086_workflow_publication.Workflow.test_batch_cancelled_keeps_remaining) ... ok
+test_batch_detects_overwritten_prior_output (test_rc1086_workflow_publication.Workflow.test_batch_detects_overwritten_prior_output) ... ok
+test_batch_mixed_real_manifest (test_rc1086_workflow_publication.Workflow.test_batch_mixed_real_manifest) ... ok
+test_dubbing_review_missing_rows (test_rc1086_workflow_publication.Workflow.test_dubbing_review_missing_rows) ... ok
+test_dubbing_stale (test_rc1086_workflow_publication.Workflow.test_dubbing_stale) ... ok
+test_engine_receipt_and_publication_bound (test_rc1086_workflow_publication.Workflow.test_engine_receipt_and_publication_bound) ... ok
+test_memory_pause_not_cancelled (test_rc1086_workflow_publication.Workflow.test_memory_pause_not_cancelled) ... ok
+test_recognition_rejected_publication (test_rc1086_workflow_publication.Workflow.test_recognition_rejected_publication) ... ok
+test_render_missing_file (test_rc1086_workflow_publication.Workflow.test_render_missing_file) ... ok
+test_translation_applied_review (test_rc1086_workflow_publication.Workflow.test_translation_applied_review) ... ok
+test_translation_autosave_failure (test_rc1086_workflow_publication.Workflow.test_translation_autosave_failure) ... ok
+test_translation_export_failure (test_rc1086_workflow_publication.Workflow.test_translation_export_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.408s
+
+OK

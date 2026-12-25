@@ -1,0 +1,98 @@
+{
+  "source_sha256": "735300d79888dd048163fe52a6f9a0de88afcc54ad8525e0c944b56bb556477e",
+  "characters": 637185,
+  "source_preserved": true,
+  "model_inference": false,
+  "accuracy_measured": false,
+  "reference_note": "Assistant-created reference labels; replay supplies the answer, selects mechanical exact citations, and does not establish semantic correctness.",
+  "N": {
+    "segments": 5949,
+    "speech_and_thought": 2660,
+    "unknown": 1862,
+    "seconds": 3.689,
+    "reference": {
+      "total": 89,
+      "found": 89,
+      "match": 52,
+      "unknown": 37,
+      "different": 0
+    },
+    "reference_label_replay": {
+      "eligible_unknown": 37,
+      "reader_attempts": 37,
+      "author_attempts": 24,
+      "no_local_name_in_narration": 13,
+      "accepted_labels": 24,
+      "diagnostics": null,
+      "agreements": null,
+      "provider_calls": 263,
+      "completed_targets": 2379,
+      "planned_targets": 2379,
+      "source_excerpt_reader_groups": 0,
+      "source_excerpt_author_groups": 0
+    }
+  },
+  "O": {
+    "segments": 5949,
+    "speech_and_thought": 2660,
+    "unknown": 1860,
+    "seconds": 3.447,
+    "reference": {
+      "total": 89,
+      "found": 89,
+      "match": 54,
+      "unknown": 35,
+      "different": 0
+    },
+    "reference_label_replay": {
+      "eligible_unknown": 35,
+      "reader_attempts": 35,
+      "author_attempts": 22,
+      "no_local_name_in_narration": 13,
+      "accepted_labels": 22,
+      "diagnostics": {
+        "reader": {
+          "omitted": 2344,
+          "accepted": 22,
+          "name_outside_context": 13
+        },
+        "author": {
+          "accepted": 22
+        }
+      },
+      "agreements": {
+        "reader_not_accepted": 2357,
+        "author_not_accepted": 0,
+        "different_speaker": 0,
+        "agreed": 22
+      },
+      "provider_calls": 263,
+      "completed_targets": 2379,
+      "planned_targets": 2379,
+      "source_excerpt_reader_groups": 42,
+      "source_excerpt_author_groups": 4
+    }
+  },
+  "changes": [
+    {
+      "start": 41944,
+      "end": 41956,
+      "before": "Chưa xác định",
+      "after": "La Thiên",
+      "method": "context-perspective-solitary-run"
+    },
+    {
+      "start": 41957,
+      "end": 42019,
+      "before": "Chưa xác định",
+      "after": "La Thiên",
+      "method": "context-perspective-solitary-run"
+    }
+  ],
+  "changes_summary": {
+    "new": 2,
+    "withdrawn": 0,
+    "changed": 0
+  },
+  "targeted_tests": 476
+}
